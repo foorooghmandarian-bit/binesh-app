@@ -1,7 +1,11 @@
 // Binesh API — one Supabase Edge Function for the whole app.
 // Secrets it reads: ANTHROPIC_API_KEY, ELEVENLABS_API_KEY, ADMIN_KEY (and SUPABASE_URL /
 // SUPABASE_SERVICE_ROLE_KEY, which Supabase provides). Optional: CLAUDE_MODEL,
-// DAILY_AI_PER_DEVICE, DAILY_AI_TOTAL, DAILY_VOICE_PER_DEVICE.
+// DAILY_AI_PER_DEVICE, DAILY_AI_TOTAL, DAILY_VOICE_PER_DEVICE, DAILY_VOICE_TOTAL.
+//
+// Voice notes are only stored when they arrive. They are turned into text here, out of sight,
+// the first time the person asks for an analysis, a plan or the possibilities; the text is kept
+// on the server for the AI and never sent back to the phone.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string, d = "") => Deno.env.get(k) ?? d;
@@ -24,6 +28,7 @@ class Fail extends Error { constructor(public code: string, public status = 400)
 // ---------- helpers ----------
 const str = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
 const arr = (v: unknown) => (Array.isArray(v) ? v : []);
+const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 async function sha(s: string) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join("");
@@ -37,10 +42,12 @@ async function bump(key: string): Promise<number> {
   if (error) throw error;
   return Number(data);
 }
-async function limitAI(dev: string) {
-  if (!env("ANTHROPIC_API_KEY")) throw new Fail("not_ready", 503);
-  if ((await bump("ai:" + dev)) > LIM_AI) throw new Fail("limit", 429);
-  if ((await bump("ai:all")) > LIM_AI_ALL) throw new Fail("busy", 429);
+const needAI = () => { if (!env("ANTHROPIC_API_KEY")) throw new Fail("not_ready", 503); };
+async function countAI(dev: string, n: number) {
+  for (let i = 0; i < n; i++) {
+    if ((await bump("ai:" + dev)) > LIM_AI) throw new Fail("limit", 429);
+    if ((await bump("ai:all")) > LIM_AI_ALL) throw new Fail("busy", 429);
+  }
 }
 function sameKey(a: string, b: string) {
   if (!a || !b || a.length !== b.length) return false;
@@ -59,14 +66,34 @@ function normCode(raw: unknown) {
   if (s.startsWith("BN")) s = s.slice(2);
   return s.length === 6 && [...s].every((c) => ALPHA.includes(c)) ? "BN-" + s : null;
 }
-// what the device may see of a case: never the partner's own words
+const ownVoices = (dev: string, v: unknown, n = 10) => arr(v).map((p: unknown) => str(p, 200)).filter((p: string) => p.startsWith(dev + "/")).slice(0, n);
+// what the phone may see of a case: never the partner's own words, never the text of the voice notes
 // deno-lint-ignore no-explicit-any
-const strip = (c: any) => { const { partnerSide: _p, ...rest } = c; return rest; };
+const strip = (c: any) => { const { partnerSide: _p, heard: _h, ...rest } = c; return rest; };
 // deno-lint-ignore no-explicit-any
-const sideOf = (c: any) => ({ story: c.story, qa: c.qa || [], topic: c.topic || "", area: c.area || "self" });
+const sideOf = (c: any) => ({ story: c.story || "", heard: c.heard || "", qa: c.qa || [], topic: c.topic || "", area: c.area || "self" });
+
+// ---------- voice notes → text (server only) ----------
+async function transcribe(path: string): Promise<string> {
+  const key = env("ELEVENLABS_API_KEY");
+  if (!key) return "";
+  try {
+    const { data, error } = await SB.storage.from("voices").download(path);
+    if (error || !data) { console.error("download", path, error); return ""; }
+    const ext = path.split(".").pop() || "webm";
+    const fd = new FormData();
+    fd.append("file", new Blob([await data.arrayBuffer()], { type: data.type || "audio/webm" }), "voice." + ext);
+    fd.append("model_id", "scribe_v2");
+    fd.append("language_code", "fa");
+    fd.append("tag_audio_events", "false");
+    const r = await fetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": key }, body: fd });
+    if (!r.ok) { console.error("stt", r.status, (await r.text()).slice(0, 400)); return ""; }
+    return str((await r.json()).text, 8000);
+  } catch (e) { console.error("stt", e); return ""; }
+}
 
 // ---------- Claude ----------
-const BASE = `You are the writing engine of «بینش», a Persian self-help app by the therapist Arian Foorooghmand (brand «فروغمند»). A real person told the app about a problem in their own words, often by voice, so the text may be a rough transcript: read it for meaning. You write directly to them.
+const BASE = `You are the writing engine of «بینش», a Persian self-help app by the therapist Arian Foorooghmand (brand «فروغمند»). A real person told the app about a problem in their own words, by typing, in voice notes, or both. Voice notes reach you as an automatic transcript that may contain mistakes: read it for meaning, never quote it word for word, and never mention transcripts, recordings or text. You write directly to them.
 
 Voice: natural spoken Tehrani Persian (محاوره‌ای), like the app itself: «مشکلت چیه؟»، «تمرینای من»، «می‌خوای». Correct Persian spelling with zero-width non-joiners (می‌خوای، تمرین‌ها). Warm, direct, concrete. No slogans, no motivational clichés, no emoji, and no English words except in fields that ask for them. Keep one connected line of thought: each sentence follows from the one before and is tied to what this person actually said; never a list of generic tips.
 
@@ -75,29 +102,30 @@ Care: don't diagnose disorders or label anyone (no «خودشیفته»، «سم
 Safety: if anything suggests risk to life or safety (thoughts of suicide or self-harm, a plan, wanting to hurt someone, violence, threats or abuse at home, a child in danger), set "risk" to "high", keep everything else short and gentle, and make the first thing they read say plainly that this needs a real person right now, not an exercise. For milder hopelessness or exhaustion set "risk" to "watch". Otherwise "none".`;
 const COUPLE = `This is a couple. Both partners told their own side of the same problem separately, and neither has read the other's words: never quote either one verbatim, and don't expose private details one of them gave. Write to both of them together with plural «شما» / «هر دوتون». When you need to tell them apart, describe each by what they do in the story (for example «اونی که دیر میاد»), never as «نفر اول» or «نفر دوم». Show how each one's move pulls the other into theirs (the cycle between them) and what each feels underneath, without siding with either.`;
 const TITLE_RULE = '"title": a short phrase of 4 to 9 words naming the pattern of the problem as they live it, written to read naturally after «برنامه‌ی تو برای», for example «دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن».';
+const AREA_RULE = '"area": "rel" if the problem is mainly about a romantic partner or relationship, "fam" if mainly about family, otherwise "self"; "topic": 2 to 4 casual Persian words naming the area of the problem, like «دعوا تو رابطه» or «اضطرابِ کار».';
 // deno-lint-ignore no-explicit-any
 function sideText(d: any, tag: string) {
+  const typed = str(d.story, 8000), heard = str(d.heard, 16000);
   const qa = arr(d.qa).filter((x: { a?: string }) => x && x.a && String(x.a).trim())
     .map((x: { q: string; a: string }) => "- Q: " + str(x.q, 300) + "\n  A: " + str(x.a, 2000)).join("\n");
-  return tag + '\nTheir problem, in their own words:\n"""' + str(d.story, 8000) + '"""' + (qa ? "\nFollow-up answers:\n" + qa : "");
+  return tag
+    + (typed ? '\nWhat they wrote:\n"""' + typed + '"""' : "")
+    + (heard ? '\nWhat they said in voice notes (automatic transcript, may contain mistakes):\n"""' + heard + '"""' : "")
+    + (qa ? "\nFollow-up answers:\n" + qa : "");
 }
 // deno-lint-ignore no-explicit-any
 const people = (c: any, partner: any) => partner ? COUPLE + "\n\n" + sideText(c, "The partner reading now:") + "\n\n" + sideText(partner, "The other partner:") : sideText(c, "What the person told the app:");
 
-const P = {
-  questions: (story: string) => BASE + "\n\n" + sideText({ story }, "What the person told the app:") + `
-
-Task: ask exactly 3 short follow-up questions that would make the exercises and the analysis fit this person better. Narrative-therapy style: concrete and about their own story (the last time it happened, how long it has been going on, what they felt or told themselves, what they did, what they wish were different, what is missing from the story). Don't ask what they already said. Each question is one sentence in casual Persian, no numbering.
-Also write ${TITLE_RULE}
-Also write "area": "rel" if the problem is mainly about a romantic partner or relationship, "fam" if mainly about family, otherwise "self"; and "topic": 2 to 4 casual Persian words naming the area of the problem, like «دعوا تو رابطه» or «اضطرابِ کار».
-
-Reply with only this JSON:
-{"risk":"none","area":"self","topic":"...","title":"...","questions":["...","...","..."]}`,
-  // deno-lint-ignore no-explicit-any
-  analysis: (c: any, partner: any) => BASE + "\n\n" + people(c, partner) + `
+type Part = "analysis" | "plan" | "consult";
+const PARTS: Part[] = ["analysis", "plan", "consult"];
+const MAXTOK: Record<Part, number> = { analysis: 3500, plan: 4000, consult: 3500 };
+// deno-lint-ignore no-explicit-any
+const P: Record<Part, (c: any, partner: any) => string> = {
+  analysis: (c, partner) => BASE + "\n\n" + people(c, partner) + `
 
 Task: write a full analysis of what is going on, for them to read and understand. Fields:
 - ${TITLE_RULE}
+- ${AREA_RULE}
 - "summary": two sentences with the heart of it, in plain words.
 - "sections": exactly 4 items {"h","body"}; each body is one or two short paragraphs separated by a blank line:
   1. h «چی داره اتفاق می‌افته»: the cycle as it shows in their story, step by step, with their own details.
@@ -108,9 +136,8 @@ Task: write a full analysis of what is going on, for them to read and understand
 - "seek": one sentence on when seeing a therapist about this would be wise, or "" if it isn't needed.
 
 Reply with only this JSON:
-{"risk":"none","title":"...","summary":"...","sections":[{"h":"...","body":"..."}],"research":[{"name":"...","year":"...","term":"...","idea":"..."}],"seek":"..."}`,
-  // deno-lint-ignore no-explicit-any
-  plan: (c: any, partner: any) => BASE + "\n\n" + people(c, partner) + `
+{"risk":"none","area":"self","topic":"...","title":"...","summary":"...","sections":[{"h":"...","body":"..."}],"research":[{"name":"...","year":"...","term":"...","idea":"..."}],"seek":"..."}`,
+  plan: (c, partner) => BASE + "\n\n" + people(c, partner) + `
 
 Task: build a personal exercise plan for exactly this situation: 3 to 5 exercises. Choose each from an evidence-based method that fits the story (for example soft start-up, repair attempts and 20-minute time-outs from Gottman's research for couple fights; talking about the need under the anger from emotionally focused therapy; CBT thought records; behavioral activation; scheduled worry time; graded exposure; self-compassion breaks; values work from ACT; DBT skills such as TIPP or opposite action), but write it as practical steps, not jargon. For each exercise:
 - "group": ${partner ? "«برای دوتاتون» (done together) or «برای هر کدومتون» (each one alone)" : "one of «برای رابطه» (done with the partner), «برای خانواده» (done with family) or «برای خودت» (done alone), using only those that fit the story"}.
@@ -120,23 +147,23 @@ Task: build a personal exercise plan for exactly this situation: 3 to 5 exercise
 - "why": 2 to 3 sentences tying it to specific things in their story: why it helps them in particular.
 - "steps": 3 to 6 concrete steps, one sentence each, doable today; add an example sentence they could actually say where it helps.
 - "watch": one sentence on what to notice afterwards and write down in one line.
-Order them from the easiest to start with. Also write ${TITLE_RULE}
+Order them from the easiest to start with. Also write ${TITLE_RULE} And ${AREA_RULE}
 
 Reply with only this JSON:
-{"risk":"none","title":"...","exercises":[{"group":"...","title":"...","short":"...","freq":"...","why":"...","steps":["..."],"watch":"..."}]}`,
-  // deno-lint-ignore no-explicit-any
-  consult: (c: any, partner: any) => BASE + "\n\n" + people(c, partner) + `
+{"risk":"none","area":"self","topic":"...","title":"...","exercises":[{"group":"...","title":"...","short":"...","freq":"...","why":"...","steps":["..."],"watch":"..."}]}`,
+  consult: (c, partner) => BASE + "\n\n" + people(c, partner) + `
 
-Task: help them weigh the paths in front of them, the way a good counselor would: not deciding for them, but laying out the real options and what each is likely to lead to. Fields:
+Task: lay out the different possibilities in front of them, the way a good counselor would: not deciding for them, but showing the real paths and what each is likely to lead to. Fields:
 - ${TITLE_RULE}
+- ${AREA_RULE}
 - "question": the core decision or question they face, in one sentence, the way they would put it.
 - "options": 2 to 4 realistic paths (including staying as things are, where that is a real option). Each {"name": 2 to 5 words, "what": what taking this path concretely means for them, "likely": what is likely to happen if they take it, said with care as a likelihood, never as a certainty and never as a percentage, grounded in research or common patterns, "gain": what they gain, "cost": what it costs them or risks, "fits": when this path is the better fit}.
 - "ask": 3 questions to ask themselves that would help them choose.
 - "step": one small, low-risk step this week that would show them more about which path is right.
-- "counselor": one sentence on what a session with a counselor would add here.
+- "counselor": one sentence on what sessions with a therapist would add here.
 
 Reply with only this JSON:
-{"risk":"none","title":"...","question":"...","options":[{"name":"...","what":"...","likely":"...","gain":"...","cost":"...","fits":"..."}],"ask":["...","...","..."],"step":"...","counselor":"..."}`,
+{"risk":"none","area":"self","topic":"...","title":"...","question":"...","options":[{"name":"...","what":"...","likely":"...","gain":"...","cost":"...","fits":"..."}],"ask":["...","...","..."],"step":"...","counselor":"..."}`,
 };
 
 function parseJSON(text: string) {
@@ -145,27 +172,35 @@ function parseJSON(text: string) {
   const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
   if (fence) { try { return JSON.parse(fence[1]); } catch { /* fall through */ } }
   const a = t.indexOf("{"), b = t.lastIndexOf("}");
-  if (a >= 0 && b > a) return JSON.parse(t.slice(a, b + 1));
+  if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch { /* fall through */ } }
   throw new Fail("bad_answer", 502);
 }
 async function claude(prompt: string, maxTokens: number) {
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] }),
-  });
-  if (!r.ok) { console.error("claude", r.status, (await r.text()).slice(0, 500)); throw new Fail(r.status === 429 || r.status === 529 ? "busy" : "ai_failed", 502); }
-  const j = await r.json();
-  const text = arr(j.content).map((c: { text?: string }) => c.text || "").join("");
-  return parseJSON(text);
+  for (let i = 0; ; i++) {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] }),
+    });
+    if (r.ok) {
+      const j = await r.json();
+      const text = arr(j.content).map((c: { text?: string }) => c.text || "").join("");
+      try { return parseJSON(text); } catch (e) { if (i >= 1) throw e; continue; }
+    }
+    console.error("claude", r.status, (await r.text()).slice(0, 500));
+    const again = r.status === 429 || r.status === 529 || r.status >= 500;
+    if (again && i < 1) { await sleep(Math.min(Number(r.headers.get("retry-after")) || 5, 20) * 1000); continue; }
+    throw new Fail(r.status === 429 || r.status === 529 ? "busy" : "ai_failed", 502);
+  }
 }
 const RISKS = ["none", "watch", "high"];
 // deno-lint-ignore no-explicit-any
 const riskOf = (r: any) => (RISKS.includes(r?.risk) ? r.risk : "none");
 const maxRisk = (a: string, b: string) => RISKS[Math.max(RISKS.indexOf(a), RISKS.indexOf(b), 0)];
-const CLEAN = {
-  // deno-lint-ignore no-explicit-any
-  plan(r: any) {
+// deno-lint-ignore no-explicit-any
+const CLEAN: Record<Part, (r: any) => any> = {
+  plan(r) {
+    // deno-lint-ignore no-explicit-any
     const ex = arr(r?.exercises).slice(0, 6).map((x: any, i: number) => ({
       id: "e" + i, group: str(x.group, 40) || "برای خودت", title: str(x.title, 60), short: str(x.short, 300), freq: str(x.freq, 60),
       why: str(x.why, 900), steps: arr(x.steps).map((s: unknown) => str(s, 400)).filter(Boolean).slice(0, 8), watch: str(x.watch, 300),
@@ -173,15 +208,16 @@ const CLEAN = {
     if (!ex.length) throw new Fail("bad_answer", 502);
     return { title: str(r.title, 140), exercises: ex, at: Date.now() };
   },
-  // deno-lint-ignore no-explicit-any
-  analysis(r: any) {
+  analysis(r) {
+    // deno-lint-ignore no-explicit-any
     const sec = arr(r?.sections).slice(0, 6).map((s: any) => ({ h: str(s.h, 80), body: str(s.body, 2500) })).filter((s: { body: string }) => s.body);
     if (!sec.length) throw new Fail("bad_answer", 502);
+    // deno-lint-ignore no-explicit-any
     const research = arr(r.research).slice(0, 3).map((x: any) => ({ name: str(x.name, 80), year: str(x.year, 10), term: str(x.term, 80), idea: str(x.idea, 400) })).filter((x: { idea: string }) => x.idea);
     return { title: str(r.title, 140), summary: str(r.summary, 700), sections: sec, research, seek: str(r.seek, 400), at: Date.now() };
   },
-  // deno-lint-ignore no-explicit-any
-  consult(r: any) {
+  consult(r) {
+    // deno-lint-ignore no-explicit-any
     const options = arr(r?.options).slice(0, 4).map((o: any) => ({ name: str(o.name, 60), what: str(o.what, 500), likely: str(o.likely, 500), gain: str(o.gain, 400), cost: str(o.cost, 400), fits: str(o.fits, 400) })).filter((o: { name: string }) => o.name);
     if (options.length < 2) throw new Fail("bad_answer", 502);
     return { title: str(r.title, 140), question: str(r.question, 300), options, ask: arr(r.ask).map((q: unknown) => str(q, 300)).filter(Boolean).slice(0, 4), step: str(r.step, 400), counselor: str(r.counselor, 300), at: Date.now() };
@@ -204,6 +240,8 @@ async function getPair(code: string) {
   if (error) throw error;
   return data;
 }
+// deno-lint-ignore no-explicit-any
+const caseContext = (c: any) => [c.title, c.analysis?.summary].filter(Boolean).join(" — ").slice(0, 1200);
 
 // ---------- actions ----------
 // deno-lint-ignore no-explicit-any
@@ -215,56 +253,62 @@ const actions: Record<string, (dev: string, b: Body) => Promise<Response>> = {
     return out({ cases: (data || []).map((r) => strip(r.data)) });
   },
 
-  async questions(dev, b) {
-    const story = str(b.story, 8000);
-    if (story.length < 10) throw new Fail("short");
-    await limitAI(dev);
-    const r = await claude(P.questions(story), 900);
-    const questions = arr(r.questions).map((q: unknown) => str(q, 300)).filter(Boolean).slice(0, 3);
-    if (!questions.length) throw new Fail("bad_answer", 502);
-    return out({ questions, title: str(r.title, 140), topic: str(r.topic, 40), area: ["rel", "fam", "self"].includes(r.area) ? r.area : "self", risk: riskOf(r) });
-  },
-
+  // builds any of analysis / plan / possibilities (consult) for one case, at the same time
   async build(dev, b) {
-    const part = String(b.part) as "analysis" | "plan" | "consult";
-    if (!["analysis", "plan", "consult"].includes(part)) throw new Fail("part");
+    const parts = [...new Set(arr(b.parts).concat(b.part ? [b.part] : []).map(String))].filter((p): p is Part => PARTS.includes(p as Part));
+    if (!parts.length) throw new Fail("part");
     const inp = b.case || {};
     const id = str(inp.id, 40);
     if (!/^[a-z0-9]{8,40}$/.test(id)) throw new Fail("case");
+    needAI();
     let c = await getCase(dev, id);
+    const fresh = !c;
     let pair = null;
     if (!c) {
-      const story = str(inp.story, 8000);
-      if (story.length < 10) throw new Fail("short");
+      const story = str(inp.story, 8000), voices = ownVoices(dev, inp.voices);
+      if (story.length < 10 && !voices.length) throw new Fail("short");
       c = {
-        id, createdAt: Number(inp.createdAt) || Date.now(), story,
-        qa: arr(inp.qa).slice(0, 5).map((x: Body) => ({ q: str(x.q, 300), a: str(x.a, 2000) })),
-        title: str(inp.title, 140), topic: str(inp.topic, 40), area: ["rel", "fam", "self"].includes(inp.area) ? inp.area : "self",
-        risk: RISKS.includes(inp.risk) ? inp.risk : "none",
-        voices: arr(inp.voices).map((p: unknown) => str(p, 200)).filter((p: string) => p.startsWith(dev + "/")).slice(0, 10),
+        id, createdAt: Number(inp.createdAt) || Date.now(), story, heard: "", qa: [], title: "", topic: "", area: "self",
+        risk: RISKS.includes(inp.risk) ? inp.risk : "none", voices,
         analysis: null, plan: null, consult: null, logs: {}, couple: false, pair: null,
       };
       const code = normCode(b.pairCode);
       if (code) {
         pair = await getPair(code);
         if (!pair || pair.result || pair.a_device === dev) throw new Fail("pair");
-        c.couple = true; c.area = "rel"; c.partnerSide = pair.a_side; c.topic = c.topic || pair.a_side?.topic || "";
+        c.couple = true; c.area = "rel"; c.partnerSide = pair.a_side; c.topic = pair.a_side?.topic || "";
         c.pair = { code, role: "b" };
       }
     }
-    await limitAI(dev);
+    // the voice notes are heard once, here, and the text stays on the server
+    if (arr(c.voices).length && !c.heard) c.heard = (await Promise.all(arr(c.voices).map(transcribe))).filter(Boolean).join("\n\n");
+    if (str(c.story, 8000).length < 10 && !str(c.heard, 100)) throw new Fail("unheard", 422);
+    await countAI(dev, parts.length);
     const partner = c.couple ? c.partnerSide || null : null;
-    const r = await claude(P[part](c, partner), part === "analysis" ? 3500 : 4000);
-    c[part] = CLEAN[part](r);
-    c.risk = maxRisk(c.risk || "none", riskOf(r));
-    if (part === "analysis" && c.analysis.title) c.title = c.analysis.title;
-    if (!c.title) c.title = c[part].title || c.topic || "";
+    const got = await Promise.allSettled(parts.map((p) => claude(P[p](c, partner), MAXTOK[p])));
+    const done: Part[] = [], failed: Part[] = [];
+    // deno-lint-ignore no-explicit-any
+    let meta: any = null, err: unknown = null;
+    got.forEach((g, i) => {
+      const p = parts[i];
+      if (g.status === "fulfilled") {
+        try { c[p] = CLEAN[p](g.value); c.risk = maxRisk(c.risk || "none", riskOf(g.value)); done.push(p); if (!meta || p === "analysis") meta = g.value; }
+        catch (e) { failed.push(p); err = err || e; }
+      } else { failed.push(p); err = err || g.reason; }
+    });
+    if (!done.length) throw err instanceof Fail ? err : new Fail("ai_failed", 502);
+    if (meta) {
+      if (fresh && !c.couple && ["rel", "fam", "self"].includes(meta.area)) c.area = meta.area;
+      if (!c.topic) c.topic = str(meta.topic, 40);
+    }
+    if (c.analysis?.title && done.includes("analysis")) c.title = c.analysis.title;
+    if (!c.title) c.title = c[done[0]].title || c.topic || "";
     await putCase(dev, c);
-    if (pair && part === "analysis") {
-      const { error } = await SB.from("pairs").update({ b_device: dev, b_side: sideOf(c), result: { title: c.title, topic: c.topic, analysis: c.analysis, risk: c.risk, at: Date.now() } }).eq("code", pair.code);
+    if (pair) {
+      const { error } = await SB.from("pairs").update({ b_device: dev, b_side: sideOf(c), result: { title: c.title, topic: c.topic, risk: c.risk, analysis: c.analysis, plan: c.plan, consult: c.consult, at: Date.now() } }).eq("code", pair.code);
       if (error) throw error;
     }
-    return out({ case: strip(c) });
+    return out({ case: strip(c), failed });
   },
 
   async logAdd(dev, b) {
@@ -286,27 +330,37 @@ const actions: Record<string, (dev: string, b: Body) => Promise<Response>> = {
   async request(dev, b) {
     const f = b.form || {};
     const name = str(f.name, 80), contact = str(f.contact, 120), problem = str(f.problem, 6000);
-    let voices = arr(f.voices).map((p: unknown) => str(p, 200)).filter((p: string) => p.startsWith(dev + "/")).slice(0, 10);
+    let voices = ownVoices(dev, f.voices);
     if (!name || !contact || (problem.length < 5 && !voices.length)) throw new Fail("form");
     if ((await bump("req:" + dev)) > 10) throw new Fail("limit", 429);
     // the case the person attached: its own recordings and the gist of its analysis go with the form
     const cid = str(f.caseId, 40);
     const c = cid ? await getCase(dev, cid) : null;
     let context = "";
-    if (c) {
-      voices = [...new Set([...voices, ...arr(c.voices).map((p: unknown) => str(p, 200)).filter((p: string) => p.startsWith(dev + "/"))])].slice(0, 12);
-      context = [c.title, c.analysis?.summary].filter(Boolean).join(" — ").slice(0, 1200);
-    }
+    if (c) { voices = [...new Set([...voices, ...ownVoices(dev, c.voices)])].slice(0, 12); context = caseContext(c); }
+    const rid = crypto.randomUUID();
     const { error } = await SB.from("requests").insert({
-      device: dev, type: f.type === "مشاوره" ? "مشاوره" : "درمان", name, contact, problem, times: str(f.times, 200), voices, case_id: c ? cid : null, context,
+      id: rid, device: dev, type: f.type === "مشاوره" ? "مشاوره" : "درمان", name, contact, problem, times: str(f.times, 200), voices, case_id: c ? cid : null, context,
     });
     if (error) throw error;
+    return out({ ok: true, id: rid });
+  },
+
+  // links a therapy form sent a moment ago to the case built right after it
+  async requestCase(dev, b) {
+    const rid = str(b.requestId, 60), c = await getCase(dev, str(b.caseId, 40));
+    const { data, error } = await SB.from("requests").select("device,voices").eq("id", rid).maybeSingle();
+    if (error) throw error;
+    if (!c || !data || data.device !== dev) throw new Fail("case", 404);
+    const voices = [...new Set([...arr(data.voices), ...ownVoices(dev, c.voices)])].slice(0, 12);
+    const { error: e2 } = await SB.from("requests").update({ case_id: c.id, context: caseContext(c), voices }).eq("id", rid);
+    if (e2) throw e2;
     return out({ ok: true });
   },
 
   async pairCreate(dev, b) {
     const c = await getCase(dev, str(b.caseId, 40));
-    if (!c || !c.analysis || c.couple) throw new Fail("case");
+    if (!c || c.couple || !(c.analysis || c.plan || c.consult)) throw new Fail("case");
     if (c.pair && c.pair.role === "a" && !c.pair.done) return out({ case: strip(c) });
     let code = "";
     for (let i = 0; i < 5 && !code; i++) {
@@ -347,9 +401,10 @@ const actions: Record<string, (dev: string, b: Body) => Promise<Response>> = {
     if (!base || !base.pair || base.pair.role !== "a") throw new Fail("case");
     const p = await getPair(base.pair.code);
     if (!p || !p.result) throw new Fail("pair");
+    const r = p.result;
     const n = {
-      id: newId(), createdAt: Date.now(), story: base.story, qa: base.qa, topic: p.result.topic || base.topic, area: "rel",
-      title: p.result.title || base.title, risk: p.result.risk || "none", voices: [], analysis: p.result.analysis, plan: null, consult: null,
+      id: newId(), createdAt: Date.now(), story: base.story, heard: base.heard || "", qa: base.qa || [], topic: r.topic || base.topic, area: "rel",
+      title: r.title || base.title, risk: r.risk || "none", voices: [], analysis: r.analysis || null, plan: r.plan || null, consult: r.consult || null,
       logs: {}, couple: true, partnerSide: p.b_side, pair: { code: p.code, role: "a", done: true },
     };
     base.pair.done = true;
@@ -392,7 +447,7 @@ const admin: Record<string, (b: Body) => Promise<Response>> = {
   },
 };
 
-// ---------- voice: store the recording and turn it into text ----------
+// ---------- voice: only store the recording ----------
 async function voice(req: Request) {
   const form = await req.formData();
   const dev = await deviceOf(form.get("token"));
@@ -405,21 +460,9 @@ async function voice(req: Request) {
   if (!type.startsWith("audio/") && type !== "video/mp4" && type !== "video/webm") throw new Fail("file");
   const ext = /mp4|m4a|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : /mpeg|mp3/.test(type) ? "mp3" : /wav/.test(type) ? "wav" : "webm";
   const path = dev + "/" + crypto.randomUUID() + "." + ext;
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const { error } = await SB.storage.from("voices").upload(path, bytes, { contentType: type.replace("video/", "audio/") });
+  const { error } = await SB.storage.from("voices").upload(path, new Uint8Array(await file.arrayBuffer()), { contentType: type.replace("video/", "audio/") });
   if (error) throw error;
-  let text = "";
-  if (env("ELEVENLABS_API_KEY")) {
-    const fd = new FormData();
-    fd.append("file", new Blob([bytes], { type }), "voice." + ext);
-    fd.append("model_id", "scribe_v2");
-    fd.append("language_code", "fa");
-    fd.append("tag_audio_events", "false");
-    const r = await fetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": env("ELEVENLABS_API_KEY") }, body: fd });
-    if (r.ok) text = str((await r.json()).text, 8000);
-    else console.error("stt", r.status, (await r.text()).slice(0, 400));
-  }
-  return out({ path, text });
+  return out({ path });
 }
 
 Deno.serve(async (req) => {
