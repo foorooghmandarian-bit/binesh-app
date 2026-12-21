@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بینش · فروغمند</title>
+<meta name="description" content="مشکلت رو با صدای خودت بگو یا بنویس؛ اول تحلیل میشه و بعد خودت انتخاب می‌کنی: راه‌حل، درمان یا مشاوره.">
+<meta name="theme-color" content="#070102">
+<meta property="og:title" content="بینش · فروغمند">
+<meta property="og:description" content="مشکلت رو بگو؛ اول تحلیل میشه، بعد خودت انتخاب می‌کنی: راه‌حل، درمان یا مشاوره.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23070102'/%3E%3Cpath d='M2.5 12S6 5.6 12 5.6 21.5 12 21.5 12 18 18.4 12 18.4 2.5 12 2.5 12Z' fill='none' stroke='%23e0303c' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='3.1' fill='%23fff7f3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<script src="config.js"></script>
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn.woff2) format("woff2-variations"),url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--ink:#fff7f3;--soft:rgba(255,247,243,.84);--mute:rgba(255,247,243,.62);--faint:rgba(255,247,243,.42);--hair:rgba(255,247,243,.11);--hair2:rgba(255,247,243,.22);--hair3:rgba(255,247,243,.45);--glass:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));--deep:#45060c;--ease:cubic-bezier(.2,.7,.2,1);--f:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;--lvl:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{min-height:100%}html{background:#070102}
+body{margin:0;background:#070102;color:var(--ink);font:400 16px/1.9 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(85% 55% at 50% 16%,rgba(214,30,42,.96) 0%,rgba(166,18,29,.82) 26%,rgba(102,10,18,.55) 52%,rgba(7,1,2,0) 82%),radial-gradient(120% 60% at 50% 108%,rgba(96,8,14,.5) 0%,rgba(7,1,2,0) 62%),#070102}
+#bg::before{content:"";position:absolute;inset:0;background:radial-gradient(125% 105% at 50% 38%,transparent 52%,rgba(0,0,0,.72) 100%)}
+#bg::after{content:"";position:absolute;inset:0;opacity:.085;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}p,h1,h2,h3{margin:0}a{color:inherit}
+:focus-visible{outline:2px solid var(--hair3);outline-offset:3px}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left)) calc(124px + env(safe-area-inset-bottom))}
+.glass{background:var(--glass);border:1px solid var(--hair);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 44px -22px rgba(0,0,0,.65)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--ink);color:var(--deep);font:600 16px/1.3 var(--f);padding:10px 26px;text-decoration:none;box-shadow:0 14px 34px -14px rgba(0,0,0,.7);transition:transform .15s var(--ease),opacity .2s}
+.btn:active{transform:scale(.985)}.btn:disabled{background:rgba(255,247,243,.12);color:var(--faint);box-shadow:none;cursor:default}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--hair2);box-shadow:none}.btn.sm{width:auto;display:inline-flex;min-height:48px;padding:8px 22px;font-size:15px}
+.field{width:100%;min-height:52px;border:1px solid var(--hair2);border-radius:18px;background:rgba(0,0,0,.24);color:var(--ink);padding:14px 16px;font:400 16px/1.9 var(--f);transition:border-color .2s,box-shadow .2s}
+textarea.field{min-height:170px;resize:vertical}.field::placeholder{color:var(--faint)}.field:focus{outline:none;border-color:var(--hair3);box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+.mute{color:var(--mute)}.faint{color:var(--faint)}.tiny{font-size:13px;line-height:1.8}.ltr{direction:ltr;unicode-bidi:isolate}.center{text-align:center}
+.view{animation:rise .34s var(--ease) both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.mic.on,.minimic.on,.rdot{transform:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main class="wrap">
+
+<style>
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;margin-top:env(safe-area-inset-top)}
+.brand{grid-column:2;display:flex;align-items:center;gap:8px;font:500 15px/1 var(--f);color:var(--soft)}
+.brand svg{width:20px;height:20px}
+.back{grid-column:1;justify-self:start;width:40px;height:40px;border-radius:50%;border:1px solid var(--hair2);background:rgba(255,255,255,.04);display:grid;place-items:center;padding:0;color:var(--ink)}
+</style>
+<header class="top">
+  <button class="back" id="backBtn" type="button" aria-label="برگشت" hidden><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.6 12 5.6 21.5 12 21.5 12 18 18.4 12 18.4 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="3.1" fill="currentColor"/></svg>فروغمند</div>
+</header>
+
+<style>
+.hero{text-align:center;margin-top:30px}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hair2);border-radius:999px;padding:7px 14px;font:500 12.5px/1 var(--f);color:var(--soft);background:rgba(255,255,255,.04)}
+.kicker svg{width:15px;height:15px}
+.display{font:300 min(58px,14.6vw)/1.12 var(--f);margin-top:20px;letter-spacing:0}
+.lead{font-size:16px;line-height:1.95;color:var(--mute)}
+.hero .lead{max-width:310px;margin:14px auto 0}
+.talk{display:grid;justify-items:center;margin:58px 0 30px}
+.mic{position:relative;width:148px;height:148px;border-radius:50%;padding:0;border:1px solid rgba(255,247,243,.55);color:var(--ink);display:grid;place-items:center;background:radial-gradient(circle at 50% 26%,rgba(255,255,255,.28),rgba(255,255,255,.06) 60%,rgba(255,255,255,.02));box-shadow:0 32px 80px -18px rgba(255,40,52,.55),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -18px 40px rgba(0,0,0,.18);transition:transform .12s linear}
+.mic::before,.mic::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.mic::before{inset:-18px;border:1px solid rgba(255,247,243,.15)}
+.mic::after{inset:-40px;border:1px solid rgba(255,247,243,.07)}
+.mic:active{transform:scale(.97)}
+.mic svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.mic .stopi{display:none}.mic.on .stopi{display:block}.mic.on .mici{display:none}
+.mic.on{background:radial-gradient(circle at 50% 26%,rgba(255,255,255,.42),rgba(255,255,255,.12) 62%);transform:scale(calc(1 + var(--lvl) * .07))}
+.mic.on::before{animation:ring 1.8s var(--ease) infinite}
+@keyframes ring{from{transform:scale(.94);opacity:1}to{transform:scale(1.2);opacity:0}}
+.mictxt{margin-top:34px;font:500 14px/1.6 var(--f);color:var(--soft);text-align:center;min-height:22px}
+.textlink{margin-top:4px;background:none;border:0;padding:6px 10px;font:500 13.5px/1.6 var(--f);color:var(--faint);text-decoration:underline;text-decoration-color:var(--hair2);text-underline-offset:5px}
+.list{padding:2px 18px}
+.lrow{display:grid;grid-template-columns:38px 1fr 18px;align-items:center;gap:14px;width:100%;padding:15px 0;border:0;background:none;text-align:right;color:var(--ink)}
+.lrow+.lrow{border-top:1px solid var(--hair)}
+.ic{width:38px;height:38px;border-radius:12px;border:1px solid var(--hair2);display:grid;place-items:center;color:var(--soft);background:rgba(255,255,255,.04)}
+.ic svg{width:18px;height:18px}
+.lt{font:500 16px/1.5 var(--f)}.lt small{display:block;font:400 13px/1.7 var(--f);color:var(--faint);margin-top:2px}
+.lrow>svg{color:var(--faint);width:18px;height:18px}
+.svc{padding:18px 12px 20px;margin-bottom:14px}.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}.svcs div{display:grid;justify-items:center;gap:6px}.svcs b{font:500 15px/1.4 var(--f)}.svcs small{font:400 12px/1.7 var(--f);color:var(--faint)}
+.label{font:500 12.5px/1.7 var(--f);color:var(--faint)}
+.foot{text-align:center;font:400 12.5px/1.9 var(--f);color:var(--faint);margin-top:22px}
+.foot button{background:none;border:0;padding:4px 6px;font:inherit;color:var(--mute);text-decoration:underline;text-decoration-color:var(--hair2);text-underline-offset:4px}
+</style>
+<section class="view" id="v-home">
+  <div class="hero">
+    <span class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.6 12 5.6 21.5 12 21.5 12 18 18.4 12 18.4 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>بینش · تحلیلِ مشکلت، بعد انتخابِ خودت</span>
+    <h1 class="display">مشکلت چیه؟</h1>
+    <p class="lead">بگو چی شده؛ مشکلت تحلیل میشه و بعد خودت انتخاب می‌کنی چی می‌خوای: راه‌حل بگیری، درمان بشی یا مشاوره بگیری و احتمالات رو بسنجی.</p>
+  </div>
+  <div class="talk">
+    <button class="mic" type="button" data-mic="story" data-start="1" aria-label="با صدات بگو مشکلت چیه"><svg class="mici" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg></button>
+    <p class="mictxt">با صدات بگو</p>
+    <button class="textlink" type="button" data-write="1">یا اگه راحت‌تری، بنویس</button>
+  </div>
+  <div class="glass svc">
+    <p class="label center">بعد از تحلیل، خودت انتخاب می‌کنی</p>
+    <div class="svcs">
+      <div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></span><b>راه‌حل</b><small>برنامه‌ی عملیِ قدم‌به‌قدم</small></div>
+      <div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><b>درمان</b><small>جلسه با درمانگرِ مناسبت</small></div>
+      <div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.6 6.2a3 3 0 0 0 5.2 0L5 7Zm14 0-2.6 6.2a3 3 0 0 0 5.2 0L19 7Z"/></svg></span><b>مشاوره</b><small>سنجیدنِ راه‌ها و احتمالات</small></div>
+    </div>
+  </div>
+  <div class="glass list" id="homeExtra" hidden></div>
+  <div class="glass list" style="margin-top:14px">
+    <button class="lrow" type="button" data-go="plan"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 5.5 5 7l2.5-2.5M3.5 11.5 5 13l2.5-2.5M3.5 17.5 5 19l2.5-2.5M11 6h9M11 12h9M11 18h9"/></svg></span><span class="lt">تمرینای من<small>تمرین‌های مخصوصِ ماجرای خودت</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="lrow" type="button" data-go="session"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span><span class="lt">ارتباط با درمانگر<small>یه فرمِ کوتاه برای درمان یا مشاوره</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </div>
+  <p class="foot">حرفات به اسمت ذخیره نمیشه و فقط از همین گوشی بهشون دسترسی داری.<br><button type="button" data-privacy="1">حریمِ خصوصی</button> · <button type="button" data-wipe="1">پاک کردنِ اطلاعاتم</button></p>
+</section>
+
+<style>
+.stephead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.stepno{font:500 13px/1.6 var(--f);color:var(--faint)}
+.prog{display:flex;gap:6px;width:116px}.prog i{flex:1;height:2px;border-radius:2px;background:var(--hair2)}.prog i.on{background:var(--ink)}
+.st{font:300 38px/1.3 var(--f);margin-top:18px}
+.sub{font-size:15.5px;line-height:1.95;color:var(--mute);margin-top:10px}
+.step .talk{margin:52px 0 22px}
+.step .mic{width:120px;height:120px}.step .mic::after{inset:-34px}
+.or{display:flex;align-items:center;gap:14px;color:var(--faint);font:500 12.5px/1 var(--f);margin:8px 0 16px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--hair)}
+.hint{font-size:12.5px;line-height:1.85;color:var(--faint);margin-top:10px}
+.minimic{width:40px;height:40px;border-radius:50%;border:1px solid var(--hair2);background:rgba(255,255,255,.04);display:grid;place-items:center;padding:0;color:var(--ink);flex:none;transition:transform .12s linear}
+.minimic.on{background:#ff3b47;border-color:#ff3b47;color:#fff;transform:scale(calc(1 + var(--lvl) * .12))}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.fhead h3{font:500 16px/1.8 var(--f);color:var(--ink)}
+.q{margin-top:14px;padding:18px}.q textarea.field{min-height:96px}
+.note{margin-top:20px;padding:16px 18px;font-size:15px;line-height:1.95;color:var(--soft)}
+.note b{font-weight:600;color:var(--ink)}
+.linkish{background:none;border:0;padding:4px;font:500 14px/1.7 var(--f);color:var(--soft);text-decoration:underline;text-decoration-color:var(--hair2);text-underline-offset:5px}
+.pair{margin-top:26px;text-align:center}
+.prow{display:flex;gap:8px;margin-top:14px}.prow .field{flex:1;width:auto}.prow .btn{flex:none}
+.msg{font-size:14px;line-height:1.85;margin-top:10px;color:var(--soft)}.msg:empty{display:none}
+.past{margin-top:34px}.past h3,.label{font:500 12.5px/1.7 var(--f);color:var(--faint);margin:0 4px 10px}
+.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.13),rgba(255,255,255,.05));background-size:200% 100%;animation:sk 1.4s infinite linear;margin-top:14px}
+@keyframes sk{to{background-position:-200% 0}}
+.clips{display:grid;gap:8px;margin-top:10px}.clips:empty{display:none}
+.clip{display:flex;align-items:center;gap:10px;padding:5px 6px 5px 12px;border:1px solid var(--hair);border-radius:999px;background:rgba(255,255,255,.035)}
+.cplay{width:34px;height:34px;border-radius:50%;border:1px solid var(--hair2);background:rgba(255,255,255,.06);display:grid;place-items:center;padding:0;color:var(--ink);flex:none}
+.cplay svg{width:13px;height:13px;fill:currentColor}.cplay .pz{display:none}.cplay.playing .pz{display:block}.cplay.playing .pl{display:none}
+.cdot{width:34px;height:34px;display:grid;place-items:center;flex:none;color:var(--faint)}.cdot svg{width:16px;height:16px}
+.clen{font:500 13.5px/1 var(--f);color:var(--soft);white-space:nowrap}
+.cst{flex:1;font:400 12.5px/1.5 var(--f);color:var(--faint);background:none;border:0;padding:0;text-align:right}
+.cst.retry{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair2);text-underline-offset:4px}
+.cst.up::after{content:"";display:inline-block;width:10px;height:10px;margin-inline-start:8px;border-radius:50%;border:1.5px solid var(--hair2);border-top-color:var(--ink);animation:spin 1s linear infinite;vertical-align:-1px}
+.cx{width:32px;height:32px;border:0;background:none;color:var(--faint);padding:0;display:grid;place-items:center;flex:none}.cx svg{width:16px;height:16px}
+</style>
+<section class="view" id="v-problem" hidden>
+  <div class="step" data-step="1">
+    <div class="stephead"><span class="stepno">قدمِ ۱ از ۳</span><span class="prog"><i class="on"></i><i></i><i></i></span></div>
+    <h2 class="st">مشکلت چیه؟</h2>
+    <p class="sub">هرچی تو دلته بگو: چی شده، از کِی شروع شده و چه حسی داری. لازم نیست دسته‌بندیش کنی؛ بعدش تحلیل میشه.</p>
+    <div id="pairNote"></div>
+    <div class="talk">
+      <button class="mic" type="button" data-mic="story" id="bigMic" aria-label="بزن و حرف بزن"><svg class="mici" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg><svg class="stopi" viewBox="0 0 24 24"><rect x="7.5" y="7.5" width="9" height="9" rx="2"/></svg></button>
+      <p class="mictxt" id="micTxt" aria-live="polite">بزن و حرف بزن</p>
+    </div>
+    <div class="or">یا اگه راحت‌تری، بنویس</div>
+    <textarea dir="auto" class="field" id="story" placeholder="هرچی تو دلته…" aria-label="مشکلت با حرفای خودت"></textarea>
+    <div class="clips" data-clips="story"></div>
+    <p class="hint" id="kbHint" hidden>تو این مرورگر ضبط کار نمی‌کنه؛ میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن، خودش می‌نویسه.</p>
+    <button class="btn" type="button" id="s1next" disabled style="margin-top:22px">ادامه</button>
+    <div class="pair" id="pairBox">
+      <button class="linkish" type="button" id="pairToggle">پارتنرت برات کد فرستاده؟</button>
+      <form id="codeForm" hidden>
+        <p class="hint">کدش رو بزن تا روایتِ تو کنارِ روایتِ اون خونده بشه.</p>
+        <div class="prow"><input class="field ltr" id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BN-XXXXXX" aria-label="کدِ پارتنر"><button class="btn sm" type="submit">وصل شو</button></div>
+        <div class="msg" id="codeMsg" role="status"></div>
+      </form>
+    </div>
+    <div class="past" id="pastCases" hidden></div>
+  </div>
+
+  <div class="step" data-step="2" hidden>
+    <div class="stephead"><span class="stepno">قدمِ ۲ از ۳</span><span class="prog"><i class="on"></i><i class="on"></i><i></i></span></div>
+    <h2 class="st">چند تا سؤالِ کوتاه</h2>
+    <p class="sub">از روی حرفای خودت پرسیدم. جواب دادن اختیاریه، ولی تحلیل رو دقیق‌تر می‌کنه. می‌تونی با صدا جواب بدی یا بنویسی.</p>
+    <div id="riskBox"></div>
+    <div id="qsBox" style="margin-top:22px"></div>
+    <div class="msg" id="genMsg" role="alert"></div>
+    <button class="btn" type="button" id="s2next" style="margin-top:26px">تحلیلش کن</button>
+  </div>
+</section>
+
+<style>
+.ptitle{font:300 42px/1.3 var(--f);margin-top:22px}
+.planhead{display:block;width:100%;text-align:right;margin-top:26px;padding:20px 22px;color:var(--ink)}
+.planhead small{display:block;font:500 12.5px/1.6 var(--f);color:var(--faint)}
+.planhead b{display:block;font:500 20px/1.75 var(--f);margin-top:4px}
+.planhead span{display:inline-block;font:500 13.5px/1.6 var(--f);color:var(--soft);margin-top:8px;text-decoration:underline;text-decoration-color:var(--hair2);text-underline-offset:5px}
+.grp{font:500 12.5px/1.7 var(--f);color:var(--faint);margin:28px 4px 10px}
+.glist{padding:0 20px}
+.exrow{display:block;width:100%;text-align:right;padding:17px 0;border:0;background:none;color:var(--ink)}
+.exrow+.exrow{border-top:1px solid var(--hair)}
+.exrow b{display:block;font:500 17px/1.6 var(--f)}.exrow p{font-size:14.5px;line-height:1.85;color:var(--mute);margin-top:4px}
+.exrow .meta{display:flex;justify-content:space-between;gap:10px;font:400 12.5px/1.7 var(--f);color:var(--faint);margin-top:8px}
+.samp{display:inline-flex;margin-top:26px;border:1px solid var(--hair2);border-radius:999px;font:500 12px/1 var(--f);color:var(--soft);padding:7px 12px}
+</style>
+<section class="view" id="v-plan" hidden>
+  <h1 class="ptitle">تمرینای من</h1>
+  <p class="lead" style="margin-top:10px">اینجا تمرین‌هایی میاد که برای مشکلِ خودت آماده شده. هر کدوم قدم‌به‌قدمه و اولش میگه چرا به دردت می‌خوره. بعد از هر بار انجام دادن، یه خط بنویس چی شد، تا بعداً ببینی چی عوض شده.</p>
+  <div id="planBody"></div>
+</section>
+
+<style>
+.eyebrow{font:500 12.5px/1.7 var(--f);color:var(--faint);margin-top:22px}
+.atitle{font:300 32px/1.5 var(--f);margin-top:6px}
+.pull{margin:24px 0 0;padding:2px 18px 2px 0;border-right:2px solid rgba(255,247,243,.5);font:400 18.5px/1.95 var(--f);color:var(--ink)}
+.sec{margin-top:34px}.sec h2{font:600 16.5px/1.7 var(--f);margin-bottom:10px}.sec p{color:var(--soft)}.sec p+p{margin-top:12px}
+.rcard{padding:16px 18px}.rcard+.rcard{margin-top:10px}
+.tag{display:inline-flex;border:1px solid var(--hair2);border-radius:999px;font:500 11.5px/1 var(--f);padding:6px 10px;color:var(--soft)}
+.who{direction:ltr;text-align:right;font:500 13.5px/1.7 var(--f);color:var(--soft);margin-top:10px}
+.rcard p{font-size:14.5px;line-height:1.85;margin-top:4px;color:var(--mute)}
+.box{margin-top:28px;padding:22px}
+.box h2{font:500 18px/1.7 var(--f)}.box p{font-size:14.5px;line-height:1.9;color:var(--mute);margin-top:4px}
+.codebox{font:600 30px/1.3 var(--f);text-align:center;direction:ltr;border:1px solid var(--hair2);border-radius:16px;padding:14px;margin:16px 0;background:rgba(0,0,0,.22)}
+</style>
+<section class="view" id="v-analysis" hidden><div id="anBody"></div></section>
+
+<style>
+.optc{padding:18px 20px}.optc+.optc{margin-top:12px}
+.optc h3{font:500 18px/1.6 var(--f)}.optc>p{font-size:15px;line-height:1.9;color:var(--soft);margin-top:4px}
+.kv{margin-top:12px;display:grid;gap:10px}.kv div{border-top:1px solid var(--hair);padding-top:10px}
+.kv small{display:block;font:500 12px/1.6 var(--f);color:var(--faint)}.kv p{font-size:14.5px;line-height:1.85;color:var(--soft)}
+.asks{margin:0;padding:0 20px 0 0;color:var(--soft);font-size:15px;line-height:1.9}.asks li+li{margin-top:6px}
+</style>
+<section class="view" id="v-consult" hidden><div id="coBody"></div></section>
+
+<style>
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{border:1px solid var(--hair2);border-radius:999px;padding:6px 12px;font:500 12.5px/1 var(--f);color:var(--soft)}
+.extitle{font:300 36px/1.35 var(--f);margin-top:14px}
+.steps{list-style:none;margin:0;padding:4px 20px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start;padding:15px 0;font-size:15.5px;line-height:1.9;color:var(--soft)}
+.steps li+li{border-top:1px solid var(--hair)}
+.steps li::before{content:counter(s,persian);width:28px;height:28px;border-radius:50%;border:1px solid var(--hair3);display:grid;place-items:center;font:500 13px/1 var(--f);color:var(--ink);margin-top:3px}
+.logbox{margin-top:30px;padding:20px}.logbox h2{font:500 16.5px/1.7 var(--f);margin-bottom:12px}
+.logbox textarea.field{min-height:96px}
+.hist div{border-top:1px solid var(--hair);padding:12px 0;font-size:14.5px;line-height:1.85;color:var(--soft)}
+.hist time{display:block;color:var(--faint);font:400 12px/1.7 var(--f)}
+</style>
+<section class="view" id="v-exercise" hidden>
+  <div id="exBody"></div>
+  <div class="glass logbox" id="logBox">
+    <h2>بعد از انجام دادن، یه خط بنویس چی شد</h2>
+    <textarea dir="auto" class="field" id="logIn" placeholder="مثلاً: این بار گفتم نگران شدم، نه اینکه چرا دیر کردی." aria-label="یادداشتِ بعد از تمرین"></textarea>
+    <button class="btn" type="button" id="logSave" style="margin-top:12px" disabled>ثبت</button>
+    <div class="hist" id="logHist" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<style>
+.form{margin-top:26px;padding:22px;display:grid;gap:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--hair2);border-radius:999px;background:rgba(0,0,0,.22)}.segb{height:42px;border:0;border-radius:999px;background:none;color:var(--mute);font:500 15px/1 var(--f)}.segb.on{background:var(--ink);color:var(--deep)}
+.form label{display:block;font:500 14.5px/1.7 var(--f);color:var(--soft);margin-bottom:8px}
+.attach{display:flex;align-items:center;gap:10px;border:1px solid var(--hair2);border-radius:16px;padding:10px 12px 10px 14px;font-size:14px;line-height:1.8;color:var(--mute)}
+.attach b{font-weight:500;color:var(--ink)}.attach span{flex:1}
+.attach button{flex:none;background:none;border:0;padding:4px;color:var(--faint);font:500 13px/1 var(--f);text-decoration:underline;text-underline-offset:4px}
+</style>
+<section class="view" id="v-session" hidden>
+  <h1 class="ptitle">ارتباط با درمانگر</h1>
+  <p class="lead" style="margin-top:10px">این فرم رو پر کن. فروغمند فرمت رو می‌خونه و یه درمانگر یا مشاورِ مناسب برات انتخاب می‌کنه، بعد برای هماهنگی بهت پیام می‌دیم.</p>
+  <form class="glass form" id="sessForm" novalidate>
+    <div><label>دنبالِ چی هستی؟</label><div class="seg" id="fType"><button class="segb" type="button" data-type="درمان">درمان</button><button class="segb" type="button" data-type="مشاوره">مشاوره</button></div></div>
+    <div><label for="fName">اسمت</label><input dir="auto" class="field" id="fName" placeholder="یا یه اسمِ مستعار" autocomplete="name"></div>
+    <div><label for="fContact">از کجا بهت پیام بدیم؟</label><input dir="auto" class="field" id="fContact" placeholder="آیدیِ تلگرام یا شماره‌ی واتساپ" autocomplete="off"></div>
+    <div>
+      <div class="fhead"><label for="fProblem" style="margin:0">مشکلت چیه؟</label><button class="minimic" id="fMic" type="button" data-mic="fProblem" aria-label="با صدای خودت بگو"><svg class="i" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg></button></div>
+      <textarea dir="auto" class="field" id="fProblem" placeholder="با حرفای خودت بگو؛ لازم نیست دسته‌بندیش کنی."></textarea>
+      <div class="clips" data-clips="fProblem"></div>
+      <p class="hint" id="fHint">میکروفون رو بزن و با صدای خودت بگو، یا بنویس. صدات هم همراهِ فرم فرستاده میشه.</p>
+    </div>
+    <div class="attach" id="fAttach" hidden><span>همراهِ فرم: تحلیل و صدای ماجرای <b id="fAttachT"></b></span><button type="button" data-detach="1">برداشتن</button></div>
+    <div><label for="fTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="fTimes" placeholder="مثلاً عصرهای هفته"></div>
+    <div class="msg" id="sessMsg" role="status"></div>
+    <button class="btn" type="submit" id="sessGo">فرستادن</button>
+  </form>
+  <div class="glass box" id="sessDone" hidden><h2>فرمت رسید</h2><p>فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر یا مشاور برای هماهنگی بهت پیام می‌دیم.</p></div>
+</section>
+
+<style>
+.req{padding:18px 20px;display:grid;gap:6px}.req+.req{margin-top:12px}
+.req h3{font:500 17px/1.6 var(--f)}.req .k{color:var(--faint);font-size:12.5px}
+.req .txt{white-space:pre-wrap;color:var(--soft);font-size:14.5px;line-height:1.9}
+.req audio{display:block;width:100%;height:40px;margin-top:6px;color-scheme:dark}
+.adbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+</style>
+<section class="view" id="v-admin" hidden>
+  <h1 class="ptitle">درخواست‌ها</h1>
+  <form class="glass form" id="adminForm" hidden>
+    <div><label for="adminKey">رمزِ ادمین</label><input class="field ltr" id="adminKey" type="password" autocomplete="current-password" spellcheck="false"></div>
+    <div class="msg" id="adminMsg" role="status"></div>
+    <button class="btn" type="submit">ورود</button>
+  </form>
+  <div id="adminBox" hidden>
+    <div class="adbar"><p class="hint" style="margin:0">فرم‌ها رو بخون و درمانگری که برای هر کدوم انتخاب می‌کنی رو ثبت کن.</p><button class="linkish" type="button" id="adminReload">تازه کن</button></div>
+    <div id="reqList" style="margin-top:14px"></div>
+    <p class="center" style="margin-top:22px"><button class="linkish" type="button" id="adminOut">خروج</button></p>
+  </div>
+</section>
+
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center;pointer-events:none}
+.cap{pointer-events:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(348px,calc(100% - 36px));padding:6px;border-radius:999px;background:rgba(20,3,6,.64);border:1px solid var(--hair);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 24px 50px -22px rgba(0,0,0,.85)}
+.tab{display:flex;align-items:center;justify-content:center;gap:7px;height:48px;border-radius:999px;border:0;background:none;color:var(--faint);font:500 13.5px/1 var(--f);transition:background .25s,color .25s}
+.tab svg{width:18px;height:18px}
+.tab.on{background:rgba(255,247,243,.95);color:var(--deep)}
+.recbar{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;pointer-events:none}
+.recbar>div{pointer-events:auto;display:flex;align-items:center;gap:12px;width:min(348px,calc(100% - 36px));min-height:56px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(28,4,8,.9);border:1px solid var(--hair2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 24px 50px -20px rgba(0,0,0,.9)}
+.rdot{width:12px;height:12px;border-radius:50%;background:#ff3b47;box-shadow:0 0 0 5px rgba(255,59,71,.18);transform:scale(calc(.75 + var(--lvl) * .9));transition:transform .08s linear;flex:none}
+.recbar.up .rdot{background:none;box-shadow:none;border:1.5px solid var(--hair2);border-top-color:var(--ink);width:16px;height:16px;transform:none;animation:spin 1s linear infinite}
+.rtext{flex:1;font:500 13.5px/1.5 var(--f);color:var(--soft)}
+.rtime{font:600 14px/1 var(--f);font-variant-numeric:tabular-nums;color:var(--ink);margin-inline-start:6px}
+.rbtn{height:40px;border-radius:999px;border:0;padding:0 16px;font:600 14px/1 var(--f);background:var(--ink);color:var(--deep);flex:none}
+.rbtn.x{width:40px;padding:0;background:none;border:1px solid var(--hair2);color:var(--mute);display:grid;place-items:center}.rbtn.x svg{width:16px;height:16px}
+.recbar.up .rbtn{display:none}
+.busy{position:fixed;inset:0;z-index:20;background:rgba(7,1,2,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:28px;text-align:center}
+.spin{width:54px;height:54px;border-radius:50%;border:1px solid var(--hair2);border-top-color:var(--ink);animation:spin 1.1s linear infinite;margin:0 auto 24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.busy h2{font:300 24px/1.6 var(--f)}
+.bar{width:min(300px,76vw);height:2px;background:var(--hair);margin:22px auto 12px;overflow:hidden;border-radius:2px}.bar i{display:block;height:100%;width:6%;background:var(--ink);transition:width .6s linear}
+.toast{position:fixed;left:18px;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;z-index:30;background:rgba(255,247,243,.96);color:var(--deep);border-radius:16px;padding:11px 16px;font:500 14px/1.7 var(--f);text-align:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.7)}
+.recbar:not([hidden])~.toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+.sheet{position:fixed;inset:0;z-index:25;background:rgba(7,1,2,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.sheet>div{width:min(460px,100%);max-height:88vh;overflow:auto;padding:26px 22px calc(20px + env(safe-area-inset-bottom));border-radius:26px;background:linear-gradient(180deg,#22050a,#130205);border:1px solid var(--hair2);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);animation:rise .3s var(--ease) both}
+.sheet h2{font:400 22px/1.6 var(--f)}
+.sheet ul{margin:14px 0 0;padding:0 18px 0 0;color:var(--soft);font-size:14.5px;line-height:1.95}.sheet li+li{margin-top:8px}
+.sheet p{color:var(--soft);font-size:15px;line-height:1.95;margin-top:10px}
+.sheet .acts2{display:grid;gap:10px;margin-top:22px}
+</style>
+<nav class="tabs" aria-label="بخش‌ها"><div class="cap">
+  <button class="tab" type="button" data-tab="home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2M6 9.6V20h12V9.6"/></svg><span>خانه</span></button>
+  <button class="tab" type="button" data-tab="problem"><svg class="i" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4"/></svg><span>مشکلم</span></button>
+  <button class="tab" type="button" data-tab="plan"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 5.5 5 7l2.5-2.5M3.5 11.5 5 13l2.5-2.5M3.5 17.5 5 19l2.5-2.5M11 6h9M11 12h9M11 18h9"/></svg><span>تمرینام</span></button>
+</div></nav>
+
+<div class="recbar" id="recBar" hidden><div role="status" aria-live="polite">
+  <span class="rdot" aria-hidden="true"></span>
+  <span class="rtext"><span id="recLabel">دارم ضبط می‌کنم</span><span class="rtime" id="recTime"></span></span>
+  <button class="rbtn" type="button" id="recDone">تموم شد</button>
+  <button class="rbtn x" type="button" id="recCancel" aria-label="لغوِ ضبط"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div></div>
+
+<div class="busy" id="busy" hidden>
+  <div role="status">
+    <div class="spin"></div>
+    <h2 id="busyTitle">دارم مشکلت رو تحلیل می‌کنم</h2>
+    <p class="mute" id="busyLine" style="margin-top:6px">حرفات رو دوباره می‌خونم…</p>
+    <div class="bar"><i id="busyBar"></i></div>
+    <p class="tiny faint">معمولاً کمتر از یه دقیقه طول می‌کشه.</p>
+    <button class="btn ghost sm" type="button" id="busyStop" style="margin-top:18px">بی‌خیال</button>
+  </div>
+</div>
+
+<div class="sheet" id="consent" hidden><div role="dialog" aria-modal="true" aria-labelledby="consentT">
+  <h2 id="consentT">قبل از شروع</h2>
+  <ul>
+    <li>حرفات و صدات روی سرورِ «بینش» ذخیره میشه تا تحلیل و برنامه‌ت ساخته بشه. به اسمت ذخیره نمیشه و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
+    <li>برای تبدیلِ صدا به متن، صدات به سرویسِ <span class="ltr">ElevenLabs</span> فرستاده میشه و برای ساختنِ تحلیل و تمرین‌ها، متنت به هوش مصنوعیِ <span class="ltr">Claude</span>.</li>
+    <li>فرمی که برای درمان یا مشاوره می‌فرستی رو فروغمند می‌خونه تا درمانگرِ مناسبت رو انتخاب کنه.</li>
+    <li>هر وقت خواستی، از پایینِ صفحه‌ی اول همه‌ش رو پاک کن.</li>
+    <li>«بینش» جای درمانگر رو نمی‌گیره و برای شرایطِ اضطراری نیست.</li>
+  </ul>
+  <div class="acts2" id="consentAsk">
+    <button class="btn" type="button" id="consentYes">قبول دارم</button>
+    <button class="btn ghost" type="button" id="consentNo">فعلاً نه</button>
+  </div>
+  <div class="acts2" id="consentInfo" hidden><button class="btn ghost" type="button" id="consentOk">باشه</button></div>
+</div></div>
+
+<div class="sheet" id="wipeSheet" hidden><div role="dialog" aria-modal="true" aria-labelledby="wipeT">
+  <h2 id="wipeT">همه‌ی اطلاعاتت پاک بشه؟</h2>
+  <p>ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.</p>
+  <div class="acts2"><button class="btn" type="button" id="wipeYes">پاکش کن</button><button class="btn ghost" type="button" id="wipeNo">نه</button></div>
+</div></div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const CFG = window.BINESH || {};
+const API = String(CFG.api || '').trim().replace(/\/+$/, '');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fa = s => String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const paras = s => String(s || '').split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => '<p>' + esc(t) + '</p>').join('');
+const day = t => { try { return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long' }).format(new Date(t)); } catch (e) { return ''; } };
+const dayTime = t => { try { return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(t)); } catch (e) { return ''; } };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const mmss = s => fa(Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'));
+const CHEV = '<svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>';
+const ICO = { list: 'M3.5 5.5 5 7l2.5-2.5M3.5 11.5 5 13l2.5-2.5M3.5 17.5 5 19l2.5-2.5M11 6h9M11 12h9M11 18h9', pair: 'M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17.5 20h4a5 5 0 0 0-5-5', doc: 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M9.5 12h6M9.5 15.5h6', steps: 'M4 19h4v-4h4v-4h4V7h4', heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z', scale: 'M12 4v16M8 20h8M5 7h14M5 7l-2.6 6.2a3 3 0 0 0 5.2 0L5 7Zm14 0-2.6 6.2a3 3 0 0 0 5.2 0L19 7Z' };
+const ic = d => '<span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="' + d + '"/></svg></span>';
+const MICSVG = '<svg class="i" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg>';
+const MINIMIC = id => canRecord() ? '<button class="minimic" type="button" data-mic="' + id + '" aria-label="با صدا جواب بده">' + MICSVG + '</button>' : '';
+const PLAY = '<svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="pz" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
+const WAVE = '<svg class="i" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>';
+const XSVG = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const titleOf = c => c.title || c.topic || 'ماجرای تو';
+const FALLBACK_QS = ['آخرین باری که این اتفاق افتاد، دقیقاً از کجا شروع شد؟', 'اون لحظه تو ذهنت چی به خودت می‌گفتی و تو بدنت چی حس می‌کردی؟', 'اگه فردا صبح این مشکل حل شده باشه، اولین چیزی که فرق می‌کنه چیه؟'];
+const SAMPLE = { title: 'دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن', exercises: [
+  { group: 'برای رابطه', title: 'شروعِ نرم', short: 'وقتی می‌خوای گله کنی، جوری شروع کنی که طرفت از همون اول گارد نگیره.', freq: 'یه بار تو همین هفته' },
+  { group: 'برای رابطه', title: 'تایم‌اوتِ بیست‌دقیقه‌ای', short: 'وقتی وسطِ دعوا قلبت تند می‌زنه و دیگه چیزی نمی‌شنوی، درست وقفه بدی.', freq: 'هر وقت لازم شد' },
+  { group: 'برای خودت', title: 'سه خط بعد از دلخوری', short: 'وقتی دلخوری هنوز داغه، بنویسی چی شد، چی حس کردی و چی لازم داشتی.', freq: 'هر شب، پنج دقیقه' }
+] };
+const RISKY = /خودکشی|خودمو بکشم|خودم رو بکشم|بکشمش|نمی‌?خوام زنده|زنده نباشم|بمیرم|رگم|رگ ?زدن|خودزنی|آسیب بزنم|کتکم|کتک می‌?زنه|می‌?زنتم|تهدیدم می‌?کنه|تجاوز/;
+const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی تو سرته یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: تو ایران <b>۱۲۳</b> یا <b>۱۴۸۰</b>، تو آلمان <b class="ltr">0800 111 0 111</b>، و اگه خطر فوریه <b>۱۱۵</b> یا <b class="ltr">112</b>.';
+const RISKS = ['none', 'watch', 'high'];
+const maxRisk = (a, b) => RISKS[Math.max(RISKS.indexOf(a), RISKS.indexOf(b), 0)];
+
+// ---------- storage on this device ----------
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let TOKEN = LS.get('binesh-token', '');
+if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
+  TOKEN = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
+  LS.set('binesh-token', TOKEN);
+}
+
+// ---------- state ----------
+const blankDraft = () => ({ story: '', qs: [], ans: ['', '', ''], qsKey: '', title: '', topic: '', area: 'self', risk: 'none', pair: null, voices: [] });
+const blankForm = () => ({ type: 'درمان', name: '', contact: '', problem: '', times: '', voices: [], caseId: '' });
+let S = { view: 'home', step: 1, draft: blankDraft(), form: blankForm(), caseId: null, exId: null, hist: [], logDraft: '', sent: false };
+let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
+let pairReady = new Set(), qsLoading = false, busyCtl = null, navDepth = 0, sig = {};
+const admin = { key: LS.get('binesh-admin', ''), list: null, loading: false, err: '' };
+const sortCases = a => a.sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
+const getCase = id => cases.find(c => c.id === id) || null;
+const saveCases = () => LS.set('binesh-cases', cases);
+function upsert(c) {
+  if (!c || !c.id) return;
+  const i = cases.findIndex(x => x.id === c.id);
+  if (i < 0) cases.push(c); else cases[i] = c;
+  sortCases(cases); saveCases();
+}
+let saveT = 0;
+function saveState() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { const { hist, ...rest } = S; LS.set('binesh-state', rest); }, 250);
+}
+
+// ---------- server ----------
+const hdrs = h => Object.assign({}, CFG.key ? { apikey: CFG.key } : {}, /^eyJ/.test(CFG.key || '') ? { authorization: 'Bearer ' + CFG.key } : {}, h || {});
+async function call(action, body, signal) {
+  if (!API) throw { code: 'not_ready' };
+  let r;
+  try { r = await fetch(API, { method: 'POST', headers: hdrs({ 'content-type': 'application/json' }), body: JSON.stringify(Object.assign({ action, token: TOKEN }, body || {})), signal }); }
+  catch (e) { throw { code: e && e.name === 'AbortError' ? 'cancelled' : 'offline' }; }
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j || j.error) throw { code: (j && j.error) || 'http_' + r.status };
+  return j;
+}
+function errText(e) {
+  const c = e && e.code;
+  if (c === 'cancelled') return '';
+  return ({
+    not_ready: 'سایت داره راه‌اندازی میشه؛ یه‌کم دیگه دوباره سر بزن.',
+    offline: 'به سرور وصل نشد. اینترنتت رو چک کن و دوباره امتحان کن.',
+    limit: 'امروز به سقفِ استفاده رسیدی. فردا دوباره سر بزن.',
+    busy: 'الان درخواست‌ها زیاد شده. چند دقیقه دیگه دوباره امتحان کن.',
+    short: 'یه‌کم بیشتر بگو تا بشه تحلیلش کرد.',
+    too_big: 'این صدا خیلی بزرگه؛ کوتاه‌ترش کن.',
+    file: 'این صدا ضبط نشد. دوباره امتحان کن.',
+    pair: 'کدِ پارتنر دیگه معتبر نیست؛ این بار بدونِ کد تحلیل میشه.',
+    form: 'فرم کامل نیست.'
+  })[c] || 'یه چیزی درست پیش نرفت. دوباره امتحان کن.';
+}
+
+// ---------- consent ----------
+const CONSENT_V = 1;
+let afterConsent = null;
+const hasConsent = () => LS.get('binesh-consent', 0) === CONSENT_V;
+function needConsent(fn) {
+  if (hasConsent()) return true;
+  afterConsent = fn; $('#consentAsk').hidden = false; $('#consentInfo').hidden = true; $('#consent').hidden = false;
+  return false;
+}
+
+// ---------- voice: record, upload, turn into text ----------
+const MAXREC = 300;
+const canRecord = () => !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.isSecureContext !== false);
+function pickType() {
+  for (const t of ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm']) { try { if (MediaRecorder.isTypeSupported(t)) return t; } catch (e) {} }
+  return '';
+}
+let cur = null, starting = false, ups = 0, meterCtx = null, meterRaf = 0, recTick = 0, afterVoice = null;
+const blobs = new Map(), raws = new Map(), player = new Audio();
+let playingId = '';
+const voicesOf = t => t === 'fProblem' ? S.form.voices : S.draft.voices;
+const fieldGet = t => t === 'story' ? S.draft.story : t === 'fProblem' ? S.form.problem : /^ans\d$/.test(t) ? (S.draft.ans[+t.slice(3)] || '') : '';
+function fieldSet(t, v) { if (t === 'story') S.draft.story = v; else if (t === 'fProblem') S.form.problem = v; else if (/^ans\d$/.test(t)) S.draft.ans[+t.slice(3)] = v; }
+function appendText(t, text) {
+  const was = fieldGet(t), v = (was.trim() ? was.replace(/\s*$/, '\n') : '') + text.trim();
+  fieldSet(t, v);
+  const ta = document.getElementById(t); if (ta) ta.value = v;
+  if (t === 'story') $('#s1next').disabled = v.trim().length < 20;
+  saveState();
+}
+function micClick(target, b) {
+  if (b && b.dataset.start) { S.view = 'problem'; S.step = 1; S.hist = []; render(); scrollTo(0, 0); }
+  if (cur && cur.target === target) { recStop(true); return; }
+  if (!canRecord()) { const ta = document.getElementById(target); if (ta) ta.focus(); toast('ضبطِ صدا تو این مرورگر کار نمی‌کنه؛ میکروفونِ کیبورد رو بزن یا بنویس.'); return; }
+  if (!needConsent(() => recStart(target))) return;
+  recStart(target);
+}
+async function recStart(target) {
+  if (starting) return;
+  if (cur) recStop(true);
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null; try { ctx = AC ? new AC() : null; } catch (e) {}
+  starting = true; paintRec();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) {
+    starting = false; if (ctx) ctx.close().catch(() => {}); paintRec();
+    toast(e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'اجازه‌ی میکروفون داده نشد. از تنظیماتِ مرورگر اجازه بده، یا بنویس.' : 'میکروفون پیدا نشد. می‌تونی بنویسی.');
+    return;
+  }
+  starting = false;
+  const type = pickType();
+  let mr;
+  try { mr = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 48000 } : { audioBitsPerSecond: 48000 }); }
+  catch (e) { try { mr = new MediaRecorder(stream); } catch (e2) { stream.getTracks().forEach(t => t.stop()); if (ctx) ctx.close().catch(() => {}); toast('ضبط شروع نشد. می‌تونی بنویسی.'); paintRec(); return; } }
+  const r = { target, mr, stream, chunks: [], t0: Date.now(), send: false, done: false };
+  mr.ondataavailable = ev => { if (ev.data && ev.data.size) r.chunks.push(ev.data); };
+  mr.onstop = () => finishRec(r);
+  try { mr.start(1000); } catch (e) { stream.getTracks().forEach(t => t.stop()); if (ctx) ctx.close().catch(() => {}); toast('ضبط شروع نشد. می‌تونی بنویسی.'); paintRec(); return; }
+  cur = r;
+  meter(ctx, stream);
+  recTick = setInterval(() => { if (cur && (Date.now() - cur.t0) / 1000 >= MAXREC) { recStop(true); toast('پنج دقیقه شد؛ این تیکه رو فرستادم. اگه حرفت مونده، دوباره بزن.'); } paintRec(); }, 250);
+  paintRec();
+}
+function meter(ctx, stream) {
+  if (!ctx) return;
+  meterCtx = ctx;
+  try {
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    const src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(); an.fftSize = 512; src.connect(an);
+    const buf = new Uint8Array(an.fftSize), root = document.documentElement;
+    const step = () => {
+      an.getByteTimeDomainData(buf);
+      let s = 0; for (let i = 0; i < buf.length; i++) { const x = (buf[i] - 128) / 128; s += x * x; }
+      root.style.setProperty('--lvl', Math.min(1, Math.sqrt(s / buf.length) * 5).toFixed(3));
+      meterRaf = requestAnimationFrame(step);
+    };
+    step();
+  } catch (e) {}
+}
+function recStop(send) {
+  const r = cur; if (!r) return;
+  cur = null; r.send = send;
+  clearInterval(recTick); cancelAnimationFrame(meterRaf); document.documentElement.style.setProperty('--lvl', '0');
+  if (meterCtx) { meterCtx.close().catch(() => {}); meterCtx = null; }
+  try { if (r.mr.state !== 'inactive') r.mr.stop(); else finishRec(r); } catch (e) { finishRec(r); }
+  r.stream.getTracks().forEach(t => t.stop());
+  paintRec();
+}
+function finishRec(r) {
+  if (r.done) return; r.done = true;
+  const dur = (Date.now() - r.t0) / 1000;
+  if (!r.send) { runAfterVoice(); return; }
+  if (dur < 1.2 || !r.chunks.length) { toast('خیلی کوتاه بود؛ دوباره بزن و حرف بزن.'); runAfterVoice(); return; }
+  const blob = new Blob(r.chunks, { type: (r.mr.mimeType || r.chunks[0].type || 'audio/webm') });
+  const v = { id: newId(), target: r.target, dur: Math.round(dur), path: '', state: 'up' };
+  voicesOf(r.target).push(v); blobs.set(v.id, URL.createObjectURL(blob)); raws.set(v.id, blob);
+  sendVoice(v);
+}
+async function sendVoice(v) {
+  const blob = raws.get(v.id); if (!blob) return;
+  v.state = 'up'; ups++; paintClips(); paintRec(); saveState();
+  try {
+    if (!API) throw { code: 'not_ready' };
+    const ext = /mp4|aac|m4a/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
+    const fd = new FormData(); fd.append('token', TOKEN); fd.append('file', blob, 'voice.' + ext);
+    let res; try { res = await fetch(API, { method: 'POST', headers: hdrs(), body: fd }); } catch (e) { throw { code: 'offline' }; }
+    const j = await res.json().catch(() => null);
+    if (!res.ok || !j || j.error) throw { code: (j && j.error) || 'http_' + res.status };
+    v.path = String(j.path || '');
+    if (j.text && String(j.text).trim()) { v.state = 'ok'; appendText(v.target, String(j.text)); }
+    else { v.state = 'saved'; toast('صدات ذخیره شد ولی به متن تبدیل نشد؛ اگه می‌شه، کوتاه بنویسش.'); }
+    raws.delete(v.id);
+  } catch (e) { v.state = 'err'; toast(errText(e)); }
+  ups = Math.max(0, ups - 1); paintClips(); paintRec(); saveState();
+  runAfterVoice();
+}
+function runAfterVoice() { if (!cur && !ups && afterVoice) { const f = afterVoice; afterVoice = null; f(); } }
+function whenVoiceDone(fn) {
+  if (!cur && !ups) return true;
+  afterVoice = fn; if (cur) recStop(true);
+  toast('یه لحظه، دارم صدات رو می‌نویسم…');
+  return false;
+}
+function unclip(id) {
+  for (const list of [S.draft.voices, S.form.voices]) {
+    const i = list.findIndex(v => v.id === id); if (i < 0) continue;
+    const [v] = list.splice(i, 1);
+    if (v.path && API) call('voiceDel', { path: v.path }).catch(() => {});
+    const u = blobs.get(id); if (u) URL.revokeObjectURL(u);
+    blobs.delete(id); raws.delete(id); if (playingId === id) player.pause();
+  }
+  paintClips(); saveState();
+}
+function playClip(id) {
+  const u = blobs.get(id); if (!u) return;
+  if (playingId === id && !player.paused) { player.pause(); return; }
+  playingId = id; player.src = u; player.play().catch(() => {}); paintClips();
+}
+player.addEventListener('pause', () => { paintClips(); });
+player.addEventListener('ended', () => { playingId = ''; paintClips(); });
+player.addEventListener('play', () => { paintClips(); });
+function clipsHtml(target) {
+  return voicesOf(target).filter(v => v.target === target).map(v => {
+    const u = blobs.get(v.id), on = playingId === v.id && !player.paused;
+    const st = v.state === 'err' && raws.has(v.id) ? '<button class="cst retry" type="button" data-retry="' + esc(v.id) + '">نرسید؛ دوباره بفرست</button>'
+      : '<span class="cst' + (v.state === 'up' ? ' up' : '') + '">' + ({ up: 'دارم می‌نویسمش', ok: 'نوشته شد', saved: 'ذخیره شد', err: 'نرسید' }[v.state] || '') + '</span>';
+    return '<div class="clip">' + (u ? '<button class="cplay' + (on ? ' playing' : '') + '" type="button" data-play="' + esc(v.id) + '" aria-label="' + (on ? 'مکث' : 'پخش') + '">' + PLAY + '</button>' : '<span class="cdot">' + WAVE + '</span>')
+      + '<span class="clen">صدا · ' + mmss(v.dur || 0) + '</span>' + st
+      + '<button class="cx" type="button" data-unclip="' + esc(v.id) + '" aria-label="پاک کردنِ این صدا">' + XSVG + '</button></div>';
+  }).join('');
+}
+function paintClips() { for (const el of $$('[data-clips]')) { const h = clipsHtml(el.dataset.clips); if (el.innerHTML !== h) el.innerHTML = h; } }
+function paintRec() {
+  for (const b of $$('[data-mic]')) b.classList.toggle('on', !!cur && b.dataset.mic === cur.target);
+  const bar = $('#recBar'), secs = cur ? (Date.now() - cur.t0) / 1000 : 0;
+  if (cur) { bar.hidden = false; bar.classList.remove('up'); $('#recLabel').textContent = secs > MAXREC - 30 ? 'کمتر از نیم دقیقه مونده' : 'دارم ضبط می‌کنم'; $('#recTime').textContent = mmss(secs); }
+  else if (ups) { bar.hidden = false; bar.classList.add('up'); $('#recLabel').textContent = 'دارم صدات رو به متن تبدیل می‌کنم…'; $('#recTime').textContent = ''; }
+  else bar.hidden = true;
+  const t = $('#micTxt');
+  if (t) t.textContent = cur && cur.target === 'story' ? 'دارم گوش می‌دم · ' + mmss(secs) + ' · دوباره بزن تا تموم بشه' : starting ? 'یه لحظه…' : ups ? 'دارم صدات رو می‌نویسم…' : 'بزن و حرف بزن';
+}
+
+// ---------- questions, analysis, plan, counseling ----------
+async function loadQuestions() {
+  const d = S.draft, key = d.story.trim();
+  if (d.qs.length && d.qsKey === key) return;
+  qsLoading = true; d.qs = []; renderProblem(true);
+  const hint = RISKY.test(d.story) ? 'watch' : 'none';
+  try {
+    const r = await call('questions', { story: key });
+    d.qs = (r.questions || []).slice(0, 3); d.title = r.title || ''; d.topic = r.topic || ''; d.risk = maxRisk(r.risk || 'none', hint);
+    if (!d.pair) d.area = ['rel', 'fam', 'self'].includes(r.area) ? r.area : 'self';
+    if (!d.qs.length) throw { code: 'bad_answer' };
+  } catch (e) {
+    d.qs = FALLBACK_QS.slice(); d.risk = hint;
+    if (['not_ready', 'offline', 'limit', 'busy'].includes(e && e.code)) toast(errText(e));
+  }
+  if (d.qsKey !== key) { for (const v of d.voices.filter(v => /^ans/.test(v.target))) unclip(v.id); d.ans = d.qs.map(() => ''); }
+  else d.ans = d.qs.map((_, i) => d.ans[i] || '');
+  d.qsKey = key; qsLoading = false; renderProblem(true); saveState();
+}
+function startBusy(title, secs) {
+  const ctl = new AbortController(); busyCtl = ctl;
+  $('#busyTitle').textContent = title; $('#busyBar').style.width = '6%'; $('#busy').hidden = false;
+  const lines = ['حرفات رو دوباره می‌خونم…', 'دنبالِ الگوش می‌گردم…', 'دارم با پژوهش‌ها جورش می‌کنم…', 'دارم می‌نویسمش…'];
+  let i = 0; $('#busyLine').textContent = lines[0];
+  const t0 = Date.now();
+  const t1 = setInterval(() => { $('#busyLine').textContent = lines[Math.min(++i, lines.length - 1)]; }, Math.max(4000, secs * 1000 / 4));
+  const t2 = setInterval(() => { const p = 1 - Math.exp(-(Date.now() - t0) / (secs * 450)); $('#busyBar').style.width = Math.round(6 + p * 86) + '%'; }, 400);
+  return { ctl, stop() { clearInterval(t1); clearInterval(t2); $('#busy').hidden = true; busyCtl = null; } };
+}
+const BUSY = { analysis: ['دارم مشکلت رو تحلیل می‌کنم', 45], plan: ['دارم راه‌حلت رو می‌سازم', 50], consult: ['دارم راه‌ها رو می‌سنجم', 45] };
+async function build(part, body, pairCode) {
+  const busy = startBusy(BUSY[part][0], BUSY[part][1]);
+  try { const j = await call('build', { part, case: body, pairCode: pairCode || '' }, busy.ctl.signal); upsert(j.case); return j.case; }
+  finally { busy.stop(); }
+}
+async function generate() {
+  if (!whenVoiceDone(generate)) return;
+  const d = S.draft, msg = $('#genMsg'); msg.textContent = '';
+  const body = {
+    id: newId(), createdAt: Date.now(), story: d.story.trim(), qa: d.qs.map((q, i) => ({ q, a: (d.ans[i] || '').trim() })),
+    topic: d.topic || (d.pair && d.pair.topic) || '', area: d.pair ? 'rel' : d.area, title: d.title || '', risk: d.risk || 'none',
+    voices: d.voices.filter(v => v.path).map(v => v.path)
+  };
+  try {
+    const c = await build('analysis', body, d.pair && d.pair.code);
+    S.draft = blankDraft(); S.step = 1; S.caseId = c.id; S.hist = []; go('analysis', true);
+  } catch (e) {
+    if (e && e.code === 'pair') { d.pair = null; renderProblem(true); }
+    const m = errText(e); if (m) msg.textContent = m;
+  }
+}
+async function buildMore(cid, part) {
+  try { const c = await build(part, { id: cid }); S.caseId = c.id; go(part, true); }
+  catch (e) { const m = errText(e); if (m) toast(m); }
+}
+
+// ---------- partner codes ----------
+const ALPHA = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+function normCode(raw) {
+  let s = String(raw || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (s.startsWith('BN')) s = s.slice(2);
+  return s.length === 6 && [...s].every(ch => ALPHA.includes(ch)) ? 'BN-' + s : null;
+}
+async function makePairCode(cid) {
+  try { const j = await call('pairCreate', { caseId: cid }); upsert(j.case); }
+  catch (e) { toast(errText(e)); }
+  sig.an = ''; render();
+}
+async function joinPair(raw) {
+  const msg = $('#codeMsg'), code = normCode(raw);
+  if (!code) { msg.textContent = 'کد رو کامل بزن؛ شش تا حرف و عدد بعد از BN.'; return; }
+  msg.textContent = 'دارم دنبالش می‌گردم…';
+  try {
+    const j = await call('pairJoin', { code });
+    const keep = { story: S.draft.story, voices: S.draft.voices };
+    S.draft = Object.assign(blankDraft(), keep, { area: 'rel', pair: { code: j.code, role: 'b', topic: j.topic || '' } });
+    msg.textContent = ''; $('#codeIn').value = ''; $('#codeForm').hidden = true; render(); scrollTo(0, 0); saveState();
+  } catch (e) {
+    msg.textContent = ({ nocode: 'این کد پیدا نشد. یه بار دیگه نگاش کن.', used: 'با این کد قبلاً تحلیلِ دونفره ساخته شده.', self: 'این کدِ خودته؛ باید پارتنرت تو گوشیِ خودش بزنتش.', code: 'کد رو کامل بزن؛ شش تا حرف و عدد بعد از BN.' })[e && e.code] || errText(e);
+  }
+}
+async function checkPairs() {
+  if (!API || document.hidden || !cases.some(c => c.pair && c.pair.role === 'a' && !c.pair.done)) return;
+  try {
+    const j = await call('pairCheck'), n = new Set(j.ready || []);
+    if ([...n].some(id => !pairReady.has(id))) toast('تحلیلِ دونفره‌تون آماده‌ست؛ از صفحه‌ی اول بازش کن.');
+    if ([...n].join() !== [...pairReady].join()) { pairReady = n; sig = {}; render(); }
+  } catch (e) {}
+}
+async function importPair(cid) {
+  try { const j = await call('pairImport', { caseId: cid }); upsert(j.base); upsert(j.case); pairReady.delete(cid); sig = {}; S.caseId = j.case.id; go('analysis'); }
+  catch (e) { toast(errText(e)); }
+}
+
+// ---------- therapist form ----------
+async function submitSession(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (!whenVoiceDone(submitSession)) return;
+  const f = S.form, msg = $('#sessMsg'), vs = f.voices.filter(v => v.path).map(v => v.path);
+  if (!f.name.trim() || !f.contact.trim()) { msg.textContent = 'اسم و راهِ پیام دادن رو بنویس.'; return; }
+  if (f.problem.trim().length < 10 && !vs.length) { msg.textContent = 'یه‌کم از مشکلت بگو، با صدا یا نوشتن، تا درمانگرِ مناسب انتخاب بشه.'; return; }
+  if (!needConsent(submitSession)) return;
+  const btn = $('#sessGo'); btn.disabled = true; msg.textContent = 'دارم می‌فرستم…';
+  try {
+    await call('request', { form: { type: f.type === 'مشاوره' ? 'مشاوره' : 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '' } });
+    S.form = blankForm(); S.sent = true; msg.textContent = ''; fillSession(); render(); saveState();
+  } catch (err) { msg.textContent = errText(err); }
+  btn.disabled = false;
+}
+
+// ---------- exercise notes ----------
+async function saveLog() {
+  const { c } = curEx(), txt = S.logDraft.trim(); if (!c || !txt) return;
+  $('#logSave').disabled = true;
+  try { const j = await call('logAdd', { caseId: c.id, exId: S.exId, text: txt }); upsert(j.case); S.logDraft = ''; $('#logIn').value = ''; toast('ثبت شد.'); render(); saveState(); }
+  catch (e) { toast(errText(e)); $('#logSave').disabled = false; }
+}
+
+// ---------- admin ----------
+async function adminLoad() {
+  if (!admin.key) { sig.admin = ''; renderAdmin(); return; }
+  admin.loading = true; admin.err = ''; renderAdmin();
+  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; }
+  catch (e) {
+    if (e && e.code === 'admin') { admin.key = ''; LS.del('binesh-admin'); admin.err = 'رمز درست نیست.'; }
+    else admin.err = errText(e);
+  }
+  admin.loading = false; sig.admin = ''; renderAdmin();
+}
+async function adminMatch(id) {
+  const v = (($('#m-' + CSS.escape(id)) || {}).value || '').trim(); if (!v) return;
+  try { await call('adminMatch', { key: admin.key, id, therapist: v }); toast('ثبت شد.'); adminLoad(); }
+  catch (e) { toast(errText(e)); }
+}
+
+// ---------- wipe ----------
+async function wipe() {
+  const b = $('#wipeYes'); b.disabled = true;
+  try { if (API) await call('wipe'); }
+  catch (e) { b.disabled = false; toast(errText(e)); return; }
+  ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent'].forEach(k => LS.del(k));
+  try { sessionStorage.setItem('binesh-wiped', '1'); } catch (e) {}
+  location.replace(location.pathname + location.search);
+}
+
+// ---------- navigation ----------
+function pushNav() { try { history.pushState({ binesh: 1 }, ''); navDepth++; } catch (e) {} }
+function go(view, replace) {
+  if (!replace && S.view !== view) { S.hist.push(S.view); if (S.hist.length > 20) S.hist.shift(); pushNav(); }
+  S.view = view; render(); scrollTo(0, 0);
+  if (view === 'admin') adminLoad();
+}
+function back() {
+  if (S.view === 'problem' && S.step > 1) { S.step--; render(); scrollTo(0, 0); return; }
+  S.view = S.hist.pop() || 'home'; render(); scrollTo(0, 0);
+}
+function toStep2() {
+  if (!whenVoiceDone(toStep2)) return;
+  if (S.draft.story.trim().length < 20) { toast('یه‌کم بیشتر بگو؛ با صدا یا نوشتن.'); return; }
+  if (!needConsent(toStep2)) return;
+  S.step = 2; pushNav(); render(); scrollTo(0, 0); loadQuestions();
+}
+
+// ---------- rendering ----------
+function render() {
+  const v = S.view;
+  for (const s of $$('.view')) s.hidden = s.id !== 'v-' + v;
+  const tab = { home: 'home', problem: 'problem', plan: 'plan', exercise: 'plan', analysis: 'problem', consult: 'problem' }[v] || 'home';
+  for (const b of $$('.tab')) b.classList.toggle('on', b.dataset.tab === tab);
+  $('#backBtn').hidden = !(['analysis', 'consult', 'exercise', 'session', 'admin'].includes(v) || (v === 'problem' && S.step > 1));
+  if (v !== 'admin' && location.hash === '#admin') { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
+  if (v === 'home') renderHome();
+  if (v === 'problem') renderProblem();
+  if (v === 'plan') renderPlan();
+  if (v === 'analysis') renderAnalysis();
+  if (v === 'consult') renderConsult();
+  if (v === 'exercise') renderExercise();
+  if (v === 'session') renderSession();
+  if (v === 'admin') renderAdmin();
+  paintClips(); paintRec(); saveState();
+}
+const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.caseId) : cases.find(c => c.plan) || null;
+const lrow = (attrs, title, sub, icon) => '<button class="lrow" type="button" ' + attrs + '>' + ic(icon || ICO.doc) + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>';
+function readyRows() {
+  return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'تحلیلِ دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', ICO.pair)).join('');
+}
+function renderHome() {
+  const pc = cases.find(c => c.plan);
+  const s = JSON.stringify([pc && pc.id, pc && pc.title, [...pairReady], cases.length]);
+  if (sig.home === s) return; sig.home = s;
+  const h = readyRows() + (pc ? lrow('data-case="' + esc(pc.id) + '" data-to="plan"', esc(titleOf(pc)), 'برنامه‌ی فعلیت', ICO.list) : '');
+  $('#homeExtra').innerHTML = h; $('#homeExtra').hidden = !h;
+}
+function pairNote() {
+  const p = S.draft.pair; if (!p) return '';
+  return '<div class="glass note">به کدِ پارتنرت وصل شدی (<span class="ltr">' + esc(p.code) + '</span>). حالا همین ماجرا رو از نگاهِ خودت بگو. روایتِ اون رو نمی‌بینی؛ هر دو روایت با هم خونده میشه و تحلیلِ دونفره به هر دوتون نشون داده میشه.</div>';
+}
+function renderProblem(force) {
+  const d = S.draft, st = S.step;
+  for (const el of $$('.step')) el.hidden = +el.dataset.step !== st;
+  if (st === 1) {
+    $('#pairNote').innerHTML = pairNote();
+    $('#pairBox').hidden = !!d.pair;
+    const ta = $('#story'); if (document.activeElement !== ta && ta.value !== d.story) ta.value = d.story;
+    $('#kbHint').hidden = canRecord();
+    $('#s1next').disabled = d.story.trim().length < 20;
+    const past = cases.filter(c => c.analysis || c.plan), ps = JSON.stringify(past.map(c => [c.id, c.title]));
+    if (sig.past !== ps) {
+      sig.past = ps; $('#pastCases').hidden = !past.length;
+      $('#pastCases').innerHTML = past.length ? '<h3>ماجراهای قبلیت</h3><div class="glass list">' + past.slice(0, 12).map(c => lrow('data-case="' + esc(c.id) + '" data-to="' + (c.analysis ? 'analysis' : 'plan') + '"', esc(titleOf(c)), esc(day(c.createdAt)), c.analysis ? ICO.doc : ICO.list)).join('') + '</div>' : '';
+    }
+  }
+  if (st === 2) {
+    const s = JSON.stringify([qsLoading, d.qs, d.risk]);
+    if (force || sig.s2 !== s) {
+      sig.s2 = s;
+      $('#riskBox').innerHTML = d.risk !== 'none' ? '<div class="glass note"><b>قبل از هر تمرینی، حالِ خودت مهم‌تره.</b> ' + SAFE + '</div>' : '';
+      $('#qsBox').innerHTML = qsLoading ? '<div class="glass q"><p class="mute">دارم حرفات رو می‌خونم تا سؤالای خودت رو بپرسم…</p><div class="skel"></div><div class="skel" style="width:78%"></div><div class="skel" style="width:56%"></div></div>'
+        : d.qs.map((q, i) => '<div class="glass q"><div class="fhead"><h3>' + esc(q) + '</h3>' + MINIMIC('ans' + i) + '</div><textarea dir="auto" class="field" id="ans' + i + '" data-ans="' + i + '" placeholder="جوابت…" aria-label="' + esc(q) + '">' + esc(d.ans[i] || '') + '</textarea><div class="clips" data-clips="ans' + i + '"></div></div>').join('');
+    }
+    $('#s2next').disabled = qsLoading;
+  }
+}
+function exRow(x, c) {
+  const n = c && c.logs && c.logs[x.id] ? c.logs[x.id].length : 0;
+  const tag = c ? 'button' : 'div';
+  return '<' + tag + ' class="exrow"' + (c ? ' type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"' : '') + '><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p><div class="meta"><span>' + esc(x.freq) + '</span>' + (n ? '<span>' + fa(n) + ' بار انجامش دادی</span>' : '') + '</div></' + tag + '>';
+}
+function groups(list) {
+  const m = new Map(); for (const x of list) { const g = x.group || 'برای خودت'; if (!m.has(g)) m.set(g, []); m.get(g).push(x.html); }
+  return Array.from(m).map(([g, xs]) => '<h3 class="grp">' + esc(g) + '</h3><div class="glass glist">' + xs.join('') + '</div>').join('');
+}
+function renderPlan() {
+  const c = planCase();
+  const s = JSON.stringify([c && c.id, c && c.plan, c && c.logs, c && c.title, cases.map(x => x.id + (x.plan ? 'p' : '') + (x.analysis ? 'a' : '')), [...pairReady]]);
+  if (sig.plan === s) return; sig.plan = s;
+  let h = readyRows() ? '<div class="glass list" style="margin-top:24px">' + readyRows() + '</div>' : '';
+  if (!c) {
+    const anOnly = cases.find(x => x.analysis && !x.plan);
+    h += '<span class="samp">نمونه؛ برنامه‌ی خودت بعد از گفتنِ مشکلت اینجا میاد</span>';
+    h += '<div class="glass planhead" style="margin-top:14px"><small>برنامه‌ی تو برای</small><b>' + esc(SAMPLE.title) + '</b></div>';
+    h += groups(SAMPLE.exercises.map(x => Object.assign({}, x, { html: exRow(x, null) })));
+    h += '<div style="margin-top:30px">' + (anOnly ? '<button class="btn" type="button" data-more="plan" data-case="' + esc(anOnly.id) + '">برای «' + esc(titleOf(anOnly)) + '» تمرین بساز</button>' : '<button class="btn" type="button" data-go="problem">بگو مشکلت چیه</button>') + '</div>';
+  } else {
+    h += '<button class="glass planhead" type="button" data-case="' + esc(c.id) + '" data-to="' + (c.analysis ? 'analysis' : '') + '"><small>' + (c.couple ? 'برنامه‌ی دونفره‌تون برای' : 'برنامه‌ی تو برای') + '</small><b>' + esc(titleOf(c)) + '</b>' + (c.analysis ? '<span>تحلیلش رو ببین</span>' : '') + '</button>';
+    h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exRow(x, c) })));
+    if (!c.analysis) h += '<button class="btn ghost" style="margin-top:28px" type="button" data-more="analysis" data-case="' + esc(c.id) + '">تحلیلِ کاملِ همین ماجرا رو هم بساز</button>';
+    const others = cases.filter(x => x.plan && x.id !== c.id);
+    if (others.length) h += '<div class="past"><h3>برنامه‌های دیگه‌ت</h3><div class="glass list">' + others.slice(0, 12).map(x => lrow('data-case="' + esc(x.id) + '" data-to="plan"', esc(titleOf(x)), esc(day(x.createdAt)), ICO.list)).join('') + '</div></div>';
+  }
+  $('#planBody').innerHTML = h;
+}
+function pairInvite(c) {
+  if (!c || c.couple || (c.area || 'self') !== 'rel') return '';
+  if (c.pair && c.pair.role === 'a' && !c.pair.done) {
+    const text = 'کدِ «بینش»: ' + c.pair.code + ' — تو بخشِ «مشکلم» بزنش تا ماجرا رو از نگاهِ خودت هم بگی و یه تحلیلِ دونفره بگیریم. ' + location.origin + location.pathname;
+    return '<div class="glass box"><h2>کدت رو برای پارتنرت بفرست</h2><div class="codebox">' + esc(c.pair.code) + '</div><p>وقتی ماجرا رو از نگاهِ خودش گفت، یه تحلیلِ دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. روایتِ تو رو نمی‌بینه.</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با کد</button></div>';
+  }
+  if (c.pair) return '';
+  return '<div class="glass box"><h2>پارتنرت هم روایتِ خودش رو بگه؟</h2><p>یه کد بساز و براش بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، هر دو روایت با هم خونده میشه و یه تحلیلِ دونفره می‌گیرین.</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">کد بساز</button></div>';
+}
+function renderAnalysis() {
+  const c = getCase(S.caseId);
+  const s = JSON.stringify([c && c.id, c && c.analysis, c && !!c.plan, c && !!c.consult, c && c.pair]);
+  if (sig.an === s) return; sig.an = s;
+  if (!c) { $('#anBody').innerHTML = '<p class="lead" style="margin-top:26px">این ماجرا پیدا نشد.</p>'; return; }
+  const a = c.analysis;
+  let h = '<p class="eyebrow">' + (c.couple ? 'تحلیلِ ماجرای شما' : 'تحلیلِ ماجرای تو') + '</p><h1 class="atitle">' + esc(titleOf(c)) + '</h1>';
+  if (c.risk === 'high') h += '<div class="glass note"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE + '</div>';
+  if (!a) {
+    h += '<p class="lead" style="margin-top:18px">برای این ماجرا هنوز تحلیلِ کامل نساختی.</p><button class="btn" style="margin-top:22px" type="button" data-more="analysis" data-case="' + esc(c.id) + '">تحلیلِ کامل رو بساز</button>';
+  } else {
+    if (a.summary) h += '<p class="pull">' + esc(a.summary) + '</p>';
+    h += (a.sections || []).map(x => '<div class="sec"><h2>' + esc(x.h) + '</h2>' + paras(x.body) + '</div>').join('');
+    if ((a.research || []).length) h += '<div class="sec"><h2>پژوهش‌هایی که پشتشه</h2>' + a.research.map(r => '<div class="glass rcard"><span class="tag">پژوهش</span><div class="who">' + esc([r.name, r.year].filter(Boolean).join(', ')) + (r.term ? ' — ' + esc(r.term) : '') + '</div><p>' + esc(r.idea) + '</p></div>').join('') + '</div>';
+    if (a.seek) h += '<div class="glass box"><h2>کِی بهتره با درمانگر حرف بزنی</h2><p>' + esc(a.seek) + '</p></div>';
+    h += '<p class="hint" style="margin-top:22px">این تحلیل خودکار ساخته شده و جای درمانگر رو نمی‌گیره.</p>';
+    const id = esc(c.id);
+    h += '<div class="sec"><h2>حالا چی می‌خوای؟</h2><div class="glass list">'
+      + lrow('data-service="plan" data-case="' + id + '"', 'راه‌حل', c.plan ? 'برنامه‌ت آماده‌ست؛ ببینش' : 'یه برنامه‌ی عملی با تمرین‌های قدم‌به‌قدم', ICO.steps)
+      + lrow('data-service="therapy" data-case="' + id + '"', 'درمان', 'جلسه با درمانگر؛ فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه', ICO.heart)
+      + lrow('data-service="consult" data-case="' + id + '"', 'مشاوره', c.consult ? 'سنجشت آماده‌ست؛ ببینش' : 'سنجیدنِ راه‌های پیشِ روت و احتمالاتِ هر کدوم', ICO.scale)
+      + '</div></div>';
+  }
+  h += pairInvite(c);
+  $('#anBody').innerHTML = h;
+}
+function renderConsult() {
+  const c = getCase(S.caseId);
+  const s = JSON.stringify([c && c.id, c && c.consult]);
+  if (sig.co === s) return; sig.co = s;
+  if (!c || !c.consult) { $('#coBody').innerHTML = '<p class="lead" style="margin-top:26px">این سنجش پیدا نشد.</p>'; return; }
+  const k = c.consult;
+  let h = '<p class="eyebrow">مشاوره · سنجیدنِ راه‌ها</p><h1 class="atitle">' + esc(titleOf(c)) + '</h1>';
+  if (c.risk === 'high') h += '<div class="glass note"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE + '</div>';
+  if (k.question) h += '<p class="pull">' + esc(k.question) + '</p>';
+  h += '<div class="sec"><h2>راه‌هایی که پیشِ روته</h2>' + (k.options || []).map(o => '<div class="glass optc"><h3>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">' + [['احتمالاً چی پیش میاد', o.likely], ['چی به دست میاری', o.gain], ['چی می‌پردازی', o.cost], ['به دردت می‌خوره اگه', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p></div>').join('') + '</div></div>').join('') + '</div>';
+  if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
+  if (k.step) h += '<div class="glass note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>';
+  h += '<div class="glass box"><h2>با یه مشاور حرف بزن</h2><p>' + esc(k.counselor || 'یه مشاور کمکت می‌کنه این راه‌ها رو با جزئیاتِ زندگیِ خودت بسنجی.') + '</p><button class="btn" style="margin-top:16px" type="button" data-service="therapy" data-kind="مشاوره" data-case="' + esc(c.id) + '">فرمِ مشاوره</button></div>';
+  h += '<p class="hint" style="margin-top:22px">این سنجش خودکار ساخته شده و جای مشاوره با یه متخصص رو نمی‌گیره.</p>';
+  $('#coBody').innerHTML = h;
+}
+function curEx() {
+  const c = getCase(S.caseId), x = c && c.plan ? c.plan.exercises.find(e => e.id === S.exId) : null;
+  return { c, x };
+}
+function renderExercise() {
+  const { c, x } = curEx();
+  const logs = c && c.logs && c.logs[S.exId] ? c.logs[S.exId] : [];
+  const s = JSON.stringify([c && c.id, S.exId, logs.length]);
+  if (sig.ex !== s) {
+    sig.ex = s; $('#logBox').hidden = !x;
+    if (!x) { $('#exBody').innerHTML = '<p class="lead" style="margin-top:26px">این تمرین پیدا نشد.</p>'; return; }
+    $('#exBody').innerHTML = '<div class="pills">' + [x.group, x.freq].filter(Boolean).map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div><h1 class="extitle">' + esc(x.title) + '</h1>' + (x.short ? '<p class="lead" style="margin-top:8px">' + esc(x.short) + '</p>' : '')
+      + (x.why ? '<div class="sec"><h2>چرا به دردت می‌خوره</h2>' + paras(x.why) + '</div>' : '')
+      + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="glass steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
+      + (x.watch ? '<div class="glass note" style="margin-top:24px">' + esc(x.watch) + '</div>' : '');
+    $('#logHist').innerHTML = logs.length ? '<p class="hint" style="margin:6px 0 2px">دفعه‌های قبل</p>' + logs.slice().reverse().map(l => '<div><time>' + esc(day(l.t)) + '</time>' + esc(l.text) + '</div>').join('') : '';
+  }
+  const ta = $('#logIn'); if (document.activeElement !== ta && ta.value !== S.logDraft) ta.value = S.logDraft;
+  $('#logSave').disabled = !S.logDraft.trim();
+}
+function fillSession() { const f = S.form; $('#fName').value = f.name; $('#fContact').value = f.contact; $('#fProblem').value = f.problem; $('#fTimes').value = f.times; }
+function renderSession() {
+  $('#sessForm').hidden = S.sent; $('#sessDone').hidden = !S.sent;
+  $$('#fType .segb').forEach(b => b.classList.toggle('on', b.dataset.type === S.form.type));
+  const c = S.form.caseId ? getCase(S.form.caseId) : null;
+  $('#fAttach').hidden = !c; if (c) $('#fAttachT').textContent = '«' + titleOf(c) + '»';
+  $('#fMic').hidden = !canRecord();
+  $('#fHint').textContent = canRecord() ? 'میکروفون رو بزن و با صدای خودت بگو، یا بنویس. صدات هم همراهِ فرم فرستاده میشه.' : 'تو گوشی، میکروفونِ کیبورد رو بزن و حرف بزن.';
+}
+function renderAdmin() {
+  $('#adminForm').hidden = !!admin.key; $('#adminBox').hidden = !admin.key;
+  $('#adminMsg').textContent = admin.key ? '' : admin.err;
+  if (!admin.key) return;
+  const s = JSON.stringify([admin.list, admin.loading, admin.err]);
+  if (sig.admin === s) return; sig.admin = s;
+  const L = admin.list;
+  $('#reqList').innerHTML = admin.loading && !L ? '<p class="mute">دارم فرم‌ها رو میارم…</p>' : admin.err ? '<p class="mute">' + esc(admin.err) + '</p>' : !L || !L.length ? '<p class="mute">هنوز فرمی نیومده.</p>'
+    : L.map(r => '<div class="glass req"><h3>' + esc(r.name) + ' · ' + esc(r.type) + '</h3><div class="k">' + esc(dayTime(r.at)) + (r.times ? ' · ' + esc(r.times) : '') + '</div><div><span class="k">پیام به: </span><span class="ltr">' + esc(r.contact) + '</span></div>'
+      + (r.problem ? '<div class="txt">' + esc(r.problem) + '</div>' : '') + (r.context ? '<div class="txt faint">' + esc(r.context) + '</div>' : '')
+      + (r.audio || []).map(u => '<audio controls preload="none" src="' + esc(u) + '"></audio>').join('')
+      + (r.status === 'matched' ? '<div class="k">درمانگرِ انتخاب‌شده: ' + esc(r.therapist || '') + '</div>' : '<div class="prow"><input dir="auto" class="field" id="m-' + esc(r.id) + '" placeholder="درمانگرِ انتخاب‌شده" aria-label="درمانگرِ انتخاب‌شده"><button class="btn sm" type="button" data-match="' + esc(r.id) + '">ثبت</button></div>') + '</div>').join('');
+}
+let toastT;
+function toast(t) { if (!t) return; const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 4600); }
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a'); if (!t) return;
+  const ds = t.dataset;
+  if (ds.mic) { micClick(ds.mic, t); return; }
+  if (t.id === 'recDone') { recStop(true); return; }
+  if (t.id === 'recCancel') { recStop(false); toast('ضبط لغو شد.'); return; }
+  if (ds.play) { playClip(ds.play); return; }
+  if (ds.unclip) { unclip(ds.unclip); return; }
+  if (ds.retry) { const v = S.draft.voices.concat(S.form.voices).find(x => x.id === ds.retry); if (v) sendVoice(v); return; }
+  if (ds.write) { S.view = 'problem'; S.step = 1; S.hist = []; render(); scrollTo(0, 0); $('#story').focus(); return; }
+  if (ds.tab) { S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
+  if (ds.go) { if (ds.go === 'session') { S.sent = false; fillSession(); } go(ds.go); return; }
+  if (t.id === 'backBtn') { if (navDepth > 0) history.back(); else back(); return; }
+  if (t.id === 'pairToggle') { const f = $('#codeForm'); f.hidden = !f.hidden; if (!f.hidden) $('#codeIn').focus(); return; }
+  if (t.id === 's1next') { toStep2(); return; }
+  if (t.id === 's2next') { generate(); return; }
+  if (ds.type) { S.form.type = ds.type; renderSession(); saveState(); return; }
+  if (ds.detach) { S.form.caseId = ''; renderSession(); saveState(); return; }
+  if (ds.service) {
+    const c = getCase(ds.case); if (!c) return;
+    if (ds.service === 'plan') { if (c.plan) { S.caseId = c.id; go('plan'); } else buildMore(c.id, 'plan'); }
+    else if (ds.service === 'consult') { if (c.consult) { S.caseId = c.id; go('consult'); } else buildMore(c.id, 'consult'); }
+    else { S.sent = false; S.form.type = ds.kind || 'درمان'; S.form.caseId = c.id; if (!S.form.problem.trim()) S.form.problem = c.story || ''; fillSession(); go('session'); }
+    return;
+  }
+  if (ds.ex) { S.caseId = ds.case; S.exId = ds.ex; S.logDraft = ''; go('exercise'); return; }
+  if (ds.to) { S.caseId = ds.case; go(ds.to); return; }
+  if (ds.more) { buildMore(ds.case, ds.more); return; }
+  if (ds.pair) { t.disabled = true; t.textContent = 'دارم می‌سازمش…'; makePairCode(ds.pair); return; }
+  if (ds.import) { importPair(ds.import); return; }
+  if (ds.copy != null) { const txt = ds.copy; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('کپی شد. حالا برای پارتنرت بفرستش.'), () => toast('کپی نشد؛ کد رو از روی صفحه بنویس.')); return; }
+  if (t.id === 'logSave') { saveLog(); return; }
+  if (ds.match) { adminMatch(ds.match); return; }
+  if (t.id === 'adminReload') { adminLoad(); return; }
+  if (t.id === 'adminOut') { admin.key = ''; admin.list = null; LS.del('binesh-admin'); sig.admin = ''; renderAdmin(); return; }
+  if (t.id === 'busyStop') { if (busyCtl) busyCtl.abort(); return; }
+  if (ds.privacy) { $('#consentAsk').hidden = !!hasConsent(); $('#consentInfo').hidden = !hasConsent(); $('#consent').hidden = false; return; }
+  if (t.id === 'consentYes') { LS.set('binesh-consent', CONSENT_V); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
+  if (t.id === 'consentNo') { $('#consent').hidden = true; afterConsent = null; toast('باشه. بدونِ این، نمی‌تونم حرفات رو تحلیل کنم.'); return; }
+  if (t.id === 'consentOk') { $('#consent').hidden = true; return; }
+  if (ds.wipe) { $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
+  if (t.id === 'wipeYes') { wipe(); return; }
+  if (t.id === 'wipeNo') { $('#wipeSheet').hidden = true; return; }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'story') { S.draft.story = t.value; $('#s1next').disabled = t.value.trim().length < 20; }
+  else if (t.dataset.ans != null) S.draft.ans[+t.dataset.ans] = t.value;
+  else if (t.id === 'logIn') { S.logDraft = t.value; $('#logSave').disabled = !t.value.trim(); }
+  else if (t.id === 'fName') S.form.name = t.value;
+  else if (t.id === 'fContact') S.form.contact = t.value;
+  else if (t.id === 'fProblem') S.form.problem = t.value;
+  else if (t.id === 'fTimes') S.form.times = t.value;
+  else return;
+  saveState();
+});
+$('#codeForm').addEventListener('submit', e => { e.preventDefault(); joinPair($('#codeIn').value); });
+$('#sessForm').addEventListener('submit', submitSession);
+$('#adminForm').addEventListener('submit', e => { e.preventDefault(); const k = $('#adminKey').value.trim(); if (!k) return; admin.key = k; LS.set('binesh-admin', k); $('#adminKey').value = ''; adminLoad(); });
+window.addEventListener('popstate', () => {
+  if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; }
+  if (navDepth > 0) navDepth--;
+  $('#consent').hidden = true; $('#wipeSheet').hidden = true; back();
+});
+window.addEventListener('hashchange', () => { if (location.hash === '#admin' && S.view !== 'admin') go('admin', true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkPairs(); });
+
+// ---------- start ----------
+function restore() {
+  const d = LS.get('binesh-state', null);
+  if (d && typeof d === 'object') {
+    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), d.draft || {}), form: Object.assign(blankForm(), d.form || {}) });
+    for (const list of [S.draft.voices, S.form.voices]) for (let i = list.length - 1; i >= 0; i--) if (!list[i] || !list[i].path) list.splice(i, 1);
+  }
+  if (!['home', 'problem', 'plan', 'analysis', 'consult', 'exercise', 'session'].includes(S.view)) S.view = 'home';
+  if (S.step > 2 || (S.step === 2 && !S.draft.qs.length)) S.step = 1;
+  if (!['درمان', 'مشاوره'].includes(S.form.type)) S.form.type = 'درمان';
+  if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
+  if (S.view === 'session') fillSession();
+}
+async function boot() {
+  restore(); render();
+  if (S.view === 'admin') adminLoad();
+  try { if (sessionStorage.getItem('binesh-wiped')) { sessionStorage.removeItem('binesh-wiped'); toast('همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
+  if (!API || !hasConsent()) return;
+  try { const j = await call('cases'); cases = sortCases(Array.isArray(j.cases) ? j.cases : []); saveCases(); sig = {}; render(); } catch (e) {}
+  checkPairs();
+  setInterval(checkPairs, 60000);
+}
+boot();
+}
+</script>
+</body>
+</html>
