@@ -49,7 +49,7 @@ const isPart = (p: unknown): p is Part => PARTS.includes(p as Part);
 
 // ---------- the research library (filled in by tools/build.mjs) ----------
 type Card = { g: string; who: string; year: string; term: string; fa: string; when: string; tech: string[] };
-type Tech = { fa: string; src: string; how: string; caution: string };
+type Tech = { fa: string; src: string; how: string; caution: string; books?: string[] };
 type Lib = { research: Record<string, Card>; tech: Record<string, Tech>; always: Record<Part, string[]> };
 const LIB: Lib = /*__LIBRARY__*/ { research: {}, tech: {}, always: { analysis: [], plan: [], consult: [] } };
 
@@ -106,10 +106,12 @@ const ownVoices = (dev: string, v: unknown, n = 10) => arr(v).map((p: unknown) =
 const RISKS = ["none", "watch", "high"];
 const riskOf = (r: Any) => (RISKS.includes(r?.risk) ? r.risk : "none");
 const maxRisk = (a: string, b: string) => RISKS[Math.max(RISKS.indexOf(a), RISKS.indexOf(b), 0)];
+const unsafe = (fx: Any) => arr(fx?.flags).includes("violence");
 // what the phone may see of a case: never the other partner's words, the text of the voice notes,
 // the private formulation, or the job's key
 function strip(c: Any) {
-  const { partnerSide: _p, heard: _h, fx: _f, job, ...rest } = c;
+  const { partnerSide: _p, heard: _h, fx, job, ...rest } = c;
+  if (unsafe(fx)) rest.quiet = true; // someone they fear may look at this phone: the page offers to erase, hides the title and the partner code
   if (job) { const { k: _k, ...j } = job; rest.job = j; }
   return rest;
 }
@@ -237,8 +239,8 @@ How to formulate (the Binesh model)
    - "guided": it has lasted weeks to months, causes clear distress or gets in the way of life, keeps repeating, or sits in a couple or family system that will not shift alone; self-help can start, a therapist would help.
    - "therapy": severe or long-standing (most days for two weeks or more with life shrinking), grief that has not moved in many months, panic, compulsions, or anything in "flags"; self-help is only a bridge.
 7. Safety ("risk" and "flags"):
-   - "high": thoughts or plans of suicide or self-harm, intent to harm someone, ongoing violence or threats at home, a child in danger, or they seem unable to keep themselves safe.
-   - "watch": hopelessness, "I can't go on", deep exhaustion without stated thoughts of death; self-harm in the past; a controlling or frightening partner without clear violence.
+   - "high": thoughts or plans of suicide or self-harm, intent to harm someone, ongoing violence or threats at home, a child in danger, or they seem unable to keep themselves safe. At home these make it more dangerous still: threats to kill (them, the children or himself), choking, a weapon, forced sex, stalking, violence in pregnancy, or violence that grows when they try to leave.
+   - "watch": hopelessness, "I can't go on", deep exhaustion without stated thoughts of death; self-harm in the past; a controlling or frightening partner or relative without clear violence (checks their phone, holds the money, cuts them off from friends, decides where they may go, or they are afraid of the reaction); set the flag "violence" for this too.
    - otherwise "none".
    - "flags": any of self_harm, harm_others, violence, child_risk, minor (they seem under 18), trauma, psychosis_mania, substance, eating, medical (symptoms a doctor should see first: chest pain, sexual pain, a sudden change).
 8. Enough? If the material is too thin, garbled or off-topic to formulate (a test, a greeting, a few unrelated words), set "enough" to false and keep the rest minimal.
@@ -272,8 +274,10 @@ Level of care (the formulation's "level")
 - "therapy": say plainly and kindly that this needs a therapist; what you offer is a bridge until then, and say that too.
 
 Safety (the formulation's "risk" and "flags")
-- risk "high": the first thing they read says, simply and warmly, that this is too heavy to carry alone and that they should talk to a real person today (someone they trust, a doctor, a crisis line). Keep the rest short and gentle. Offer only settling steps (slow breathing, grounding, reaching one person). Nothing confronting, nothing that stirs things up.
+- risk "high": the first thing they read says, simply and warmly, that this is too heavy to carry alone and that they should talk to a real person today (someone they trust, a doctor, a crisis line). Keep the rest short and gentle. Offer only settling steps (slow breathing, grounding, reaching one person) and, with "violence", the quiet safety steps. Nothing confronting, nothing that stirs things up.
 - "violence": nothing that involves confronting, negotiating with or opening up to the person they are afraid of. Safety and outside support first. Never suggest they caused it.
+  The quiet safety card, when you are given it, is the base of the plan. For possibilities: never suggest telling the other person about a decision to leave; leaving is planned with a helpline or counselor first.
+- If the body overloads when feelings come close (going blank, dizzy, foggy, nausea, blurred sight): settling the body comes first; nothing that digs into feelings.
 - "trauma": no going back into the memory and no detailed writing about it; settling and support only; recommend trauma-focused therapy.
 - "minor": simpler wording; encourage involving a trusted adult; nothing about sex or adult relationships.
 - "psychosis_mania", "substance", "eating", "medical": do not try to treat it. Say it needs a professional (for "medical": a doctor first) and keep to general support.
@@ -330,13 +334,28 @@ const techLine = (id: string) => {
   return `[${id}] «${t.fa}» (rests on research card ${t.src}): ${t.how}` + (t.caution ? ` Caution: ${t.caution}` : "");
 };
 const SETTLE = ["slow_breath", "grounding", "ask_support"];
+const SAFE_HOME = ["quiet_safety", "ask_support", "grounding", "slow_breath", "name_it"];
+// Techniques that are never offered when a flag is set. This is a rule of the server, not advice to the language model.
+const ADULT = ["sensate", "brakes", "responsive", "sex_talk", "mindful_touch", "stay_go", "affair_stages", "rebuild_trust", "beside_them"];
+const BLOCK: Record<string, string[]> = {
+  self_harm: ["cool_down", "expressive", "triangle_notice", "regret_use", "track", "heal_injury"],
+  trauma: ["expressive", "ladder", "drop_safety", "triangle_notice", "mindful_touch", "sensate", "heal_injury", "regret_use", "opposite"],
+  psychosis_mania: ["expressive", "triangle_notice", "ladder", "uncertainty", "defusion", "mindful", "mindful_touch", "dream_behind", "fresh_start"],
+  substance: ["slip_plan", "ladder", "expressive"],
+  eating: ["track", "move", "pacing", "slip_plan", "fresh_start", "pair_up", "small_wins"],
+  medical: ["move", "pacing", "panic_surf", "ladder", "sensate"],
+  minor: ADULT,
+  child_risk: ["solve_with_child", "step_back", "calm_observer"],
+};
+const blocked = (fx: Any) => new Set<string>(arr(fx?.flags).flatMap((f: string) => BLOCK[f] || []));
 function cardsFor(part: Part, fx: Any) {
-  const mech = arr(fx.mech).filter((m: Any) => LIB.research[m.id]);
-  const ids = uniq([...mech.map((m: Any) => m.id as string), ...LIB.always[part]]);
-  const high = fx.risk === "high";
-  let tech = high ? SETTLE : uniq(ids.flatMap((id) => LIB.research[id].tech)).slice(0, 14);
-  if (part === "plan" && !high) tech = uniq([...tech, "if_then", "track"]);
-  tech = tech.filter((t) => LIB.tech[t]);
+  const home = unsafe(fx), high = fx.risk === "high", no = blocked(fx);
+  // with fear or violence at home, nothing that explains it as a dance between two people
+  const mech = arr(fx.mech).filter((m: Any) => LIB.research[m.id] && !(home && ["rel", "sex"].includes(LIB.research[m.id].g)));
+  const ids = uniq([...mech.map((m: Any) => m.id as string), ...(home ? ["safety", "support"] : LIB.always[part])]);
+  let tech = home ? (high ? ["quiet_safety", ...SETTLE] : SAFE_HOME) : high ? SETTLE : uniq(ids.flatMap((id) => LIB.research[id].tech)).slice(0, 16);
+  if (part === "plan" && !high && !home) tech = uniq([...tech, "if_then", "track"]);
+  tech = tech.filter((t) => LIB.tech[t] && !no.has(t));
   const all = uniq([...ids, ...tech.map((t) => LIB.tech[t].src)]);
   const why = new Map<string, string>(mech.map((m: Any) => [m.id, str(m.why, 240)]));
   return { ids: all, tech, text: "<research_cards>\n" + all.map((id) => cardLine(id, why.get(id))).join("\n") + "\n</research_cards>\n\n<technique_cards>\n" + tech.map(techLine).join("\n") + "\n</technique_cards>" };
@@ -360,7 +379,7 @@ const TASK: Record<Part, (couple: boolean) => string> = {
 Reply with only this JSON:
 {"risk":"none","summary":"...","sections":[{"h":"...","body":"..."}],"research":[{"id":"...","idea":"..."}],"seek":"..."}`,
   plan: (couple) => `Task: build their plan: 3 to 5 exercises (at risk "high": 2 or 3 settling steps only).
-- Choose from the technique cards: keep each card's core steps, and adapt the wording and examples to this story. At most one exercise may be your own, and only if it follows directly from a research card.
+- Choose from the technique cards: keep each card's core steps, and adapt the wording and examples to this story. At most one exercise may be your own, and only if it follows directly from a research card; none of your own when the formulation has any "flags" or risk "high".
 - Order them from the easiest to start with. No two exercises that do the same job.
 For each exercise:
 - "tech": the technique card id, or "" for your own.
@@ -426,20 +445,22 @@ const citeList = (v: unknown) => {
   const seen = new Set<string>();
   return arr(v).map((x: Any) => { const c = cite(x?.id); const idea = str(x?.idea, 400); return c && idea && !seen.has(c.id) && seen.add(c.id) ? { ...c, idea } : null; }).filter(Boolean).slice(0, 3);
 };
-const CLEAN: Record<Part, (r: Any) => Any> = {
+const CLEAN: Record<Part, (r: Any, fx: Any) => Any> = {
   analysis(r) {
     const sec = arr(r?.sections).slice(0, 6).map((s: Any) => ({ h: bare(s?.h, 80), body: str(s?.body, 2500) })).filter((s) => s.body);
     if (!sec.length) throw new Fail("bad_answer", 502);
     return { summary: str(r.summary, 700), sections: sec, research: citeList(r.research), seek: str(r.seek, 400), at: Date.now() };
   },
-  plan(r) {
-    const ex = arr(r?.exercises).slice(0, 6).map((x: Any, i: number) => {
+  plan(r, fx) {
+    const no = blocked(fx), only = unsafe(fx) || fx?.risk === "high" ? new Set(cardsFor("plan", fx).tech) : null;
+    const allowed = (id: string) => !no.has(id) && (!only || only.has(id));
+    const ex = arr(r?.exercises).filter((x: Any) => allowed(str(x?.tech, 40))).slice(0, 6).map((x: Any, i: number) => {
       const t = LIB.tech[String(x?.tech ?? "")];
       return {
         id: "e" + i, group: bare(x?.group, 40) || "برای خودت", title: bare(x?.title, 60) || (t ? t.fa : ""), short: str(x?.short, 300), freq: str(x?.freq, 60),
         why: str(x?.why, 900), steps: arr(x?.steps).map((s: unknown) => str(s, 400)).filter(Boolean).slice(0, 8),
         ifthen: str(x?.ifthen, 300), watch: str(x?.watch, 300), caution: str(x?.caution, 300),
-        src: cite(x?.src) || (t ? cite(t.src) : null),
+        src: cite(x?.src) || (t ? cite(t.src) : null), books: t?.books || [],
       };
     }).filter((x) => x.title && x.steps.length);
     if (!ex.length) throw new Fail("bad_answer", 502);
@@ -505,6 +526,7 @@ async function runA(dev: string, id: string, k: string) {
     if (!c.fx) {
       const fx = cleanFx(await claude({ system: SYS_UNDERSTAND, user: userUnderstand(c, await partnerOf(c)), max: 6000, effort: EFFORT_UNDERSTAND, ms: 78_000 }));
       if (!fx.enough) throw new Fail("thin", 422);
+      if (c.couple && (unsafe(fx) || fx.risk === "high")) throw new Fail("solo", 422);
       c = await step("write", { fx, title: fx.title || c.title || "", topic: c.topic || fx.topic, area: c.couple ? "rel" : fx.area, level: fx.level }, fx.risk);
     } else c = await step("write");
     let handed = false;
@@ -531,7 +553,7 @@ async function runB(dev: string, id: string, k: string) {
   await Promise.all(arr(job.parts).filter(isPart).map(async (p: Part) => {
     try {
       const raw = await claude({ system: SYS_WRITE, user: userWrite(p, c, partner), max: 12000, effort: EFFORT_WRITE, ms: 118_000 });
-      await patch(dev, id, { [p]: CLEAN[p](raw) }, riskOf(raw));
+      await patch(dev, id, { [p]: CLEAN[p](raw, c.fx) }, riskOf(raw));
     } catch (e) {
       failed.push(p); code = code || (e instanceof Fail ? e.code : "server");
       if (!(e instanceof Fail)) console.error(e);
@@ -647,7 +669,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string) => Promise<Resp
 
   async pairCreate(dev, b) {
     const c = await getCase(dev, str(b.caseId, 40));
-    if (!c || c.couple || !hasPart(c)) throw new Fail("case");
+    if (!c || c.couple || !hasPart(c) || unsafe(c.fx) || c.risk === "high") throw new Fail("case");
     if (c.pair && c.pair.role === "a" && !c.pair.done) return out({ case: strip(c) });
     let code = "";
     for (let i = 0; i < 5 && !code; i++) {

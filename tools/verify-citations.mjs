@@ -14,13 +14,19 @@ const only = process.argv.slice(2);
 for (const c of RESEARCH) {
   if (only.length && !only.includes(c.id)) continue;
   if (!c.q) { skipped++; continue; }
-  const url = 'https://api.crossref.org/works?rows=12&select=title,author,issued,published-print,container-title,DOI&query.bibliographic=' + encodeURIComponent(c.q + ' ' + c.who.replace(/et al\.?/, ''));
-  let items = [];
-  for (let i = 0; i < 3 && !items.length; i++) {
-    try { items = JSON.parse(execFileSync('curl', ['-s', '-m', '25', url], { encoding: 'utf8' })).message.items || []; } catch { await sleep(1500); }
-  }
+  const base = 'https://api.crossref.org/works?rows=12&select=title,author,issued,published-print,container-title,DOI&';
   const want = norm(c.q).slice(0, 30);
-  const hits = items.filter((it) => { const t = norm((it.title || [])[0]); return t.startsWith(want) || (t.length >= 15 && want.startsWith(t.slice(0, 30)) && norm(c.q).startsWith(t)); });
+  const match = (it) => { const t = norm((it.title || [])[0]); return t.startsWith(want) || (t.length >= 15 && want.startsWith(t.slice(0, 30)) && norm(c.q).startsWith(t)); };
+  let items = [], hits = [];
+  // title and authors together first, then the title alone
+  for (const q of ['query.bibliographic=' + encodeURIComponent(c.q + ' ' + c.who.replace(/et al\.?/, '')), 'query.title=' + encodeURIComponent(c.q)]) {
+    items = [];
+    for (let i = 0; i < 3 && !items.length; i++) {
+      try { items = JSON.parse(execFileSync('curl', ['-s', '-m', '25', base + q], { encoding: 'utf8' })).message.items || []; } catch { await sleep(1500); }
+    }
+    hits = items.filter(match);
+    if (hits.length) break;
+  }
   if (!hits.length) { bad++; console.log('NOT FOUND  ' + c.id + ' — ' + c.who + ' ' + c.year + ' — top hit: ' + ((items[0]?.title || [''])[0]).slice(0, 80)); await sleep(150); continue; }
   const mine = families(c.who), fam0 = mine[0];
   const view = (it) => {

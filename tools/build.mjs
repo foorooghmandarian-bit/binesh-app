@@ -3,7 +3,7 @@
 //   model/library.mjs               →  model/library.json                (what the site's method page shows)
 // Usage: node tools/build.mjs
 import fs from 'node:fs';
-import { GROUPS, RESEARCH, TECH, ALWAYS } from '../model/library.mjs';
+import { GROUPS, RESEARCH, TECH, ALWAYS, BOOKS } from '../model/library.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const die = (m) => { console.error('library: ' + m); process.exit(1); };
@@ -17,11 +17,14 @@ for (const r of RESEARCH) {
 for (const t of TECH) { if (tid.has(t.id)) die('duplicate technique id ' + t.id); tid.add(t.id); }
 for (const r of RESEARCH) for (const t of r.tech) if (!tid.has(t)) die(r.id + ' points to a missing technique ' + t);
 for (const t of TECH) if (!rid.has(t.src)) die(t.id + ' points to a missing research card ' + t.src);
+for (const t of TECH) for (const k of t.books) if (!BOOKS[k]) die(t.id + ' credits a missing book ' + k);
+const used = [...new Set(TECH.flatMap((t) => t.books))];
+const credit = (k) => BOOKS[k][0] + ' — ' + BOOKS[k][1];
 for (const p of Object.keys(ALWAYS)) for (const id of ALWAYS[p]) if (!rid.has(id)) die('ALWAYS.' + p + ' points to a missing card ' + id);
 
 const lib = {
   research: Object.fromEntries(RESEARCH.map(({ id, g, who, year, term, fa, when, tech }) => [id, { g, who, year, term, fa, when, tech }])),
-  tech: Object.fromEntries(TECH.map(({ id, fa, src, how, caution }) => [id, { fa, src, how, caution }])),
+  tech: Object.fromEntries(TECH.map(({ id, fa, src, how, caution, books }) => [id, { fa, src, how, caution, ...(books.length ? { books: books.map(credit) } : {}) }])),
   always: ALWAYS,
 };
 const src = fs.readFileSync(root + 'src/api.ts', 'utf8');
@@ -34,5 +37,6 @@ fs.writeFileSync(root + 'model/library.json', JSON.stringify({
   groups: GROUPS.map(([id, fa]) => ({ id, fa })),
   research: RESEARCH.map(({ id, g, who, year, term, fa }) => ({ id, g, who, year, term, fa })),
   techniques: TECH.length,
+  books: used.map((k) => ({ title: BOOKS[k][0], author: BOOKS[k][1] })).sort((a, b) => a.title.localeCompare(b.title)),
 }));
-console.log(`built: ${RESEARCH.length} research cards, ${TECH.length} techniques → supabase/functions/api/index.ts (${Math.round(fs.statSync(root + 'supabase/functions/api/index.ts').size / 1024)} KB), model/library.json`);
+console.log(`built: ${RESEARCH.length} research cards, ${TECH.length} techniques, ${used.length} books credited → supabase/functions/api/index.ts (${Math.round(fs.statSync(root + 'supabase/functions/api/index.ts').size / 1024)} KB), model/library.json`);

@@ -1,12 +1,12 @@
 // Test entry: fakes Claude and ElevenLabs, exposes test hooks on :8001, then runs the real Binesh API on :8000.
 // BG=1 gives the function a fake EdgeRuntime.waitUntil so the background-job path is exercised.
 import { DB, FILES } from "./mock-supabase.ts";
-export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", slow: "600" };
+export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600" };
 export const LOG: { prompts: { kind: string; system: string; user: string; model: string; effort: string; version: string }[]; stt: { model: string; lang: string; size: number; type: string }[] } = { prompts: [], stt: [] };
 if (Deno.env.get("BG") === "1") (globalThis as any).EdgeRuntime = { waitUntil(_p: Promise<unknown>) {} };
 const realFetch = globalThis.fetch;
 const HEARD = "دیشب دوباره سرِ دیر اومدن دعوامون شد و من خیلی ناراحت شدم.";
-const FX = () => ({ enough: !FLAGS.thin, risk: FLAGS.risk, flags: FLAGS.risk === "high" ? ["self_harm"] : [], level: "guided", area: "rel", topic: "دعوا تو رابطه", title: "دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن",
+const FX = () => ({ enough: !FLAGS.thin, risk: FLAGS.risk, flags: FLAGS.flags ? FLAGS.flags.split(",") : FLAGS.risk === "high" ? ["self_harm"] : [], level: "guided", area: "rel", topic: "دعوا تو رابطه", title: "دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن",
   gist: "دیر اومدن و خبر ندادن بینتون تبدیل شده به جرقه‌ی دعوا. تو نگران و دلخور میشی و بحث زود بالا می‌گیره.", cycle: ["اون دیر میاد و خبر نمیده", "تو نگران میشی و فکر می‌کنی برات مهم نیست", "با گله شروع می‌کنی", "اون گارد می‌گیره و ساکت میشه"],
   under: "شاید زیرِ عصبانیت، ترس از مهم نبودن باشه.", strengths: "هنوز برات مهمه که درستش کنی.", want: "می‌خوای دعواها کمتر بشه.", decision: "بمونم و روش کار کنم یا فاصله بگیرم؟",
   mech: [{ id: "startup", why: "opens with complaints" }, { id: "flooding", why: "escalates fast" }, { id: "demand", why: "she pursues, he withdraws" }, { id: "bogus", why: "x" }], unknown: ["نگفتی اون چی میگه"] });
@@ -16,6 +16,14 @@ const PL = { risk: "none", exercises: [
   { tech: "soft_startup", src: "startup", group: "برای رابطه", title: "شروعِ نرم", short: "وقتی می‌خوای گله کنی، نرم شروع کنی.", freq: "یه بار تو همین هفته", why: "چون دعواهاتون با گله شروع میشه.", steps: ["قبل از حرف زدن نفس بکش.", "بگو «نگرانت شدم»."], ifthen: "اگه دیر کرد و دلخور شدم، اون‌وقت اول میگم نگران شدم.", watch: "ببین جوابش چه فرقی کرد.", caution: "" },
   { tech: "time_out", src: "", group: "برای رابطه", title: "", short: "وقتی بحث داغ شد وقفه بدین.", freq: "هر وقت لازم شد", why: "چون بحث زود بالا می‌گیره.", steps: ["علامتِ وقفه رو قرار بذارین.", "بیست دقیقه بعد برگردین."], ifthen: "اگه صدام رفت بالا، اون‌وقت میگم بیست دقیقه وقفه.", watch: "یه خط بنویس.", caution: "حتماً بگو کِی برمی‌گردی." },
   { tech: "", src: "ifthen", group: "برای خودت", title: "سه خط بعد از دلخوری", short: "وقتی دلخوری داغه بنویسی.", freq: "هر شب، پنج دقیقه", why: "کمک می‌کنه آروم‌تر برگردی.", steps: ["چی شد؟", "چی حس کردم؟", "چی لازم داشتم؟"], ifthen: "اگه شب دلخور بودم، اون‌وقت سه خط می‌نویسم.", watch: "یه خط بنویس.", caution: "" }] };
+// when the usual exercises are not on offer, answer with the offered ones plus one that was not offered (it must be dropped)
+const plan = (user: string) => {
+  const cards = user.split("<technique_cards>")[1] || "";
+  if (cards.includes("[soft_startup]")) return PL;
+  const ids = [...cards.matchAll(/^\[([a-z0-9_]+)\]/gm)].map((m) => m[1]).slice(0, 3);
+  const one = (tech: string, title: string) => ({ tech, src: "", group: "برای خودت", title, short: "وقتی سخت شد.", freq: "هر وقت لازم شد", why: "چون الان آروم شدن مهم‌تره.", steps: ["قدمِ اول.", "قدمِ دوم."], ifthen: "", watch: "", caution: "" });
+  return { risk: "none", exercises: [one("soft_startup", "نباید دیده بشه"), one("", "ساخته‌ی خودش"), ...ids.map((id) => one(id, ""))] };
+};
 const CO = { risk: "none", question: "بمونم و روش کار کنم یا فاصله بگیرم؟", options: [
   { name: "موندن و حرف زدن", what: "یه گفت‌وگوی آروم.", likely: "احتمالاً اولش سخته.", src: "invest", gain: "نزدیکی", cost: "انرژی", fits: "اگه هنوز علاقه هست." },
   { name: "فاصله گرفتن", what: "یه مدت فاصله.", likely: "ممکنه آروم‌تر بشی.", src: "zzz", gain: "آرامش", cost: "دوری", fits: "اگه خسته‌ای." }],
@@ -35,7 +43,7 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     const user = body.messages[0].content as string;
     const kind = user.includes("Task: formulate.") ? "fx" : user.includes("Task: write the analysis") ? "analysis" : user.includes("Task: build their plan") ? "plan" : user.includes("Task: lay out the possibilities") ? "consult" : "?";
     LOG.prompts.push({ kind, system: body.system, user, model: body.model, effort: body.output_config?.effort || "", version: h["anthropic-version"] });
-    const r = kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? PL : kind === "consult" ? CO : null;
+    const r = kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? plan(user) : kind === "consult" ? CO : null;
     await sleep(+FLAGS.slow + (kind === "plan" ? 250 : 0));
     return new Response(JSON.stringify({ stop_reason: "end_turn", content: [{ type: "thinking", thinking: "", signature: "sig" }, { type: "text", text: "```json\n" + JSON.stringify(r) + "\n```" }] }), { headers: { "content-type": "application/json" } });
   }

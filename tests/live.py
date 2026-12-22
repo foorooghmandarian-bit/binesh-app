@@ -67,7 +67,8 @@ with sync_playwright() as p:
         # method page
         page.click('[data-tab=home]'); page.wait_for_selector('#v-home:not([hidden])')
         page.click('#v-home [data-go="method"]'); page.wait_for_selector('#v-method:not([hidden]) details.lib', timeout=15000)
-        ok(page.locator('#v-method details.lib').count() == 13 and '۹۴ پژوهش و مدل' in page.inner_text('#libCount'), 'method page lists the library: ' + page.inner_text('#libCount'))
+        lib = page.evaluate("fetch('model/library.json').then(r => r.json())")
+        ok(page.locator('#v-method details.lib').count() == len(lib['groups']) + 1 and len(lib['research']) >= 131 and len(lib['books']) >= 37, 'method page lists the library: ' + page.inner_text('#libCount'))
         page.click('#v-method details.lib >> nth=0 >> summary')
         ok('Carrère & Gottman, 1999' in page.inner_text('#v-method details.lib >> nth=0'), 'library cards open')
         shot(page, 'L4-method', True)

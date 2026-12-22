@@ -10,6 +10,8 @@ HEARD = 'دیشب دوباره سرِ دیر اومدن دعوامون شد'
 STORY_B = 'سرِ کار جلسه طول کشید و گوشیم شارژ نداشت. وقتی رسیدم قبل از سلام شروع کرد به داد زدن. حس کردم هرچی بگم فایده نداره، پس رفتم تو اتاق.'
 STORY_C = 'چند ماهه شب‌ها خوابم نمی‌بره و صبح‌ها با دلشوره بیدار میشم. دیگه حوصله‌ی کار هم ندارم.'
 errors, checks = [], []
+LIBRARY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'model', 'library.json'), encoding='utf-8'))
+fa = lambda n: str(n).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
 
 def hook(q=''):
     return json.loads(urllib.request.urlopen('http://localhost:8001/' + q).read())
@@ -70,7 +72,7 @@ with sync_playwright() as p:
     A.click('#v-analysis [data-open="plan"]'); A.wait_for_selector('#v-plan:not([hidden]) .exrow')
     A.click('#v-plan .exrow >> nth=1'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     ex = A.inner_text('#v-exercise')
-    ok('Levenson & Gottman, 1985 — Physiological flooding' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'وقفه‌ی بیست‌دقیقه‌ای' in ex, 'exercise page: research source, if-then and caution')
+    ok('Levenson & Gottman, 1985 — Physiological flooding' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'وقفه‌ی بیست‌دقیقه‌ای' in ex and 'Fight Right — Julie Schwartz Gottman, John Gottman' in ex, 'exercise page: research source, book, if-then and caution')
     shot(A, 'M3-exercise', True)
     A.go_back(); A.wait_for_selector('#v-plan:not([hidden])'); A.go_back(); A.wait_for_selector('#v-analysis:not([hidden])')
 
@@ -87,7 +89,9 @@ with sync_playwright() as p:
 
     # method page with the library
     A.click('#v-consult [data-go="method"]'); A.wait_for_selector('#v-method:not([hidden]) details.lib', timeout=8000)
-    ok(A.locator('#v-method details.lib').count() == 13 and '۹۴ پژوهش و مدل' in A.inner_text('#libCount'), 'method page lists the whole library in 13 groups')
+    ok(A.locator('#v-method details.lib').count() == len(LIBRARY['groups']) + 1 and fa(len(LIBRARY['research'])) + ' پژوهش و مدل، ' + fa(LIBRARY['techniques']) + ' تمرین' in A.inner_text('#libCount'), 'method page lists the whole library by group, plus the books')
+    A.click('#v-method details.lib >> nth=-1 >> summary')
+    ok('Hold Me Tight' in A.inner_text('#v-method details.lib >> nth=-1') and A.locator('#v-method details.lib >> nth=-1 >> .rcard').count() == len(LIBRARY['books']), 'method page credits the books')
     A.click('#v-method details.lib >> nth=0 >> summary')
     ok('Carrère & Gottman, 1999 — Harsh start-up' in A.inner_text('#v-method details.lib >> nth=0'), 'library cards open')
     shot(A, 'M5-method', True)
@@ -160,6 +164,20 @@ with sync_playwright() as p:
     E.fill('#fName', 'مهسا'); E.fill('#fContact', '@m'); E.click('#sessGo'); E.wait_for_selector('#sessDone:not([hidden])', timeout=10000)
     hook('?risk=none')
     shot(E, 'M7-sent')
+
+    # ---- Q: someone they fear may look at the phone
+    hook('?flags=violence&risk=watch')
+    ctxQ, Q = new_page(browser, 'Q')
+    Q.click('[data-write]'); Q.fill('#story', 'از واکنشش می‌ترسم. گوشیم رو چک می‌کنه و نمی‌ذاره دوستام رو ببینم.'); Q.click('#s1next'); Q.wait_for_selector('#consent:not([hidden])'); Q.click('#consentYes')
+    Q.click('[data-pick="plan"]'); Q.click('#s2next'); Q.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=30000)
+    qp = Q.inner_text('#v-plan')
+    ok('حواست به امنیتت باشه' in qp and '116 016' in qp and 'نقشه‌ی امنیتِ بی‌سروصدا' in qp and Q.locator('#v-plan [data-pair]').count() == 0, 'fear at home: safety note and quiet plan, no partner code')
+    shot(Q, 'M9-quiet', True)
+    Q.click('#v-plan .exrow >> nth=0'); Q.wait_for_selector('#v-exercise:not([hidden]) .steps li')
+    ok('Why Does He Do That? — Lundy Bancroft' in Q.inner_text('#v-exercise') and 'همین حالا پاکش کن' in Q.inner_text('#v-exercise'), 'quiet exercise shows its book and the erase button')
+    Q.click('[data-tab=home]')
+    ok('یه ماجرای قبلی' in Q.inner_text('#homeExtra') and 'دیر اومدن' not in Q.inner_text('#v-home'), 'fear at home: the title is not shown on the first page')
+    hook('?flags=&risk=none')
 
     # ---- admin: sees urgency, level, voice and its text
     A.goto(BASE + '#admin'); A.wait_for_selector('#adminForm:not([hidden])')

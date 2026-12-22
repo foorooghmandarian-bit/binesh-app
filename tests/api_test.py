@@ -103,7 +103,23 @@ call('start', B, case={'id': cid4, 'story': STORY}, parts=['plan']); c4 = wait(B
 pp = hook()['LOG']['prompts'][-1]['user']
 tc = pp.split('<technique_cards>')[1].split('</technique_cards>')[0]
 ok(c4['risk'] == 'high' and c4['level'] == 'therapy' and '[slow_breath]' in tc and '[grounding]' in tc and '[ask_support]' in tc and '[soft_startup]' not in tc and '[if_then]' not in tc, 'high risk: therapy level, only settling techniques offered')
-hook('?risk=none')
+ok([e['title'] for e in c4['plan']['exercises']] == ['نفسِ آروم', 'برگشتن به اینجا', 'کمک خواستنِ مشخص'], 'high risk: exercises that were not offered are dropped even if the model writes them')
+
+# 4b. fear or violence at home: quiet safety instead of couple work, and no partner code
+hook('?risk=watch&flags=violence'); V = tok(); cv = new_id()
+call('start', V, case={'id': cv, 'story': STORY}, parts=['analysis', 'plan', 'consult']); c = wait(V, cv)
+P = {p['kind']: p['user'] for p in hook()['LOG']['prompts'][-4:]}
+tc = P['plan'].split('<technique_cards>')[1]; rc = P['plan'].split('<research_cards>')[1].split('</research_cards>')[0]
+ok('[quiet_safety]' in tc and not any(x in tc for x in ['[soft_startup]', '[cycle_map]', '[after_fight]', '[if_then]', '[time_out]']), 'violence: only safety and settling techniques are offered')
+ok('[safety]' in rc and '[startup]' not in rc and '[demand]' not in rc and '[levitt]' not in P['consult'].split('<research_cards>')[1], 'violence: not explained as a dance between two people, no push to decide')
+ok([e['title'] for e in c['plan']['exercises']][0] == 'نقشه‌ی امنیتِ بی‌سروصدا' and all(e['title'] not in ('نباید دیده بشه', 'ساخته‌ی خودش') for e in c['plan']['exercises']), 'violence: anything else is dropped from the plan')
+ok(c.get('quiet') is True and c['level'] == 'therapy' and 'fx' not in c and 'flags' not in json.dumps(c), 'violence: the phone is told to be quiet, not why')
+ok(call('pairCreate', V, caseId=cv).get('error') == 'case', 'violence: no code for the partner')
+hook('?risk=none&flags=eating'); W = tok(); cw = new_id()
+call('start', W, case={'id': cw, 'story': STORY}, parts=['plan']); wait(W, cw)
+tc = hook()['LOG']['prompts'][-1]['user'].split('<technique_cards>')[1]
+ok('[if_then]' in tc and '[track]' not in tc and '[soft_startup]' in tc, 'a flag removes the techniques that could harm (no daily tracking with eating problems)')
+hook('?flags=')
 
 # 5. therapy form linked to a case; what the admin sees
 rq = call('request', A, form={'type': 'درمان', 'name': 'تست', 'contact': '@t', 'problem': '', 'times': 'عصر', 'voices': [], 'caseId': cid})
@@ -129,6 +145,14 @@ call('start', A, case={'id': jid}, parts=['plan']); cj = wait(A, jid)
 last = hook()['LOG']['prompts'][n:]
 ok(cj.get('plan') and [p['kind'] for p in last] == ['plan'] and 'This is a couple' in last[0]['user'] and 'گوشیم شارژ نداشت' in last[0]['user'] and '«برای دوتاتون»' in last[0]['user'], 'joint plan later: same formulation, both sides, couple groups')
 ok(call('pairJoin', tok(), code=pc).get('error') == 'used', 'a used code cannot be joined again')
+
+# 6b. a joint result is refused, without a reason, when one of the two may not be safe
+D = tok(); cd = new_id(); call('start', D, case={'id': cd, 'story': STORY}, parts=['analysis']); wait(D, cd)
+pc2 = call('pairCreate', D, caseId=cd)['case']['pair']['code']
+hook('?flags=violence&risk=watch'); E2 = tok(); ce = new_id()
+call('start', E2, case={'id': ce, 'story': 'هر بار دیر میام خونه بهم گیر میده و من هم داد می‌زنم.'}, parts=['analysis'], pairCode=pc2); c = wait(E2, ce)
+ok(c['job']['state'] == 'fail' and c['job']['code'] == 'solo' and not c.get('analysis') and c['risk'] == 'none' and not c.get('quiet') and call('pairCheck', D)['ready'] == [], 'couple: no joint result and no hint when there may be violence')
+hook('?flags=&risk=none')
 
 # 7. wipe by the second partner removes their words everywhere
 call('wipe', C); st = hook()

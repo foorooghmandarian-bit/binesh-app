@@ -63,6 +63,9 @@
 - **`risk`**: `high` (فکر یا نقشه‌ی خودکشی/آسیب به خود، قصدِ آسیب به دیگری، خشونت یا تهدیدِ جاری، کودکِ در خطر)، `watch` (ناامیدی، «دیگه نمی‌کشم»، شریکِ ترسناک بدونِ خشونتِ روشن)، `none`. خطر فقط بالا میره، هیچ‌وقت پایین نمیاد.
 - **خطرِ بالا**: بالای همه‌ی صفحه‌های نتیجه شماره‌های کمک میاد؛ متن کوتاه و آروم میشه؛ فقط قدم‌های آروم‌کننده پیشنهاد میشه (نفسِ آروم، برگشتن به اینجا، خبر کردنِ یه نفر)؛ دعوتِ پارتنر پنهان میشه؛ تو صفحه‌ی درخواست‌ها برچسبِ «فوری» می‌خوره و بالا میاد.
 - **نشونه‌ها (`flags`)**: `violence` (هیچ تمرینی که روبه‌رو شدن یا درددل با کسی باشه که ازش می‌ترسه)، `trauma` (برگشتن به خاطره و نوشتنِ جزئیات ممنوع؛ فقط آروم‌سازی و معرفیِ درمانِ تروما)، `minor` (زبانِ ساده‌تر، آدمِ بزرگِ قابل‌اعتماد)، `psychosis_mania`، `substance`، `eating`، `medical` (درمانش نمی‌کنه؛ میگه متخصص و برای `medical` اول پزشک)، `self_harm`، `harm_others`، `child_risk`.
+- **ترس یا خشونت تو خونه (`violence`):** سرور خودش هر تمرینی که روبه‌رو شدن، درددل یا کارِ دونفره با اون آدم باشه رو کنار می‌ذاره و به‌جاش «نقشه‌ی امنیتِ بی‌سروصدا» و شماره‌های کمک رو میاره؛ مشکل رو به‌شکلِ «چرخه‌ی بینِ دو نفر» توضیح نمیده؛ کدِ پارتنر ساخته نمیشه؛ عنوانِ ماجرا تو صفحه‌ی اول دیده نمیشه و دکمه‌ی «همین حالا پاکش کن» هست.
+- **نتیجه‌ی دونفره:** اگه از حرفِ یکی از دو نفر نشونه‌ی خشونت یا خطر دربیاد، نتیجه‌ی مشترک ساخته نمیشه و به نفرِ دوم هم گفته نمیشه چرا.
+- **فهرستِ ممنوع‌ها:** برای هر نشونه یه فهرست از تمرین‌ها هست که سرور هیچ‌وقت پیشنهاد نمیده و اگه مدل بنویسدش حذف میشه (`BLOCK` تو `src/api.ts`)؛ مثلاً با `eating` ثبتِ روزانه و ورزش نمیاد، با `trauma` نوشتن از خاطره، با `minor` هر چیزی درباره‌ی رابطه‌ی جنسی.
 - هیچ‌وقت: دوز دارو، عددِ رژیم، روشِ آسیب، قولِ محرمانگی یا نتیجه.
 - پرسیدن و نام بردنِ روشن از خطر، خطر رو بیشتر نمی‌کنه (Dazzi et al., 2014).
 
@@ -72,27 +75,27 @@
 
 ## ۶. کتابخونه
 
-۹۴ کارتِ پژوهش و ۷۲ کارتِ تمرین:
+۱۳۱ کارتِ پژوهش و ۱۰۹ کارتِ تمرین:
 
 | گروه | کارت |
 |---|---|
-| رابطه | ۱۶ |
-| رابطه‌ی جنسی | ۳ |
-| خانواده | ۷ |
-| اضطراب و نگرانی | ۷ |
-| خلق و انگیزه | ۷ |
-| هیجان‌ها | ۱۱ |
-| رابطه با خودت | ۹ |
-| خواب | ۴ |
+| رابطه | ۲۷ |
+| رابطه‌ی جنسی | ۵ |
+| خانواده | ۱۰ |
+| اضطراب و نگرانی | ۱۰ |
+| خلق و انگیزه | ۸ |
+| هیجان‌ها | ۱۴ |
+| رابطه با خودت | ۱۱ |
+| خواب و بدن | ۶ |
 | کار و فشار | ۵ |
 | سوگ و جدایی | ۳ |
-| تصمیم‌گیری | ۱۰ |
-| تغییرِ رفتار | ۵ |
-| مسیرِ کمک گرفتن | ۷ |
+| تصمیم‌گیری | ۱۱ |
+| تغییرِ رفتار | ۹ |
+| مسیرِ کمک گرفتن | ۱۲ |
 
-هر کارتِ پژوهش: نویسنده، سال، عنوانِ انگلیسی، یافته در یک جمله‌ی فارسی، «کِی به یه ماجرا می‌خوره»، و تمرین‌هایی که ازش درمیان. هر کارتِ تمرین: اسمِ فارسی، پژوهشِ پشتش، قدم‌های اصلی و احتیاط.
+هر کارتِ پژوهش: نویسنده، سال، عنوانِ انگلیسی، یافته در یک جمله‌ی فارسی، «کِی به یه ماجرا می‌خوره»، و تمرین‌هایی که ازش درمیان. هر کارتِ تمرین: اسمِ فارسی، پژوهشِ پشتش، قدم‌های اصلی، احتیاط و کتابی که روشش ازش اومده.
 
-**درستیِ منبع‌ها:** ۸۰ مقاله با پایگاهِ Crossref چک شده (نویسنده و سال). ۱۴ مورد کتاب یا رهنمودن و اونجا قابلِ چک نبودن: Gottman 1994، Mikulincer & Shaver 2007، Masters & Johnson 1970، Bowen 1978، Minuchin 1974، Clark & Wells 1995، Beck et al. 1979، Linehan 1993، Lazarus & Folkman 1984، Malan 1979، Bootzin 1972، Janis & Mann 1977، Miller & Rollnick 2013، NICE 2011.
+**درستیِ منبع‌ها:** ۱۱۷ مقاله با پایگاهِ Crossref چک شده (نویسنده و سال). ۱۴ مورد کتاب یا رهنمودن و اونجا قابلِ چک نبودن: Gottman 1994، Mikulincer & Shaver 2007، Masters & Johnson 1970، Bowen 1978، Minuchin 1974، Clark & Wells 1995، Beck et al. 1979، Linehan 1993، Lazarus & Folkman 1984، Malan 1979، Bootzin 1972، Janis & Mann 1977، Miller & Rollnick 2013، NICE 2011.
 
 **اضافه یا عوض کردنِ کارت:** `model/library.mjs` رو ویرایش کن، بعد:
 
@@ -103,7 +106,47 @@ node tools/verify-citations.mjs    # منبع‌ها رو با Crossref چک م�
 
 ## ۷. کتاب‌ها
 
-کتاب لازمه‌ی کار نیست، ولی پروتکل‌های درمانی جزئیاتِ تمرین‌ها رو دقیق‌تر می‌کنن. از هر کتاب «روش» برداشته میشه، نه متن: قدم‌های هر تکنیک با کلماتِ خودمون به یه کارتِ تمرین تبدیل میشه و به کارتِ پژوهشِ پشتش وصل میشه.
+پژوهش میگه «چی کار می‌کنه»، کتاب‌ها میگن «دقیقاً چطور انجامش بدی». از هر کتاب فقط **روش** برداشته شده، نه متن: قدم‌های هر تکنیک با کلماتِ خودمون به یه کارتِ تمرین تبدیل شده، به کارتِ پژوهشِ پشتش وصل شده و اسمِ کتاب تو صفحه‌ی تمرین و صفحه‌ی «روشِ بینش» اومده.
+
+- Adult Children of Emotionally Immature Parents — Lindsay C. Gibson
+- After the Fight — Daniel B. Wile
+- Co-Creating Change — Jon Frederickson
+- Come As You Are — Emily Nagoski
+- Dopamine Nation — Anna Lembke
+- Emotional Blackmail — Susan Forward, Donna Frazier
+- Emotional First Aid — Guy Winch
+- Fair Play — Eve Rodsky
+- Fawning — Ingrid Clayton
+- Fight Right — Julie Schwartz Gottman, John Gottman
+- Fighting for Your Marriage — Howard J. Markman, Scott M. Stanley, Susan L. Blumberg
+- Hold Me Tight — Sue Johnson
+- How to Change — Katy Milkman
+- How to Not Die Alone — Logan Ury
+- Mindful Self-Compassion for Burnout — Kristin Neff, Christopher Germer
+- Raising an Emotionally Intelligent Child — John Gottman, Joan DeClaire
+- Reconcilable Differences — Andrew Christensen, Brian D. Doss, Neil S. Jacobson
+- Rethinking Positive Thinking — Gabriele Oettingen
+- Supercommunicators — Charles Duhigg
+- The 12 Levers — Spencer Greenberg, Jeremy Stevenson
+- The All-or-Nothing Marriage — Eli J. Finkel
+- The Better Sex Through Mindfulness Workbook — Lori Brotto
+- The CBT Toolbox — Jeff Riggenbach
+- The Dance of Anger — Harriet Lerner
+- The Emotional Lives of Teenagers — Lisa Damour
+- The Explosive Child — Ross W. Greene
+- The Good Life — Robert Waldinger, Marc Schulz
+- The Power of Regret — Daniel H. Pink
+- The Resilience Factor — Karen Reivich, Andrew Shatté
+- The Seven Principles for Making Marriage Work — John Gottman, Nan Silver
+- Thinking, Fast and Slow — Daniel Kahneman
+- Too Good to Leave, Too Bad to Stay — Mira Kirshenbaum
+- Unlearning Shame — Devon Price
+- Validation — Caroline Fleck
+- What Makes Love Last? — John Gottman, Nan Silver
+- Why Does He Do That? — Lundy Bancroft
+- Why Won't You Apologize? — Harriet Lerner
+
+کتاب‌هایی که پشتوانه‌ی پژوهشیِ روشنی برای خودیاری ندارن یا کارشون فقط تو اتاقِ درمان درسته (مثلاً کار روی خاطره‌ی تروما) وارد نشدن.
 
 ## ۸. چیزهایی که هنوز آزموده نشده
 
