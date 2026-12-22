@@ -218,9 +218,10 @@ export const NONE = {
 };
 
 // Research cards that stand for a path one can take (used in «احتمالات»): the number belongs to that path.
+// Where the same thing was tested both alone and with a therapist: [alone, with a therapist].
 export const PATHS = {
   couplerx: 'lebow', ibct: 'christensen', eft: 'spengler', affair: 'marin', injury: 'makinen', griefrx: 'shear', cps: 'ollendick', prep: 'hawkins',
-  cbtmeta: 'response', traumarx: 'response_ptsd', istdp: 'abbass', cbti: 'straten', guided: 'cuij_self', pst: 'malouff', problem: 'malouff', ba: 'ekers', act: 'atjak',
-  exercise: 'noetel', mind: 'blanck', assert: 'hede', worry: 'dippel', lonelymeta: 'hickin', angermeta: 'kjaervik', write: 'frattaroli', screen: 'burnell', bootzin: 'jansson',
+  cbtmeta: 'response', traumarx: 'response_ptsd', istdp: 'abbass', cbti: 'straten', guided: ['cuij_self', 'cuij_ther'], cog: ['cuij_self', 'cuij_ther'], pst: 'malouff', problem: 'malouff', ba: ['alber', 'ekers'], act: ['han_val', 'atjak'], social: ['mayo_self', 'mayo_ther'],
+  exercise: 'noetel', mind: 'blanck', assert: 'hede', worry: 'dippel', lonelymeta: 'hickin', angermeta: 'kjaervik', write: 'frattaroli', screen: 'burnell', bootzin: ['jansson', 'straten'],
   ifthen: 'sheeran', woop: 'wang', monitor: 'harkin',
 };

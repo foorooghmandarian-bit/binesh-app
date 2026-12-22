@@ -37,6 +37,7 @@ function study(id) {
   return { kind: 'u3', w, b: 50, big: range(w) + '٪', line, ...out };
 }
 
+const withTherapist = (id) => { const { w, big, line, who, year, doi, size } = study(id); return { lab: 'با درمانگر', w, big, line, who, year, doi, size }; };
 const MAY = '؛ تنهایی ممکنه کمتر اثر داشته باشه.';
 const FIT = {
   self: ['با این تمرین', 'همین تمرین آزمایش شده.', 'همین روش آزمایش شده، ولی با درمانگر' + MAY],
@@ -55,13 +56,14 @@ export function forTech(id) {
   }
   const [e, fit, alt] = LINK[id], ther = EVIDENCE[e].by === 'ther';
   const out = { ...study(e), lab: EVIDENCE[e].lab || (ther ? 'با درمانگر' : FIT[fit][0]), fit: EVIDENCE[e].fits || FIT[fit][ther ? 2 : 1] };
-  if (alt) { const a = study(alt); out.alt = { lab: 'با درمانگر', w: a.w, big: a.big, line: a.line, who: a.who, year: a.year, doi: a.doi, size: a.size }; }
+  if (alt) out.alt = withTherapist(alt);
   return out;
 }
 // what stands behind a path (a research card used in «احتمالات»)
 export function forPath(card) {
   if (!PATHS[card]) return null;
-  return { ...study(PATHS[card]), lab: EVIDENCE[PATHS[card]].by === 'ther' ? 'با درمانگر' : 'با این راه' };
+  const [e, alt] = [PATHS[card]].flat();
+  return { ...study(e), lab: EVIDENCE[e].by === 'ther' ? 'با درمانگر' : 'با این راه', ...(alt ? { alt: withTherapist(alt) } : {}) };
 }
 
 export function check(techIds, cardIds) {
@@ -69,13 +71,13 @@ export function check(techIds, cardIds) {
   for (const id of techIds) if (!LINK[id] === !NONE[id]) bad.push(id + ' must be in exactly one of LINK and NONE');
   for (const id of [...Object.keys(LINK), ...Object.keys(NONE)]) if (!techIds.includes(id)) bad.push('evidence for an unknown exercise: ' + id);
   for (const id of Object.keys(PATHS)) if (!cardIds.includes(id)) bad.push('evidence for an unknown research card: ' + id);
-  for (const [t, [e, fit, alt]] of Object.entries(LINK)) {
+  const pairs = [...Object.entries(LINK).map(([t, [e, , alt]]) => [t, e, alt]), ...Object.entries(PATHS).map(([c, v]) => [c, ...[v].flat()])];
+  for (const [t, [, fit]] of Object.entries(LINK)) if (!FIT[fit]) bad.push(t + ' has an unknown fit ' + fit);
+  for (const [t, e, alt] of pairs) {
     if (!EVIDENCE[e]) bad.push(t + ' points to a missing study ' + e);
-    if (!FIT[fit]) bad.push(t + ' has an unknown fit ' + fit);
     if (alt && EVIDENCE[alt]?.by !== 'ther') bad.push(t + ': the second study must be one with a therapist');
-    if (alt && (EVIDENCE[alt].d === undefined || EVIDENCE[e].d === undefined)) bad.push(t + ': two studies can only stand side by side when both are differences between groups');
+    if (alt && (EVIDENCE[alt]?.d === undefined || EVIDENCE[e]?.d === undefined)) bad.push(t + ': two studies can only stand side by side when both are differences between groups');
   }
-  for (const e of Object.values(PATHS)) if (!EVIDENCE[e]) bad.push('a path points to a missing study ' + e);
   for (const [id, e] of Object.entries(EVIDENCE)) {
     for (const k of ['who', 'year', 'doi', 'title']) if (!e[k]) bad.push(id + ' has no ' + k);
     if (!/^10\.\d{4,}\//.test(e.doi)) bad.push(id + ' has a malformed DOI');
