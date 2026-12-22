@@ -7,6 +7,7 @@
 - سایت: https://foorooghmandarian-bit.github.io/binesh-app/
 - صفحه‌ی درخواست‌ها (فقط برای فروغمند): https://foorooghmandarian-bit.github.io/binesh-app/#admin
 - مدل چطور کار می‌کنه: [MODEL.md](MODEL.md)
+- راهنمای هر Claudeی که روی این پروژه کار می‌کنه: [CLAUDE.md](CLAUDE.md)
 
 ## ساختار
 

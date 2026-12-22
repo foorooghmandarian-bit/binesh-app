@@ -1,0 +1,88 @@
+# CLAUDE.md: working on «بینش» (Binesh)
+
+This repo is all of Binesh: a Persian self-help site, its server, and the analysis model behind it. The owner is the psychologist Arian Foorooghmand («فروغمند»). More than one Claude account works here, so this file is what the accounts share. Read it first and keep it true.
+
+- Site: https://foorooghmandarian-bit.github.io/binesh-app/
+- The model explained, in Persian: [MODEL.md](MODEL.md)
+- Files and secrets, in Persian: [README.md](README.md)
+
+**Status, 22 Dec 2026:** everything is live, but `ANTHROPIC_API_KEY` and `ELEVENLABS_API_KEY` are not set yet, so real AI output and Persian speech recognition have never been tested. Remove this line once `tests/live.py` has brought back a real analysis.
+
+## Access
+
+- **Read:** the repo is public.
+- **Edit:** write access to `foorooghmandarian-bit/binesh-app` on GitHub, signed in as the owner.
+- **Put server changes live:** the Supabase project `binesh` (ref `chocsglmwlflwtumrcdd`).
+
+If one of these is not connected, bring up its connection so the owner only has to approve it. Never ask for a key, token or password in chat, and never type one.
+
+## Working side by side
+
+1. Pull, or read the latest commits, before anything else. Another account may have changed something an hour ago.
+2. Small commits on `main`, with a message that says what changed and why. Never force-push.
+3. If a change touches the server, deploy it right after the push, from that commit. `main` should always be what is live.
+4. The site itself (`index.html`, `model/library.json`) goes live by itself a minute or two after a push (GitHub Pages).
+
+## Using the model in a conversation
+
+When the owner tells a story and wants the Binesh analysis, no code is needed:
+
+1. Read `SYS_UNDERSTAND`, `SYS_WRITE` and `TASK` in `src/api.ts`, and `model/library.mjs`.
+2. Make the formulation first, the way `SYS_UNDERSTAND` describes it: the loop that keeps the problem going, what may lie underneath, strengths, level of care, risk and flags, and 2 to 4 research cards whose "when" matches details of this story. The owner may see the formulation; a visitor of the site never does.
+3. Write what was asked for (analysis, solution, possibilities) by `SYS_WRITE` and `TASK`, using only the chosen cards and their exercises. Names and years of research come from the cards, never from memory.
+4. The safety rules and `BLOCK` apply here too.
+
+Stories of real people stay out of this repo: not in commits, tests or examples.
+
+## Changing the model
+
+| To change | Edit |
+|---|---|
+| what it knows: research, exercises, books | `model/library.mjs` |
+| how it understands a story | `SYS_UNDERSTAND` in `src/api.ts` |
+| how it writes: tone, structure | `SYS_WRITE` and `TASK` in `src/api.ts` |
+| what it must never offer | `BLOCK`, `SAFE_HOME`, `SETTLE` and `cardsFor` in `src/api.ts` |
+| AI model, effort, daily limits | optional secrets, listed at the end of MODEL.md |
+
+`supabase/functions/api/index.ts` and `model/library.json` are built. Never edit them by hand.
+
+- **A research card** is `R(id, group, who, year, term, fa, when, [exercises], title)`. Read the abstract first; the Persian finding must not say more than the paper does. Then run the citation check.
+- **An exercise** is `T(id, fa, src, how, caution, [books])`, named in at least one research card. From a book take the method, in your own words, and credit it in `BOOKS`. Never its text.
+- When counts or rules change, update MODEL.md too.
+
+```
+node tools/build.mjs                        # after every change in src/ or model/library.mjs
+node tools/verify-citations.mjs <card id>   # checks a card against Crossref
+npm install -g deno                         # once, if missing; e2e.py also needs playwright for Python
+tests/serve.sh bg && python3 tests/api_test.py bg && python3 tests/e2e.py
+```
+
+If you cannot push from a shell: clone the repo there, build and test, then commit the changed files, the built ones included, through the GitHub connector.
+
+## Deploying the server
+
+1. New SQL first, if there is any (`supabase/migrations/`). Only add; never drop or rewrite existing data.
+2. Deploy the function `api` from the pushed commit:
+   `https://raw.githubusercontent.com/foorooghmandarian-bit/binesh-app/<full commit sha>/supabase/functions/api/index.ts`
+   With Composio: `SUPABASE_DEPLOY_FUNCTION` with `ref`, `slug: "api"` and that address as `file_url`.
+3. A deploy switches "verify JWT" on again. Set it back to off (`SUPABASE_UPDATE_A_FUNCTION`, `verify_jwt: false`); the function does its own checks.
+4. Run `python3 tests/live.py`. It records a fake voice on the real site, checks the flow and erases what it made.
+
+## Settled with the owner
+
+Change these only if he asks:
+
+- No "urgent help" section. Crisis numbers appear only on results that need them.
+- The problem is one open question, answered by voice or by typing. No categories to tick.
+- After a recording the page says only «ذخیره شد». How voices are processed is stated in the consent sheet and the privacy text; keep it there.
+- Then analysis, solution, possibilities and therapy, several at once if they like.
+- Therapy is a form. Foroughmand chooses the therapist himself; there is no automatic matching.
+- This app is separate from the older site in the repo `binesh`. Do not touch that one from here.
+- Look: minimal, a red glow that fades to black, Vazirmatn.
+
+## Never
+
+- Keys, tokens or personal data in this repo; it is public.
+- Research names or years written by the language model.
+- Looser rules for violence at home, self-harm, trauma, minors or the joint couple result, just to make an answer richer.
+- Reading visitors' stories, voices or forms in the database, unless the owner asks for a specific one.
