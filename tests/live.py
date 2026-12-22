@@ -1,5 +1,5 @@
 # A short check of the real site with a fake microphone: python3 tests/live.py
-# It records one voice, asks for an analysis and sends a therapy form with test values, opens the
+# It records one voice, asks for an analysis (a real one, if the keys are set) and sends a therapy form with test values, opens the
 # method page, then wipes everything it made (the app's own "wipe"), so nothing is left on the server.
 import os, re, sys
 from playwright.sync_api import sync_playwright
@@ -8,6 +8,8 @@ BASE = os.environ.get('BASE', 'https://foorooghmandarian-bit.github.io/binesh-ap
 ORIGIN = re.match(r'https?://[^/]+', BASE).group(0)
 SHOTS = os.environ.get('SHOTS', '')
 errors, checks, seen = [], [], []
+# invented; used only while the voice key is missing
+STORY = 'چند ماهه هر وقت همسرم دیر میاد و خبر نمیده دعوامون میشه. من با گله شروع می‌کنم و اون میره تو اتاق و در رو می‌بنده. بعدش دو روز قهریم.'
 
 def ok(cond, label):
     checks.append(('PASS ' if cond else 'FAIL ') + label)
@@ -50,18 +52,23 @@ with sync_playwright() as p:
         page.click('[data-pick="analysis"]'); page.click('[data-pick="therapy"]')
         page.fill('#pName', 'تستِ فنی'); page.fill('#pContact', '@binesh_test'); page.fill('#pTimes', 'تست')
         page.click('#s2next')
-        page.wait_for_function("document.querySelector('#genMsg').textContent.trim() || !document.querySelector('#busy').hidden || !document.querySelector('#v-analysis').hidden", timeout=30000)
-        page.wait_for_timeout(1500)
+        DONE = "document.querySelector('#genMsg').textContent.trim() || !document.querySelector('#v-analysis').hidden"
+        page.wait_for_function(DONE, timeout=240000); page.wait_for_timeout(800)
         msg = page.inner_text('#genMsg').strip()
-        busy = page.is_visible('#busy')
-        if busy:
-            print('the server started a real job (keys are set); waiting for the result…')
-            page.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=240000)
-            ok(True, 'a real analysis came back')
+        if 'فقط از روی نوشته' in msg:
+            ok(True, 'the voice key is not set yet, and the page asks for a few written lines')
+            page.go_back(); page.wait_for_selector('.step[data-step="1"]:not([hidden])')
+            page.fill('#story', STORY); page.click('#s1next'); page.wait_for_selector('.step[data-step="2"]:not([hidden])')
+            page.click('#s2next'); page.wait_for_function("!document.querySelector('#busy').hidden", timeout=20000)
+            page.wait_for_function("document.querySelector('#busy').hidden", timeout=240000); page.wait_for_timeout(800)
+            msg = page.inner_text('#genMsg').strip()
+        if page.is_visible('#v-analysis'):
+            text = page.inner_text('#v-analysis')
+            ok(page.locator('#v-analysis .sec').count() >= 5 and 'پژوهش' in text, 'a real analysis came back')
             shot(page, 'L3-analysis', True)
-            print('ANALYSIS:\n' + page.inner_text('#v-analysis')[:3000])
+            print('ANALYSIS:\n' + text[:3000])
         else:
-            ok('راه‌اندازی' in msg and 'فرمِ درمانت رسید' in msg, 'without keys: a calm "not ready yet" note, and the therapy form still arrives → ' + msg)
+            ok('راه‌اندازی' in msg and 'فرمِ درمانت رسید' in msg, 'without the AI key: a calm "not ready yet" note, and the therapy form still arrives → ' + msg)
             shot(page, 'L3-not-ready')
 
         # method page

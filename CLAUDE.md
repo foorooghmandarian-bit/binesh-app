@@ -6,7 +6,7 @@ This repo is all of Binesh: a Persian self-help site, its server, and the analys
 - The model explained, in Persian: [MODEL.md](MODEL.md)
 - Files and secrets, in Persian: [README.md](README.md)
 
-**Status, 22 Dec 2026:** everything is live, but `ANTHROPIC_API_KEY` and `ELEVENLABS_API_KEY` are not set yet, so real AI output and Persian speech recognition have never been tested. Remove this line once `tests/live.py` has brought back a real analysis.
+**Status, 23 Dec 2026:** live, and real AI output works (tested with invented stories). `ELEVENLABS_API_KEY` is not set yet: voices are stored, but answers come from typed words only, and Persian speech recognition has never been tested. `ADMIN_KEY` is not set either, so `#admin` cannot be opened. Update this line when that changes.
 
 ## Access
 

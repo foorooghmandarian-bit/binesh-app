@@ -72,7 +72,7 @@ with sync_playwright() as p:
 
     A.click('#v-analysis [data-open="plan"]'); A.wait_for_selector('#v-plan:not([hidden]) .exrow')
     rows = [r.inner_text() for r in A.locator('#v-plan .exrow').all()]
-    ok(len(rows) == 4 and all('تمرینِ من‌درآوردی' not in r for r in rows) and '۶۷٪' in rows[0] and 'بدونش ۵۰٪' in rows[0] and 'هنوز درصدِ پژوهشی نداره' in rows[2] and '۶۱ تا ۷۵٪' in rows[3] and '۹۹' not in ''.join(rows), 'plan list: every exercise with its success rate, or a plain word that there is none')
+    ok(len(rows) == 4 and all('تمرینِ من‌درآوردی' not in r for r in rows) and '۶۷٪' in rows[0] and 'بدونش ۵۰٪' in rows[0] and 'اسم گذاشتن روی احساس' in rows[2] and 'هنوز درصدِ پژوهشی نداره' in rows[2] and '۶۱ تا ۷۵٪' in rows[3] and '۹۹' not in ''.join(rows), 'plan list: every exercise with its success rate, or a plain word that there is none')
     ok('۵۰ یعنی بی‌اثر' in A.inner_text('#v-plan') and 'قول' in A.inner_text('#v-plan'), 'plan list says what the number means')
     shot(A, 'M3a-plan', True)
     A.click('#v-plan .exrow >> nth=1'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
@@ -90,7 +90,7 @@ with sync_playwright() as p:
     A.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=30000)
     co = A.inner_text('#v-consult')
     ok('پژوهش · Rusbult, 1983' in co and 'Samuelson & Zeckhauser, 1988 — Status quo bias' in co, 'possibilities show their research')
-    ok('این راه چقدر جواب داده؟' in co and '۷۰٪' in co and 'از هر ۱۰۰ زوجی که زوج‌درمانی رفتن' in co and 'Lebow et al., 2012' in co and 'تو کتابخونه‌مون نیست' in co and 'Dippel, Brosschot & Verkuil, 2023' in co, 'possibilities: measured results of a path, and of the small step')
+    ok('این راه چقدر جواب داده؟' in co and '۷۰٪' in co and 'از هر ۱۰۰ زوجی که زوج‌درمانی رفتن' in co and 'Lebow et al., 2012' in co and 'تو کتابخونه‌مون نیست' in co and 'از تمرینِ «شروعِ نرم» میاد' in co and 'Dippel, Brosschot & Verkuil, 2023' in co, 'possibilities: measured results of a path, and of the small step')
     ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['consult'], 'only the new part was written')
     shot(A, 'M4-possibilities', True)
 

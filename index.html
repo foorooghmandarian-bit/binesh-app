@@ -546,7 +546,7 @@ function odds(e) {
 const oddsLine = e => !e ? '' : e.none ? '<div class="oline"><small>هنوز درصدِ پژوهشی نداره</small></div>'
   : '<div class="oline"><span>' + esc(e.lab) + '</span><b>' + (e.kind === 'more' ? esc(e.big) : pct(e.w)) + '</b>' + (e.tag ? '<span>' + esc(e.tag) + '</span>' : '') + (hasBase(e) ? '<small>بدونش ' + pct(e.b) + '</small>' : '') + '</div>';
 const ODDS_KEY = '<p class="hint" style="margin:14px 4px 0">عددِ کنارِ هر تمرین از پژوهش‌ها میاد: از هر ۱۰۰ نفری که انجامش دادن، چند نفر نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن. ۵۰ یعنی بی‌اثر. میانگینه، نه قول. <button class="linkish tiny" type="button" data-go="method">بیشتر</button></p>';
-const headNote = c => (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '');
+const headNote = c => (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '') + (c.deaf ? '<p class="hint" style="margin-top:14px">این بار فقط از روی نوشته‌هات ساخته شد؛ صدات ذخیره‌ست.</p>' : '');
 const cite = s => s && s.name ? '<span class="tag">پژوهش</span><div class="who">' + esc([s.name, s.year].filter(Boolean).join(', ')) + (s.term ? ' — ' + esc(s.term) : '') + '</div>' : '';
 const rcards = list => (list || []).filter(r => r && r.name).map(r => '<div class="glass rcard">' + cite(r) + (r.idea ? '<p>' + esc(r.idea) + '</p>' : '') + '</div>').join('');
 
@@ -607,6 +607,7 @@ function errText(e) {
     busy: 'الان درخواست‌ها زیاد شده. چند دقیقه دیگه دوباره امتحان کن.',
     short: 'یه‌کم بیشتر بگو؛ با صدا یا نوشتن.',
     thin: 'از حرفات چیزِ زیادی دستگیرم نشد. یه‌کم بیشتر بگو: چی شده، از کِی، و چه حسی داری.',
+    voice_off: 'صدات ذخیره شد. فعلاً جواب فقط از روی نوشته ساخته میشه؛ برگرد، همین ماجرا رو چند خط بنویس و دوباره بزن.',
     unheard: 'صدات ذخیره شده، ولی الان نشد ازش چیزی بسازیم. چند دقیقه دیگه دوباره امتحان کن، یا چند خط هم بنویس.',
     timeout: 'این بار بیشتر از حد طول کشید. دوباره بزن؛ از همون‌جا ادامه میده.',
     refused: 'این موضوع رو اینجا نمی‌تونم بررسی کنم. بهتره با یه درمانگر درباره‌ش حرف بزنی.',
@@ -1175,7 +1176,7 @@ function renderConsult() {
   h += headNote(c);
   if (k.question) h += '<p class="pull">' + esc(k.question) + '</p>';
   h += '<div class="sec"><h2>راه‌هایی که پیشِ روته</h2>' + (k.options || []).map(o => '<div class="glass optc"><h3>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">'
-    + [['احتمالاً چی پیش میاد', o.likely, o.src], ['چی به دست میاری', o.gain], ['چی می‌پردازی', o.cost], ['به دردت می‌خوره اگه', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p>' + (x[2] && x[2].name ? '<p class="srcline">پژوهش · <span class="ltr">' + esc(x[2].name + ', ' + x[2].year) + '</span></p>' : '') + '</div>').join('') + (o.ev ? '<div><small>این راه چقدر جواب داده؟</small>' + (o.ev.none ? '<p class="mute">' + esc(o.ev.none) + '</p>' : odds(o.ev).replace('glass odds', 'odds in')) + '</div>' : '') + '</div></div>').join('') + '</div>';
+    + [['احتمالاً چی پیش میاد', o.likely, o.src], ['چی به دست میاری', o.gain], ['چی می‌پردازی', o.cost], ['به دردت می‌خوره اگه', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p>' + (x[2] && x[2].name ? '<p class="srcline">پژوهش · <span class="ltr">' + esc(x[2].name + ', ' + x[2].year) + '</span></p>' : '') + '</div>').join('') + (o.ev ? '<div><small>این راه چقدر جواب داده؟</small>' + (o.ev.none ? '<p class="mute">' + esc(o.ev.none) + '</p>' : (o.from ? '<p class="mute">از تمرینِ «' + esc(o.from) + '» میاد.</p>' : '') + odds(o.ev).replace('glass odds', 'odds in')) + '</div>' : '') + '</div></div>').join('') + '</div>';
   if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
   if (k.step) h += '<div class="glass note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>' + firstCard(k.first);
   if ((k.research || []).length) h += '<div class="sec"><h2>پژوهش‌هایی که پشتشه</h2>' + rcards(k.research) + '</div>';

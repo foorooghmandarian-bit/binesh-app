@@ -65,10 +65,11 @@ ok([e['tech'] for e in ex] == ['soft_startup', 'time_out', 'name_it', 'if_then']
 EV = {x['id']: x.get('ev') for x in LIBRARY['exercises']}
 ok(all(e['ev'] == EV[e['tech']] for e in ex) and ex[0]['ev']['w'] == 67 and ex[0]['ev']['b'] == 50 and ex[0]['ev']['who'] == 'Hawkins et al.' and ex[0]['ev']['doi'] == '10.1037/a0012584', 'each exercise carries the success rate and study of the library')
 ok(ex[3]['ev']['w'] == [61, 75] and not any(x in json.dumps(c, ensure_ascii=False) for x in ['۹۹٪', '۹۸٪', 'عددِ ساختگی']), 'a success rate written by the model never gets through')
+ok(ex[2]['title'] == 'اسم گذاشتن روی احساس', 'an exercise keeps the name it has in the library')
 ok('none' in ex[2]['ev'] and 'w' not in ex[2]['ev'], 'an exercise without a study says so instead of showing a number')
 ok(c['analysis']['first'] == {'id': 'soft_startup', 'name': 'شروعِ نرم', 'ev': EV['soft_startup']} and c['consult']['first']['ev'] == EV['worry_time'], 'the first step of the analysis and the small step of the possibilities carry theirs too')
 co = c['consult']
-ok(co['options'][2]['ev']['w'] == 70 and co['options'][2]['ev']['who'] == 'Lebow et al.' and all('none' in o['ev'] for o in co['options'][:2]), 'a path shows measured results only when its research card has them')
+ok(co['options'][2]['ev']['w'] == 70 and co['options'][2]['ev']['who'] == 'Lebow et al.' and 'from' not in co['options'][2] and co['options'][0]['ev'] == EV['soft_startup'] and co['options'][0]['from'] == 'شروعِ نرم' and 'none' in co['options'][1]['ev'], 'a path is rated by its own research card, or by the exercise it consists of, or not at all')
 ok(co['options'][0]['src']['name'] == 'Rusbult' and co['options'][1]['src'] is None and co['research'][0]['name'] == 'Samuelson & Zeckhauser', 'possibilities cite the library; made-up id becomes no citation')
 L = hook()['LOG']
 kinds = [p['kind'] for p in L['prompts']]
@@ -105,6 +106,16 @@ ok(c3['job']['state'] == 'fail' and c3['job']['code'] == 'thin' and not c3.get('
 hook('?thin=')
 ids = [x['id'] for x in call('cases', A)['cases']]
 ok(cid in ids and cid2 in ids and cid3 not in ids, 'list shows only cases with something in them')
+
+# 3b. the voice cannot be heard: with typed words the result says it is from those alone; with a voice only, nothing is invented
+hook('?stt=fail'); G = tok(); cg = new_id(); pv = upload(G)
+call('start', G, case={'id': cg, 'story': STORY, 'voices': [pv]}, parts=['analysis']); c = wait(G, cg)
+ok(c.get('analysis') and c.get('deaf') is True, 'typed and spoken, voice not heard: the result says it comes from the typed words')
+cg = new_id(); call('start', G, case={'id': cg, 'story': '', 'voices': [upload(G)]}, parts=['analysis']); c = wait(G, cg)
+ok(c['job']['code'] == 'unheard' and not c.get('analysis'), 'voice only, not heard: nothing is invented')
+hook('?voicekey='); cg = new_id(); call('start', G, case={'id': cg, 'story': '', 'voices': [upload(G)]}, parts=['analysis']); c = wait(G, cg)
+ok(c['job']['code'] == 'voice_off' and not c.get('analysis'), 'no voice key yet: asks for a few written lines instead of "try again later"')
+hook('?voicekey=test-eleven&stt=ok')
 
 # 4. urgent material: settle only, therapy level
 hook('?risk=high'); B = tok(); cid4 = new_id()

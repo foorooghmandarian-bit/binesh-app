@@ -28,8 +28,8 @@ const plan = (user: string) => {
   return { risk: "none", exercises: [one("soft_startup", "نباید دیده بشه"), one("", "ساخته‌ی خودش"), ...ids.map((id) => one(id, ""))] };
 };
 const CO = { risk: "none", question: "بمونم و روش کار کنم یا فاصله بگیرم؟", options: [
-  { name: "موندن و حرف زدن", what: "یه گفت‌وگوی آروم.", likely: "احتمالاً اولش سخته.", src: "invest", gain: "نزدیکی", cost: "انرژی", fits: "اگه هنوز علاقه هست." },
-  { name: "فاصله گرفتن", what: "یه مدت فاصله.", likely: "ممکنه آروم‌تر بشی.", src: "zzz", gain: "آرامش", cost: "دوری", fits: "اگه خسته‌ای.", ev: { big: "۹۸٪" } },
+  { name: "موندن و حرف زدن", what: "یه گفت‌وگوی آروم.", likely: "احتمالاً اولش سخته.", src: "invest", tech: "soft_startup", gain: "نزدیکی", cost: "انرژی", fits: "اگه هنوز علاقه هست." },
+  { name: "فاصله گرفتن", what: "یه مدت فاصله.", likely: "ممکنه آروم‌تر بشی.", src: "zzz", tech: "beside_them", gain: "آرامش", cost: "دوری", fits: "اگه خسته‌ای.", ev: { big: "۹۸٪" } },
   { name: "زوج‌درمانی", what: "با هم پیشِ یه زوج‌درمانگر.", likely: "بیشترِ زوج‌ها ازش نتیجه می‌گیرن.", src: "couplerx", gain: "کمکِ حرفه‌ای", cost: "وقت و پول", fits: "اگه هر دو می‌خواین بمونین." }],
   ask: ["چی واقعاً می‌خوام؟", "از چی می‌ترسم؟", "یه سال دیگه کجام؟"], step: "این هفته یه بار حرف بزن.", first: "worry_time", counselor: "درمانگر کمکت می‌کنه با جزئیات بسنجی.", research: [{ id: "statusquo", idea: "موندن هم یه انتخابه با هزینه‌ی خودش." }] };
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
@@ -64,6 +64,7 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
 Deno.serve({ port: 8001 }, (req) => {
   const u = new URL(req.url);
   for (const [k, v] of u.searchParams) if (k in FLAGS) FLAGS[k] = v;
+  if (u.searchParams.has("voicekey")) Deno.env.set("ELEVENLABS_API_KEY", u.searchParams.get("voicekey")!); // "" = the key is not set yet
   if (u.searchParams.get("age")) for (const c of DB.cases) if (c.data.job) c.data.job.t -= +u.searchParams.get("age")!;
   if (u.searchParams.get("reset")) { for (const k of Object.keys(DB)) DB[k].length = 0; FILES.clear(); LOG.prompts.length = 0; LOG.stt.length = 0; }
   return new Response(JSON.stringify({ DB, files: [...FILES.keys()], LOG, FLAGS }), { headers: { "content-type": "application/json" } });

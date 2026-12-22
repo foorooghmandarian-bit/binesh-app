@@ -113,6 +113,7 @@ const unsafe = (fx: Any) => arr(fx?.flags).includes("violence");
 function strip(c: Any) {
   const { partnerSide: _p, heard: _h, fx, job, ...rest } = c;
   if (unsafe(fx)) rest.quiet = true; // someone they fear may look at this phone: the page offers to erase, hides the title and the partner code
+  if (arr(c.voices).length && !str(c.heard, 10) && PARTS.some((p) => c[p])) rest.deaf = true; // written from the typed words alone: the page says so
   if (job) { const { k: _k, ...j } = job; rest.job = j; }
   return rest;
 }
@@ -256,7 +257,7 @@ const SYS_WRITE = `You write for «بینش» (Binesh), a Persian self-help serv
 
 Voice
 - Natural spoken Tehrani Persian (محاوره‌ای), second person «تو» (for a couple: «شما» / «هر دوتون»), like the app itself: «مشکلت چیه؟»، «تمرینای من»، «می‌خوای».
-- Correct spelling with half-spaces (می‌خوای، تمرین‌ها، نمی‌دونم). Use the ezafe mark where it prevents misreading, as the app does («شروعِ نرم»، «حالِ خوب»). Persian digits.
+- Correct spelling with half-spaces (می‌خوای، تمرین‌ها، نمی‌دونم), but the short spoken verbs joined, as the app writes them: میشه، میگه، میده، میاد، میره، میگم، میشن (never می‌شه، می‌گه، می‌ده). Use the ezafe mark where it prevents misreading, as the app does («شروعِ نرم»، «حالِ خوب»). Persian digits.
 - Warm, direct, concrete. No slogans, no motivational clichés, no emoji, no therapy jargon, no English words except in fields that ask for them.
 - Narrative logic: one connected line of thought. Each sentence follows from the one before and is tied to what this person actually said. Never a list of generic tips, never advice that would fit anyone.
 
@@ -388,10 +389,9 @@ Reply with only this JSON:
 - ${NO_NUMBERS}
 - Order them from the easiest to start with. No two exercises that do the same job.
 For each exercise:
-- "tech": the technique card id.
+- "tech": the technique card id; the exercise is shown under that card's Persian name.
 - "src": the id of the research card it rests on.
 - "group": ${couple ? "«برای دوتاتون» (done together) or «برای هر کدومتون» (each one alone)" : "one of «برای رابطه» (done with the partner), «برای خانواده» (done with family) or «برای خودت» (done alone); use only those that fit the story"}.
-- "title": 2 to 4 words (the card's Persian name is a good default).
 - "short": one sentence on what it is for, starting with the moment it is used, like «وقتی می‌خوای گله کنی، جوری شروع کنی که طرفت از همون اول گارد نگیره.»
 - "freq": when to do it, in a few words, like «یه بار تو همین هفته»، «هر وقت لازم شد»، «هر شب، پنج دقیقه».
 - "why": 2 or 3 sentences tying it to specific things in their story.
@@ -401,13 +401,14 @@ For each exercise:
 - "caution": the card's caution as one short Persian sentence if it applies to them, otherwise "".
 
 Reply with only this JSON:
-{"risk":"none","exercises":[{"tech":"...","src":"...","group":"...","title":"...","short":"...","freq":"...","why":"...","steps":["..."],"ifthen":"...","watch":"...","caution":""}]}`,
+{"risk":"none","exercises":[{"tech":"...","src":"...","group":"...","short":"...","freq":"...","why":"...","steps":["..."],"ifthen":"...","watch":"...","caution":""}]}`,
   consult: () => `Task: lay out the possibilities in front of them the way a good counselor would: not deciding for them, but showing the real paths and what each tends to lead to.
 - "question": the core decision or question they face, in one sentence, the way they would put it (the formulation's "decision"; if there is no real decision, the question is how to respond to the situation).
 - "options": 2 to 4 realistic paths, including leaving things as they are when that is a real option. For each:
   "name" (2 to 5 words); "what" (what taking this path concretely means for them);
   "likely" (what tends to happen on this path, as a likelihood, never a certainty or a number; rest it on a research card where one fits, otherwise on what they told you);
   "src" (the id of the research card about this very path, or ""; the service prints that card's measured results next to the path, so never attach a card about something else);
+  "tech" (if this path mainly means doing one of the technique cards, that card's id, else "");
   "gain" (what they gain); "cost" (what it costs or risks); "fits" (when this path is the better fit).
 - Be even-handed: every option gets real gains and real costs. Do not steer.
 - "ask": 3 questions to ask themselves that would help them choose.
@@ -417,7 +418,7 @@ Reply with only this JSON:
 - "research": 1 to 3 cards you actually used: {"id": the card id, "idea": one Persian sentence on what this finding means for THEIR decision}.
 
 Reply with only this JSON:
-{"risk":"none","question":"...","options":[{"name":"...","what":"...","likely":"...","src":"","gain":"...","cost":"...","fits":"..."}],"ask":["...","...","..."],"step":"...","first":"...","counselor":"...","research":[{"id":"...","idea":"..."}]}`,
+{"risk":"none","question":"...","options":[{"name":"...","what":"...","likely":"...","src":"","tech":"","gain":"...","cost":"...","fits":"..."}],"ask":["...","...","..."],"step":"...","first":"...","counselor":"...","research":[{"id":"...","idea":"..."}]}`,
 };
 const userWrite = (part: Part, c: Any, partner: Any) =>
   people(c, partner) + "\n\n" + fxText(c.fx) + "\n\n" + cardsFor(part, c.fx).text + "\n\n" + TASK[part](!!partner);
@@ -459,6 +460,13 @@ const firstStep = (r: Any, fx: Any) => {
   const id = str(r?.first, 40), t = LIB.tech[id];
   return t && rated(r, fx) && !blocked(fx).has(id) ? { first: { id, name: t.fa, ...evOf(t, true) } } : {};
 };
+// a path is rated by its own research card (couple therapy, grief therapy…), or by the exercise it consists of
+const pathEv = (o: Any, no: Set<string>) => {
+  const card = LIB.research[str(o?.src, 40)], id = str(o?.tech, 40), t = no.has(id) ? undefined : LIB.tech[id];
+  if (card?.ev) return { ev: card.ev };
+  if (t?.ev && !t.ev.none) return { ev: t.ev, from: t.fa };
+  return { ev: { none: "برای خودِ این راه درصدِ پژوهشی تو کتابخونه‌مون نیست." } };
+};
 const CLEAN: Record<Part, (r: Any, fx: Any) => Any> = {
   analysis(r, fx) {
     const sec = arr(r?.sections).slice(0, 6).map((s: Any) => ({ h: bare(s?.h, 80), body: str(s?.body, 2500) })).filter((s) => s.body);
@@ -472,7 +480,7 @@ const CLEAN: Record<Part, (r: Any, fx: Any) => Any> = {
     const ex = arr(r?.exercises).filter((x: Any) => allowed(str(x?.tech, 40))).slice(0, 6).map((x: Any, i: number) => {
       const tech = str(x?.tech, 40), t = LIB.tech[tech];
       return {
-        id: "e" + i, tech, group: bare(x?.group, 40) || "برای خودت", title: bare(x?.title, 60) || t.fa, short: str(x?.short, 300), freq: str(x?.freq, 60),
+        id: "e" + i, tech, group: bare(x?.group, 40) || "برای خودت", title: t.fa, short: str(x?.short, 300), freq: str(x?.freq, 60),
         why: str(x?.why, 900), steps: arr(x?.steps).map((s: unknown) => str(s, 400)).filter(Boolean).slice(0, 8),
         ifthen: str(x?.ifthen, 300), watch: str(x?.watch, 300), caution: str(x?.caution, 300),
         src: cite(x?.src) || cite(t.src), books: t.books || [], ...evOf(t, on),
@@ -482,9 +490,9 @@ const CLEAN: Record<Part, (r: Any, fx: Any) => Any> = {
     return { exercises: ex, at: Date.now() };
   },
   consult(r, fx) {
-    const on = rated(r, fx);
+    const on = rated(r, fx), no = blocked(fx);
     const options = arr(r?.options).slice(0, 4).map((o: Any) => ({
-      name: bare(o?.name, 60), what: str(o?.what, 500), likely: str(o?.likely, 500), gain: str(o?.gain, 400), cost: str(o?.cost, 400), fits: str(o?.fits, 400), src: cite(o?.src), ...(on ? { ev: LIB.research[str(o?.src, 40)]?.ev || { none: "برای خودِ این راه درصدِ پژوهشی تو کتابخونه‌مون نیست." } } : {}),
+      name: bare(o?.name, 60), what: str(o?.what, 500), likely: str(o?.likely, 500), gain: str(o?.gain, 400), cost: str(o?.cost, 400), fits: str(o?.fits, 400), src: cite(o?.src), ...(on ? pathEv(o, no) : {}),
     })).filter((o) => o.name);
     if (options.length < 2) throw new Fail("bad_answer", 502);
     return {
@@ -538,7 +546,7 @@ async function runA(dev: string, id: string, k: string) {
       const heard = (await Promise.all(arr(c.voices).map(transcribe))).filter(Boolean).join("\n\n");
       c = await step("think", { heard });
     }
-    if (str(c.story, 8000).length < 10 && !str(c.heard, 100)) throw new Fail(arr(c.voices).length ? "unheard" : "short", 422);
+    if (str(c.story, 8000).length < 10 && !str(c.heard, 100)) throw new Fail(!arr(c.voices).length ? "short" : env("ELEVENLABS_API_KEY") ? "unheard" : "voice_off", 422);
     if (!c.fx) {
       const fx = cleanFx(await claude({ system: SYS_UNDERSTAND, user: userUnderstand(c, await partnerOf(c)), max: 6000, effort: EFFORT_UNDERSTAND, ms: 78_000 }));
       if (!fx.enough) throw new Fail("thin", 422);
