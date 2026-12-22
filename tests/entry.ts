@@ -11,11 +11,14 @@ const FX = () => ({ enough: !FLAGS.thin, risk: FLAGS.risk, flags: FLAGS.flags ? 
   under: "شاید زیرِ عصبانیت، ترس از مهم نبودن باشه.", strengths: "هنوز برات مهمه که درستش کنی.", want: "می‌خوای دعواها کمتر بشه.", decision: "بمونم و روش کار کنم یا فاصله بگیرم؟",
   mech: [{ id: "startup", why: "opens with complaints" }, { id: "flooding", why: "escalates fast" }, { id: "demand", why: "she pursues, he withdraws" }, { id: "bogus", why: "x" }], unknown: ["نگفتی اون چی میگه"] });
 const AN = { risk: "none", summary: "دیر اومدن براتون فقط دیر اومدن نیست. هر بار حسِ مهم نبودن رو بیدار می‌کنه.", sections: [{ h: "چی داره اتفاق می‌افته", body: "یکی دیر میاد و خبر نمیده.\n\nاون یکی نگران میشه و با گله شروع می‌کنه." }, { h: "چرا این‌جوری میشه", body: "شروعِ تند معمولاً جوابِ دفاعی می‌گیره." }, { h: "چیزی که شاید نمی‌بینی", body: "شاید زیرِ عصبانیت، ترس از اهمیت نداشتن باشه." }, { h: "از کجا شروع کنی", body: "این هفته یه شروعِ نرم رو امتحان کن." }],
-  research: [{ id: "startup", idea: "اینکه بحث رو چطور شروع می‌کنی، آخرش رو تعیین می‌کنه." }, { id: "nope", idea: "این نباید دیده بشه." }, { id: "demand", idea: "هرچی بیشتر پیگیر میشی، اون بیشتر عقب می‌کشه." }], seek: "اگه دعواها به تهدید یا تحقیر رسید، با درمانگر حرف بزن." };
+  research: [{ id: "startup", idea: "اینکه بحث رو چطور شروع می‌کنی، آخرش رو تعیین می‌کنه." }, { id: "nope", idea: "این نباید دیده بشه." }, { id: "demand", idea: "هرچی بیشتر پیگیر میشی، اون بیشتر عقب می‌کشه." }], seek: "اگه دعواها به تهدید یا تحقیر رسید، با درمانگر حرف بزن.", first: "soft_startup" };
 const PL = { risk: "none", exercises: [
   { tech: "soft_startup", src: "startup", group: "برای رابطه", title: "شروعِ نرم", short: "وقتی می‌خوای گله کنی، نرم شروع کنی.", freq: "یه بار تو همین هفته", why: "چون دعواهاتون با گله شروع میشه.", steps: ["قبل از حرف زدن نفس بکش.", "بگو «نگرانت شدم»."], ifthen: "اگه دیر کرد و دلخور شدم، اون‌وقت اول میگم نگران شدم.", watch: "ببین جوابش چه فرقی کرد.", caution: "" },
   { tech: "time_out", src: "", group: "برای رابطه", title: "", short: "وقتی بحث داغ شد وقفه بدین.", freq: "هر وقت لازم شد", why: "چون بحث زود بالا می‌گیره.", steps: ["علامتِ وقفه رو قرار بذارین.", "بیست دقیقه بعد برگردین."], ifthen: "اگه صدام رفت بالا، اون‌وقت میگم بیست دقیقه وقفه.", watch: "یه خط بنویس.", caution: "حتماً بگو کِی برمی‌گردی." },
-  { tech: "", src: "ifthen", group: "برای خودت", title: "سه خط بعد از دلخوری", short: "وقتی دلخوری داغه بنویسی.", freq: "هر شب، پنج دقیقه", why: "کمک می‌کنه آروم‌تر برگردی.", steps: ["چی شد؟", "چی حس کردم؟", "چی لازم داشتم؟"], ifthen: "اگه شب دلخور بودم، اون‌وقت سه خط می‌نویسم.", watch: "یه خط بنویس.", caution: "" }] };
+  { tech: "name_it", src: "label", group: "برای خودت", title: "سه خط بعد از دلخوری", short: "وقتی دلخوری داغه بنویسی.", freq: "هر شب، پنج دقیقه", why: "کمک می‌کنه آروم‌تر برگردی.", steps: ["چی شد؟", "چی حس کردم؟", "چی لازم داشتم؟"], ifthen: "اگه شب دلخور بودم، اون‌وقت سه خط می‌نویسم.", watch: "یه خط بنویس.", caution: "" },
+  // two things the server must not let through: an exercise of the model's own, and a success rate written by the model
+  { tech: "", src: "ifthen", group: "برای خودت", title: "تمرینِ من‌درآوردی", short: "نباید دیده بشه.", freq: "هر شب", why: "ندارد.", steps: ["یک", "دو"], ifthen: "", watch: "", caution: "" },
+  { tech: "if_then", src: "ifthen", group: "برای خودت", title: "اگه… اون‌وقت…", short: "وقتی تصمیمت عملی نمیشه.", freq: "یه بار", why: "چون قبلاً تصمیم گرفتی و نشده.", steps: ["موقعیت رو بنویس.", "کار رو بنویس."], ifthen: "", watch: "", caution: "", ev: { kind: "u3", w: 99, b: 50, big: "۹۹٪", line: "عددِ ساختگی" } }] };
 // when the usual exercises are not on offer, answer with the offered ones plus one that was not offered (it must be dropped)
 const plan = (user: string) => {
   const cards = user.split("<technique_cards>")[1] || "";
@@ -26,8 +29,9 @@ const plan = (user: string) => {
 };
 const CO = { risk: "none", question: "بمونم و روش کار کنم یا فاصله بگیرم؟", options: [
   { name: "موندن و حرف زدن", what: "یه گفت‌وگوی آروم.", likely: "احتمالاً اولش سخته.", src: "invest", gain: "نزدیکی", cost: "انرژی", fits: "اگه هنوز علاقه هست." },
-  { name: "فاصله گرفتن", what: "یه مدت فاصله.", likely: "ممکنه آروم‌تر بشی.", src: "zzz", gain: "آرامش", cost: "دوری", fits: "اگه خسته‌ای." }],
-  ask: ["چی واقعاً می‌خوام؟", "از چی می‌ترسم؟", "یه سال دیگه کجام؟"], step: "این هفته یه بار حرف بزن.", counselor: "درمانگر کمکت می‌کنه با جزئیات بسنجی.", research: [{ id: "statusquo", idea: "موندن هم یه انتخابه با هزینه‌ی خودش." }] };
+  { name: "فاصله گرفتن", what: "یه مدت فاصله.", likely: "ممکنه آروم‌تر بشی.", src: "zzz", gain: "آرامش", cost: "دوری", fits: "اگه خسته‌ای.", ev: { big: "۹۸٪" } },
+  { name: "زوج‌درمانی", what: "با هم پیشِ یه زوج‌درمانگر.", likely: "بیشترِ زوج‌ها ازش نتیجه می‌گیرن.", src: "couplerx", gain: "کمکِ حرفه‌ای", cost: "وقت و پول", fits: "اگه هر دو می‌خواین بمونین." }],
+  ask: ["چی واقعاً می‌خوام؟", "از چی می‌ترسم؟", "یه سال دیگه کجام؟"], step: "این هفته یه بار حرف بزن.", first: "worry_time", counselor: "درمانگر کمکت می‌کنه با جزئیات بسنجی.", research: [{ id: "statusquo", idea: "موندن هم یه انتخابه با هزینه‌ی خودش." }] };
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 const err = (status: number, type: string, message: string) => new Response(JSON.stringify({ type: "error", error: { type, message } }), { status, headers: { "content-type": "application/json" } });
 globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {

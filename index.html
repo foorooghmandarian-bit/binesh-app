@@ -226,6 +226,21 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .exrow{display:block;width:100%;text-align:right;padding:17px 0;border:0;background:none;color:var(--ink)}
 .exrow+.exrow{border-top:1px solid var(--hair)}
 .exrow b{display:block;font:500 17px/1.6 var(--f)}.exrow p{font-size:14.5px;line-height:1.85;color:var(--mute);margin-top:4px}
+.oline{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:9px;font:400 13px/1.7 var(--f);color:var(--mute)}
+.oline b{display:inline!important;font:600 17px/1.5 var(--f)!important;color:var(--ink)}.oline small{font-size:12.5px;color:var(--faint)}
+.odds{padding:18px}
+.orow{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 12px;font:400 14px/1.7 var(--f);color:var(--soft)}
+.orow+.orow{margin-top:12px}.orow b{font:600 24px/1.3 var(--f);color:var(--ink);font-variant-numeric:tabular-nums}
+.orow.base{color:var(--mute)}.orow.base b{font:500 16px/1.5 var(--f);color:var(--mute)}
+.obar{grid-column:1/-1;position:relative;height:5px;border-radius:9px;background:rgba(255,247,243,.1);margin-top:7px;overflow:hidden}
+.obar i{position:absolute;inset:0 0 0 auto;border-radius:9px;background:rgba(255,247,243,.38)}.obar i+i{background:rgba(255,247,243,.94)}
+.orow.base .obar i+i{background:rgba(255,247,243,.42)}
+.obig{font:600 24px/1.4 var(--f);color:var(--ink)}
+.odds p{font-size:14.5px;line-height:1.9;color:var(--soft);margin-top:14px}.odds p.fit{font-size:13.5px;color:var(--mute);margin-top:6px}
+.osrc{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);font:400 12.5px/1.8 var(--f);color:var(--faint)}
+.osrc b{display:block;direction:ltr;text-align:right;font:500 13.5px/1.7 var(--f);color:var(--soft)}
+.osrc a{color:var(--soft);text-decoration:underline;text-decoration-color:var(--hair2);text-underline-offset:5px;display:inline-block;padding:4px 0}
+.osrc+.osrc{margin-top:10px;padding-top:10px}
 .exrow .meta{display:flex;justify-content:space-between;gap:10px;font:400 12.5px/1.7 var(--f);color:var(--faint);margin-top:8px}
 .samp{display:inline-flex;margin-top:26px;border:1px solid var(--hair2);border-radius:999px;font:500 12px/1 var(--f);color:var(--soft);padding:7px 12px}
 </style>
@@ -253,8 +268,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 <style>
 .optc{padding:18px 20px}.optc+.optc{margin-top:12px}
 .optc h3{font:500 18px/1.6 var(--f)}.optc>p{font-size:15px;line-height:1.9;color:var(--soft);margin-top:4px}
-.kv{margin-top:12px;display:grid;gap:10px}.kv div{border-top:1px solid var(--hair);padding-top:10px}
+.kv{margin-top:12px;display:grid;gap:10px}.kv>div{border-top:1px solid var(--hair);padding-top:10px}
 .kv small{display:block;font:500 12px/1.6 var(--f);color:var(--faint)}.kv p{font-size:14.5px;line-height:1.85;color:var(--soft)}
+.odds.in{padding:8px 0 0}
 .asks{margin:0;padding:0 20px 0 0;color:var(--soft);font-size:15px;line-height:1.9}.asks li+li{margin-top:6px}
 </style>
 <section class="view" id="v-consult" hidden><div id="coBody"></div></section>
@@ -334,6 +350,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 
 <style>
 .msteps li b{display:block;font:600 15.5px/1.7 var(--f);color:var(--ink)}
+.limits li b{font-weight:600;color:var(--ink)}
+.exo{padding:14px 0;border-top:1px solid var(--hair)}.exo h4{margin:0;font:500 15.5px/1.7 var(--f)}
+.exo .oline{margin-top:4px}.exo p{font-size:14px;line-height:1.85;color:var(--mute);margin-top:4px}.exo .osrc{margin-top:6px;padding-top:0;border:0}
 .limits{margin:0;padding:16px 36px 16px 18px;color:var(--soft);font-size:15px;line-height:1.95}.limits li+li{margin-top:6px}
 .lib{margin-top:10px;padding:0 18px}
 .lib summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;cursor:pointer;list-style:none;font:500 16px/1.5 var(--f)}
@@ -358,7 +377,7 @@ textarea:placeholder-shown{direction:rtl;text-align:right}
     <li><span><b>گوش میده</b>حرفات، نوشته یا صدا، همون‌جوری که گفتی ذخیره میشه.</span></li>
     <li><span><b>چرخه رو پیدا می‌کنه</b>دنبالِ چیزی می‌گرده که مشکل رو سرِ پا نگه داشته: چی شروعش می‌کنه، چه معنایی بهش میدی، چه حسی میاد، چی کار می‌کنی و نتیجه‌ش چطور دوباره همون رو می‌سازه.</span></li>
     <li><span><b>با پژوهش جورش می‌کنه</b>از کتابخونه‌ی پایین فقط پژوهش‌هایی انتخاب میشن که به جزئیاتِ ماجرای خودت می‌خورن. اسم و سالِ پژوهش‌ها از همین کتابخونه میاد، نه از حافظه‌ی هوش مصنوعی؛ برای همین پژوهشِ ساختگی نمی‌بینی.</span></li>
-    <li><span><b>می‌نویسه</b>تحلیل، راه‌حل و احتمالات همه از روی همون یه فهم نوشته میشن تا حرف‌هاشون با هم بخونه. تمرین‌ها از روش‌های درمانی و کتاب‌هایی میان که پایینِ همین صفحه هست و با جزئیاتِ زندگیِ خودت نوشته میشن.</span></li>
+    <li><span><b>می‌نویسه</b>تحلیل، راه‌حل و احتمالات همه از روی همون یه فهم نوشته میشن تا حرف‌هاشون با هم بخونه. تمرین‌ها از روش‌های درمانی و کتاب‌هایی میان که پایینِ همین صفحه هست و با جزئیاتِ زندگیِ خودت نوشته میشن؛ کنارِ هر کدوم هم نوشته چقدر جواب داده.</span></li>
   </ol>
   <div class="sec"><h2>مرزهاش</h2>
     <ul class="glass limits">
@@ -368,6 +387,18 @@ textarea:placeholder-shown{direction:rtl;text-align:right}
       <li>اگه نشونه‌ی خطر ببینه، قبل از هر چیز میگه با یه آدمِ واقعی حرف بزنی.</li>
       <li>نوشته‌ها رو هوش مصنوعی می‌سازه و ممکنه اشتباه کنه؛ جای درمانگر رو نمی‌گیره.</li>
     </ul>
+  </div>
+  <div class="sec"><h2>درصدِ موفقیتِ هر تمرین</h2>
+    <p>کنارِ هر تمرین می‌بینی چقدر جواب داده و این رو کدوم پژوهش گفته. عددها از خودِ مقاله‌ها برداشته شدن، نه از هوش مصنوعی.</p>
+    <ul class="glass limits" style="margin-top:14px">
+      <li><b>۷۴٪ یعنی چی؟</b> یعنی از هر ۱۰۰ نفری که اون کار رو کردن، ۷۴ نفر نتیجه‌شون بهتر از حدِ وسطِ کسایی شد که نکردن. بدونِ هیچ کاری این عدد ۵۰ـه؛ پس ۵۰ یعنی بی‌اثر و هرچی بالاتر، بهتر.</li>
+      <li><b>«با درمانگر» یا «با کلِ برنامه»</b> یعنی تو اون پژوهش آدم‌ها تنها نبودن یا کارهای دیگه‌ای هم کنارش کردن؛ این تمرین تنهایی ممکنه کمتر اثر داشته باشه.</li>
+      <li>گاهی خودِ مقاله درصد داده، مثلِ «از هر ۱۰۰ زوج ۷۰ زوج»؛ اون‌جا همون رو نوشتیم.</li>
+      <li>بعضی تمرین‌ها عدد ندارن، چون پژوهشی پیدا نکردیم که جدا سنجیده باشدشون. اون‌جا عددی نساختیم.</li>
+      <li>این‌ها میانگینِ آدم‌هاست، نه قول؛ برای تو ممکنه بیشتر یا کمتر جواب بده. خیلی از پژوهش‌ها هم با کسایی مقایسه کردن که فقط منتظرِ نوبت بودن، و این اثر رو یه کم بزرگ‌تر نشون میده.</li>
+    </ul>
+    <p class="hint" style="margin:14px 0 12px"><span id="oddsCount"></span> روی هر مقاله بزن تا خودش رو ببینی.</p>
+    <div id="oddsBody"></div>
   </div>
   <div class="sec"><h2>کتابخونه‌ی پژوهش‌ها</h2>
     <p class="hint" style="margin:0 0 12px">پژوهش‌ها و مدل‌هایی که بینش بهشون تکیه می‌کنه. همه منتشر شدن و با همین اسم و سال پیدا میشن. <span id="libCount"></span></p>
@@ -490,14 +521,31 @@ const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل', consult: 'ا�
 const hasAny = c => !!c && PARTS.some(p => c[p]);
 const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'analysis';
 const SAMPLE = { title: 'دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن', exercises: [
-  { group: 'برای رابطه', title: 'شروعِ نرم', short: 'وقتی می‌خوای گله کنی، جوری شروع کنی که طرفت از همون اول گارد نگیره.', freq: 'یه بار تو همین هفته' },
-  { group: 'برای رابطه', title: 'وقفه‌ی بیست‌دقیقه‌ای', short: 'وقتی وسطِ بحث قلبت تند می‌زنه و دیگه چیزی نمی‌شنوی، درست وقفه بدی.', freq: 'هر وقت لازم شد' },
-  { group: 'برای خودت', title: 'اسم گذاشتن روی احساس', short: 'وقتی دلخوری هنوز داغه، دقیق بگی چی حس می‌کنی و کجای بدنت.', freq: 'هر شب، یه دقیقه' }
+  { tech: 'soft_startup', group: 'برای رابطه', title: 'شروعِ نرم', short: 'وقتی می‌خوای گله کنی، جوری شروع کنی که طرفت از همون اول گارد نگیره.', freq: 'یه بار تو همین هفته' },
+  { tech: 'time_out', group: 'برای رابطه', title: 'وقفه‌ی بیست‌دقیقه‌ای', short: 'وقتی وسطِ بحث قلبت تند می‌زنه و دیگه چیزی نمی‌شنوی، درست وقفه بدی.', freq: 'هر وقت لازم شد' },
+  { tech: 'name_it', group: 'برای خودت', title: 'اسم گذاشتن روی احساس', short: 'وقتی دلخوری هنوز داغه، دقیق بگی چی حس می‌کنی و کجای بدنت.', freq: 'هر شب، یه دقیقه' }
 ] };
 const RISKY = /خودکشی|خودمو بکشم|خودم رو بکشم|بکشمش|نمی‌?خوام زنده|زنده نباشم|بمیرم|رگم|رگ ?زدن|خودزنی|آسیب بزنم|کتکم|کتک می‌?زنه|می‌?زنتم|تهدیدم می‌?کنه|تجاوز/;
 const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی تو سرته یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: تو ایران <b>۱۲۳</b> یا <b>۱۴۸۰</b>، تو آلمان <b class="ltr">0800 111 0 111</b>، و اگه خطر فوریه <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
 const SAFE_NOTE = '<div class="glass note"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE + '</div>';
 const QUIET_NOTE = '<div class="glass note"><b>حواست به امنیتت باشه.</b> اگه ممکنه کسی گوشیت رو ببینه، بعد از خوندن همه‌ش رو پاک کن. کسایی هستن که کارشون کمک تو همین موقعیته: تو ایران <b>۱۲۳</b>، تو آلمان <b class="ltr">116 016</b> (رایگان و شبانه‌روزی، فارسی هم دارن). اگه خطر فوریه، به پلیس زنگ بزن: <b>۱۱۰</b> (تو ایران و آلمان). <button class="linkish" type="button" data-wipe="1">همین حالا پاکش کن</button></div>';
+// How well it works. The numbers and sentences come ready from the server or model/library.json (model/evidence.mjs); nothing is worked out here.
+const ends = v => Array.isArray(v) ? v : [v, v];
+const pct = v => { const e = ends(v); return fa(e[0] === e[1] ? e[0] : e[0] + ' تا ' + e[1]) + '٪'; };
+const orow = (label, v, cls) => '<div class="orow ' + (cls || '') + '"><span>' + esc(label) + '</span><b>' + pct(v) + '</b><div class="obar"><i style="width:' + ends(v)[1] + '%"></i><i style="width:' + ends(v)[0] + '%"></i></div></div>';
+const osrc = e => e.who ? '<div class="osrc"><b>' + esc(e.who + ', ' + e.year) + (e.book ? ' — ' + esc(e.book) : '') + '</b>' + [e.size ? esc(e.size) : '', e.doi ? '<a href="https://doi.org/' + esc(encodeURI(e.doi)) + '" target="_blank" rel="noopener">اصلِ مقاله</a>' : ''].filter(Boolean).join(' · ') + '</div>' : '';
+const hasBase = e => e.b !== undefined && e.b !== null;
+function odds(e) {
+  if (!e) return '';
+  if (e.none) return '<div class="glass odds"><p style="margin:0">' + esc(e.none) + '</p>' + osrc(e) + '</div>';
+  return '<div class="glass odds">'
+    + (e.kind === 'more' ? '<div class="obig">' + esc(e.big) + '</div>' : orow(e.lab, e.w) + (e.alt ? orow(e.alt.lab, e.alt.w) : '') + (hasBase(e) ? orow(e.kind === 'u3' ? 'بدونش' : 'گروهِ مقایسه', e.b, 'base') : ''))
+    + '<p>' + esc(e.line) + '</p>' + (e.fit ? '<p class="fit">' + esc(e.fit) + (e.note ? ' ' + esc(e.note) : '') + '</p>' : e.note ? '<p class="fit">' + esc(e.note) + '</p>' : '')
+    + osrc(e) + (e.alt ? '<div class="osrc">با درمانگر: ' + esc(e.alt.line) + '</div>' + osrc(e.alt) : '') + '</div>';
+}
+const oddsLine = e => !e ? '' : e.none ? '<div class="oline"><small>هنوز درصدِ پژوهشی نداره</small></div>'
+  : '<div class="oline"><span>' + esc(e.lab) + '</span><b>' + (e.kind === 'more' ? esc(e.big) : pct(e.w)) + '</b>' + (e.tag ? '<span>' + esc(e.tag) + '</span>' : '') + (hasBase(e) ? '<small>بدونش ' + pct(e.b) + '</small>' : '') + '</div>';
+const ODDS_KEY = '<p class="hint" style="margin:14px 4px 0">عددِ کنارِ هر تمرین از پژوهش‌ها میاد: از هر ۱۰۰ نفری که انجامش دادن، چند نفر نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن. ۵۰ یعنی بی‌اثر. میانگینه، نه قول. <button class="linkish tiny" type="button" data-go="method">بیشتر</button></p>';
 const headNote = c => (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '');
 const cite = s => s && s.name ? '<span class="tag">پژوهش</span><div class="who">' + esc([s.name, s.year].filter(Boolean).join(', ')) + (s.term ? ' — ' + esc(s.term) : '') + '</div>' : '';
 const rcards = list => (list || []).filter(r => r && r.name).map(r => '<div class="glass rcard">' + cite(r) + (r.idea ? '<p>' + esc(r.idea) + '</p>' : '') + '</div>').join('');
@@ -941,11 +989,21 @@ async function loadLibrary() {
   try { const r = await fetch('model/library.json'); if (!r.ok) throw 0; LIBRARY = await r.json(); libState = ''; }
   catch (e) { libState = 'err'; }
   renderMethod();
+  if (LIBRARY && S.view === 'plan') renderPlan();
 }
 function renderMethod() {
   const el = $('#libBody');
-  if (!LIBRARY) { el.innerHTML = '<p class="mute">' + (libState === 'err' ? 'کتابخونه بار نشد. <button class="linkish" type="button" data-lib="1">دوباره</button>' : 'دارم کتابخونه رو میارم…') + '</p>'; return; }
+  if (!LIBRARY) { $('#oddsBody').innerHTML = el.innerHTML = '<p class="mute">' + (libState === 'err' ? 'کتابخونه بار نشد. <button class="linkish" type="button" data-lib="1">دوباره</button>' : 'دارم کتابخونه رو میارم…') + '</p>'; return; }
   if (el.dataset.done) return; el.dataset.done = '1';
+  const num = LIBRARY.exercises.filter(x => x.ev && !x.ev.none).length;
+  $('#oddsCount').textContent = fa(num) + ' تمرین از ' + fa(LIBRARY.exercises.length) + ' تا عدد دارن، از ' + fa(LIBRARY.studies) + ' مقاله.';
+  $('#oddsBody').innerHTML = LIBRARY.groups.map(g => {
+    const xs = LIBRARY.exercises.filter(x => x.g === g.id && x.ev); if (!xs.length) return '';
+    // exercises that stand on the same study share one block; the ones without a number come last
+    const same = new Map(); for (const x of xs) { const k = JSON.stringify(x.ev); if (!same.has(k)) same.set(k, { ev: x.ev, names: [] }); same.get(k).names.push(x.fa); }
+    const blocks = [...same.values()].sort((a, b) => !!a.ev.none - !!b.ev.none);
+    return '<details class="glass lib"><summary><span>' + esc(g.fa) + '</span><small>' + fa(xs.length) + '</small></summary><div class="libin">' + blocks.map(({ ev, names }) => '<div class="exo"><h4>' + names.map(n => '<span>' + esc(n) + '</span>').join('، ') + '</h4>' + oddsLine(ev) + '<p>' + esc(ev.none || ev.line) + (ev.fit ? ' ' + esc(ev.fit) : '') + (ev.note ? ' ' + esc(ev.note) : '') + '</p>' + osrc(ev) + (ev.alt ? '<p>با درمانگر: ' + esc(ev.alt.line) + '</p>' + osrc(ev.alt) : '') + '</div>').join('') + '</div></details>';
+  }).join('');
   $('#libCount').textContent = fa(LIBRARY.research.length) + ' پژوهش و مدل، ' + fa(LIBRARY.techniques) + ' تمرین';
   el.innerHTML = LIBRARY.groups.map(g => {
     const rs = LIBRARY.research.filter(r => r.g === g.id); if (!rs.length) return '';
@@ -1043,11 +1101,12 @@ function moreOptions(c, curPart, therapyNote) {
   if (!urgent) rows.push(therapy);
   return '<div class="sec"><h2>' + (curPart === 'analysis' ? 'حالا چی می‌خوای؟' : 'بقیه‌ی گزینه‌ها') + '</h2><div class="glass list">' + rows.join('') + '</div></div>';
 }
+const firstCard = f => f && f.ev ? '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p class="mute" style="font-size:14.5px;margin-bottom:10px">از تمرینِ «' + esc(f.name) + '» میاد.</p>' + odds(f.ev) + '</div>' : '';
 const madeBy = what => '<p class="hint" style="margin-top:22px">' + what + ' رو هوش مصنوعی از روی حرفای خودت و پژوهش‌های منتشرشده نوشته؛ ممکنه اشتباه کنه و جای درمانگر رو نمی‌گیره. <button class="linkish tiny" type="button" data-go="method">چطور ساخته میشه؟</button></p>';
 function exRow(x, c) {
   const n = c && c.logs && c.logs[x.id] ? c.logs[x.id].length : 0;
   const tag = c ? 'button' : 'div';
-  return '<' + tag + ' class="exrow"' + (c ? ' type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"' : '') + '><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p><div class="meta"><span>' + esc(x.freq) + '</span>' + (n ? '<span>' + fa(n) + ' بار انجامش دادی</span>' : '') + '</div></' + tag + '>';
+  return '<' + tag + ' class="exrow"' + (c ? ' type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"' : '') + '><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p>' + oddsLine(x.ev) + '<div class="meta"><span>' + esc(x.freq) + '</span>' + (n ? '<span>' + fa(n) + ' بار انجامش دادی</span>' : '') + '</div></' + tag + '>';
 }
 function groups(list) {
   const m = new Map(); for (const x of list) { const g = x.group || 'برای خودت'; if (!m.has(g)) m.set(g, []); m.get(g).push(x.html); }
@@ -1055,18 +1114,21 @@ function groups(list) {
 }
 function renderPlan() {
   const c = planCase();
-  const s = JSON.stringify([c, cases.map(x => x.id + (x.plan ? 'p' : '') + (x.analysis ? 'a' : '') + (x.consult ? 'c' : '')), [...pairReady], requested.size]);
+  const s = JSON.stringify([c, cases.map(x => x.id + (x.plan ? 'p' : '') + (x.analysis ? 'a' : '') + (x.consult ? 'c' : '')), [...pairReady], requested.size, !!LIBRARY]);
   if (sig.plan === s) return; sig.plan = s;
   let h = readyRows() ? '<div class="glass list" style="margin-top:24px">' + readyRows() + '</div>' : '';
   if (!c) {
     const other = cases.find(x => (x.analysis || x.consult) && !x.plan);
     h += '<span class="samp">نمونه؛ برنامه‌ی خودت بعد از گفتنِ مشکلت اینجا میاد</span>';
     h += '<div class="glass planhead" style="margin-top:14px"><small>برنامه‌ی تو برای</small><b>' + esc(SAMPLE.title) + '</b></div>';
-    h += groups(SAMPLE.exercises.map(x => Object.assign({}, x, { html: exRow(x, null) })));
+    const lib = LIBRARY ? new Map(LIBRARY.exercises.map(x => [x.id, x.ev])) : null;
+    if (lib) h += ODDS_KEY; else loadLibrary();
+    h += groups(SAMPLE.exercises.map(x => Object.assign({}, x, { html: exRow(lib ? Object.assign({ ev: lib.get(x.tech) }, x) : x, null) })));
     h += '<div style="margin-top:30px">' + (other ? '<button class="btn" type="button" data-open="plan" data-case="' + esc(other.id) + '">برای «' + esc(titleOf(other)) + '» راه‌حل بگیر</button>' : '<button class="btn" type="button" data-go="problem">بگو مشکلت چیه</button>') + '</div>';
   } else {
     h += headNote(c);
     h += '<div class="glass planhead"><small>' + (c.couple ? 'برنامه‌ی دونفره‌تون برای' : 'برنامه‌ی تو برای') + '</small><b>' + esc(titleOf(c)) + '</b></div>';
+    if (c.plan.exercises.some(x => x.ev && !x.ev.none)) h += ODDS_KEY;
     h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exRow(x, c) })));
     h += madeBy('این برنامه') + moreOptions(c, 'plan') + pairInvite(c);
     const others = cases.filter(x => x.plan && x.id !== c.id);
@@ -1095,7 +1157,7 @@ function renderAnalysis() {
     h += '<p class="lead" style="margin-top:18px">برای این ماجرا هنوز تحلیل نگرفتی.</p><button class="btn" style="margin-top:22px" type="button" data-open="analysis" data-case="' + esc(c.id) + '">تحلیلش رو بگیر</button>';
   } else {
     if (a.summary) h += '<p class="pull">' + esc(a.summary) + '</p>';
-    h += (a.sections || []).map(x => '<div class="sec"><h2>' + esc(x.h) + '</h2>' + paras(x.body) + '</div>').join('');
+    h += (a.sections || []).map(x => '<div class="sec"><h2>' + esc(x.h) + '</h2>' + paras(x.body) + '</div>').join('') + firstCard(a.first);
     if ((a.research || []).length) h += '<div class="sec"><h2>پژوهش‌هایی که پشتشه</h2>' + rcards(a.research) + '</div>';
     if (a.seek) h += '<div class="glass box"><h2>کِی بهتره با درمانگر حرف بزنی</h2><p>' + esc(a.seek) + '</p></div>';
     h += madeBy('این تحلیل');
@@ -1113,9 +1175,9 @@ function renderConsult() {
   h += headNote(c);
   if (k.question) h += '<p class="pull">' + esc(k.question) + '</p>';
   h += '<div class="sec"><h2>راه‌هایی که پیشِ روته</h2>' + (k.options || []).map(o => '<div class="glass optc"><h3>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">'
-    + [['احتمالاً چی پیش میاد', o.likely, o.src], ['چی به دست میاری', o.gain], ['چی می‌پردازی', o.cost], ['به دردت می‌خوره اگه', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p>' + (x[2] && x[2].name ? '<p class="srcline">پژوهش · <span class="ltr">' + esc(x[2].name + ', ' + x[2].year) + '</span></p>' : '') + '</div>').join('') + '</div></div>').join('') + '</div>';
+    + [['احتمالاً چی پیش میاد', o.likely, o.src], ['چی به دست میاری', o.gain], ['چی می‌پردازی', o.cost], ['به دردت می‌خوره اگه', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p>' + (x[2] && x[2].name ? '<p class="srcline">پژوهش · <span class="ltr">' + esc(x[2].name + ', ' + x[2].year) + '</span></p>' : '') + '</div>').join('') + (o.ev ? '<div><small>این راه چقدر جواب داده؟</small>' + (o.ev.none ? '<p class="mute">' + esc(o.ev.none) + '</p>' : odds(o.ev).replace('glass odds', 'odds in')) + '</div>' : '') + '</div></div>').join('') + '</div>';
   if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
-  if (k.step) h += '<div class="glass note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>';
+  if (k.step) h += '<div class="glass note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>' + firstCard(k.first);
   if ((k.research || []).length) h += '<div class="sec"><h2>پژوهش‌هایی که پشتشه</h2>' + rcards(k.research) + '</div>';
   h += madeBy('این صفحه') + moreOptions(c, 'consult', k.counselor) + pairInvite(c);
   $('#coBody').innerHTML = h;
@@ -1135,6 +1197,7 @@ function renderExercise() {
     $('#exBody').innerHTML = '<div class="pills">' + [x.group, x.freq].filter(Boolean).map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div><h1 class="extitle">' + esc(x.title) + '</h1>' + (x.short ? '<p class="lead" style="margin-top:8px">' + esc(x.short) + '</p>' : '')
       + (x.why ? '<div class="sec"><h2>چرا به دردت می‌خوره</h2>' + paras(x.why) + '</div>' : '')
       + (x.src && x.src.name ? '<div class="glass rcard" style="margin-top:16px">' + cite(x.src) + books(x.books) + '</div>' : '')
+      + (x.ev ? '<div class="sec"><h2>چقدر جواب میده؟</h2>' + odds(x.ev) + '</div>' : '')
       + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="glass steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
       + (x.ifthen ? '<div class="glass note" style="margin-top:24px"><b>قرارت با خودت:</b> ' + esc(x.ifthen) + '</div>' : '')
       + (x.watch ? '<div class="glass note" style="margin-top:14px">' + esc(x.watch) + '</div>' : '')

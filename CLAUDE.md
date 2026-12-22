@@ -30,7 +30,8 @@ When the owner tells a story and wants the Binesh analysis, no code is needed:
 1. Read `SYS_UNDERSTAND`, `SYS_WRITE` and `TASK` in `src/api.ts`, and `model/library.mjs`.
 2. Make the formulation first, the way `SYS_UNDERSTAND` describes it: the loop that keeps the problem going, what may lie underneath, strengths, level of care, risk and flags, and 2 to 4 research cards whose "when" matches details of this story. The owner may see the formulation; a visitor of the site never does.
 3. Write what was asked for (analysis, solution, possibilities) by `SYS_WRITE` and `TASK`, using only the chosen cards and their exercises. Names and years of research come from the cards, never from memory.
-4. The safety rules and `BLOCK` apply here too.
+4. Say how well each exercise works, from `exercises[].ev` in `model/library.json`: the number with and without it, whose study it is, and whether it was this very exercise, a similar one, or a whole programme. No number there means you say there is none; never estimate one. With high risk or violence at home, leave the numbers out.
+5. The safety rules and `BLOCK` apply here too.
 
 Stories of real people stay out of this repo: not in commits, tests or examples.
 
@@ -39,6 +40,7 @@ Stories of real people stay out of this repo: not in commits, tests or examples.
 | To change | Edit |
 |---|---|
 | what it knows: research, exercises, books | `model/library.mjs` |
+| how well each exercise works: success rates and their studies | `model/evidence.mjs` |
 | how it understands a story | `SYS_UNDERSTAND` in `src/api.ts` |
 | how it writes: tone, structure | `SYS_WRITE` and `TASK` in `src/api.ts` |
 | what it must never offer | `BLOCK`, `SAFE_HOME`, `SETTLE` and `cardsFor` in `src/api.ts` |
@@ -48,11 +50,13 @@ Stories of real people stay out of this repo: not in commits, tests or examples.
 
 - **A research card** is `R(id, group, who, year, term, fa, when, [exercises], title)`. Read the abstract first; the Persian finding must not say more than the paper does. Then run the citation check.
 - **An exercise** is `T(id, fa, src, how, caution, [books])`, named in at least one research card. From a book take the method, in your own words, and credit it in `BOOKS`. Never its text.
+- **A success rate** goes into `model/evidence.mjs`. Read the abstract, then copy the effect size or rate, the number of studies and people, and the DOI; put the figures as they stand there into `proof`. Link it to the exercise with an honest `fit`. No usable study: put the exercise into `NONE`. Every exercise must be in exactly one of `LINK` and `NONE`, or the build stops. Percentages are worked out in `tools/odds.mjs` and nowhere else.
 - When counts or rules change, update MODEL.md too.
 
 ```
-node tools/build.mjs                        # after every change in src/ or model/library.mjs
+node tools/build.mjs                        # after every change in src/ or model/*.mjs
 node tools/verify-citations.mjs <card id>   # checks a card against Crossref
+node tools/verify-evidence.mjs <study id>   # finds a success rate again in the paper's abstract
 npm install -g deno                         # once, if missing; e2e.py also needs playwright for Python
 tests/serve.sh bg && python3 tests/api_test.py bg && python3 tests/e2e.py
 ```
@@ -76,6 +80,7 @@ Change these only if he asks:
 - The problem is one open question, answered by voice or by typing. No categories to tick.
 - After a recording the page says only «ذخیره شد». How voices are processed is stated in the consent sheet and the privacy text; keep it there.
 - Then analysis, solution, possibilities and therapy, several at once if they like.
+- Every exercise shows its success rate and the study behind it; the same for a path in the possibilities and for the first step. If there is no study, the page says so.
 - Therapy is a form. Foroughmand chooses the therapist himself; there is no automatic matching.
 - This app is separate from the older site in the repo `binesh`. Do not touch that one from here.
 - Look: minimal, a red glow that fades to black, Vazirmatn.
@@ -83,6 +88,6 @@ Change these only if he asks:
 ## Never
 
 - Keys, tokens or personal data in this repo; it is public.
-- Research names or years written by the language model.
+- Research names, years or success rates written by the language model.
 - Looser rules for violence at home, self-harm, trauma, minors or the joint couple result, just to make an answer richer.
 - Reading visitors' stories, voices or forms in the database, unless the owner asks for a specific one.

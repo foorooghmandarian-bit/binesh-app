@@ -31,6 +31,7 @@ def wait(t, cid, secs=25):
         if c and c.get('job', {}).get('state') != 'run': return c
         time.sleep(0.25)
     return c
+LIBRARY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'model', 'library.json'), encoding='utf-8'))
 STORY = 'دیشب دوباره سرِ دیر اومدن دعوامون شد. من نگران میشم و وقتی میاد با گله شروع می‌کنم، اونم ساکت میشه و میره تو اتاق.'
 mode = sys.argv[1] if len(sys.argv) > 1 else 'bg'
 hook('?reset=1&slow=500')
@@ -60,8 +61,14 @@ ok([x['id'] for x in rs] == ['startup', 'demand'] and rs[0]['name'] == 'Carrère
 ex = c['plan']['exercises']
 ok(ex[0]['src'] == {'id': 'startup', 'name': 'Carrère & Gottman', 'year': '1999', 'term': 'Harsh start-up'} and ex[0]['ifthen'].startswith('اگه'), 'exercise carries its research source and an if-then line')
 ok(ex[1]['title'] == 'وقفه‌ی بیست‌دقیقه‌ای' and ex[1]['src']['name'] == 'Levenson & Gottman' and ex[1]['caution'], 'missing title/source fall back to the technique card')
-ok(ex[2]['src']['name'] == 'Gollwitzer', 'own exercise still needs a library source')
+ok([e['tech'] for e in ex] == ['soft_startup', 'time_out', 'name_it', 'if_then'], 'every exercise is one of the library: the one the model made up is thrown away')
+EV = {x['id']: x.get('ev') for x in LIBRARY['exercises']}
+ok(all(e['ev'] == EV[e['tech']] for e in ex) and ex[0]['ev']['w'] == 67 and ex[0]['ev']['b'] == 50 and ex[0]['ev']['who'] == 'Hawkins et al.' and ex[0]['ev']['doi'] == '10.1037/a0012584', 'each exercise carries the success rate and study of the library')
+ok(ex[3]['ev']['w'] == [61, 75] and not any(x in json.dumps(c, ensure_ascii=False) for x in ['۹۹٪', '۹۸٪', 'عددِ ساختگی']), 'a success rate written by the model never gets through')
+ok('none' in ex[2]['ev'] and 'w' not in ex[2]['ev'], 'an exercise without a study says so instead of showing a number')
+ok(c['analysis']['first'] == {'id': 'soft_startup', 'name': 'شروعِ نرم', 'ev': EV['soft_startup']} and c['consult']['first']['ev'] == EV['worry_time'], 'the first step of the analysis and the small step of the possibilities carry theirs too')
 co = c['consult']
+ok(co['options'][2]['ev']['w'] == 70 and co['options'][2]['ev']['who'] == 'Lebow et al.' and all('none' in o['ev'] for o in co['options'][:2]), 'a path shows measured results only when its research card has them')
 ok(co['options'][0]['src']['name'] == 'Rusbult' and co['options'][1]['src'] is None and co['research'][0]['name'] == 'Samuelson & Zeckhauser', 'possibilities cite the library; made-up id becomes no citation')
 L = hook()['LOG']
 kinds = [p['kind'] for p in L['prompts']]
@@ -72,6 +79,8 @@ ok('<library_index>' in fxp['user'] and 'startup | Harsh start-up (Carrère & Go
 wp = {p['kind']: p for p in L['prompts'][1:]}
 ok(all(p['effort'] == 'low' and 'You write for' in p['system'] for p in wp.values()), 'write steps use the writing rules')
 ok(all(x in wp['plan']['user'] for x in ['<formulation>', '[startup] Harsh start-up', '[flooding]', '[demand]', '[soft_startup] «شروعِ نرم»', '[time_out]', '[cycle_map]', '[if_then]', '[track]', 'Fits here because: opens with complaints']) and '[bogus]' not in wp['plan']['user'], 'plan prompt: formulation + chosen research + their techniques')
+tcards = ''.join(p['user'].split('<technique_cards>')[1].split('</technique_cards>')[0] for p in wp.values())
+ok('evidence: tested itself' in tcards and 'evidence: tested as part of a programme' in tcards and 'evidence: no outcome figure yet' in tcards and not any(x in tcards for x in ['٪', 'Hawkins', 'doi', '19,951', '۵۰']), 'the model learns how strong the evidence is, never the number')
 ok('[forecast]' in wp['consult']['user'] and '[regret_lens]' in wp['consult']['user'] and '[statusquo]' in wp['consult']['user'], 'possibilities prompt adds the decision research')
 ok('"at"' not in wp['analysis']['user'].split('<formulation>')[1].split('</formulation>')[0] and '"cycle"' in wp['analysis']['user'], 'formulation passed on without internals')
 
@@ -105,6 +114,8 @@ tc = pp.split('<technique_cards>')[1].split('</technique_cards>')[0]
 ok(c4['risk'] == 'high' and c4['level'] == 'therapy' and '[slow_breath]' in tc and '[grounding]' in tc and '[ask_support]' in tc and '[soft_startup]' not in tc and '[if_then]' not in tc, 'high risk: therapy level, only settling techniques offered')
 ok([e['title'] for e in c4['plan']['exercises']] == ['نفسِ آروم', 'برگشتن به اینجا', 'کمک خواستنِ مشخص'], 'high risk: exercises that were not offered are dropped even if the model writes them')
 
+ok(all('ev' not in e for e in c4['plan']['exercises']), 'high risk: settling steps are not rated')
+
 # 4b. fear or violence at home: quiet safety instead of couple work, and no partner code
 hook('?risk=watch&flags=violence'); V = tok(); cv = new_id()
 call('start', V, case={'id': cv, 'story': STORY}, parts=['analysis', 'plan', 'consult']); c = wait(V, cv)
@@ -113,6 +124,7 @@ tc = P['plan'].split('<technique_cards>')[1]; rc = P['plan'].split('<research_ca
 ok('[quiet_safety]' in tc and not any(x in tc for x in ['[soft_startup]', '[cycle_map]', '[after_fight]', '[if_then]', '[time_out]']), 'violence: only safety and settling techniques are offered')
 ok('[safety]' in rc and '[startup]' not in rc and '[demand]' not in rc and '[levitt]' not in P['consult'].split('<research_cards>')[1], 'violence: not explained as a dance between two people, no push to decide')
 ok([e['title'] for e in c['plan']['exercises']][0] == 'نقشه‌ی امنیتِ بی‌سروصدا' and all(e['title'] not in ('نباید دیده بشه', 'ساخته‌ی خودش') for e in c['plan']['exercises']), 'violence: anything else is dropped from the plan')
+ok('"ev"' not in json.dumps(c) and 'first' not in c['analysis'] and 'first' not in c['consult'], 'violence: nothing is rated')
 ok(c.get('quiet') is True and c['level'] == 'therapy' and 'fx' not in c and 'flags' not in json.dumps(c), 'violence: the phone is told to be quiet, not why')
 ok(call('pairCreate', V, caseId=cv).get('error') == 'case', 'violence: no code for the partner')
 hook('?risk=none&flags=eating'); W = tok(); cw = new_id()

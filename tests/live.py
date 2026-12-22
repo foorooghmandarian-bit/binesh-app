@@ -68,9 +68,11 @@ with sync_playwright() as p:
         page.click('[data-tab=home]'); page.wait_for_selector('#v-home:not([hidden])')
         page.click('#v-home [data-go="method"]'); page.wait_for_selector('#v-method:not([hidden]) details.lib', timeout=15000)
         lib = page.evaluate("fetch('model/library.json').then(r => r.json())")
-        ok(page.locator('#v-method details.lib').count() == len(lib['groups']) + 1 and len(lib['research']) >= 131 and len(lib['books']) >= 37, 'method page lists the library: ' + page.inner_text('#libCount'))
-        page.click('#v-method details.lib >> nth=0 >> summary')
-        ok('Carrère & Gottman, 1999' in page.inner_text('#v-method details.lib >> nth=0'), 'library cards open')
+        ok(page.locator('#libBody details.lib').count() == len(lib['groups']) + 1 and len(lib['research']) >= 131 and len(lib['books']) >= 37, 'method page lists the library: ' + page.inner_text('#libCount'))
+        page.click('#libBody details.lib >> nth=0 >> summary')
+        ok('Carrère & Gottman, 1999' in page.inner_text('#libBody details.lib >> nth=0'), 'library cards open')
+        page.click('#oddsBody details.lib >> nth=0 >> summary')
+        ok('Hawkins et al., 2008' in page.inner_text('#oddsBody details.lib >> nth=0') and page.locator('#oddsBody .exo h4 span').count() >= 108, 'success rates with their studies: ' + page.inner_text('#oddsCount'))
         shot(page, 'L4-method', True)
     finally:
         # always remove what this run made

@@ -13,7 +13,8 @@
 //                  underneath, the research cards that fit, the level of care, and any risk;
 //   3. write       analysis / plan / possibilities, each from the same formulation and only the chosen cards.
 // Names, years and titles of research are never written by the language model: it picks card ids and
-// this file fills them in from the library.
+// this file fills them in from the library. The same goes for success rates: they come from model/evidence.mjs
+// (worked out in tools/odds.mjs), so every exercise has to be one of the library's.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string, d = "") => Deno.env.get(k) ?? d;
@@ -48,8 +49,8 @@ const PARTS: Part[] = ["analysis", "plan", "consult"];
 const isPart = (p: unknown): p is Part => PARTS.includes(p as Part);
 
 // ---------- the research library (filled in by tools/build.mjs) ----------
-type Card = { g: string; who: string; year: string; term: string; fa: string; when: string; tech: string[] };
-type Tech = { fa: string; src: string; how: string; caution: string; books?: string[] };
+type Card = { g: string; who: string; year: string; term: string; fa: string; when: string; tech: string[]; ev?: Any };
+type Tech = { fa: string; src: string; how: string; caution: string; books?: string[]; ev?: Any; grade?: string }; // ev: success rate and study, made by tools/odds.mjs
 type Lib = { research: Record<string, Card>; tech: Record<string, Tech>; always: Record<Part, string[]> };
 const LIB: Lib = /*__LIBRARY__*/ { research: {}, tech: {}, always: { analysis: [], plan: [], consult: [] } };
 
@@ -329,9 +330,10 @@ const cardLine = (id: string, why = "") => {
   const c = LIB.research[id];
   return `[${id}] ${c.term} (${c.who}, ${c.year}). Finding, in the service's own Persian wording: ${c.fa}` + (why ? ` Fits here because: ${why}` : "");
 };
+const GRADE: Record<string, string> = { self: "tested itself", kin: "tested as part of a programme or in a similar form", none: "no outcome figure yet" };
 const techLine = (id: string) => {
   const t = LIB.tech[id];
-  return `[${id}] «${t.fa}» (rests on research card ${t.src}): ${t.how}` + (t.caution ? ` Caution: ${t.caution}` : "");
+  return `[${id}] «${t.fa}» (rests on research card ${t.src}; evidence: ${GRADE[t.grade || "none"]}): ${t.how}` + (t.caution ? ` Caution: ${t.caution}` : "");
 };
 const SETTLE = ["slow_breath", "grounding", "ask_support"];
 const SAFE_HOME = ["quiet_safety", "ask_support", "grounding", "slow_breath", "name_it"];
@@ -365,6 +367,7 @@ function fxText(fx: Any) {
   return "<formulation>\n" + JSON.stringify(rest) + "\n</formulation>";
 }
 
+const NO_NUMBERS = "The service itself prints how well it worked in studies, with the source; never write a percentage, a number of studies or a promise of success yourself.";
 const TASK: Record<Part, (couple: boolean) => string> = {
   analysis: () => `Task: write the analysis they will read.
 - "summary": two sentences with the heart of it, in plain words they would recognise as their own situation.
@@ -375,14 +378,17 @@ const TASK: Record<Part, (couple: boolean) => string> = {
   4. "h": «از کجا شروع کنی» — one concrete first step for this week, small enough to do tomorrow (a technique card can be the base), and what to watch for.
 - "research": 1 to 3 cards you actually used: {"id": the card id, "idea": one Persian sentence on what this finding means for THEIR situation, not the general finding}.
 - "seek": one sentence on when talking to a therapist about this would be wise, following the level of care (for "therapy": now). "" only at level "self" with nothing to add.
+- "first": the id of the technique card the first step in section 4 is built on, or "" if it is not built on one. ${NO_NUMBERS}
 
 Reply with only this JSON:
-{"risk":"none","summary":"...","sections":[{"h":"...","body":"..."}],"research":[{"id":"...","idea":"..."}],"seek":"..."}`,
+{"risk":"none","summary":"...","sections":[{"h":"...","body":"..."}],"research":[{"id":"...","idea":"..."}],"seek":"...","first":"..."}`,
   plan: (couple) => `Task: build their plan: 3 to 5 exercises (at risk "high": 2 or 3 settling steps only).
-- Choose from the technique cards: keep each card's core steps, and adapt the wording and examples to this story. At most one exercise may be your own, and only if it follows directly from a research card; none of your own when the formulation has any "flags" or risk "high".
+- Build every exercise on one of the technique cards: keep the card's core steps, and adapt the wording and examples to this story. Nothing of your own invention: an exercise without a card is thrown away.
+- Fit to this story comes first. When two cards fit equally well, take the one with the stronger evidence ("tested itself", then "tested as part of a programme or in a similar form", then "no outcome figure yet").
+- ${NO_NUMBERS}
 - Order them from the easiest to start with. No two exercises that do the same job.
 For each exercise:
-- "tech": the technique card id, or "" for your own.
+- "tech": the technique card id.
 - "src": the id of the research card it rests on.
 - "group": ${couple ? "«برای دوتاتون» (done together) or «برای هر کدومتون» (each one alone)" : "one of «برای رابطه» (done with the partner), «برای خانواده» (done with family) or «برای خودت» (done alone); use only those that fit the story"}.
 - "title": 2 to 4 words (the card's Persian name is a good default).
@@ -401,16 +407,17 @@ Reply with only this JSON:
 - "options": 2 to 4 realistic paths, including leaving things as they are when that is a real option. For each:
   "name" (2 to 5 words); "what" (what taking this path concretely means for them);
   "likely" (what tends to happen on this path, as a likelihood, never a certainty or a number; rest it on a research card where one fits, otherwise on what they told you);
-  "src" (the id of that research card, or "");
+  "src" (the id of the research card about this very path, or ""; the service prints that card's measured results next to the path, so never attach a card about something else);
   "gain" (what they gain); "cost" (what it costs or risks); "fits" (when this path is the better fit).
 - Be even-handed: every option gets real gains and real costs. Do not steer.
 - "ask": 3 questions to ask themselves that would help them choose.
 - "step": one small, low-risk, reversible step for this week that would show them more about which path is right (a technique card can be the base).
+- "first": the id of the technique card that step is built on, or "" if it is not built on one. ${NO_NUMBERS}
 - "counselor": one sentence on what sessions with a therapist would add here.
 - "research": 1 to 3 cards you actually used: {"id": the card id, "idea": one Persian sentence on what this finding means for THEIR decision}.
 
 Reply with only this JSON:
-{"risk":"none","question":"...","options":[{"name":"...","what":"...","likely":"...","src":"","gain":"...","cost":"...","fits":"..."}],"ask":["...","...","..."],"step":"...","counselor":"...","research":[{"id":"...","idea":"..."}]}`,
+{"risk":"none","question":"...","options":[{"name":"...","what":"...","likely":"...","src":"","gain":"...","cost":"...","fits":"..."}],"ask":["...","...","..."],"step":"...","first":"...","counselor":"...","research":[{"id":"...","idea":"..."}]}`,
 };
 const userWrite = (part: Part, c: Any, partner: Any) =>
   people(c, partner) + "\n\n" + fxText(c.fx) + "\n\n" + cardsFor(part, c.fx).text + "\n\n" + TASK[part](!!partner);
@@ -445,35 +452,44 @@ const citeList = (v: unknown) => {
   const seen = new Set<string>();
   return arr(v).map((x: Any) => { const c = cite(x?.id); const idea = str(x?.idea, 400); return c && idea && !seen.has(c.id) && seen.add(c.id) ? { ...c, idea } : null; }).filter(Boolean).slice(0, 3);
 };
+// Success rates: taken from the library, never from the language model. With fear at home or high risk nothing is rated.
+const rated = (r: Any, fx: Any) => !unsafe(fx) && fx?.risk !== "high" && riskOf(r) !== "high";
+const evOf = (x: Any, on: boolean) => on && x?.ev ? { ev: x.ev } : {};
+const firstStep = (r: Any, fx: Any) => {
+  const id = str(r?.first, 40), t = LIB.tech[id];
+  return t && rated(r, fx) && !blocked(fx).has(id) ? { first: { id, name: t.fa, ...evOf(t, true) } } : {};
+};
 const CLEAN: Record<Part, (r: Any, fx: Any) => Any> = {
-  analysis(r) {
+  analysis(r, fx) {
     const sec = arr(r?.sections).slice(0, 6).map((s: Any) => ({ h: bare(s?.h, 80), body: str(s?.body, 2500) })).filter((s) => s.body);
     if (!sec.length) throw new Fail("bad_answer", 502);
-    return { summary: str(r.summary, 700), sections: sec, research: citeList(r.research), seek: str(r.seek, 400), at: Date.now() };
+    return { summary: str(r.summary, 700), sections: sec, research: citeList(r.research), seek: str(r.seek, 400), ...firstStep(r, fx), at: Date.now() };
   },
   plan(r, fx) {
-    const no = blocked(fx), only = unsafe(fx) || fx?.risk === "high" ? new Set(cardsFor("plan", fx).tech) : null;
-    const allowed = (id: string) => !no.has(id) && (!only || only.has(id));
+    const no = blocked(fx), only = unsafe(fx) || fx?.risk === "high" ? new Set(cardsFor("plan", fx).tech) : null, on = rated(r, fx);
+    // only exercises of the library: they carry the method, the source and the measured results
+    const allowed = (id: string) => !!LIB.tech[id] && !no.has(id) && (!only || only.has(id));
     const ex = arr(r?.exercises).filter((x: Any) => allowed(str(x?.tech, 40))).slice(0, 6).map((x: Any, i: number) => {
-      const t = LIB.tech[String(x?.tech ?? "")];
+      const tech = str(x?.tech, 40), t = LIB.tech[tech];
       return {
-        id: "e" + i, group: bare(x?.group, 40) || "برای خودت", title: bare(x?.title, 60) || (t ? t.fa : ""), short: str(x?.short, 300), freq: str(x?.freq, 60),
+        id: "e" + i, tech, group: bare(x?.group, 40) || "برای خودت", title: bare(x?.title, 60) || t.fa, short: str(x?.short, 300), freq: str(x?.freq, 60),
         why: str(x?.why, 900), steps: arr(x?.steps).map((s: unknown) => str(s, 400)).filter(Boolean).slice(0, 8),
         ifthen: str(x?.ifthen, 300), watch: str(x?.watch, 300), caution: str(x?.caution, 300),
-        src: cite(x?.src) || (t ? cite(t.src) : null), books: t?.books || [],
+        src: cite(x?.src) || cite(t.src), books: t.books || [], ...evOf(t, on),
       };
     }).filter((x) => x.title && x.steps.length);
     if (!ex.length) throw new Fail("bad_answer", 502);
     return { exercises: ex, at: Date.now() };
   },
-  consult(r) {
+  consult(r, fx) {
+    const on = rated(r, fx);
     const options = arr(r?.options).slice(0, 4).map((o: Any) => ({
-      name: bare(o?.name, 60), what: str(o?.what, 500), likely: str(o?.likely, 500), gain: str(o?.gain, 400), cost: str(o?.cost, 400), fits: str(o?.fits, 400), src: cite(o?.src),
+      name: bare(o?.name, 60), what: str(o?.what, 500), likely: str(o?.likely, 500), gain: str(o?.gain, 400), cost: str(o?.cost, 400), fits: str(o?.fits, 400), src: cite(o?.src), ...(on ? { ev: LIB.research[str(o?.src, 40)]?.ev || { none: "برای خودِ این راه درصدِ پژوهشی تو کتابخونه‌مون نیست." } } : {}),
     })).filter((o) => o.name);
     if (options.length < 2) throw new Fail("bad_answer", 502);
     return {
       question: str(r.question, 300), options, ask: arr(r.ask).map((q: unknown) => str(q, 300)).filter(Boolean).slice(0, 4),
-      step: str(r.step, 400), counselor: str(r.counselor, 300), research: citeList(r.research), at: Date.now(),
+      step: str(r.step, 400), ...firstStep(r, fx), counselor: str(r.counselor, 300), research: citeList(r.research), at: Date.now(),
     };
   },
 };

@@ -61,6 +61,7 @@ with sync_playwright() as p:
     ok(A.is_hidden('#busy'), 'overlay closes when the result is ready')
     txt = A.inner_text('#v-analysis')
     ok('Carrère & Gottman, 1999 — Harsh start-up' in txt and 'Christensen & Heavey, 1990' in txt and 'این نباید دیده بشه' not in txt, 'analysis shows library citations only')
+    ok('این قدم چقدر جواب میده؟' in txt and 'از تمرینِ «شروعِ نرم» میاد' in txt and '۶۷٪' in txt and 'Hawkins et al., 2008' in txt, 'analysis: the first step shows how well it works, with its study')
     ok('چطور ساخته میشه؟' in txt and 'هوش مصنوعی' in txt, 'result says how it was made')
     rq = hook()['DB']['requests'][0]
     ok(rq['case_id'] and len(rq['voices']) == 1 and rq['type'] == 'درمان', 'therapy form went out linked to the case')
@@ -70,9 +71,14 @@ with sync_playwright() as p:
     shot(A, 'M2-analysis', True)
 
     A.click('#v-analysis [data-open="plan"]'); A.wait_for_selector('#v-plan:not([hidden]) .exrow')
+    rows = [r.inner_text() for r in A.locator('#v-plan .exrow').all()]
+    ok(len(rows) == 4 and all('تمرینِ من‌درآوردی' not in r for r in rows) and '۶۷٪' in rows[0] and 'بدونش ۵۰٪' in rows[0] and 'هنوز درصدِ پژوهشی نداره' in rows[2] and '۶۱ تا ۷۵٪' in rows[3] and '۹۹' not in ''.join(rows), 'plan list: every exercise with its success rate, or a plain word that there is none')
+    ok('۵۰ یعنی بی‌اثر' in A.inner_text('#v-plan') and 'قول' in A.inner_text('#v-plan'), 'plan list says what the number means')
+    shot(A, 'M3a-plan', True)
     A.click('#v-plan .exrow >> nth=1'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     ex = A.inner_text('#v-exercise')
     ok('Levenson & Gottman, 1985 — Physiological flooding' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'وقفه‌ی بیست‌دقیقه‌ای' in ex and 'Fight Right — Julie Schwartz Gottman, John Gottman' in ex, 'exercise page: research source, book, if-then and caution')
+    ok('چقدر جواب میده؟' in ex and '۶۷٪' in ex and '۷۲٪' in ex and '۵۰٪' in ex and 'از هر ۱۰۰ زوجی که' in ex and 'Shadish & Baldwin, 2005' in ex and A.get_attribute('#v-exercise .osrc a >> nth=0', 'href') == 'https://doi.org/10.1037/a0012584', 'exercise page: with, with a therapist, without; a plain sentence; both studies linked')
     shot(A, 'M3-exercise', True)
     A.go_back(); A.wait_for_selector('#v-plan:not([hidden])'); A.go_back(); A.wait_for_selector('#v-analysis:not([hidden])')
 
@@ -84,16 +90,21 @@ with sync_playwright() as p:
     A.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=30000)
     co = A.inner_text('#v-consult')
     ok('پژوهش · Rusbult, 1983' in co and 'Samuelson & Zeckhauser, 1988 — Status quo bias' in co, 'possibilities show their research')
+    ok('این راه چقدر جواب داده؟' in co and '۷۰٪' in co and 'از هر ۱۰۰ زوجی که زوج‌درمانی رفتن' in co and 'Lebow et al., 2012' in co and 'تو کتابخونه‌مون نیست' in co and 'Dippel, Brosschot & Verkuil, 2023' in co, 'possibilities: measured results of a path, and of the small step')
     ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['consult'], 'only the new part was written')
     shot(A, 'M4-possibilities', True)
 
     # method page with the library
     A.click('#v-consult [data-go="method"]'); A.wait_for_selector('#v-method:not([hidden]) details.lib', timeout=8000)
-    ok(A.locator('#v-method details.lib').count() == len(LIBRARY['groups']) + 1 and fa(len(LIBRARY['research'])) + ' پژوهش و مدل، ' + fa(LIBRARY['techniques']) + ' تمرین' in A.inner_text('#libCount'), 'method page lists the whole library by group, plus the books')
+    ok(A.locator('#libBody details.lib').count() == len(LIBRARY['groups']) + 1 and fa(len(LIBRARY['research'])) + ' پژوهش و مدل، ' + fa(LIBRARY['techniques']) + ' تمرین' in A.inner_text('#libCount'), 'method page lists the whole library by group, plus the books')
     A.click('#v-method details.lib >> nth=-1 >> summary')
     ok('Hold Me Tight' in A.inner_text('#v-method details.lib >> nth=-1') and A.locator('#v-method details.lib >> nth=-1 >> .rcard').count() == len(LIBRARY['books']), 'method page credits the books')
-    A.click('#v-method details.lib >> nth=0 >> summary')
-    ok('Carrère & Gottman, 1999 — Harsh start-up' in A.inner_text('#v-method details.lib >> nth=0'), 'library cards open')
+    A.click('#libBody details.lib >> nth=0 >> summary')
+    ok('Carrère & Gottman, 1999 — Harsh start-up' in A.inner_text('#libBody details.lib >> nth=0'), 'library cards open')
+    rated = [x for x in LIBRARY['exercises'] if x.get('ev') and 'none' not in x['ev']]
+    ok(fa(len(rated)) + ' تمرین از ' + fa(len(LIBRARY['exercises'])) in A.inner_text('#oddsCount') and A.locator('#oddsBody .exo h4 span').count() == len([x for x in LIBRARY['exercises'] if x.get('ev')]) and A.locator('#oddsBody .oline b').count() == len({(x['g'], json.dumps(x['ev'])) for x in rated}), 'method page: success rate of every exercise, one block for each study')
+    A.click('#oddsBody details.lib >> nth=0 >> summary')
+    ok('شروعِ نرم' in A.inner_text('#oddsBody details.lib >> nth=0') and 'Hawkins et al., 2008' in A.inner_text('#oddsBody details.lib >> nth=0') and 'Coulter & Malouff, 2013' in A.inner_text('#oddsBody details.lib >> nth=0'), 'rates open with their studies')
     shot(A, 'M5-method', True)
     A.go_back(); A.wait_for_selector('#v-consult:not([hidden])')
     A.click('[data-tab=home]')
@@ -104,6 +115,12 @@ with sync_playwright() as p:
     A.click('#homeExtra [data-to]'); A.wait_for_selector('#v-analysis:not([hidden]) [data-pair]')
     A.click('#v-analysis [data-pair]'); A.wait_for_selector('#v-analysis .codebox')
     code = A.inner_text('#v-analysis .codebox').strip()
+
+    # ---- S: someone who has not said anything yet sees the sample, with real numbers
+    ctxS, S1 = new_page(browser, 'S')
+    S1.click('[data-tab=plan]'); S1.wait_for_selector('#v-plan .oline', timeout=8000)
+    ok('نمونه' in S1.inner_text('#v-plan') and '۶۷٪' in S1.inner_text('#v-plan .exrow >> nth=0') and S1.locator('#v-plan .oline').count() == 3, 'sample plan takes its numbers from the library')
+    shot(S1, 'M10-sample', True)
 
     # ---- B: joins by code; leaves the waiting screen; gets told when ready
     ctxB, B = new_page(browser, 'B')
@@ -135,7 +152,7 @@ with sync_playwright() as p:
     C.wait_for_timeout(600); C.reload(); C.wait_for_load_state('networkidle')
     ok(C.is_visible('#busy'), 'after a reload the waiting screen comes back')
     C.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=40000)
-    ok(C.locator('#v-plan .exrow').count() == 3 and C.input_value('#story') == '', 'job finished across the reload')
+    ok(C.locator('#v-plan .exrow').count() == 4 and C.input_value('#story') == '', 'job finished across the reload')
     hook('?slow=900')
 
     # ---- D: therapy only, nothing else
@@ -171,6 +188,7 @@ with sync_playwright() as p:
     Q.click('[data-write]'); Q.fill('#story', 'از واکنشش می‌ترسم. گوشیم رو چک می‌کنه و نمی‌ذاره دوستام رو ببینم.'); Q.click('#s1next'); Q.wait_for_selector('#consent:not([hidden])'); Q.click('#consentYes')
     Q.click('[data-pick="plan"]'); Q.click('#s2next'); Q.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=30000)
     qp = Q.inner_text('#v-plan')
+    ok(Q.locator('#v-plan .oline').count() == 0 and 'بی‌اثر' not in qp, 'fear at home: no success rates')
     ok('حواست به امنیتت باشه' in qp and '116 016' in qp and 'نقشه‌ی امنیتِ بی‌سروصدا' in qp and Q.locator('#v-plan [data-pair]').count() == 0, 'fear at home: safety note and quiet plan, no partner code')
     shot(Q, 'M9-quiet', True)
     Q.click('#v-plan .exrow >> nth=0'); Q.wait_for_selector('#v-exercise:not([hidden]) .steps li')
