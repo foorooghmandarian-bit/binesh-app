@@ -1,0 +1,181 @@
+# Browser tests: the real page (served from the repo) with a fake microphone, against tests/serve.sh.
+# Run tests/serve.sh bg first, then: python3 tests/e2e.py    (SHOTS=/some/dir keeps screenshots)
+import json, os, re, sys, urllib.request
+from playwright.sync_api import sync_playwright
+
+BASE = 'http://localhost:8080/'
+SH = os.environ.get('SHOTS', '')
+TEST_CONFIG = "window.BINESH = { api: 'http://localhost:8000', key: 'sb_publishable_test' };"
+HEARD = 'دیشب دوباره سرِ دیر اومدن دعوامون شد'
+STORY_B = 'سرِ کار جلسه طول کشید و گوشیم شارژ نداشت. وقتی رسیدم قبل از سلام شروع کرد به داد زدن. حس کردم هرچی بگم فایده نداره، پس رفتم تو اتاق.'
+STORY_C = 'چند ماهه شب‌ها خوابم نمی‌بره و صبح‌ها با دلشوره بیدار میشم. دیگه حوصله‌ی کار هم ندارم.'
+errors, checks = [], []
+
+def hook(q=''):
+    return json.loads(urllib.request.urlopen('http://localhost:8001/' + q).read())
+def ok(cond, label):
+    checks.append(('PASS' if cond else 'FAIL') + ' ' + label)
+    if not cond: print('FAIL', label, file=sys.stderr)
+def new_page(browser, tag):
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale='fa-IR')
+    ctx.grant_permissions(['microphone'], origin='http://localhost:8080')
+    ctx.route('**/config.js', lambda route: route.fulfill(content_type='application/javascript', body=TEST_CONFIG))
+    page = ctx.new_page()
+    page.on('console', lambda m: m.type == 'error' and not re.search(r'status of (401|404|422|429|503)', m.text) and errors.append(tag + ': ' + m.text))
+    page.on('pageerror', lambda e: errors.append(tag + ' uncaught: ' + str(e)))
+    page.goto(BASE); page.wait_for_load_state('networkidle')
+    return ctx, page
+def shot(page, name, full=False):
+    if SH: page.wait_for_timeout(250); page.screenshot(path=f'{SH}/{name}.png', full_page=full)
+def record(page, mic_sel, ms):
+    page.click(mic_sel)
+    page.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000)
+    page.wait_for_timeout(ms); page.click('#recDone')
+def body_text(page): return page.evaluate('document.body.innerText')
+
+hook('?reset=1&slow=900&risk=none&thin=&stt=ok&claude=ok')
+with sync_playwright() as p:
+    browser = p.chromium.launch(args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'])
+
+    # ---- A: voice only; analysis + solution + therapy together
+    ctxA, A = new_page(browser, 'A')
+    ok(A.evaluate("fetch('manifest.webmanifest').then(r=>r.json()).then(m=>m.icons.length)") == 3 and A.evaluate("fetch('icons/og.jpg').then(r=>r.status)") == 200, 'app manifest, icons and preview image are served')
+    A.click('#v-home .mic'); A.wait_for_selector('#consent:not([hidden])')
+    ok('۱۸ سال' in A.inner_text('#consent'), 'consent names the 18+ rule')
+    A.click('#consentYes')
+    A.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000); A.wait_for_timeout(2200); A.click('#recDone')
+    A.wait_for_selector('[data-clips="story"] .cst:text("ذخیره شد")', timeout=15000)
+    A.click('#s1next'); A.wait_for_selector('.step[data-step="2"]:not([hidden])')
+    A.click('[data-pick="analysis"]'); A.click('[data-pick="plan"]'); A.click('[data-pick="therapy"]')
+    A.fill('#pName', 'آرین تست'); A.fill('#pContact', '@test_user'); A.fill('#pTimes', 'عصرها')
+    hook('?slow=3000')
+    A.click('#s2next')
+    A.wait_for_selector('#busy:not([hidden])', timeout=5000)
+    A.wait_for_selector('#busySteps li[data-s="think"].on', timeout=8000)
+    ok(A.is_visible('#busySteps li[data-s="hear"].done') and 'می‌تونی صفحه رو ببندی' in A.inner_text('#busy'), 'waiting screen shows real steps and says leaving is fine')
+    shot(A, 'M1-working')
+    A.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=30000)
+    hook('?slow=900')
+    ok(A.is_hidden('#busy'), 'overlay closes when the result is ready')
+    txt = A.inner_text('#v-analysis')
+    ok('Carrère & Gottman, 1999 — Harsh start-up' in txt and 'Christensen & Heavey, 1990' in txt and 'این نباید دیده بشه' not in txt, 'analysis shows library citations only')
+    ok('چطور ساخته میشه؟' in txt and 'هوش مصنوعی' in txt, 'result says how it was made')
+    rq = hook()['DB']['requests'][0]
+    ok(rq['case_id'] and len(rq['voices']) == 1 and rq['type'] == 'درمان', 'therapy form went out linked to the case')
+    ok('فرمت رسیده' in A.inner_text('#v-analysis [data-open="therapy"]') and 'آماده‌ست' in A.inner_text('#v-analysis [data-open="plan"]'), 'other choices: plan ready, therapy sent')
+    ls = A.evaluate("localStorage.getItem('binesh-cases')")
+    ok('"fx"' not in ls and 'heard' not in ls and HEARD not in ls, 'nothing private stored on the phone')
+    shot(A, 'M2-analysis', True)
+
+    A.click('#v-analysis [data-open="plan"]'); A.wait_for_selector('#v-plan:not([hidden]) .exrow')
+    A.click('#v-plan .exrow >> nth=1'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
+    ex = A.inner_text('#v-exercise')
+    ok('Levenson & Gottman, 1985 — Physiological flooding' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'وقفه‌ی بیست‌دقیقه‌ای' in ex, 'exercise page: research source, if-then and caution')
+    shot(A, 'M3-exercise', True)
+    A.go_back(); A.wait_for_selector('#v-plan:not([hidden])'); A.go_back(); A.wait_for_selector('#v-analysis:not([hidden])')
+
+    # possibilities asked later: overlay starts at the writing step
+    n = len(hook()['LOG']['prompts'])
+    A.click('#v-analysis [data-open="consult"]')
+    A.wait_for_selector('#busySteps li[data-s="write"].on', timeout=8000)
+    ok(A.is_hidden('#busySteps li[data-s="hear"]'), 'later part skips hearing and understanding')
+    A.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=30000)
+    co = A.inner_text('#v-consult')
+    ok('پژوهش · Rusbult, 1983' in co and 'Samuelson & Zeckhauser, 1988 — Status quo bias' in co, 'possibilities show their research')
+    ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['consult'], 'only the new part was written')
+    shot(A, 'M4-possibilities', True)
+
+    # method page with the library
+    A.click('#v-consult [data-go="method"]'); A.wait_for_selector('#v-method:not([hidden]) details.lib', timeout=8000)
+    ok(A.locator('#v-method details.lib').count() == 13 and '۹۴ پژوهش و مدل' in A.inner_text('#libCount'), 'method page lists the whole library in 13 groups')
+    A.click('#v-method details.lib >> nth=0 >> summary')
+    ok('Carrère & Gottman, 1999 — Harsh start-up' in A.inner_text('#v-method details.lib >> nth=0'), 'library cards open')
+    shot(A, 'M5-method', True)
+    A.go_back(); A.wait_for_selector('#v-consult:not([hidden])')
+    A.click('[data-tab=home]')
+    ok('آخرین ماجرات' in A.inner_text('#homeExtra') and A.is_visible('#v-home [data-go="method"]'), 'home shows the latest result and the method row')
+    shot(A, 'M6-home', True)
+
+    # partner code
+    A.click('#homeExtra [data-to]'); A.wait_for_selector('#v-analysis:not([hidden]) [data-pair]')
+    A.click('#v-analysis [data-pair]'); A.wait_for_selector('#v-analysis .codebox')
+    code = A.inner_text('#v-analysis .codebox').strip()
+
+    # ---- B: joins by code; leaves the waiting screen; gets told when ready
+    ctxB, B = new_page(browser, 'B')
+    B.click('[data-tab=problem]'); B.click('#pairToggle'); B.fill('#codeIn', 'bn ' + code[3:].lower()); B.click('#codeForm button[type=submit]')
+    B.wait_for_selector('#pairNote .note'); B.fill('#story', STORY_B); B.click('#s1next')
+    B.wait_for_selector('#consent:not([hidden])'); B.click('#consentYes')
+    B.click('[data-pick="analysis"]'); B.click('[data-pick="consult"]'); B.click('#s2next')
+    B.wait_for_selector('#busy:not([hidden])'); B.click('#busyStop')
+    B.wait_for_selector('#v-home:not([hidden])')
+    ok('داره آماده میشه' in B.inner_text('#homeExtra'), 'not waiting: home says it is being prepared')
+    B.wait_for_selector('#toast:has-text("آماده شد")', timeout=30000)
+    ok('آخرین ماجرات' in B.inner_text('#homeExtra') and 'داره آماده میشه' not in B.inner_text('#homeExtra'), 'told when ready; result listed on home')
+    B.click('#homeExtra [data-to]'); B.wait_for_selector('#v-analysis:not([hidden]) .sec')
+    ok('شما' in B.inner_text('#v-analysis .eyebrow'), 'joint analysis opens')
+    B.click('[data-tab=problem]'); B.wait_for_selector('.step[data-step="1"]:not([hidden])')
+    ok(B.input_value('#story') == '' and B.is_hidden('#pairNote .note'), 'draft cleared after the result arrived')
+
+    # ---- A imports the joint result
+    A.click('[data-tab=home]'); A.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    A.wait_for_selector('#homeExtra [data-import]', timeout=8000); A.click('#homeExtra [data-import]')
+    A.wait_for_selector('#v-analysis:not([hidden]) .sec')
+    ok('شما' in A.inner_text('#v-analysis .eyebrow') and 'آماده‌ست' in A.inner_text('#v-analysis [data-open="consult"]'), 'first partner opens the joint result')
+
+    # ---- C: reload in the middle of a job; it resumes and finishes
+    hook('?slow=2500')
+    ctxC, C = new_page(browser, 'C')
+    C.click('[data-write]'); C.fill('#story', STORY_C); C.click('#s1next'); C.wait_for_selector('#consent:not([hidden])'); C.click('#consentYes')
+    C.click('[data-pick="plan"]'); C.click('#s2next'); C.wait_for_selector('#busy:not([hidden])')
+    C.wait_for_timeout(600); C.reload(); C.wait_for_load_state('networkidle')
+    ok(C.is_visible('#busy'), 'after a reload the waiting screen comes back')
+    C.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=40000)
+    ok(C.locator('#v-plan .exrow').count() == 3 and C.input_value('#story') == '', 'job finished across the reload')
+    hook('?slow=900')
+
+    # ---- D: therapy only, nothing else
+    ctxD, D = new_page(browser, 'D')
+    D.click('[data-write]'); D.fill('#story', STORY_C); D.click('#s1next'); D.wait_for_selector('#consent:not([hidden])'); D.click('#consentYes')
+    D.click('[data-pick="therapy"]'); D.fill('#pName', 'سارا'); D.fill('#pContact', '+49 170 0000000')
+    n = len(hook()['LOG']['prompts']); D.click('#s2next'); D.wait_for_selector('#sessDone:not([hidden])', timeout=10000)
+    ok(len(hook()['LOG']['prompts']) == n, 'therapy alone uses no AI')
+
+    # ---- E: failures speak plainly; urgent material is handled as urgent
+    hook('?thin=1')
+    ctxE, E = new_page(browser, 'E')
+    E.click('[data-write]'); E.fill('#story', 'سلام این فقط یه تسته همین'); E.click('#s1next'); E.wait_for_selector('#consent:not([hidden])'); E.click('#consentYes')
+    E.click('[data-pick="analysis"]'); E.click('#s2next')
+    E.wait_for_selector('#genMsg:has-text("چیزِ زیادی دستگیرم نشد")', timeout=20000)
+    ok(E.is_visible('.step[data-step="2"]') and E.is_hidden('#busy') and E.is_enabled('#s2next'), 'too little to go on: asks for more, invents nothing')
+    hook('?thin=&risk=high')
+    E.go_back(); E.wait_for_selector('.step[data-step="1"]:not([hidden])')
+    E.fill('#story', 'دیگه نمی‌کشم. هر شب دعوا داریم و حس می‌کنم هیچ راهی نمونده و خسته شدم از همه چی.'); E.click('#s1next')
+    E.click('#s2next'); E.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=30000)
+    an = A.inner_text('#v-analysis'); ae = E.inner_text('#v-analysis')
+    ok('لازم نیست اینو تنهایی تحمل کنی' in ae and '۱۴۸۰' in ae, 'high risk: crisis note on top')
+    rows = E.locator('#v-analysis [data-open]')
+    ok(rows.nth(0).get_attribute('data-open') == 'therapy' and 'قدمِ بعدیِ درست' in rows.nth(0).inner_text() and E.locator('#v-analysis [data-pair]').count() == 0, 'high risk: therapy offered first, no partner invite')
+    E.click('#v-analysis [data-open="therapy"]'); E.wait_for_selector('#v-session:not([hidden])')
+    E.fill('#fName', 'مهسا'); E.fill('#fContact', '@m'); E.click('#sessGo'); E.wait_for_selector('#sessDone:not([hidden])', timeout=10000)
+    hook('?risk=none')
+    shot(E, 'M7-sent')
+
+    # ---- admin: sees urgency, level, voice and its text
+    A.goto(BASE + '#admin'); A.wait_for_selector('#adminForm:not([hidden])')
+    A.fill('#adminKey', 'test-admin'); A.click('#adminForm button[type=submit]')
+    A.wait_for_selector('#reqList .req', timeout=8000)
+    first = A.inner_text('#reqList .req >> nth=0')
+    ok(A.locator('#reqList .req').count() == 3 and 'فوری' in first and 'نیاز به درمان' in first and 'فکرِ آسیب به خود' in first, 'admin: urgent form flagged on top')
+    ok(A.locator('#reqList audio').count() == 1 and A.locator('#reqList details.heard').count() == 1, 'admin: voice and its automatic text on the linked form')
+    shot(A, 'M8-admin', True)
+
+    # ---- wipe
+    B.click('[data-tab=home]'); B.click('[data-wipe]'); B.click('#wipeYes')
+    B.wait_for_selector('#toast:has-text("پاک شد")', timeout=8000)
+    ok(B.evaluate("localStorage.getItem('binesh-cases')") is None, 'wipe clears everything')
+    browser.close()
+
+print('\n'.join(checks))
+print('ERRORS:', json.dumps(errors, ensure_ascii=False))
+sys.exit(1 if errors or any(c.startswith('FAIL') for c in checks) else 0)

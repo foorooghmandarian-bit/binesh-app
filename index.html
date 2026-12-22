@@ -4,11 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بینش · فروغمند</title>
-<meta name="description" content="مشکلت رو با صدای خودت بگو یا بنویس؛ اول تحلیل میشه و بعد خودت انتخاب می‌کنی: راه‌حل، درمان یا مشاوره.">
+<meta name="description" content="مشکلت رو با صدای خودت بگو یا بنویس؛ بعد خودت انتخاب کن: تحلیل، راه‌حل، احتمالات یا درمان. بر پایه‌ی پژوهش.">
 <meta name="theme-color" content="#070102">
 <meta property="og:title" content="بینش · فروغمند">
-<meta property="og:description" content="مشکلت رو بگو؛ اول تحلیل میشه، بعد خودت انتخاب می‌کنی: راه‌حل، درمان یا مشاوره.">
+<meta property="og:description" content="مشکلت رو بگو؛ بعد خودت انتخاب کن: تحلیل، راه‌حل، احتمالات یا درمان. بر پایه‌ی پژوهش.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23070102'/%3E%3Cpath d='M2.5 12S6 5.6 12 5.6 21.5 12 21.5 12 18 18.4 12 18.4 2.5 12 2.5 12Z' fill='none' stroke='%23e0303c' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='3.1' fill='%23fff7f3'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بینش">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:image" content="https://foorooghmandarian-bit.github.io/binesh-app/icons/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <script src="config.js"></script>
 <style>
@@ -106,6 +118,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
   <div class="glass list" style="margin-top:14px">
     <button class="lrow" type="button" data-go="plan"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 5.5 5 7l2.5-2.5M3.5 11.5 5 13l2.5-2.5M3.5 17.5 5 19l2.5-2.5M11 6h9M11 12h9M11 18h9"/></svg></span><span class="lt">تمرینای من<small>تمرین‌های مخصوصِ ماجرای خودت</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button class="lrow" type="button" data-go="session"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span><span class="lt">ارتباط با درمانگر<small>یه فرمِ کوتاه برای درمان یا مشاوره</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="lrow" type="button" data-go="method"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5M9 8.5h5"/></svg></span><span class="lt">روشِ بینش<small>پشتوانه‌ی پژوهشی و مرزهاش</small></span><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
   <p class="foot">حرفات به اسمت ذخیره نمیشه و فقط از همین گوشی بهشون دسترسی داری.<br><button type="button" data-privacy="1">حریمِ خصوصی</button> · <button type="button" data-wipe="1">پاک کردنِ اطلاعاتم</button></p>
 </section>
@@ -319,6 +332,45 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
   </div>
 </section>
 
+<style>
+.msteps li b{display:block;font:600 15.5px/1.7 var(--f);color:var(--ink)}
+.limits{margin:0;padding:16px 36px 16px 18px;color:var(--soft);font-size:15px;line-height:1.95}.limits li+li{margin-top:6px}
+.lib{margin-top:10px;padding:0 18px}
+.lib summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;cursor:pointer;list-style:none;font:500 16px/1.5 var(--f)}
+.lib summary::-webkit-details-marker{display:none}
+.lib summary small{font:500 12.5px/1 var(--f);color:var(--faint);border:1px solid var(--hair2);border-radius:999px;padding:5px 9px}
+.libin{padding-bottom:6px}
+.libin .rcard{padding:14px 0;margin:0;border-top:1px solid var(--hair)}
+.srcline{font-size:12.5px!important;color:var(--faint)!important;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag.hot{background:#ff3b47;border-color:#ff3b47;color:#fff}
+.heard summary{cursor:pointer;color:var(--mute);font-size:13px;padding:6px 0}
+.linkish.tiny{font-size:12.5px;padding:0 2px}
+</style>
+<section class="view" id="v-method" hidden>
+  <p class="eyebrow">روشِ بینش</p>
+  <h1 class="atitle">بینش چطور به حرفات جواب میده؟</h1>
+  <p class="lead" style="margin-top:12px">هر تحلیل، راه‌حل و احتمالی که اینجا می‌بینی از یه مسیرِ ثابت میاد و به پژوهش‌های منتشرشده تکیه داره، نه به حدس.</p>
+  <ol class="glass steps msteps" style="margin-top:22px">
+    <li><span><b>گوش میده</b>حرفات، نوشته یا صدا، همون‌جوری که گفتی ذخیره میشه.</span></li>
+    <li><span><b>چرخه رو پیدا می‌کنه</b>دنبالِ چیزی می‌گرده که مشکل رو سرِ پا نگه داشته: چی شروعش می‌کنه، چه معنایی بهش میدی، چه حسی میاد، چی کار می‌کنی و نتیجه‌ش چطور دوباره همون رو می‌سازه.</span></li>
+    <li><span><b>با پژوهش جورش می‌کنه</b>از کتابخونه‌ی پایین فقط پژوهش‌هایی انتخاب میشن که به جزئیاتِ ماجرای خودت می‌خورن. اسم و سالِ پژوهش‌ها از همین کتابخونه میاد، نه از حافظه‌ی هوش مصنوعی؛ برای همین پژوهشِ ساختگی نمی‌بینی.</span></li>
+    <li><span><b>می‌نویسه</b>تحلیل، راه‌حل و احتمالات همه از روی همون یه فهم نوشته میشن تا حرف‌هاشون با هم بخونه. تمرین‌ها از روش‌های آزموده‌شده میان و با جزئیاتِ زندگیِ خودت نوشته میشن.</span></li>
+  </ol>
+  <div class="sec"><h2>مرزهاش</h2>
+    <ul class="glass limits">
+      <li>تشخیص نمیده و برچسب نمی‌زنه.</li>
+      <li>درباره‌ی کسی که اینجا نیست حکم نمی‌کنه؛ فقط احتمال میده.</li>
+      <li>اگه مشکل شدید یا طولانی باشه، رک میگه که کارِ درمانگره و خودش فقط پله‌ی اوله.</li>
+      <li>اگه نشونه‌ی خطر ببینه، قبل از هر چیز میگه با یه آدمِ واقعی حرف بزنی.</li>
+      <li>نوشته‌ها رو هوش مصنوعی می‌سازه و ممکنه اشتباه کنه؛ جای درمانگر رو نمی‌گیره.</li>
+    </ul>
+  </div>
+  <div class="sec"><h2>کتابخونه‌ی پژوهش‌ها</h2>
+    <p class="hint" style="margin:0 0 12px">پژوهش‌ها و مدل‌هایی که بینش بهشون تکیه می‌کنه. همه منتشر شدن و با همین اسم و سال پیدا میشن. <span id="libCount"></span></p>
+    <div id="libBody"></div>
+  </div>
+</section>
+
 </main>
 
 <style>
@@ -340,6 +392,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .spin{width:54px;height:54px;border-radius:50%;border:1px solid var(--hair2);border-top-color:var(--ink);animation:spin 1.1s linear infinite;margin:0 auto 24px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .busy h2{font:300 24px/1.6 var(--f)}
+.bsteps{list-style:none;margin:18px auto 0;padding:0;display:grid;gap:9px;width:max-content;max-width:100%;text-align:right}
+.bsteps li{display:flex;align-items:center;gap:10px;font:400 14.5px/1.6 var(--f);color:var(--faint)}
+.bsteps li::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--hair2);flex:none}
+.bsteps li.on{color:var(--ink)}.bsteps li.on::before{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 5px rgba(255,247,243,.12)}
+.bsteps li.done{color:var(--mute)}.bsteps li.done::before{background:var(--mute);border-color:var(--mute)}
 .bar{width:min(300px,76vw);height:2px;background:var(--hair);margin:22px auto 12px;overflow:hidden;border-radius:2px}.bar i{display:block;height:100%;width:6%;background:var(--ink);transition:width .6s linear}
 .toast{position:fixed;left:18px;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;z-index:30;background:rgba(255,247,243,.96);color:var(--deep);border-radius:16px;padding:11px 16px;font:500 14px/1.7 var(--f);text-align:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.7)}
 .recbar:not([hidden])~.toast{bottom:calc(150px + env(safe-area-inset-bottom))}
@@ -366,22 +423,27 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 <div class="busy" id="busy" hidden>
   <div role="status">
     <div class="spin"></div>
-    <h2 id="busyTitle">دارم مشکلت رو تحلیل می‌کنم</h2>
-    <p class="mute" id="busyLine" style="margin-top:6px">حرفات رو دوباره می‌خونم…</p>
+    <h2 id="busyTitle">دارم آماده‌ش می‌کنم</h2>
+    <ol class="bsteps" id="busySteps">
+      <li data-s="hear">به حرفات گوش می‌دم</li>
+      <li data-s="think">ماجرا رو می‌فهمم</li>
+      <li data-s="write">با پژوهش‌ها جورش می‌کنم و می‌نویسم</li>
+    </ol>
     <div class="bar"><i id="busyBar"></i></div>
-    <p class="tiny faint">معمولاً کمتر از یه دقیقه طول می‌کشه.</p>
-    <button class="btn ghost sm" type="button" id="busyStop" style="margin-top:18px">بی‌خیال</button>
+    <p class="tiny faint">معمولاً یکی دو دقیقه طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی همین‌جاست.</p>
+    <button class="btn ghost sm" type="button" id="busyStop" style="margin-top:18px">منتظر نمی‌مونم</button>
   </div>
 </div>
 
 <div class="sheet" id="consent" hidden><div role="dialog" aria-modal="true" aria-labelledby="consentT">
   <h2 id="consentT">قبل از شروع</h2>
   <ul>
-    <li>حرفات و صدات روی سرورِ «بینش» ذخیره میشه تا چیزهایی که انتخاب می‌کنی برات آماده بشه. به اسمت ذخیره نمیشه و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
+    <li>حرفات و صدات روی سرورِ «بینش» (در اروپا) ذخیره میشه تا چیزهایی که انتخاب می‌کنی برات آماده بشه. به اسمت ذخیره نمیشه و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
     <li>برای ساختنِ تحلیل، راه‌حل و احتمالات، صدات با سرویسِ <span class="ltr">ElevenLabs</span> پردازش میشه و حرفات با هوش مصنوعیِ <span class="ltr">Claude</span>.</li>
     <li>اگه درمان بخوای، فروغمند حرف‌ها و صداهایی که می‌فرستی رو می‌بینه تا درمانگرِ مناسبت رو انتخاب کنه.</li>
     <li>هر وقت خواستی، از پایینِ صفحه‌ی اول همه‌ش رو پاک کن.</li>
     <li>«بینش» جای درمانگر رو نمی‌گیره و برای شرایطِ اضطراری نیست.</li>
+    <li>این سایت برای افرادِ ۱۸ سال به بالاست.</li>
   </ul>
   <div class="acts2" id="consentAsk">
     <button class="btn" type="button" id="consentYes">قبول دارم</button>
@@ -412,7 +474,7 @@ const dayTime = t => { try { return new Intl.DateTimeFormat('fa-IR', { day: 'num
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const mmss = s => fa(Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'));
 const CHEV = '<svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>';
-const ICO = { list: 'M3.5 5.5 5 7l2.5-2.5M3.5 11.5 5 13l2.5-2.5M3.5 17.5 5 19l2.5-2.5M11 6h9M11 12h9M11 18h9', pair: 'M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17.5 20h4a5 5 0 0 0-5-5', doc: 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M9.5 12h6M9.5 15.5h6', steps: 'M4 19h4v-4h4v-4h4V7h4', heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z', scale: 'M12 4v16M8 20h8M5 7h14M5 7l-2.6 6.2a3 3 0 0 0 5.2 0L5 7Zm14 0-2.6 6.2a3 3 0 0 0 5.2 0L19 7Z' };
+const ICO = { list: 'M3.5 5.5 5 7l2.5-2.5M3.5 11.5 5 13l2.5-2.5M3.5 17.5 5 19l2.5-2.5M11 6h9M11 12h9M11 18h9', pair: 'M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17.5 20h4a5 5 0 0 0-5-5', doc: 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M9.5 12h6M9.5 15.5h6', steps: 'M4 19h4v-4h4v-4h4V7h4', heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z', scale: 'M12 4v16M8 20h8M5 7h14M5 7l-2.6 6.2a3 3 0 0 0 5.2 0L5 7Zm14 0-2.6 6.2a3 3 0 0 0 5.2 0L19 7Z', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2' };
 const ic = d => '<span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="' + d + '"/></svg></span>';
 const PLAY = '<svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="pz" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
 const WAVE = '<svg class="i" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>';
@@ -420,14 +482,18 @@ const XSVG = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/
 const titleOf = c => c.title || c.topic || 'ماجرای تو';
 const PARTS = ['analysis', 'plan', 'consult'];
 const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل', consult: 'احتمالات', therapy: 'درمان' };
+const hasAny = c => !!c && PARTS.some(p => c[p]);
+const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'analysis';
 const SAMPLE = { title: 'دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن', exercises: [
   { group: 'برای رابطه', title: 'شروعِ نرم', short: 'وقتی می‌خوای گله کنی، جوری شروع کنی که طرفت از همون اول گارد نگیره.', freq: 'یه بار تو همین هفته' },
-  { group: 'برای رابطه', title: 'تایم‌اوتِ بیست‌دقیقه‌ای', short: 'وقتی وسطِ دعوا قلبت تند می‌زنه و دیگه چیزی نمی‌شنوی، درست وقفه بدی.', freq: 'هر وقت لازم شد' },
-  { group: 'برای خودت', title: 'سه خط بعد از دلخوری', short: 'وقتی دلخوری هنوز داغه، بنویسی چی شد، چی حس کردی و چی لازم داشتی.', freq: 'هر شب، پنج دقیقه' }
+  { group: 'برای رابطه', title: 'وقفه‌ی بیست‌دقیقه‌ای', short: 'وقتی وسطِ بحث قلبت تند می‌زنه و دیگه چیزی نمی‌شنوی، درست وقفه بدی.', freq: 'هر وقت لازم شد' },
+  { group: 'برای خودت', title: 'اسم گذاشتن روی احساس', short: 'وقتی دلخوری هنوز داغه، دقیق بگی چی حس می‌کنی و کجای بدنت.', freq: 'هر شب، یه دقیقه' }
 ] };
 const RISKY = /خودکشی|خودمو بکشم|خودم رو بکشم|بکشمش|نمی‌?خوام زنده|زنده نباشم|بمیرم|رگم|رگ ?زدن|خودزنی|آسیب بزنم|کتکم|کتک می‌?زنه|می‌?زنتم|تهدیدم می‌?کنه|تجاوز/;
-const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی تو سرته یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: تو ایران <b>۱۲۳</b> یا <b>۱۴۸۰</b>، تو آلمان <b class="ltr">0800 111 0 111</b>، و اگه خطر فوریه <b>۱۱۵</b> یا <b class="ltr">112</b>.';
+const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی تو سرته یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: تو ایران <b>۱۲۳</b> یا <b>۱۴۸۰</b>، تو آلمان <b class="ltr">0800 111 0 111</b>، و اگه خطر فوریه <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
 const SAFE_NOTE = '<div class="glass note"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE + '</div>';
+const cite = s => s && s.name ? '<span class="tag">پژوهش</span><div class="who">' + esc([s.name, s.year].filter(Boolean).join(', ')) + (s.term ? ' — ' + esc(s.term) : '') + '</div>' : '';
+const rcards = list => (list || []).filter(r => r && r.name).map(r => '<div class="glass rcard">' + cite(r) + (r.idea ? '<p>' + esc(r.idea) + '</p>' : '') + '</div>').join('');
 
 // ---------- storage on this device ----------
 const LS = {
@@ -442,11 +508,11 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 }
 
 // ---------- state ----------
-const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [] });
+const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '' });
 const blankForm = () => ({ type: 'درمان', name: '', contact: '', problem: '', times: '', voices: [], caseId: '' });
-let S = { view: 'home', step: 1, draft: blankDraft(), form: blankForm(), caseId: null, exId: null, hist: [], logDraft: '', sent: false };
+let S = { view: 'home', step: 1, draft: blankDraft(), form: blankForm(), caseId: null, exId: null, hist: [], logDraft: '', sent: false, pending: null };
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
-let pairReady = new Set(), busyCtl = null, navDepth = 0, sig = {};
+let pairReady = new Set(), navDepth = 0, sig = {};
 const requested = new Set(LS.get('binesh-requested', []));
 const markRequested = id => { if (!id) return; requested.add(id); LS.set('binesh-requested', [...requested].slice(-200)); };
 const admin = { key: LS.get('binesh-admin', ''), list: null, loading: false, err: '' };
@@ -485,10 +551,13 @@ function errText(e) {
     limit: 'امروز به سقفِ استفاده رسیدی. فردا دوباره سر بزن.',
     busy: 'الان درخواست‌ها زیاد شده. چند دقیقه دیگه دوباره امتحان کن.',
     short: 'یه‌کم بیشتر بگو؛ با صدا یا نوشتن.',
-    unheard: 'صدات ذخیره شده، ولی الان نشد ازش تحلیل بسازیم. چند دقیقه دیگه دوباره امتحان کن، یا چند خط هم بنویس.',
+    thin: 'از حرفات چیزِ زیادی دستگیرم نشد. یه‌کم بیشتر بگو: چی شده، از کِی، و چه حسی داری.',
+    unheard: 'صدات ذخیره شده، ولی الان نشد ازش چیزی بسازیم. چند دقیقه دیگه دوباره امتحان کن، یا چند خط هم بنویس.',
+    timeout: 'این بار بیشتر از حد طول کشید. دوباره بزن؛ از همون‌جا ادامه میده.',
+    refused: 'این موضوع رو اینجا نمی‌تونم بررسی کنم. بهتره با یه درمانگر درباره‌ش حرف بزنی.',
     too_big: 'این صدا خیلی بزرگه؛ کوتاه‌ترش کن.',
     file: 'این صدا ضبط نشد. دوباره امتحان کن.',
-    pair: 'کدِ پارتنر دیگه معتبر نیست؛ این بار بدونِ کد آماده میشه.',
+    pair: 'کدِ پارتنر دیگه معتبر نیست؛ بدونِ کد دوباره بزن.',
     form: 'فرم کامل نیست.'
   })[c] || 'یه چیزی درست پیش نرفت. دوباره امتحان کن.';
 }
@@ -648,64 +717,115 @@ function paintRec() {
   const n = $('#s1next'); if (n) n.disabled = !storyReady();
 }
 
-// ---------- the choices: analysis, solution, possibilities, therapy ----------
-function startBusy(title, secs, lines) {
-  const ctl = new AbortController(); busyCtl = ctl;
-  $('#busyTitle').textContent = title; $('#busyBar').style.width = '6%'; $('#busy').hidden = false;
-  let i = 0; $('#busyLine').textContent = lines[0];
-  const t0 = Date.now();
-  const t1 = setInterval(() => { $('#busyLine').textContent = lines[Math.min(++i, lines.length - 1)]; }, Math.max(4000, secs * 1000 / 4));
-  const t2 = setInterval(() => { const p = 1 - Math.exp(-(Date.now() - t0) / (secs * 450)); $('#busyBar').style.width = Math.round(6 + p * 86) + '%'; }, 400);
-  return { ctl, stop() { clearInterval(t1); clearInterval(t2); $('#busy').hidden = true; busyCtl = null; } };
+// ---------- jobs: the server works in the background; the page asks how far it is ----------
+// S.pending = { id, parts, wait, voiced, draft, req, more, t0, miss }
+const STEPS = ['hear', 'think', 'write'];
+let pollT = 0, barT = 0, busyStep = '';
+function paintBusy(c) {
+  const p = S.pending; if (!p) return;
+  const step = c && c.job && STEPS.includes(c.job.step) ? c.job.step : busyStep || (p.voiced ? 'hear' : 'think');
+  if (step !== busyStep) { busyStep = step; p.ts = Date.now(); }
+  const at = STEPS.indexOf(step);
+  for (const li of $$('#busySteps li')) {
+    const i = STEPS.indexOf(li.dataset.s);
+    li.hidden = li.dataset.s === 'hear' && !p.voiced;
+    li.className = i < at ? 'done' : i === at ? 'on' : '';
+  }
+  const ready = c ? PARTS.filter(x => p.parts.includes(x) && c[x]).length : 0;
+  const base = [4, 28, 52][at], span = [24, 24, 44][at], secs = [15, 25, 60][at];
+  const f = 1 - Math.exp(-(Date.now() - (p.ts || Date.now())) / (secs * 500));
+  $('#busyBar').style.width = Math.min(97, Math.round(base + span * Math.max(f, p.parts.length ? ready / p.parts.length : 0))) + '%';
 }
-async function build(parts, body, pairCode) {
-  const one = parts.length === 1 ? parts[0] : '';
-  const title = { analysis: 'دارم مشکلت رو تحلیل می‌کنم', plan: 'دارم راه‌حلت رو می‌سازم', consult: 'دارم احتمالات رو می‌سنجم' }[one] || 'دارم آماده‌شون می‌کنم';
-  const voiced = !!(body.voices && body.voices.length);
-  const busy = startBusy(title, voiced ? 70 : 55, [voiced ? 'دارم به حرفات گوش می‌دم…' : 'حرفات رو دوباره می‌خونم…', 'دنبالِ الگوش می‌گردم…', 'دارم با پژوهش‌ها جورش می‌کنم…', 'دارم می‌نویسمش…']);
-  try { const j = await call('build', { parts, case: body, pairCode: pairCode || '' }, busy.ctl.signal); upsert(j.case); return j; }
-  finally { busy.stop(); }
+function showBusy() {
+  const p = S.pending; if (!p) return;
+  const one = p.parts.length === 1 ? p.parts[0] : '';
+  $('#busyTitle').textContent = { analysis: 'دارم مشکلت رو تحلیل می‌کنم', plan: 'دارم راه‌حلت رو می‌سازم', consult: 'دارم احتمالات رو می‌سنجم' }[one] || 'دارم آماده‌شون می‌کنم';
+  $('#busy').hidden = false; paintBusy(getCase(p.id));
+  clearInterval(barT); barT = setInterval(() => paintBusy(null), 700);
 }
-function failedNote(f) { if (f && f.length) toast('«' + f.map(p => PART_NAME[p]).join('» و «') + '» این بار آماده نشد؛ از پایینِ صفحه دوباره بزن.'); }
-const firstView = c => PARTS.find(p => c[p]) || 'analysis';
+function hideBusy() { $('#busy').hidden = true; clearInterval(barT); busyStep = ''; }
+function poll(ms) { clearTimeout(pollT); pollT = setTimeout(tick, ms == null ? 2500 : ms); }
+async function tick() {
+  const p = S.pending; if (!p) return;
+  let c;
+  try { c = (await call('status', { caseId: p.id })).case; }
+  catch (e) {
+    if (e && e.code === 'case') { finishJob(null, 'gone'); return; }
+    p.miss = (p.miss || 0) + 1;
+    if (p.miss === 4 && p.wait) toast('اتصال قطع شده؛ همین که وصل بشه ادامه میدم.');
+    poll(Math.min(2500 + p.miss * 1000, 12000)); return;
+  }
+  p.miss = 0;
+  if (c.job && c.job.state === 'run') { if (p.wait) paintBusy(c); poll(Date.now() - p.t0 > 90000 ? 4000 : 2500); return; }
+  finishJob(c, c.job && c.job.code);
+}
+function finishJob(c, code) {
+  const p = S.pending; if (!p) return;
+  S.pending = null; clearTimeout(pollT); hideBusy();
+  if (hasAny(c) && p.parts.some(x => c[x])) {
+    upsert(c); sig = {};
+    if (p.draft && S.draft.cid === p.id) { S.draft = blankDraft(); S.step = 1; }
+    const failed = (c.job && c.job.failed) || [];
+    if (p.wait) {
+      S.caseId = c.id;
+      if (p.more) go(firstView(c, p.parts)); else { S.hist = []; go(firstView(c, p.parts), true); }
+      if (failed.length) toast('«' + failed.map(x => PART_NAME[x]).join('» و «') + '» این بار آماده نشد؛ از پایینِ صفحه دوباره بزن.');
+      else if (p.req) toast('فرمِ درمانت هم رسید؛ فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
+    } else { render(); toast('«' + titleOf(c) + '» آماده شد؛ از صفحه‌ی اول بازش کن.'); }
+  } else {
+    const m = errText({ code: code || 'server' }) + (p.req ? ' فرمِ درمانت رسید.' : '');
+    if (p.draft && S.view === 'problem' && S.step === 2) { $('#genMsg').textContent = m; renderProblem(true); }
+    else toast(m);
+    render();
+  }
+  saveState();
+}
+// asks the server to start (or go on with) the parts of one case
+async function startJob(parts, body, pairCode, opt) {
+  const c = (await call('start', { parts, case: body, pairCode: pairCode || '' })).case;
+  S.pending = Object.assign({ id: c.id, parts, wait: true, voiced: !!(body.voices && body.voices.length), draft: false, req: false, more: false, t0: Date.now(), miss: 0 }, opt || {});
+  saveState();
+  if (!c.job || c.job.state !== 'run') { finishJob(c, c.job && c.job.code); return c; }
+  showBusy(); paintBusy(c); poll(1200);
+  return c;
+}
 async function submitPicks() {
   if (!whenVoiceDone(submitPicks)) return;
   const d = S.draft, f = S.form, msg = $('#genMsg'); msg.textContent = '';
   const ai = PARTS.filter(p => d.picks.includes(p)), therapy = d.picks.includes('therapy');
   if (!ai.length && !therapy) return;
+  if (S.pending && S.pending.draft && S.pending.id === d.cid) { S.pending.wait = true; showBusy(); return; }
   const story = d.story.trim(), vs = d.voices.filter(v => v.path).map(v => v.path);
   if (story.length < 20 && !vs.length) { msg.textContent = 'اول بگو مشکلت چیه؛ با صدا یا نوشتن.'; return; }
   if (therapy && (!f.name.trim() || !f.contact.trim())) { msg.textContent = 'برای درمان، اسم و راهِ پیام دادن رو بنویس.'; (f.name.trim() ? $('#pContact') : $('#pName')).focus(); return; }
   if (!needConsent(submitPicks)) return;
+  if (S.pending) { msg.textContent = 'یه لحظه؛ قبلی هنوز داره آماده میشه.'; return; }
   const btn = $('#s2next'); btn.disabled = true;
-  let reqId = '';
+  const hint = RISKY.test(story) ? 'watch' : 'none';
+  let started = null, startErr = null, reqOk = false;
+  if (ai.length) {
+    const now = story + '|' + vs.join(',') + '|' + (d.pair ? d.pair.code : '');
+    if (!d.cid || d.sig !== now) { d.cid = newId(); d.sig = now; }
+    try { started = await startJob(ai, { id: d.cid, createdAt: Date.now(), story, voices: vs, risk: hint }, d.pair && d.pair.code, { draft: true }); }
+    catch (e) { startErr = e; if (e && e.code === 'pair') d.pair = null; }
+  }
   if (therapy) {
-    msg.textContent = 'دارم فرمت رو می‌فرستم…';
-    try { const j = await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs } }); reqId = j.id || 'sent'; }
-    catch (e) { msg.textContent = errText(e); btn.disabled = false; return; }
-    msg.textContent = '';
-    d.picks = d.picks.filter(p => p !== 'therapy');
-    S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact });
-    saveState();
+    try {
+      await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, caseId: started ? started.id : '', risk: hint } });
+      reqOk = true; if (started) markRequested(started.id);
+      d.picks = d.picks.filter(p => p !== 'therapy');
+      S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact });
+      if (S.pending) S.pending.req = true;
+    } catch (e) { if (!started) { msg.textContent = errText(e); btn.disabled = false; saveState(); return; } toast('فرمِ درمان نرسید؛ بعداً از صفحه‌ی نتیجه دوباره بفرستش.'); }
   }
   if (!ai.length) { S.draft = blankDraft(); S.step = 1; S.sent = true; S.hist = []; go('session', true); return; }
-  const body = { id: newId(), createdAt: Date.now(), story, voices: vs, risk: RISKY.test(story) ? 'watch' : 'none' };
-  try {
-    const j = await build(ai, body, d.pair && d.pair.code), c = j.case;
-    if (reqId) { markRequested(c.id); if (reqId !== 'sent') call('requestCase', { requestId: reqId, caseId: c.id }).catch(() => {}); }
-    S.draft = blankDraft(); S.step = 1; S.caseId = c.id; S.hist = [];
-    go(firstView(c), true);
-    if (j.failed && j.failed.length) failedNote(j.failed);
-    else if (reqId) toast('فرمِ درمانت هم رسید؛ فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
-  } catch (e) {
-    if (e && e.code === 'pair') d.pair = null;
-    const m = errText(e);
-    msg.textContent = m ? m + (reqId ? ' فرمِ درمانت رسید.' : '') : (reqId ? 'فرمِ درمانت رسید.' : '');
-    btn.disabled = false; renderProblem(true); saveState();
-  }
+  if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمِ درمانت رسید.' : '')).trim(); renderProblem(true); }
+  else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِ درمانت هم رسید؛ فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
+  btn.disabled = !d.picks.length; saveState();
 }
 async function buildMore(cid, part) {
-  try { const j = await build([part], { id: cid }); S.caseId = j.case.id; go(part); failedNote(j.failed); }
+  if (S.pending) { if (S.pending.id === cid) { S.pending.wait = true; showBusy(); } else toast('یه لحظه؛ قبلی هنوز داره آماده میشه.'); return; }
+  try { await startJob([part], { id: cid }, '', { more: true, voiced: false }); }
   catch (e) { const m = errText(e); if (m) toast(m); }
 }
 function openPart(c, part) {
@@ -760,7 +880,7 @@ async function submitSession(e) {
   if (!needConsent(submitSession)) return;
   const btn = $('#sessGo'); btn.disabled = true; msg.textContent = 'دارم می‌فرستم…';
   try {
-    await call('request', { form: { type: f.type === 'مشاوره' ? 'مشاوره' : 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '' } });
+    await call('request', { form: { type: f.type === 'مشاوره' ? 'مشاوره' : 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '', risk: RISKY.test(f.problem) ? 'watch' : 'none' } });
     markRequested(f.caseId);
     S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact }); S.sent = true; msg.textContent = ''; fillSession(); sig = {}; render(); saveState();
   } catch (err) { msg.textContent = errText(err); }
@@ -776,6 +896,8 @@ async function saveLog() {
 }
 
 // ---------- admin ----------
+const FLAG_FA = { self_harm: 'فکرِ آسیب به خود', harm_others: 'خطر برای دیگران', violence: 'خشونت', child_risk: 'خطر برای کودک', minor: 'زیرِ ۱۸ سال', trauma: 'تروما', psychosis_mania: 'نشونه‌ی سایکوز یا مانیا', substance: 'مواد یا الکل', eating: 'مشکلِ خوردن', medical: 'اول پزشک' };
+const LEVEL_FA = { self: 'خودیاری کافیه', guided: 'خودیاری + درمانگر', therapy: 'نیاز به درمان' };
 async function adminLoad() {
   if (!admin.key) { sig.admin = ''; renderAdmin(); return; }
   admin.loading = true; admin.err = ''; renderAdmin();
@@ -802,6 +924,26 @@ async function wipe() {
   location.replace(location.pathname + location.search);
 }
 
+// ---------- the method page: how it works + the research library ----------
+let LIBRARY = null, libState = '';
+async function loadLibrary() {
+  if (LIBRARY || libState === 'loading') return;
+  libState = 'loading'; renderMethod();
+  try { const r = await fetch('model/library.json'); if (!r.ok) throw 0; LIBRARY = await r.json(); libState = ''; }
+  catch (e) { libState = 'err'; }
+  renderMethod();
+}
+function renderMethod() {
+  const el = $('#libBody');
+  if (!LIBRARY) { el.innerHTML = '<p class="mute">' + (libState === 'err' ? 'کتابخونه بار نشد. <button class="linkish" type="button" data-lib="1">دوباره</button>' : 'دارم کتابخونه رو میارم…') + '</p>'; return; }
+  if (el.dataset.done) return; el.dataset.done = '1';
+  $('#libCount').textContent = fa(LIBRARY.research.length) + ' پژوهش و مدل، ' + fa(LIBRARY.techniques) + ' تمرین';
+  el.innerHTML = LIBRARY.groups.map(g => {
+    const rs = LIBRARY.research.filter(r => r.g === g.id); if (!rs.length) return '';
+    return '<details class="glass lib"><summary><span>' + esc(g.fa) + '</span><small>' + fa(rs.length) + '</small></summary><div class="libin">' + rs.map(r => '<div class="rcard">' + cite({ name: r.who, year: r.year, term: r.term }) + '<p>' + esc(r.fa) + '</p></div>').join('') + '</div></details>';
+  }).join('');
+}
+
 // ---------- navigation ----------
 function pushNav() { try { history.pushState({ binesh: 1 }, ''); navDepth++; } catch (e) {} }
 function go(view, replace) {
@@ -826,7 +968,7 @@ function render() {
   for (const s of $$('.view')) s.hidden = s.id !== 'v-' + v;
   const tab = { home: 'home', problem: 'problem', plan: 'plan', exercise: 'plan', analysis: 'problem', consult: 'problem' }[v] || 'home';
   for (const b of $$('.tab')) b.classList.toggle('on', b.dataset.tab === tab);
-  $('#backBtn').hidden = !(['analysis', 'consult', 'exercise', 'session', 'admin'].includes(v) || (v === 'problem' && S.step > 1) || (v === 'plan' && S.hist.length));
+  $('#backBtn').hidden = !(['analysis', 'consult', 'exercise', 'session', 'admin', 'method'].includes(v) || (v === 'problem' && S.step > 1) || (v === 'plan' && S.hist.length));
   if (v !== 'admin' && location.hash === '#admin') { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   if (v === 'home') renderHome();
   if (v === 'problem') renderProblem();
@@ -836,6 +978,7 @@ function render() {
   if (v === 'exercise') renderExercise();
   if (v === 'session') renderSession();
   if (v === 'admin') renderAdmin();
+  if (v === 'method') { renderMethod(); loadLibrary(); }
   paintClips(); paintRec(); saveState();
 }
 const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.caseId) : cases.find(c => c.plan) || null;
@@ -844,10 +987,12 @@ function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', ICO.pair)).join('');
 }
 function renderHome() {
-  const pc = cases.find(c => c.plan);
-  const s = JSON.stringify([pc && pc.id, pc && pc.title, [...pairReady], cases.length]);
+  const last = cases.find(hasAny), p = S.pending;
+  const s = JSON.stringify([last && last.id, last && last.title, [...pairReady], cases.length, p && p.id]);
   if (sig.home === s) return; sig.home = s;
-  const h = readyRows() + (pc ? lrow('data-case="' + esc(pc.id) + '" data-to="plan"', esc(titleOf(pc)), 'برنامه‌ی فعلیت', ICO.list) : '');
+  const h = readyRows()
+    + (p ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', ICO.clock) : '')
+    + (last ? lrow('data-case="' + esc(last.id) + '" data-to="' + firstView(last) + '"', esc(titleOf(last)), 'آخرین ماجرات', last.analysis ? ICO.doc : last.plan ? ICO.list : ICO.scale) : '');
   $('#homeExtra').innerHTML = h; $('#homeExtra').hidden = !h;
 }
 function pairNote() {
@@ -863,7 +1008,7 @@ function renderProblem(force) {
     const ta = $('#story'); if (document.activeElement !== ta && ta.value !== d.story) ta.value = d.story;
     $('#kbHint').hidden = canRecord();
     $('#s1next').disabled = !storyReady();
-    const past = cases.filter(c => PARTS.some(p => c[p])), ps = JSON.stringify(past.map(c => [c.id, c.title]));
+    const past = cases.filter(hasAny), ps = JSON.stringify(past.map(c => [c.id, c.title]));
     if (force || sig.past !== ps) {
       sig.past = ps; $('#pastCases').hidden = !past.length;
       $('#pastCases').innerHTML = past.length ? '<h3>ماجراهای قبلیت</h3><div class="glass list">' + past.slice(0, 12).map(c => lrow('data-case="' + esc(c.id) + '" data-to="' + firstView(c) + '"', esc(titleOf(c)), esc(day(c.createdAt)), c.analysis ? ICO.doc : c.plan ? ICO.list : ICO.scale)).join('') + '</div>' : '';
@@ -879,13 +1024,17 @@ function renderProblem(force) {
   }
 }
 function moreOptions(c, curPart, therapyNote) {
-  const id = esc(c.id), rows = [];
+  const id = esc(c.id), rows = [], urgent = c.level === 'therapy' || c.risk === 'high';
+  const therapy = lrow('data-open="therapy" data-case="' + id + '"', 'درمان', requested.has(c.id) ? 'فرمت رسیده؛ فروغمند درمانگرت رو انتخاب می‌کنه'
+    : urgent ? 'برای این موضوع، قدمِ بعدیِ درست حرف زدن با درمانگره' : esc(therapyNote || 'جلسه با درمانگر؛ فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه'), ICO.heart);
+  if (urgent) rows.push(therapy);
   if (curPart !== 'analysis') rows.push(lrow('data-open="analysis" data-case="' + id + '"', 'تحلیل', c.analysis ? 'تحلیلش آماده‌ست؛ ببینش' : 'بدونی موضوع چیه و تحلیلش چیه', ICO.doc));
   if (curPart !== 'plan') rows.push(lrow('data-open="plan" data-case="' + id + '"', 'راه‌حل', c.plan ? 'برنامه‌ت آماده‌ست؛ ببینش' : 'یه برنامه‌ی عملی و قدم‌به‌قدم', ICO.steps));
   if (curPart !== 'consult') rows.push(lrow('data-open="consult" data-case="' + id + '"', 'احتمالات', c.consult ? 'آماده‌ست؛ ببینش' : 'احتمالاتِ مختلف و راه‌های پیشِ روت', ICO.scale));
-  rows.push(lrow('data-open="therapy" data-case="' + id + '"', 'درمان', requested.has(c.id) ? 'فرمت رسیده؛ فروغمند درمانگرت رو انتخاب می‌کنه' : esc(therapyNote || 'جلسه با درمانگر؛ فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه'), ICO.heart));
+  if (!urgent) rows.push(therapy);
   return '<div class="sec"><h2>' + (curPart === 'analysis' ? 'حالا چی می‌خوای؟' : 'بقیه‌ی گزینه‌ها') + '</h2><div class="glass list">' + rows.join('') + '</div></div>';
 }
+const madeBy = what => '<p class="hint" style="margin-top:22px">' + what + ' رو هوش مصنوعی از روی حرفای خودت و پژوهش‌های منتشرشده نوشته؛ ممکنه اشتباه کنه و جای درمانگر رو نمی‌گیره. <button class="linkish tiny" type="button" data-go="method">چطور ساخته میشه؟</button></p>';
 function exRow(x, c) {
   const n = c && c.logs && c.logs[x.id] ? c.logs[x.id].length : 0;
   const tag = c ? 'button' : 'div';
@@ -910,14 +1059,14 @@ function renderPlan() {
     if (c.risk === 'high') h += SAFE_NOTE;
     h += '<div class="glass planhead"><small>' + (c.couple ? 'برنامه‌ی دونفره‌تون برای' : 'برنامه‌ی تو برای') + '</small><b>' + esc(titleOf(c)) + '</b></div>';
     h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exRow(x, c) })));
-    h += moreOptions(c, 'plan') + pairInvite(c);
+    h += madeBy('این برنامه') + moreOptions(c, 'plan') + pairInvite(c);
     const others = cases.filter(x => x.plan && x.id !== c.id);
     if (others.length) h += '<div class="past"><h3>برنامه‌های دیگه‌ت</h3><div class="glass list">' + others.slice(0, 12).map(x => lrow('data-case="' + esc(x.id) + '" data-to="plan"', esc(titleOf(x)), esc(day(x.createdAt)), ICO.list)).join('') + '</div></div>';
   }
   $('#planBody').innerHTML = h;
 }
 function pairInvite(c) {
-  if (!c || c.couple || (c.area || 'self') !== 'rel') return '';
+  if (!c || c.couple || (c.area || 'self') !== 'rel' || c.risk === 'high') return '';
   if (c.pair && c.pair.role === 'a' && !c.pair.done) {
     const text = 'کدِ «بینش»: ' + c.pair.code + ' — تو بخشِ «مشکلم» بزنش تا ماجرا رو از نگاهِ خودت هم بگی و یه نتیجه‌ی دونفره بگیریم. ' + location.origin + location.pathname;
     return '<div class="glass box"><h2>کدت رو برای پارتنرت بفرست</h2><div class="codebox">' + esc(c.pair.code) + '</div><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با کد</button></div>';
@@ -938,9 +1087,9 @@ function renderAnalysis() {
   } else {
     if (a.summary) h += '<p class="pull">' + esc(a.summary) + '</p>';
     h += (a.sections || []).map(x => '<div class="sec"><h2>' + esc(x.h) + '</h2>' + paras(x.body) + '</div>').join('');
-    if ((a.research || []).length) h += '<div class="sec"><h2>پژوهش‌هایی که پشتشه</h2>' + a.research.map(r => '<div class="glass rcard"><span class="tag">پژوهش</span><div class="who">' + esc([r.name, r.year].filter(Boolean).join(', ')) + (r.term ? ' — ' + esc(r.term) : '') + '</div><p>' + esc(r.idea) + '</p></div>').join('') + '</div>';
+    if ((a.research || []).length) h += '<div class="sec"><h2>پژوهش‌هایی که پشتشه</h2>' + rcards(a.research) + '</div>';
     if (a.seek) h += '<div class="glass box"><h2>کِی بهتره با درمانگر حرف بزنی</h2><p>' + esc(a.seek) + '</p></div>';
-    h += '<p class="hint" style="margin-top:22px">این تحلیل خودکار ساخته شده و جای درمانگر رو نمی‌گیره.</p>';
+    h += madeBy('این تحلیل');
   }
   h += moreOptions(c, 'analysis') + pairInvite(c);
   $('#anBody').innerHTML = h;
@@ -954,11 +1103,12 @@ function renderConsult() {
   let h = '<p class="eyebrow">احتمالات · راه‌های پیشِ روت</p><h1 class="atitle">' + esc(titleOf(c)) + '</h1>';
   if (c.risk === 'high') h += SAFE_NOTE;
   if (k.question) h += '<p class="pull">' + esc(k.question) + '</p>';
-  h += '<div class="sec"><h2>راه‌هایی که پیشِ روته</h2>' + (k.options || []).map(o => '<div class="glass optc"><h3>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">' + [['احتمالاً چی پیش میاد', o.likely], ['چی به دست میاری', o.gain], ['چی می‌پردازی', o.cost], ['به دردت می‌خوره اگه', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p></div>').join('') + '</div></div>').join('') + '</div>';
+  h += '<div class="sec"><h2>راه‌هایی که پیشِ روته</h2>' + (k.options || []).map(o => '<div class="glass optc"><h3>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">'
+    + [['احتمالاً چی پیش میاد', o.likely, o.src], ['چی به دست میاری', o.gain], ['چی می‌پردازی', o.cost], ['به دردت می‌خوره اگه', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p>' + (x[2] && x[2].name ? '<p class="srcline">پژوهش · <span class="ltr">' + esc(x[2].name + ', ' + x[2].year) + '</span></p>' : '') + '</div>').join('') + '</div></div>').join('') + '</div>';
   if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
   if (k.step) h += '<div class="glass note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>';
-  h += '<p class="hint" style="margin-top:22px">این صفحه خودکار ساخته شده و جای حرف زدن با یه متخصص رو نمی‌گیره.</p>';
-  h += moreOptions(c, 'consult', k.counselor) + pairInvite(c);
+  if ((k.research || []).length) h += '<div class="sec"><h2>پژوهش‌هایی که پشتشه</h2>' + rcards(k.research) + '</div>';
+  h += madeBy('این صفحه') + moreOptions(c, 'consult', k.counselor) + pairInvite(c);
   $('#coBody').innerHTML = h;
 }
 function curEx() {
@@ -974,8 +1124,11 @@ function renderExercise() {
     if (!x) { $('#exBody').innerHTML = '<p class="lead" style="margin-top:26px">این تمرین پیدا نشد.</p>'; return; }
     $('#exBody').innerHTML = '<div class="pills">' + [x.group, x.freq].filter(Boolean).map(t => '<span class="pill">' + esc(t) + '</span>').join('') + '</div><h1 class="extitle">' + esc(x.title) + '</h1>' + (x.short ? '<p class="lead" style="margin-top:8px">' + esc(x.short) + '</p>' : '')
       + (x.why ? '<div class="sec"><h2>چرا به دردت می‌خوره</h2>' + paras(x.why) + '</div>' : '')
+      + (x.src && x.src.name ? '<div class="glass rcard" style="margin-top:16px">' + cite(x.src) + '</div>' : '')
       + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="glass steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
-      + (x.watch ? '<div class="glass note" style="margin-top:24px">' + esc(x.watch) + '</div>' : '');
+      + (x.ifthen ? '<div class="glass note" style="margin-top:24px"><b>قرارت با خودت:</b> ' + esc(x.ifthen) + '</div>' : '')
+      + (x.watch ? '<div class="glass note" style="margin-top:14px">' + esc(x.watch) + '</div>' : '')
+      + (x.caution ? '<p class="hint" style="margin-top:14px">حواست باشه: ' + esc(x.caution) + '</p>' : '');
     $('#logHist').innerHTML = logs.length ? '<p class="hint" style="margin:6px 0 2px">دفعه‌های قبل</p>' + logs.slice().reverse().map(l => '<div><time>' + esc(day(l.t)) + '</time>' + esc(l.text) + '</div>').join('') : '';
   }
   const ta = $('#logIn'); if (document.activeElement !== ta && ta.value !== S.logDraft) ta.value = S.logDraft;
@@ -998,10 +1151,16 @@ function renderAdmin() {
   if (sig.admin === s) return; sig.admin = s;
   const L = admin.list;
   $('#reqList').innerHTML = admin.loading && !L ? '<p class="mute">دارم فرم‌ها رو میارم…</p>' : admin.err ? '<p class="mute">' + esc(admin.err) + '</p>' : !L || !L.length ? '<p class="mute">هنوز فرمی نیومده.</p>'
-    : L.map(r => '<div class="glass req"><h3>' + esc(r.name) + ' · ' + esc(r.type) + '</h3><div class="k">' + esc(dayTime(r.at)) + (r.times ? ' · ' + esc(r.times) : '') + '</div><div><span class="k">پیام به: </span><span class="ltr">' + esc(r.contact) + '</span></div>'
-      + (r.problem ? '<div class="txt">' + esc(r.problem) + '</div>' : '') + (r.context ? '<div class="txt faint">' + esc(r.context) + '</div>' : '')
-      + (r.audio || []).map(u => '<audio controls preload="none" src="' + esc(u) + '"></audio>').join('')
-      + (r.status === 'matched' ? '<div class="k">درمانگرِ انتخاب‌شده: ' + esc(r.therapist || '') + '</div>' : '<div class="prow"><input dir="auto" class="field" id="m-' + esc(r.id) + '" placeholder="درمانگرِ انتخاب‌شده" aria-label="درمانگرِ انتخاب‌شده"><button class="btn sm" type="button" data-match="' + esc(r.id) + '">ثبت</button></div>') + '</div>').join('');
+    : L.map(r => {
+      const tags = (r.risk === 'high' ? ['<span class="tag hot">فوری</span>'] : r.risk === 'watch' ? ['<span class="tag">نیاز به توجه</span>'] : [])
+        .concat(r.level ? ['<span class="tag">' + esc(LEVEL_FA[r.level] || r.level) + '</span>'] : [], (r.flags || []).map(f => '<span class="tag">' + esc(FLAG_FA[f] || f) + '</span>'));
+      return '<div class="glass req"><h3>' + esc(r.name) + ' · ' + esc(r.type) + '</h3>' + (tags.length ? '<div class="tags">' + tags.join('') + '</div>' : '')
+        + '<div class="k">' + esc(dayTime(r.at)) + (r.times ? ' · ' + esc(r.times) : '') + '</div><div><span class="k">پیام به: </span><span class="ltr">' + esc(r.contact) + '</span></div>'
+        + (r.problem ? '<div class="txt">' + esc(r.problem) + '</div>' : '') + (r.context ? '<div class="txt faint">' + esc(r.context) + '</div>' : '')
+        + (r.audio || []).map(u => '<audio controls preload="none" src="' + esc(u) + '"></audio>').join('')
+        + (r.heard ? '<details class="heard"><summary>متنِ خودکارِ صدا</summary><div class="txt">' + esc(r.heard) + '</div></details>' : '')
+        + (r.status === 'matched' ? '<div class="k">درمانگرِ انتخاب‌شده: ' + esc(r.therapist || '') + '</div>' : '<div class="prow"><input dir="auto" class="field" id="m-' + esc(r.id) + '" placeholder="درمانگرِ انتخاب‌شده" aria-label="درمانگرِ انتخاب‌شده"><button class="btn sm" type="button" data-match="' + esc(r.id) + '">ثبت</button></div>') + '</div>';
+    }).join('');
 }
 let toastT;
 function toast(t) { if (!t) return; const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 4600); }
@@ -1019,6 +1178,7 @@ document.addEventListener('click', e => {
   if (ds.write) { S.view = 'problem'; S.step = 1; S.hist = []; render(); scrollTo(0, 0); $('#story').focus(); return; }
   if (ds.tab) { S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
   if (ds.go) { if (ds.go === 'session') { S.sent = false; fillSession(); } go(ds.go); return; }
+  if (ds.lib) { libState = ''; loadLibrary(); return; }
   if (t.id === 'backBtn') { if (navDepth > 0) history.back(); else back(); return; }
   if (t.id === 'pairToggle') { const f = $('#codeForm'); f.hidden = !f.hidden; if (!f.hidden) $('#codeIn').focus(); return; }
   if (t.id === 's1next') { toStep2(); return; }
@@ -1027,6 +1187,7 @@ document.addEventListener('click', e => {
   if (ds.type) { S.form.type = ds.type; renderSession(); saveState(); return; }
   if (ds.detach) { S.form.caseId = ''; renderSession(); saveState(); return; }
   if (ds.open) { const c = getCase(ds.case); if (c) openPart(c, ds.open); return; }
+  if (ds.resume) { if (S.pending) { S.pending.wait = true; showBusy(); poll(0); } return; }
   if (ds.ex) { S.caseId = ds.case; S.exId = ds.ex; S.logDraft = ''; go('exercise'); return; }
   if (ds.to) { S.caseId = ds.case; go(ds.to); return; }
   if (ds.pair) { t.disabled = true; t.textContent = 'دارم می‌سازمش…'; makePairCode(ds.pair); return; }
@@ -1036,7 +1197,7 @@ document.addEventListener('click', e => {
   if (ds.match) { adminMatch(ds.match); return; }
   if (t.id === 'adminReload') { adminLoad(); return; }
   if (t.id === 'adminOut') { admin.key = ''; admin.list = null; LS.del('binesh-admin'); sig.admin = ''; renderAdmin(); return; }
-  if (t.id === 'busyStop') { if (busyCtl) busyCtl.abort(); return; }
+  if (t.id === 'busyStop') { if (S.pending) { S.pending.wait = false; hideBusy(); sig = {}; if (S.pending.draft) { S.hist = []; S.view = 'home'; } render(); toast('باشه؛ آماده که شد همین‌جا خبرت می‌کنم.'); saveState(); } else hideBusy(); return; }
   if (ds.privacy) { $('#consentAsk').hidden = !!hasConsent(); $('#consentInfo').hidden = !hasConsent(); $('#consent').hidden = false; return; }
   if (t.id === 'consentYes') { LS.set('binesh-consent', CONSENT_V); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
   if (t.id === 'consentNo') { $('#consent').hidden = true; afterConsent = null; toast('باشه. بدونِ این، نمی‌تونم حرفات رو نگه دارم.'); return; }
@@ -1065,17 +1226,19 @@ window.addEventListener('popstate', () => {
   $('#consent').hidden = true; $('#wipeSheet').hidden = true; back();
 });
 window.addEventListener('hashchange', () => { if (location.hash === '#admin' && S.view !== 'admin') go('admin', true); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkPairs(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkPairs(); if (S.pending) poll(0); } });
 
 // ---------- start ----------
 function restore() {
   const d = LS.get('binesh-state', null);
   if (d && typeof d === 'object') {
     const dr = d.draft || {};
-    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: String(dr.story || ''), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [] }), form: Object.assign(blankForm(), d.form || {}) });
+    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: String(dr.story || ''), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || '') }), form: Object.assign(blankForm(), d.form || {}) });
     for (const list of [S.draft.voices, S.form.voices]) for (let i = list.length - 1; i >= 0; i--) if (!list[i] || !list[i].path) list.splice(i, 1); else if (list[i].state !== 'saved') list[i].state = 'saved';
+    const p = d.pending;
+    S.pending = p && p.id && Array.isArray(p.parts) && Date.now() - (p.t0 || 0) < 30 * 60000 ? Object.assign({}, p, { miss: 0, ts: 0 }) : null;
   }
-  if (!['home', 'problem', 'plan', 'analysis', 'consult', 'exercise', 'session'].includes(S.view)) S.view = 'home';
+  if (!['home', 'problem', 'plan', 'analysis', 'consult', 'exercise', 'session', 'method'].includes(S.view)) S.view = 'home';
   if (S.step > 2 || (S.step === 2 && !storyReady())) S.step = 1;
   if (!['درمان', 'مشاوره'].includes(S.form.type)) S.form.type = 'درمان';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
@@ -1084,9 +1247,10 @@ function restore() {
 async function boot() {
   restore(); render();
   if (S.view === 'admin') adminLoad();
+  if (S.pending) { if (S.pending.wait) showBusy(); poll(0); }
   try { if (sessionStorage.getItem('binesh-wiped')) { sessionStorage.removeItem('binesh-wiped'); toast('همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
   if (!API || !hasConsent()) return;
-  try { const j = await call('cases'); cases = sortCases(Array.isArray(j.cases) ? j.cases : []); saveCases(); sig = {}; render(); } catch (e) {}
+  try { const j = await call('cases'); cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(hasAny)); saveCases(); sig = {}; render(); } catch (e) {}
   checkPairs();
   setInterval(checkPairs, 60000);
 }
