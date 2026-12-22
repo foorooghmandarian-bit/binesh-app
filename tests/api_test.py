@@ -150,10 +150,10 @@ if mode == 'bg':
 
 # 9. limits
 E = tok(); res = []
-for i in range(5):
+for i in range(7):
     res.append(call('start', E, case={'id': new_id(), 'story': STORY}, parts=['analysis', 'plan', 'consult']))
     time.sleep(0.05)
-ok([('error' in x) for x in res] == [False, False, False, False, True] and res[4]['error'] == 'limit', 'per-device daily limit holds (12 parts)')
+ok([('error' in x) for x in res] == [False] * 6 + [True] and res[6]['error'] == 'limit', 'per-device daily limit holds (18 parts)')
 
 # 10. model and parameter fallbacks (last: they change what this server instance remembers)
 time.sleep(4); hook('?model404=1'); F = tok(); cid8 = new_id()

@@ -23,7 +23,7 @@ const MODELS = [env("CLAUDE_MODEL", "claude-sonnet-5-6"), "claude-sonnet-5-5"].f
 const VERSIONS = ["2026-10-21", "2023-06-01"];
 const EFFORT_UNDERSTAND = env("EFFORT_UNDERSTAND", "medium");
 const EFFORT_WRITE = env("EFFORT_WRITE", "low");
-const LIM_AI = +env("DAILY_AI_PER_DEVICE", "12");
+const LIM_AI = +env("DAILY_AI_PER_DEVICE", "18");
 const LIM_AI_IP = +env("DAILY_AI_PER_IP", "90");
 const LIM_AI_ALL = +env("DAILY_AI_TOTAL", "300");
 const LIM_VOICE = +env("DAILY_VOICE_PER_DEVICE", "25");
@@ -128,7 +128,7 @@ function bg(p: Promise<unknown>): Promise<unknown> | null {
 async function transcribe(path: string): Promise<string> {
   const key = env("ELEVENLABS_API_KEY");
   if (!key) return "";
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 70_000);
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45_000); // hearing and understanding share one 150 s run
   try {
     const { data, error } = await SB.storage.from("voices").download(path);
     if (error || !data) { console.error("voice download", path, error); return ""; }
@@ -503,7 +503,7 @@ async function runA(dev: string, id: string, k: string) {
     }
     if (str(c.story, 8000).length < 10 && !str(c.heard, 100)) throw new Fail(arr(c.voices).length ? "unheard" : "short", 422);
     if (!c.fx) {
-      const fx = cleanFx(await claude({ system: SYS_UNDERSTAND, user: userUnderstand(c, await partnerOf(c)), max: 6000, effort: EFFORT_UNDERSTAND, ms: 80_000 }));
+      const fx = cleanFx(await claude({ system: SYS_UNDERSTAND, user: userUnderstand(c, await partnerOf(c)), max: 6000, effort: EFFORT_UNDERSTAND, ms: 78_000 }));
       if (!fx.enough) throw new Fail("thin", 422);
       c = await step("write", { fx, title: fx.title || c.title || "", topic: c.topic || fx.topic, area: c.couple ? "rel" : fx.area, level: fx.level }, fx.risk);
     } else c = await step("write");

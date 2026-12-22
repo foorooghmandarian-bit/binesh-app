@@ -32,7 +32,7 @@ fs.mkdirSync(root + 'supabase/functions/api', { recursive: true });
 fs.writeFileSync(root + 'supabase/functions/api/index.ts', banner + src.replace(marker, () => JSON.stringify(lib)));
 fs.writeFileSync(root + 'model/library.json', JSON.stringify({
   groups: GROUPS.map(([id, fa]) => ({ id, fa })),
-  research: RESEARCH.filter((r) => r.id !== 'ask' || true).map(({ id, g, who, year, term, fa }) => ({ id, g, who, year, term, fa })),
+  research: RESEARCH.map(({ id, g, who, year, term, fa }) => ({ id, g, who, year, term, fa })),
   techniques: TECH.length,
 }));
 console.log(`built: ${RESEARCH.length} research cards, ${TECH.length} techniques → supabase/functions/api/index.ts (${Math.round(fs.statSync(root + 'supabase/functions/api/index.ts').size / 1024)} KB), model/library.json`);
