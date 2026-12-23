@@ -45,6 +45,6 @@ tests/serve.sh bg && python3 tests/api_test.py bg && python3 tests/e2e.py
 
 بعد `supabase/functions/api/index.ts` رو روی Supabase دیپلوی کن (اسمِ تابع: `api`). سایت با هر push به `main` خودش به‌روز میشه.
 
-فونتِ وزیرمتن با مجوزِ OFL.
+فونتِ استعداد (Estedad) با مجوزِ OFL؛ اسمِ «بینش» از روی Noto Nastaliq Urdu کشیده شده.
 
 </div>

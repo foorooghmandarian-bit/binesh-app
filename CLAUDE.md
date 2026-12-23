@@ -6,7 +6,7 @@ This repo is all of Binesh: a Persian self-help site, its server, and the analys
 - The model explained, in Persian: [MODEL.md](MODEL.md)
 - Files and secrets, in Persian: [README.md](README.md)
 
-**Status, 23 Dec 2026:** live, and both keys work: real AI output and hearing Persian were tested with invented stories and one synthetic voice, not yet with real people's voices. The ElevenLabs key is saved under the name `Key elevnlabs`, which the server finds as well (see `secret` in `src/api.ts`). `ADMIN_KEY` is not set, so `#admin` cannot be opened. Update this line when that changes.
+**Status, 23 Dec 2026:** live, and both keys work: real AI output and hearing Persian were tested with invented stories and one synthetic voice, not yet with real people's voices. The ElevenLabs key is saved under the name `Key elevnlabs`, which the server finds as well (see `secret` in `src/api.ts`). `ADMIN_KEY` has been set by the owner, so `#admin` opens with his key. Nothing tells him when a new form arrives; he has to look there. Update this line when something changes.
 
 ## Access
 
