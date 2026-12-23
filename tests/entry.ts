@@ -54,7 +54,9 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (url.startsWith("https://api.elevenlabs.io/")) {
     const fd = init?.body as FormData; const f = fd.get("file") as File;
     LOG.stt.push({ model: String(fd.get("model_id")), lang: String(fd.get("language_code")), size: f.size, type: f.type });
-    if ((init?.headers as Record<string, string>)["xi-api-key"] !== "test-eleven" || FLAGS.stt === "fail") return new Response('{"detail":"no"}', { status: 401 });
+    if ((init?.headers as Record<string, string>)["xi-api-key"] !== "test-eleven" || FLAGS.stt === "fail") return new Response('{"detail":{"status":"missing_permissions"}}', { status: 401 });
+    if (FLAGS.stt === "busy") return new Response('{"detail":"try later"}', { status: 503 });
+    if (FLAGS.stt === "old" && fd.get("model_id") !== "scribe_v2") return new Response('{"detail":{"status":"invalid_model_id"}}', { status: 400 });
     await sleep(300);
     return new Response(JSON.stringify({ language_code: "fa", text: HEARD }), { headers: { "content-type": "application/json" } });
   }

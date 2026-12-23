@@ -5,7 +5,7 @@
 // `node tools/build.mjs`, which puts the research library (model/library.mjs) in place of the marker below.
 //
 // Secrets: ANTHROPIC_API_KEY, ELEVENLABS_API_KEY, ADMIN_KEY (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and
-// SUPABASE_ANON_KEY come from Supabase). Optional: CLAUDE_MODEL, EFFORT_UNDERSTAND, EFFORT_WRITE,
+// SUPABASE_ANON_KEY come from Supabase). Optional: CLAUDE_MODEL, STT_MODEL, EFFORT_UNDERSTAND, EFFORT_WRITE,
 // DAILY_AI_PER_DEVICE, DAILY_AI_PER_IP, DAILY_AI_TOTAL, DAILY_VOICE_PER_DEVICE, DAILY_VOICE_PER_IP, DAILY_VOICE_TOTAL.
 //
 // The model (see MODEL.md):
@@ -139,6 +139,8 @@ function bg(p: Promise<unknown>): Promise<unknown> | null {
 }
 
 // ---------- 1. hear: voice notes → text (stays on the server) ----------
+const STT_MODELS = [env("STT_MODEL", "scribe_v3"), "scribe_v2"].filter((m, i, a) => m && a.indexOf(m) === i);
+let voiceDenied = false;
 async function transcribe(path: string): Promise<string> {
   const key = voiceKey();
   if (!key) return "";
@@ -147,20 +149,23 @@ async function transcribe(path: string): Promise<string> {
     const { data, error } = await SB.storage.from("voices").download(path);
     if (error || !data) { console.error("voice download", path, error); return ""; }
     const bytes = await data.arrayBuffer(), type = data.type || "audio/webm", name = "voice." + (path.split(".").pop() || "webm");
-    const ask = (clean: boolean) => {
+    const ask = (model: string, clean: boolean) => {
       const fd = new FormData();
       fd.append("file", new Blob([bytes], { type }), name);
-      fd.append("model_id", "scribe_v2");
+      fd.append("model_id", model);
       fd.append("language_code", "fa");
       fd.append("tag_audio_events", "false");
       if (clean) fd.append("no_verbatim", "true"); // drop fillers and false starts
       return fetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": key }, body: fd, signal: ctl.signal });
     };
-    let r = await ask(true);
-    if (!r.ok && ![401, 403, 429].includes(r.status) && r.status < 500) {
-      console.error("speech-to-text (clean)", r.status, (await r.text()).slice(0, 300));
-      r = await ask(false);
+    let r = await ask(STT_MODELS[0], true);
+    // a model or an option the account does not know: step back instead of losing the voice
+    for (const [model, clean] of [[STT_MODELS[0], false], [STT_MODELS[1] || STT_MODELS[0], false]] as [string, boolean][]) {
+      if (r.ok || [401, 403, 429].includes(r.status) || r.status >= 500) break;
+      console.error("speech-to-text (step back)", r.status, (await r.text()).slice(0, 300));
+      r = await ask(model, clean);
     }
+    voiceDenied = r.status === 401 || r.status === 403; // the key is wrong or has no permission for speech to text
     if (!r.ok) { console.error("speech-to-text", r.status, (await r.text()).slice(0, 400)); return ""; }
     return str((await r.json()).text, 8000);
   } catch (e) { console.error("speech-to-text", e); return ""; }
@@ -556,7 +561,7 @@ async function runA(dev: string, id: string, k: string) {
       const heard = (await Promise.all(arr(c.voices).map(transcribe))).filter(Boolean).join("\n\n");
       c = await step("think", { heard });
     }
-    if (str(c.story, 8000).length < 10 && !str(c.heard, 100)) throw new Fail(!arr(c.voices).length ? "short" : voiceKey() ? "unheard" : "voice_off", 422);
+    if (str(c.story, 8000).length < 10 && !str(c.heard, 100)) throw new Fail(!arr(c.voices).length ? "short" : voiceKey() && !voiceDenied ? "unheard" : "voice_off", 422);
     if (!c.fx) {
       const fx = cleanFx(await claude({ system: SYS_UNDERSTAND, user: userUnderstand(c, await partnerOf(c)), max: 6000, effort: EFFORT_UNDERSTAND, ms: 78_000 }));
       if (!fx.enough) throw new Fail("thin", 422);

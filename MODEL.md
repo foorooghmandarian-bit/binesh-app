@@ -195,6 +195,7 @@ node tools/verify-evidence.mjs     # درصدها رو دوباره تو خود�
 | اسم | پیش‌فرض | کار |
 |---|---|---|
 | `CLAUDE_MODEL` | `claude-sonnet-5-6` | مدلِ زبانی (اگه پیدا نشه: `claude-sonnet-5-5`) |
+| `STT_MODEL` | `scribe_v3` | مدلِ شنیدنِ صدا تو ElevenLabs (اگه پیدا نشه: `scribe_v2`) |
 | `EFFORT_UNDERSTAND` / `EFFORT_WRITE` | `medium` / `low` | مقدارِ فکر کردنِ مدل تو هر مرحله |
 | `DAILY_AI_PER_DEVICE` | ۱۸ | سقفِ روزانه‌ی هر گوشی (هر خروجی = ۱) |
 | `DAILY_AI_PER_IP` | ۹۰ | سقفِ روزانه‌ی هر اینترنت |
