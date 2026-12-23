@@ -165,8 +165,9 @@ with sync_playwright() as p:
 
     # ---- D: therapy only, nothing else
     ctxD, D = new_page(browser, 'D')
-    D.click('[data-write]'); D.fill('#story', STORY_C); D.click('#s1next'); D.wait_for_selector('#consent:not([hidden])'); D.click('#consentYes')
-    D.click('[data-pick="therapy"]'); D.fill('#pName', 'سارا'); D.fill('#pContact', '+49 170 0000000')
+    D.click('#v-home [data-want="therapy"]'); D.fill('#story', STORY_C); D.click('#s1next'); D.wait_for_selector('#consent:not([hidden])'); D.click('#consentYes')
+    ok(D.get_attribute('[data-pick="therapy"]', 'aria-checked') == 'true' and D.get_attribute('[data-pick="plan"]', 'aria-checked') == 'false', 'tapping «درمان» on the first page has it chosen already')
+    D.fill('#pName', 'سارا'); D.fill('#pContact', '+49 170 0000000')
     n = len(hook()['LOG']['prompts']); D.click('#s2next'); D.wait_for_selector('#sessDone:not([hidden])', timeout=10000)
     ok(len(hook()['LOG']['prompts']) == n, 'therapy alone uses no AI')
 

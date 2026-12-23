@@ -605,7 +605,7 @@ function ring(e) {
   const r = rng('ring'), inner = hundred(e, (i, len) => { const a = (i + .5) / 50 * Math.PI - Math.PI / 2, x = Math.cos(a), y = Math.sin(a), o = 50 + len * (18 + r() * 5); return 'M' + P1(74 + x * 50) + ' ' + P1(74 + y * 50) + 'L' + P1(74 + x * o) + ' ' + P1(74 + y * o); },
     b => { const a = b / 50 * Math.PI - Math.PI / 2; return 'M' + P1(74 + Math.cos(a) * 42) + ' ' + P1(74 + Math.sin(a) * 42) + 'L' + P1(74 + Math.cos(a) * 73) + ' ' + P1(74 + Math.sin(a) * 73); });
   const two = Array.isArray(e.w) && e.w[0] !== e.w[1];
-  return '<div class="oring"><svg viewBox="0 0 148 148" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">' + inner + '</svg><b' + (two ? ' class="two"' : '') + '>' + pct(e.w) + '</b></div>';
+  return '<div class="oring" aria-hidden="true"><svg viewBox="0 0 148 148" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">' + inner + '</svg><b' + (two ? ' class="two"' : '') + '>' + pct(e.w) + '</b></div>';
 }
 // the same hundred fibres laid out in a line, right to left, so that rows can be compared
 const strip = e => '<svg viewBox="0 0 400 16" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">' + hundred(e, (i, len) => 'M' + (398 - i * 4) + ' 16V' + P1(16 - len * 11), b => 'M' + (400 - b * 4) + ' 16V0') + '</svg>';
