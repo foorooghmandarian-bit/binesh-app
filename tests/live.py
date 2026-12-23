@@ -8,7 +8,7 @@ BASE = os.environ.get('BASE', 'https://foorooghmandarian-bit.github.io/binesh-ap
 ORIGIN = re.match(r'https?://[^/]+', BASE).group(0)
 SHOTS = os.environ.get('SHOTS', '')
 errors, checks, seen = [], [], []
-# invented; used only while the voice key is missing
+# invented; typed after the wordless voice
 STORY = 'چند ماهه هر وقت همسرم دیر میاد و خبر نمیده دعوامون میشه. من با گله شروع می‌کنم و اون میره تو اتاق و در رو می‌بنده. بعدش دو روز قهریم.'
 
 def ok(cond, label):
@@ -55,8 +55,8 @@ with sync_playwright() as p:
         DONE = "document.querySelector('#genMsg').textContent.trim() || !document.querySelector('#v-analysis').hidden"
         page.wait_for_function(DONE, timeout=240000); page.wait_for_timeout(800)
         msg = page.inner_text('#genMsg').strip()
-        if 'فقط از روی نوشته' in msg:
-            ok(True, 'the voice key is not set yet, and the page asks for a few written lines')
+        if msg and 'راه‌اندازی' not in msg: # the test microphone only beeps, so there is nothing to understand in it
+            ok('بنویس' in msg or 'بیشتر بگو' in msg, 'a voice with no words in it: nothing is invented, the page asks for more → ' + msg)
             page.go_back(); page.wait_for_selector('.step[data-step="1"]:not([hidden])')
             page.fill('#story', STORY); page.click('#s1next'); page.wait_for_selector('.step[data-step="2"]:not([hidden])')
             page.click('#s2next'); page.wait_for_function("!document.querySelector('#busy').hidden", timeout=20000)
