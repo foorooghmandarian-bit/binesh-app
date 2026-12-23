@@ -42,6 +42,10 @@ with sync_playwright() as p:
     # ---- A: voice only; analysis + solution + therapy together
     ctxA, A = new_page(browser, 'A')
     ok(A.evaluate("fetch('manifest.webmanifest').then(r=>r.json()).then(m=>m.icons.length)") == 3 and A.evaluate("fetch('icons/og.jpg').then(r=>r.status)") == 200, 'app manifest, icons and preview image are served')
+    A.wait_for_timeout(900)
+    ok(A.evaluate("""(() => { const b = document.querySelector('#iris').getBoundingClientRect(), m = document.querySelector('#v-home .mic').getBoundingClientRect();
+      const d = document.querySelector('#iris').getContext('2d').getImageData(0, 0, 720, 720).data; let ink = 0; for (let i = 3; i < d.length; i += 400) if (d[i]) ink++;
+      return ink > 200 && Math.hypot(b.x + b.width / 2 - m.x - m.width / 2, b.y + b.height / 2 - m.y - m.height / 2) < 4 && Math.abs(b.width * .2 - m.width) < m.width * .15; })()"""), 'the iris is drawn and sits exactly around the microphone')
     A.click('#v-home .mic'); A.wait_for_selector('#consent:not([hidden])')
     ok('۱۸ سال' in A.inner_text('#consent'), 'consent names the 18+ rule')
     A.click('#consentYes')
@@ -68,6 +72,8 @@ with sync_playwright() as p:
     ok('فرمت رسیده' in A.inner_text('#v-analysis [data-open="therapy"]') and 'آماده‌ست' in A.inner_text('#v-analysis [data-open="plan"]'), 'other choices: plan ready, therapy sent')
     ls = A.evaluate("localStorage.getItem('binesh-cases')")
     ok('"fx"' not in ls and 'heard' not in ls and HEARD not in ls, 'nothing private stored on the phone')
+    shapes = A.evaluate("JSON.parse(localStorage.getItem('binesh-shapes') || '{}')")
+    ok(list(shapes) == [rq['case_id']] and 2 < len(shapes[rq['case_id']]) <= 120 and '"lv"' not in json.dumps(hook()['DB']), "the shape of the voice is kept on the phone only")
     shot(A, 'M2-analysis', True)
 
     A.click('#v-analysis [data-open="plan"]'); A.wait_for_selector('#v-plan:not([hidden]) .exrow')
@@ -79,6 +85,8 @@ with sync_playwright() as p:
     ex = A.inner_text('#v-exercise')
     ok('Levenson & Gottman, 1985 — Physiological flooding' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'وقفه‌ی بیست‌دقیقه‌ای' in ex and 'Fight Right — Julie Schwartz Gottman, John Gottman' in ex, 'exercise page: research source, book, if-then and caution')
     ok('چقدر جواب میده؟' in ex and '۶۷٪' in ex and '۷۲٪' in ex and '۵۰٪' in ex and 'از هر ۱۰۰ زوجی که' in ex and 'Shadish & Baldwin, 2005' in ex and A.get_attribute('#v-exercise .osrc a >> nth=0', 'href') == 'https://doi.org/10.1037/a0012584', 'exercise page: with, with a therapist, without; a plain sentence; both studies linked')
+    lit = A.get_attribute('#v-exercise .oring path[opacity="1"]', 'd')
+    ok(lit.count('M') == 67 and sum(p.get_attribute('d').count('M') for p in A.locator('#v-exercise .oring path[opacity]').all()) == 100, 'the ring has one fibre for each of a hundred people, 67 of them lit')
     shot(A, 'M3-exercise', True)
     A.go_back(); A.wait_for_selector('#v-plan:not([hidden])'); A.go_back(); A.wait_for_selector('#v-analysis:not([hidden])')
 
@@ -209,7 +217,7 @@ with sync_playwright() as p:
     # ---- wipe
     B.click('[data-tab=home]'); B.click('[data-wipe]'); B.click('#wipeYes')
     B.wait_for_selector('#toast:has-text("پاک شد")', timeout=8000)
-    ok(B.evaluate("localStorage.getItem('binesh-cases')") is None, 'wipe clears everything')
+    ok(B.evaluate("localStorage.getItem('binesh-cases') === null && localStorage.getItem('binesh-shapes') === null"), 'wipe clears everything')
     browser.close()
 
 print('\n'.join(checks))

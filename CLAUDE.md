@@ -63,6 +63,18 @@ tests/serve.sh bg && python3 tests/api_test.py bg && python3 tests/e2e.py
 
 If you cannot push from a shell: clone the repo there, build and test, then commit the changed files, the built ones included, through the GitHub connector.
 
+## The look
+
+Everything visual is in `index.html`: one style block, then the markup, then the script.
+
+- **Colour.** Lapis blue (`#bg`) for speaking, choosing and titles; paper (`.page.light`) for reading. The colour names (`--ink`, `--soft`, `--hair`, `--lit` ...) are set once for the blue and once in `.light`, so a component works on both. Gold is only the inner edge of the iris, the chosen dot and the small tick.
+- **Type.** Estedad only, very thin when large (110 to 170), 400 for text. The name «بینش» is a drawing (`#wm`), not a font.
+- **The iris** is the one bold thing; keep the rest quiet: hairlines instead of boxes, no icons, no shadows. It is one canvas (`IR` in the script) that glides to whichever visible element carries `data-iris`; that element is the pupil. While someone speaks, their voice draws it; typed words shape it too. The shape is a list of numbers in `binesh-shapes` on the phone. It is never sent to the server.
+- **Success rates** use the same fibres: one for each of a hundred people (`ring` on a page, `strip` in a list), with a thin line where people without the exercise stand.
+- **The bottom of the phone screen** holds one control at a time: the tabs, the recorder, or «ادامه» (`dock`).
+- A result page is `spread({ eye, title, lead, body })`: title on blue, text on paper.
+- Test on 360 and 390 px and on a wide screen. `tests/e2e.py` with `SHOTS=<folder>` saves pictures of every page.
+
 ## Deploying the server
 
 1. New SQL first, if there is any (`supabase/migrations/`). Only add; never drop or rewrite existing data.
@@ -83,7 +95,7 @@ Change these only if he asks:
 - Every exercise shows its success rate and the study behind it; the same for a path in the possibilities and for the first step. If there is no study, the page says so.
 - Therapy is a form. Foroughmand chooses the therapist himself; there is no automatic matching.
 - This app is separate from the older site in the repo `binesh`. Do not touch that one from here.
-- Look: minimal, a red glow that fades to black, Vazirmatn.
+- Look: very chic and minimal, in blue. On 23 Dec 2026 he asked for this after 162 foreign sites were looked at; before that it was a red glow on black (git tag `look-red`). See "The look".
 
 ## Never
 

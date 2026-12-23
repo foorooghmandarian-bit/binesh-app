@@ -13,7 +13,7 @@
 
 | مسیر | چیه |
 |---|---|
-| `index.html`، `config.js`، `fonts/`، `icons/`، `manifest.webmanifest` | خودِ سایت (GitHub Pages) |
+| `index.html`، `config.js`، `fonts/`، `icons/`، `manifest.webmanifest` | خودِ سایت (GitHub Pages)؛ ظاهرش تو بخشِ «The look» فایلِ CLAUDE.md توضیح داده شده |
 | `model/library.mjs` | **کتابخونه‌ی پژوهش‌ها و تمرین‌ها**؛ منبعِ اصلیِ دانشِ مدل |
 | `model/evidence.mjs` | درصدِ موفقیتِ هر تمرین با پژوهشی که پشتشه |
 | `model/library.json` | نسخه‌ی عمومیِ کتابخونه و درصدها برای صفحه‌ی «روشِ بینش» (ساخته میشه) |
