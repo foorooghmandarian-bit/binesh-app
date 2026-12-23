@@ -6,7 +6,7 @@ This repo is all of Binesh: a Persian self-help site, its server, and the analys
 - The model explained, in Persian: [MODEL.md](MODEL.md)
 - Files and secrets, in Persian: [README.md](README.md)
 
-**Status, 23 Dec 2026:** live, and real AI output works (tested with invented stories). `ELEVENLABS_API_KEY` is not set yet: voices are stored, but answers come from typed words only, and Persian speech recognition has never been tested. `ADMIN_KEY` is not set either, so `#admin` cannot be opened. Update this line when that changes.
+**Status, 23 Dec 2026:** live, and real AI output works (tested with invented stories). The ElevenLabs key is saved under the name `Key elevnlabs`, which the server finds as well (see `secret` in `src/api.ts`). `ADMIN_KEY` is not set, so `#admin` cannot be opened. Update this line when that changes.
 
 ## Access
 

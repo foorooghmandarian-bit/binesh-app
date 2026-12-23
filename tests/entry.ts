@@ -65,6 +65,7 @@ Deno.serve({ port: 8001 }, (req) => {
   const u = new URL(req.url);
   for (const [k, v] of u.searchParams) if (k in FLAGS) FLAGS[k] = v;
   if (u.searchParams.has("voicekey")) Deno.env.set("ELEVENLABS_API_KEY", u.searchParams.get("voicekey")!); // "" = the key is not set yet
+  if (u.searchParams.has("oddkey")) Deno.env.set("Key elevnlabs", u.searchParams.get("oddkey")!); // set by hand under a name that is only nearly right
   if (u.searchParams.get("age")) for (const c of DB.cases) if (c.data.job) c.data.job.t -= +u.searchParams.get("age")!;
   if (u.searchParams.get("reset")) { for (const k of Object.keys(DB)) DB[k].length = 0; FILES.clear(); LOG.prompts.length = 0; LOG.stt.length = 0; }
   return new Response(JSON.stringify({ DB, files: [...FILES.keys()], LOG, FLAGS }), { headers: { "content-type": "application/json" } });

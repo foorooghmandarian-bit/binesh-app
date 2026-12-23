@@ -115,7 +115,9 @@ cg = new_id(); call('start', G, case={'id': cg, 'story': '', 'voices': [upload(G
 ok(c['job']['code'] == 'unheard' and not c.get('analysis'), 'voice only, not heard: nothing is invented')
 hook('?voicekey='); cg = new_id(); call('start', G, case={'id': cg, 'story': '', 'voices': [upload(G)]}, parts=['analysis']); c = wait(G, cg)
 ok(c['job']['code'] == 'voice_off' and not c.get('analysis'), 'no voice key yet: asks for a few written lines instead of "try again later"')
-hook('?voicekey=test-eleven&stt=ok')
+hook('?oddkey=test-eleven&stt=ok'); cg = new_id(); call('start', G, case={'id': cg, 'story': '', 'voices': [upload(G)]}, parts=['analysis']); c = wait(G, cg)
+ok(c.get('analysis') and not c.get('deaf'), 'a voice key saved under a nearly right name is found')
+hook('?oddkey=&voicekey=test-eleven')
 
 # 4. urgent material: settle only, therapy level
 hook('?risk=high'); B = tok(); cid4 = new_id()

@@ -19,6 +19,15 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string, d = "") => Deno.env.get(k) ?? d;
+// Keys are typed into the dashboard by hand, so a name that is only nearly right («Key elevenlabs») is found too.
+const secret = (name: string, like: RegExp) => {
+  const exact = env(name).trim();
+  if (exact) return exact;
+  try { for (const [k, v] of Object.entries(Deno.env.toObject())) if (!k.startsWith("SUPABASE_") && like.test(k) && v.trim()) return v.trim(); } catch { /* listing not allowed here */ }
+  return "";
+};
+const voiceKey = () => secret("ELEVENLABS_API_KEY", /elev/i);
+const adminKey = () => secret("ADMIN_KEY", /admin/i);
 const SB = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
 const SELF = env("SUPABASE_URL") + "/functions/v1/api";
 const MODELS = [env("CLAUDE_MODEL", "claude-sonnet-5-6"), "claude-sonnet-5-5"].filter((m, i, a) => m && a.indexOf(m) === i);
@@ -131,7 +140,7 @@ function bg(p: Promise<unknown>): Promise<unknown> | null {
 
 // ---------- 1. hear: voice notes → text (stays on the server) ----------
 async function transcribe(path: string): Promise<string> {
-  const key = env("ELEVENLABS_API_KEY");
+  const key = voiceKey();
   if (!key) return "";
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45_000); // hearing and understanding share one 150 s run
   try {
@@ -547,7 +556,7 @@ async function runA(dev: string, id: string, k: string) {
       const heard = (await Promise.all(arr(c.voices).map(transcribe))).filter(Boolean).join("\n\n");
       c = await step("think", { heard });
     }
-    if (str(c.story, 8000).length < 10 && !str(c.heard, 100)) throw new Fail(!arr(c.voices).length ? "short" : env("ELEVENLABS_API_KEY") ? "unheard" : "voice_off", 422);
+    if (str(c.story, 8000).length < 10 && !str(c.heard, 100)) throw new Fail(!arr(c.voices).length ? "short" : voiceKey() ? "unheard" : "voice_off", 422);
     if (!c.fx) {
       const fx = cleanFx(await claude({ system: SYS_UNDERSTAND, user: userUnderstand(c, await partnerOf(c)), max: 6000, effort: EFFORT_UNDERSTAND, ms: 78_000 }));
       if (!fx.enough) throw new Fail("thin", 422);
@@ -829,7 +838,7 @@ Deno.serve(async (req) => {
       return out({ ok: true }, 202);
     }
     if (a in admin) {
-      if (!sameKey(String(b.key || ""), env("ADMIN_KEY"))) return fail("admin", 401);
+      if (!sameKey(String(b.key || ""), adminKey())) return fail("admin", 401);
       return await admin[a](b);
     }
     const fn = actions[a];
