@@ -16,6 +16,14 @@ This repo is all of Binesh: a Persian self-help site, its server, and the analys
 
 If one of these is not connected, bring up its connection so the owner only has to approve it. Never ask for a key, token or password in chat, and never type one.
 
+## When someone else helps
+
+They need no access to anything: the repo is public. They copy it (Fork), work in the copy with their own Claude, and send a pull request.
+
+- **You are the helper's Claude:** stay in the copy. Leave the server part and `config.js` alone, run the tests, and say in the pull request what changed and why.
+- **You work for the owner:** read the whole change before it goes in, above all anything that touches `config.js`, the recorder or a network request, because that is where a story or a voice could be sent somewhere else. Merge only after the owner has said yes.
+- Server changes, keys and `#admin` stay with the owner.
+
 ## Working side by side
 
 1. Pull, or read the latest commits, before anything else. Another account may have changed something an hour ago.
@@ -96,6 +104,16 @@ Change these only if he asks:
 - Therapy is a form. Foroughmand chooses the therapist himself; there is no automatic matching.
 - This app is separate from the older site in the repo `binesh`. Do not touch that one from here.
 - Look: very chic and minimal, in blue. On 23 Dec 2026 he asked for this after 162 foreign sites were looked at; before that it was a red glow on black (commit `3b250be`; its `index.html`, `fonts/`, `icons/` and `manifest.webmanifest` bring it back). See "The look".
+
+## Still open (25 Dec 2026)
+
+- **Impressum and Datenschutzerklärung:** waiting for the name, address and e-mail the owner wants to publish. A lawyer should read both before the site is promoted.
+- **One real run:** a real phone and voice, a therapy form sent and then opened in `#admin`.
+- **The server's plan:** Supabase Free pauses a project after about a week with too little use; its data stays and it can be resumed. The paid plan before the site is promoted.
+- **The daily ceiling:** 300 AI answers for the whole site (`DAILY_AI_TOTAL`) is a default; the owner has not decided on it yet. When it is reached, the site says to try again shortly, although it opens again the next day. Correct that sentence with the next server change.
+- **New forms:** nothing tells the owner. A message to him is possible if he wants it.
+
+Cost as worked out in December 2026: about 7 to 13 US cents for an analysis alone, 17 to 30 with solution and possibilities, about 1 cent for three minutes of voice. A day that reaches the ceiling: about 17 to 40 dollars.
 
 ## Never
 
