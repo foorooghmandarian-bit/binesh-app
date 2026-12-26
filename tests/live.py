@@ -1,6 +1,6 @@
 # A short check of the real site with a fake microphone: python3 tests/live.py
 # It records one voice, asks for an analysis (a real one, if the keys are set) and sends a therapy form with test values, opens the
-# archive and the method page, then wipes everything it made (the app's own "wipe"), so nothing is left on the server.
+# archive, then wipes everything it made (the app's own "wipe"), so nothing is left on the server.
 import os, re, sys
 from playwright.sync_api import sync_playwright
 
@@ -35,7 +35,7 @@ with sync_playwright() as p:
     try:
         ok(page.evaluate("document.fonts.ready.then(() => document.fonts.check('16px Estedad', 'از نو'))"), 'font is loaded')
         ok(page.evaluate("fetch('manifest.webmanifest').then(r => r.json()).then(m => m.icons.length)") == 3, 'app manifest is served')
-        ok(page.locator('#v-home .intro li').count() == 3 and page.locator('.tab:visible').count() == 6, 'the first page: what this is and how it goes; the six pages below')
+        ok(page.locator('#v-home .intro li').count() == 3 and page.locator('.tab:visible').count() == 5, 'the first page: what this is and how it goes; the five pages below')
         shot(page, 'L1-home')
         page.click('#toTell'); page.wait_for_selector('#v-tell:not([hidden])'); ok(page.is_visible('#bigMic') and page.is_visible('#story'), '«روایتِ من»: speak or write'); shot(page, 'L1-tell')
 
@@ -77,12 +77,8 @@ with sync_playwright() as p:
         page.click('#v-archive [data-form]'); page.wait_for_selector('#v-form [data-kept] .cplay', timeout=20000); page.click('#v-form [data-kept] .cplay')
         page.wait_for_selector('#v-form [data-kept] .cplay.playing', timeout=20000); ok(True, 'archive: the voice of the form plays again')
 
-        # method page
-        page.click('[data-tab=method]'); page.wait_for_selector('#v-method:not([hidden]) .msteps li', timeout=15000)
-        ok(page.locator('#v-method .msteps li').count() == 3 and page.locator('#v-method .page .in > *').count() == 1, 'method page: three steps, nothing under them')
         lib = page.evaluate("fetch('model/library.json').then(r => r.json())")
         ok(len(lib['research']) >= 131 and len(lib['books']) >= 37, 'the public library file is served')
-        shot(page, 'L4-method', True)
     finally:
         # always remove what this run made
         try:

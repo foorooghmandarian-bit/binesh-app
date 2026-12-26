@@ -52,7 +52,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 
 /* the field behind never scrolls; paper slides over it */
 #bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#F7F5F0 0%,#EDF1EF 42%,#D6E3E5 100%)}
-body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body:is([data-view=analysis],[data-view=consult],[data-view=method],[data-view=archive],[data-view=story],[data-view=form],[data-view=mail],[data-view=contact]) #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body.night #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
+body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body:is([data-view=analysis],[data-view=consult],[data-view=archive],[data-view=story],[data-view=form],[data-view=mail],[data-view=contact]) #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body.night #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
 main{position:relative;z-index:1;min-height:100vh;min-height:100svh;overflow:hidden;overflow:clip;display:flow-root}
 .view{position:relative;z-index:1;animation:show .55s .12s ease-out both}
 @keyframes show{from{opacity:0}to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
@@ -237,8 +237,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .exrow .meta{display:flex;justify-content:space-between;gap:10px;font:400 13.5px/1.8 var(--f);color:var(--faint);margin-top:10px}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--hair)}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--hair);color:var(--soft)}
-.steps li::before{content:counter(s,persian);width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--deep);display:grid;place-items:center;font:700 18px/1 var(--fh)}.msteps li::before{background:var(--lemon)}
-.msteps li b{display:block;font:600 17px/1.9 var(--fh);color:var(--ink)}
+.steps li::before{content:counter(s,persian);width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--deep);display:grid;place-items:center;font:700 18px/1 var(--fh)}
 #exBody .page{padding-bottom:0;min-height:0}#logBox{padding-top:56px}.hist div{border-top:1px solid var(--hair);padding:14px 0;color:var(--soft);font-size:15px;line-height:2}.hist time{display:block;color:var(--faint);font:400 13.5px/1.8 var(--f)}
 .kv{margin-top:16px;display:grid}.kv>div{border-top:1px solid var(--hair);padding:14px 0}.kv>div:last-child{padding-bottom:0}
 .kv small{display:block;font:400 13.5px/1.8 var(--f);color:var(--faint)}.kv p{font-size:15.5px;line-height:2;color:var(--soft)}
@@ -263,7 +262,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .pod{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;padding:11px 0;border-top:1px solid var(--hair)}.pods{border-bottom:1px solid var(--hair)}
 .pod b{font:600 17px/1.8 var(--fh);color:var(--ink)}.pod span{display:flex;gap:20px;margin-right:auto}.pod a{padding:8px 0;font:500 14px/1.8 var(--f);color:var(--soft);text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:1px;text-underline-offset:7px}
 
-/* ---------- therapist form, method, requests ---------- */
+/* ---------- therapist form, requests ---------- */
 .fhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .attach{display:flex;align-items:center;gap:14px;font-size:14.5px;line-height:2;color:var(--soft)}.attach b{color:var(--ink)}.attach span{flex:1}
 .attach button{flex:none;background:none;border:0;padding:8px 0;color:var(--mute);font:500 13.5px/1 var(--f);text-decoration:underline;text-underline-offset:6px}
@@ -273,10 +272,10 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .tags{display:flex;flex-wrap:wrap;gap:6px 14px}.tag{font:500 13.5px/1.8 var(--f);color:var(--mute)}.tag.hot{background:#A5433A;color:#fff;border-radius:999px;padding:1px 12px}
 .heard summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
 
-/* ---------- always at hand: the six pages. On a phone each name stands on two short lines, where there is room on one ---------- */
+/* ---------- always at hand: the five pages. On a phone each name stands on two short lines, where there is room on one ---------- */
 .tabs{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center;pointer-events:none}
-.capn{pointer-events:auto;display:flex;width:min(392px,calc(100% - 24px));padding:0 9px;border-radius:999px;background:var(--deep);box-shadow:0 0 0 1px rgba(247,245,240,.2),0 14px 34px -16px rgba(24,48,64,.55)}
-.tab{position:relative;flex:1 1 0;display:grid;place-items:center;height:62px;padding:0 0 8px;border:0;background:none;color:rgba(247,245,240,.8);font:500 12.8px/1.45 var(--f);transition:color .25s}.tab span{width:min-content}
+.capn{pointer-events:auto;display:flex;width:min(366px,calc(100% - 24px));padding:0 10px;border-radius:999px;background:var(--deep);box-shadow:0 0 0 1px rgba(247,245,240,.2),0 14px 34px -16px rgba(24,48,64,.55)}
+.tab{position:relative;flex:1 1 0;display:grid;place-items:center;height:62px;padding:0 0 8px;border:0;background:none;color:rgba(247,245,240,.8);font:500 13.4px/1.4 var(--f);transition:color .25s}.tab span{width:min-content}
 .tab.on{color:#fff}.tab.on::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--lemon)}
 .recbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;pointer-events:none}
 .recbar>div{pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(372px,calc(100% - 32px));min-height:62px;padding:7px 8px 7px 10px;border-radius:999px;background:var(--deep);color:var(--paper);box-shadow:0 16px 38px -16px rgba(24,48,64,.6)}
@@ -317,7 +316,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:12.5px;line-height:1.45;max-width:62px}
 }
 /* ---------- wide screens ---------- */
-@media (min-width:620px){.capn{width:auto}.tab{flex:none;height:52px;padding:0 17px;font-size:14.5px}.tab span{width:auto;white-space:nowrap}}
+@media (min-width:540px){.capn{width:auto}.tab{flex:none;height:52px;padding:0 17px;font-size:14.5px}.tab span{width:auto;white-space:nowrap}}
 @media (min-width:760px){
   :root{--gut:44px}
   .dlg{align-items:center;padding:24px}.dlg>div{border-radius:30px;padding:44px}
@@ -549,22 +548,6 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   </div></div>
 </section>
 
-<section class="view" id="v-method" hidden>
-  <div class="cover"><div class="in">
-    <p class="eyebrow">روشِ «از نو»</p>
-    <h1 class="atitle">«از نو» چطور به حرفات جواب میده؟</h1>
-    <p class="lead">هر تحلیل، راه‌حل و احتمالی که میاد، مختص به توئه و بر اساسِ آخرین پژوهش‌ها نوشته میشه.</p>
-    <i class="at" data-iris="whole"></i>
-  </div></div>
-  <div class="page"><div class="in">
-    <ol class="steps msteps">
-      <li><span><b>مشکلت بررسی میشه</b>از هرچی گفتی یا نوشتی می‌فهمیم چی شده، از کِی شروع شده و چه حسی برات داره.</span></li>
-      <li><span><b>چرخه‌ش رو پیدا می‌کنیم</b>می‌بینیم چی شروعش می‌کنه، اون لحظه چی حس می‌کنی، چی کار می‌کنی و چرا باز تکرار میشه. نقطه‌های قوتت رو هم پیدا می‌کنیم.</span></li>
-      <li><span><b>جوابِ مخصوصِ خودت رو بهت می‌دیم</b>تحلیل، راه‌حل، احتمالات و تمرین‌هایی که از روی ماجرای خودت نوشته شدن، نه یه نسخه‌ی کلی.</span></li>
-    </ol>
-  </div></div>
-</section>
-
 <div class="busy" id="busy" hidden>
   <div role="status">
     <i class="at" data-iris></i>
@@ -582,7 +565,6 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 
 <nav class="tabs" aria-label="بخش‌ها"><div class="capn">
   <button class="tab" type="button" data-tab="home"><span>خانه</span></button>
-  <button class="tab" type="button" data-tab="method"><span>روشِ از&nbsp;نو</span></button>
   <button class="tab" type="button" data-tab="tell"><span>روایتِ من</span></button>
   <button class="tab" type="button" data-tab="archive"><span>مسیرِ من</span></button>
   <button class="tab" type="button" data-tab="team"><span>انتخابِ درمانگر</span></button>
@@ -1311,7 +1293,7 @@ async function sync() {
   cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(hasAny)); saveCases();
   if (Array.isArray(j.forms)) { forms = j.forms; LS.set('binesh-forms', forms); for (const f of forms) markRequested(f.caseId); }
   if (!hasConsent() && filled()) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it
-  if (gone) { toast('مسیرت دیگه رو این گوشی باز نیست. با ایمیلت دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'method', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
+  if (gone) { toast('مسیرت دیگه رو این گوشی باز نیست. با ایمیلت دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
   if (AC.on && before && AC.phones > before) toast('مسیرت رو یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ «مسیرِ من» بیرونش کن.');
   sig = {}; render();
 }
@@ -1414,9 +1396,9 @@ function render() {
   const came = document.body.dataset.view !== v;
   for (const s of $$('.view')) s.hidden = s.id !== 'v-' + v;
   document.body.dataset.view = v; document.body.classList.toggle('night', v === 'session' || v === 'team');
-  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', method: 'method', tell: 'tell', choose: 'tell', team: 'team', session: 'team', contact: 'contact' }[v] || 'home';
+  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', tell: 'tell', choose: 'tell', team: 'team', session: 'team', contact: 'contact' }[v] || 'home';
   for (const b of $$('.tab')) { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
-  $('#backBtn').hidden = !(['choose', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'admin'].includes(v) || (['plan', 'method', 'archive', 'team', 'contact'].includes(v) && S.hist.length));
+  $('#backBtn').hidden = !(['choose', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'admin'].includes(v) || (['plan', 'archive', 'team', 'contact'].includes(v) && S.hist.length));
   if (v !== 'admin' && location.hash === '#admin') { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   if (v === 'home') renderHome();
   if (v === 'tell') renderTell();
@@ -1489,7 +1471,7 @@ function moreOptions(c, curPart, therapyNote) {
   return '<div class="sec"><h2>' + (curPart === 'analysis' ? 'حالا چی می‌خوای؟' : 'بقیه‌ی گزینه‌ها') + '</h2><div class="rows">' + rows.join('') + '</div></div>';
 }
 const firstCard = f => f && f.ev ? '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p style="margin-bottom:18px">از تمرینِ «' + esc(f.name) + '» میاد.</p>' + odds(f.ev) + '</div>' : '';
-const madeBy = what => '<p class="hint" style="margin-top:40px">' + what + ' رو هوش مصنوعی از روی حرفای خودت و پژوهش‌های منتشرشده نوشته؛ ممکنه اشتباه کنه و جای درمانگر رو نمی‌گیره. <button class="linkish tiny" type="button" data-go="method">چطور ساخته میشه؟</button></p>' + keepLine();
+const madeBy = what => '<p class="hint" style="margin-top:40px">' + what + ' رو هوش مصنوعی از روی حرفای خودت و پژوهش‌های منتشرشده نوشته؛ ممکنه اشتباه کنه و جای درمانگر رو نمی‌گیره.</p>' + keepLine();
 function exRow(x, c) {
   const n = c.logs && c.logs[x.id] ? c.logs[x.id].length : 0;
   return '<button class="exrow" type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p>' + oddsLine(x.ev) + '<div class="meta"><span>' + esc(x.freq) + '</span>' + (n ? '<span>' + fa(n) + ' بار انجامش دادی</span>' : '') + '</div></button>';
@@ -1769,7 +1751,7 @@ function restore() {
   if (d && !d.ver && S.view === 'home' && begun()) S.view = 'tell'; // saved before 27 Dec 2026, when people told it on the first page
   delete S.step; delete S.fromTab;
   if (!S.mail || !S.mail.to || Date.now() - (S.mail.at || 0) > 15 * 60000) S.mail = null; // someone who went to their mailbox for the code finds this page as they left it
-  if (!['home', 'tell', 'choose', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'method'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = S.view === 'choose' ? 'tell' : 'home';
+  if (!['home', 'tell', 'choose', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = S.view === 'choose' ? 'tell' : 'home';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
   if (S.view === 'session') fillSession();
 }
