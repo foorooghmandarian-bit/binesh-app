@@ -201,5 +201,7 @@ node tools/verify-evidence.mjs     # درصدها رو دوباره تو خود�
 | `DAILY_AI_PER_IP` | ۹۰ | سقفِ روزانه‌ی هر اینترنت |
 | `DAILY_AI_TOTAL` | ۳۰۰ | سقفِ روزانه‌ی کلِ سایت |
 | `DAILY_VOICE_PER_DEVICE` / `_PER_IP` / `_TOTAL` | ۲۵ / ۱۵۰ / ۳۰۰ | سقفِ روزانه‌ی ویس |
+| `DAILY_MAIL_TOTAL` | ۳۰۰ | سقفِ روزانه‌ی ایمیل‌های کدِ ورود، برای کلِ سایت |
+| `MAIL_HOST` / `MAIL_PORT` | `smtp.gmail.com` / ۴۶۵ | فقط اگه ایمیلِ `MAIL_LOGIN` جیمیل نباشه |
 
 </div>

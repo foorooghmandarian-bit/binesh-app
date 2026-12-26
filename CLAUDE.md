@@ -8,7 +8,7 @@ Until 26 Dec 2026 the site was called «بینش» (Binesh). The repo, the addre
 - The model explained, in Persian: [MODEL.md](MODEL.md)
 - Files and secrets, in Persian: [README.md](README.md)
 
-**Status, 23 Dec 2026:** live, and both keys work: real AI output and hearing Persian were tested with invented stories and one synthetic voice, not yet with real people's voices. The ElevenLabs key is saved under the name `Key elevnlabs`, which the server finds as well (see `secret` in `src/api.ts`). `ADMIN_KEY` has been set by the owner, so `#admin` opens with his key. Nothing tells him when a new form arrives; he has to look there. Update this line when something changes.
+**Status, 23 Dec 2026:** live, and both keys work: real AI output and hearing Persian were tested with invented stories and one synthetic voice, not yet with real people's voices. The ElevenLabs key is saved under the name `Key elevnlabs`, which the server finds as well (see `secret` in `src/api.ts`). `ADMIN_KEY` has been set by the owner, so `#admin` opens with his key. Nothing tells him when a new form arrives; he has to look there. Opening the archive by e-mail (26 Dec) is live too, but the site does not show it before he has saved a mailbox for the codes (`MAIL_LOGIN`, see «An archive that opens on every phone»). Update this line when something changes.
 
 ## Access
 
@@ -69,6 +69,7 @@ node tools/verify-citations.mjs <card id>   # checks a card against Crossref
 node tools/verify-evidence.mjs <study id>   # finds a success rate again in the paper's abstract
 npm install -g deno                         # once, if missing; e2e.py also needs playwright for Python
 tests/serve.sh bg && python3 tests/api_test.py bg && python3 tests/e2e.py
+deno run -A tests/sql.mjs                   # the SQL in supabase/migrations, on a real Postgres of its own
 ```
 
 If you cannot push from a shell: clone the repo there, build and test, then commit the changed files, the built ones included, through the GitHub connector.
@@ -90,6 +91,18 @@ Everything visual is in `index.html`: one style block, then the markup, then the
 - A result page is `spread({ eye, title, lead, body })`: title on the tinted field, text on plain paper.
 - Test on 360 and 390 px and on a wide screen. `tests/e2e.py` with `SHOTS=<folder>` saves pictures of every page.
 
+## An archive that opens on every phone
+
+He said yes to this on 26 Dec 2026, when asked whether people should be able to open their archive everywhere with an e-mail address.
+
+- **Nobody has to.** Telling comes first, as always. The offer stands at the end of the archive, as one line under a result, and in an empty archive for someone who has one already; never on the first page, and never in an archive with a `quiet` story, because whoever holds the phone could tie it to an address of their own. While there is no mailbox, none of it is shown.
+- **How it goes** (`v-mail`): address, then a six-digit code by e-mail, then the archive. No password. A code lives 15 minutes, dies after five wrong tries and works only on the phone that asked for it. What the phone had before joins the archive; the page says so before the code is typed.
+- **On the server** a phone is `raw`, the archive it has opened is `dev`: `ownerOf` finds it for every action, so everything else works as before. Tables `accounts`, `logins`, `codes` and their functions are in `003_mail.sql`; joining, leaving the address and erasing happen in one database step each. Erasing takes everything from every phone. A phone can leave, put all the others out, or take the archive off its address again (`mailPart`: a stranger's address, or a new one). When another phone has come in, the first one says so the next time it is opened.
+- **The address** is in no table, only a fingerprint of it, made with the key `mail_key` that lives in this project's Vault. If the project is ever moved, that key has to move along, or nobody can open their archive by e-mail any more. The phone keeps a shortened form («ar…@gmail.com») for its owner to see. The mailbox that sends the codes keeps them under «Sent», with the addresses. Erasing an archive does not reach those; that folder should be emptied now and then.
+- **The mailbox** is one secret, `MAIL_LOGIN`: the address, a space, the password (for Gmail an app password, 16 letters). `mailbox()` also finds it under a name that is only nearly right. It is spoken to on port 465; Supabase keeps 25 and 587 closed. The e-mail says nothing about what the site is for, because someone else may see it on a screen.
+- **A day's limits:** 8 codes for a phone, 40 for a connection (people behind the same VPN share one), 10 for an address, 300 in all (`DAILY_MAIL_TOTAL`; Gmail stops at about 500).
+- The tests have a mail server of their own; nothing has to be connected for them.
+
 ## Deploying the server
 
 1. New SQL first, if there is any (`supabase/migrations/`). Only add; never drop or rewrite existing data.
@@ -110,7 +123,7 @@ Change these only if he asks:
 - The name, the line under it and the look are his (26 Dec 2026): «از نو | AZNO», «نزدیک به خود، نزدیک‌تر به هم.», the fonts with their weights and the palette in "The look".
 - The sentence under the slogan is his choice (26 Dec 2026): «از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده تا قدمِ اول رو با هم برداریم.» He wanted it warm and professional, looking ahead and not at the root of the problem; it need not say «روان‌شناسی». The link preview uses it too.
 - **Telling comes first (his structure, evening of 26 Dec 2026).** The first page itself is where people say it or write it; there is nothing to choose there. Only after that comes the page with the four choices. It took the place of «شروع کن», of the four tiles on the first page, of the tab «مشکلم» and of choosing first and telling afterwards. Under it stand two tiles, «درمانگرها» and «ارتباط با ما», and the partner's code.
-- **«آرشیو»** (his wish, in the place of «مشکلم»): everything a person did here and every result of their choices stays there for them. Each story with its own words and recordings, the results, the exercises with how often they were done, and the forms they sent. Stories and recordings come from the server; the forms are remembered on the phone (`binesh-forms`). The text of a voice is never shown there either, and when someone at home may look at the phone (`quiet`, `FEAR`) neither the person's own words nor their voice are.
+- **«آرشیو»** (his wish, in the place of «مشکلم»): everything a person did here and every result of their choices stays there for them. Each story with its own words and recordings, the results, the exercises with how often they were done, and the forms they sent. All of it comes from the server; the phone keeps a copy. The text of a voice is never shown there either, and when someone at home may look at the phone (`quiet`, `FEAR`) neither the person's own words nor their voice are; a form of theirs comes back from the server as «there was one», without its words (`hush`).
 - **«درمانگرها»** introduces the therapists, **«ارتباط با ما»** holds the pages, the podcasts, the numbers and the rest (his wish). Write only what he has said or published himself; never an invented therapist, credential, number or address.
 - Every exercise shows its success rate and the study behind it; the same for a path in the possibilities and for the first step. If there is no study, the page says so.
 - Therapy is a form. Foroughmand chooses the therapist himself; there is no automatic matching. The form no longer asks «درمان» or «مشاوره»: he sees them as the same (26 Dec 2026), so the site only says «درمانگر»; the choice itself is «کار با درمانگر».
@@ -118,20 +131,22 @@ Change these only if he asks:
 - «تمرینام» shows up only once there is an exercise in it (26 Dec 2026). Since the archive it is the tile on top of it, not a tab.
 - The line at the foot of the first page is his wording (26 Dec 2026). It says «محرمانه» and leaves the server out, because that word can worry people; where things are kept is said in the consent sheet, before anything is recorded, and has to stay there.
 - In sentences he is «آقای فروغمند». The titles and the signature at the top stay «فروغمند».
-- The first two lines of the consent sheet are his wording. On the site it is «همش», not «همه‌ش».
+- The first two lines of the consent sheet are his wording. The first one says that only this phone or browser opens it; the line about the e-mail address below it completes that, and shows only when codes can be sent. On the site it is «همش», not «همه‌ش».
 - This app is separate from the older site in the repo `binesh`. Do not touch that one from here.
 - Look: very chic and minimal. On 26 Dec 2026 he gave the name, the slogan, the fonts with their weights and the palette; see "The look". For an hour it was slate blue only (`c8ed84d`); before that it was lapis blue with very thin type (commit `d6d76e6`), and before 23 Dec 2026 a red glow on black (commit `3b250be`); the `index.html`, `fonts/`, `icons/` and `manifest.webmanifest` of a commit bring its look back.
 
 ## Still open (26 Dec 2026)
 
-- **Impressum and Datenschutzerklärung:** waiting for the name, address and e-mail the owner wants to publish. It has to name the services that receive words and voices (Anthropic, ElevenLabs, Supabase), because the consent sheet no longer does. A lawyer should read both before the site is promoted.
+- **Impressum and Datenschutzerklärung:** waiting for the name, address and e-mail the owner wants to publish. It has to name the services that receive words and voices (Anthropic, ElevenLabs, Supabase), because the consent sheet no longer does, and the one that carries the e-mails with the codes (Google, if it is a Gmail address). A lawyer should read both before the site is promoted.
 - **One real run:** a real phone and voice, a therapy form sent and then opened in `#admin`.
 - **The server's plan:** Supabase Free pauses a project after about a week with too little use; its data stays and it can be resumed. The paid plan before the site is promoted.
 - **The daily ceiling:** 300 AI answers for the whole site (`DAILY_AI_TOTAL`) is a default; the owner has not decided on it yet. When it is reached, the site says so and asks people to come back the next day.
 - **The old name** is still in the address; a domain of his own would solve that.
 - **New forms:** nothing tells the owner. A message to him is possible if he wants it.
 - **Therapists and numbers:** the page «درمانگرها» has only Foroughmand himself, with what stands on his own page (foorooghmandarian-bit.github.io). The other therapists, photos, the numbers and an e-mail address are waiting for him; they go into `info.js`.
-- **The archive belongs to one browser.** There is no account: the key to it is a random code in the browser's storage. Someone who opens the site inside Instagram and later in Safari finds it empty, and Safari deletes a site's storage after seven days of use without a visit to it. The stories are still on the server then, but nobody can reach them. A sign-in would solve it; the owner has not decided yet.
+- **The mailbox for the codes:** waiting for him. He chooses the address the codes come from (everyone who asks for a code sees it; better one that is only for the site), makes an app password for it and saves both as `MAIL_LOGIN` in Supabase himself. Then try it once with a real address, also on an iPhone, and look whether the e-mail lands in the spam folder.
+- **The archive without an e-mail address** still belongs to one browser: the key to it is a random code in the browser's storage. Someone who opens the site inside Instagram and later in Safari finds it empty, and Safari deletes a site's storage after seven days of use without a visit to it. That is what the line under every result is for.
+- **A lost mailbox and no phone left in the archive** means the archive is lost for its owner: there is no other way in, on purpose.
 
 Cost as worked out in December 2026: about 7 to 13 US cents for an analysis alone, 17 to 30 with solution and possibilities, about 1 cent for three minutes of voice. A day that reaches the ceiling: about 17 to 40 dollars.
 

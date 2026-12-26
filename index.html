@@ -52,12 +52,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 
 /* the field behind never scrolls; paper slides over it */
 #bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#F7F5F0 0%,#EDF1EF 42%,#D6E3E5 100%)}
-body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body:is([data-view=analysis],[data-view=consult],[data-view=method],[data-view=archive],[data-view=story],[data-view=form],[data-view=contact]) #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body.night #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
+body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body:is([data-view=analysis],[data-view=consult],[data-view=method],[data-view=archive],[data-view=story],[data-view=form],[data-view=mail],[data-view=contact]) #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body.night #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
 main{position:relative;z-index:1;min-height:100vh;min-height:100svh;overflow:hidden;overflow:clip;display:flow-root}
 .view{position:relative;z-index:1;animation:show .55s .12s ease-out both}
 @keyframes show{from{opacity:0}to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
 .in{width:100%;max-width:calc(660px + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
-.page{position:relative;background:var(--paper);color:var(--ink);padding:44px 0 calc(136px + env(safe-area-inset-bottom));min-height:58svh}
+.page{position:relative;background:var(--paper);color:var(--ink);padding:44px 0 calc(136px + env(safe-area-inset-bottom));min-height:max(58svh,100svh - 312px)}
 .page+.page{min-height:0}
 body.arrive .page{animation:rise .95s var(--ease) both}@keyframes rise{from{transform:translateY(88px)}to{transform:none}}
 
@@ -176,7 +176,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 /* on the second step the iris is small and stands beside the title */
 .small{position:absolute;left:calc(var(--gut) + 6px);top:calc(112px + env(safe-area-inset-top));width:46px;height:46px}
 .dock{position:sticky;bottom:0;z-index:3;margin:4px calc(-1 * var(--gut)) 0;padding:30px var(--gut) calc(16px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(180deg,rgba(219,230,231,0),rgba(219,230,231,.96) 46%)}.dock .btn{pointer-events:auto}.dock:has(:disabled){display:none}
-@media (max-width:999px){body[data-view=choose] .tabs{display:none}body.rec .tabs{visibility:hidden}}
+@media (max-width:999px){body:is([data-view=choose],[data-view=mail]) .tabs{display:none}body.rec .tabs{visibility:hidden}}
 .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;transition:box-shadow .3s var(--ease),background .3s var(--ease)}
 .ck::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--lemon);transform:scale(0);transition:transform .35s var(--ease)}
 #pickForm{margin-top:34px;scroll-margin:100px 0 130px}
@@ -184,7 +184,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
 .cover>.in{position:relative;padding-top:calc(106px + env(safe-area-inset-top));padding-bottom:138px}
-.cover .lead{margin-top:12px}:is(#v-archive,#v-contact) .cover>.in{padding-bottom:114px}
+.cover .lead{margin-top:12px}:is(#v-archive,#v-contact) .cover>.in{padding-bottom:114px}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
 .cover .atitle{max-width:15em}.cover.dark{color:var(--ink)}
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
 .pull{font:400 19px/2.1 var(--f);color:var(--text);text-wrap:pretty}
@@ -241,6 +241,8 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 13px 6px 14px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--hair2);color:var(--ink);font:500 13.5px/1.5 var(--f)}
 .chip i{flex:none;width:11px;height:11px;border-radius:50%;background:#B9D1D7;box-shadow:0 0 0 1px var(--deep)}.chip[data-tone=plan] i{background:var(--sage)}.chip[data-tone=consult] i{background:var(--lemon)}.chip[data-tone=therapy] i{background:var(--deep)}
 .said p{font-size:17px;line-height:2.15;color:var(--text)}.said+.clips{margin-top:22px}
+.links{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:8px}.linkish:disabled{color:var(--mute);text-decoration:none;cursor:default}
+.field.code{font:600 32px/1.5 var(--fe);letter-spacing:.34em;text-align:center;padding-left:.34em;font-feature-settings:"tnum"}
 
 /* ---------- therapists, contact ---------- */
 .tp{padding:38px 0;border-top:1px solid var(--hair)}.tp:first-child{border-top:0;padding-top:0}
@@ -413,6 +415,29 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <section class="view" id="v-archive" hidden><div id="arBody"></div></section>
 <section class="view" id="v-story" hidden><div id="stBody"></div></section>
 <section class="view" id="v-form" hidden><div id="foBody"></div></section>
+<section class="view" id="v-mail" hidden>
+  <div class="cover"><div class="in">
+    <h1 class="atitle" id="mailT"></h1>
+    <p class="lead" id="mailLead"></p>
+    <i class="at" data-iris="whole"></i>
+  </div></div>
+  <div class="page"><div class="in">
+    <form class="form" id="mailForm" novalidate>
+      <div><label for="mailIn">ایمیلت</label><input class="field ltr" id="mailIn" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="name@example.com"></div>
+      <div><div class="msg" id="mailMsg" role="status" style="margin:0 0 14px"></div>
+      <button class="btn" type="submit" id="mailGo">کد رو بفرست</button></div>
+      <p class="hint">هر کی به این ایمیل دسترسی داشته باشه، آرشیوت رو هم می‌تونه باز کنه؛ ایمیلی رو بزن که فقط دستِ خودته. فقط برای فرستادنِ همین کد ازش استفاده می‌کنیم.</p>
+    </form>
+    <form class="form" id="codeMail" novalidate hidden>
+      <div><label for="codeNum">کدِ شش‌رقمی</label><input class="field ltr code" id="codeNum" inputmode="numeric" autocomplete="one-time-code" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>
+      <div><div class="msg" id="codeNote" role="status" style="margin:0 0 14px"></div>
+      <button class="btn" type="submit" id="codeGo">باز کن</button></div>
+      <div><p class="hint" id="codeJoin" style="margin-bottom:14px">هرچی رو همین گوشی گفتی هم میره تو همون آرشیو.</p>
+      <p class="hint">کد نیومد؟ پوشه‌ی اسپم رو هم نگاه کن.</p>
+      <div class="links"><button class="linkish" type="button" id="codeAgain">دوباره بفرست</button><button class="linkish" type="button" id="codeOther">یه ایمیلِ دیگه</button></div></div>
+    </form>
+  </div></div>
+</section>
 <section class="view" id="v-plan" hidden><div id="planBody"></div></section>
 <section class="view" id="v-analysis" hidden><div id="anBody"></div></section>
 <section class="view" id="v-consult" hidden><div id="coBody"></div></section>
@@ -535,6 +560,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <ul>
     <li>صدا یا نوشته‌هات، بدون اسم، روی سرورِ «از نو» ذخیره میشه تا چیزهایی که انتخاب می‌کنی برات آماده بشه و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
     <li>برای تحلیل، راه‌حل و احتمالات، حرفات با سرویس‌های هوش مصنوعی پردازش میشه.</li>
+    <li id="consentMail" hidden>اگه خودت آرشیوت رو به ایمیلت وصل کنی، با کدی که به همون ایمیل میاد رو گوشی‌ها و مرورگرهای دیگه هم باز میشه.</li>
     <li>اگه درمانگر بخوای، آقای فروغمند حرف‌ها و صداهایی که می‌فرستی رو می‌بینه تا درمانگرِ مناسبت رو انتخاب کنه.</li>
     <li>هر وقت خواستی، از پایینِ صفحه‌ی اول همش رو پاک کن.</li>
     <li>«از نو» جای درمانگر رو نمی‌گیره و برای شرایطِ اضطراری نیست.</li>
@@ -549,8 +575,14 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 
 <div class="dlg" id="wipeSheet" hidden><div role="dialog" aria-modal="true" aria-labelledby="wipeT">
   <h2 id="wipeT">همه‌ی اطلاعاتت پاک بشه؟</h2>
-  <p>ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.</p>
+  <p id="wipeP"></p>
   <div class="acts2"><button class="btn" type="button" id="wipeYes">پاکش کن</button><button class="btn ghost" type="button" id="wipeNo">نه</button></div>
+</div></div>
+
+<div class="dlg" id="askSheet" hidden><div role="dialog" aria-modal="true" aria-labelledby="askT">
+  <h2 id="askT"></h2>
+  <p id="askP"></p>
+  <div class="acts2"><button class="btn" type="button" id="askYes"></button><button class="btn ghost" type="button" id="askNo">نه</button></div>
 </div></div>
 
 <div class="toast" id="toast" hidden role="status"></div>
@@ -564,6 +596,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fa = s => String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const latin = s => String(s || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); // digits from a Persian or Arabic keyboard
 const paras = s => String(s || '').split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => '<p>' + esc(t) + '</p>').join('');
 const day = t => { try { return new Intl.DateTimeFormat('fa-IR', Object.assign({ day: 'numeric', month: 'long' }, Date.now() - t > 300 * 864e5 ? { year: 'numeric' } : {})).format(new Date(t)); } catch (e) { return ''; } };
 const dayTime = t => { try { return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(t)); } catch (e) { return ''; } };
@@ -639,18 +672,23 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 // ---------- state ----------
 const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '' });
 const blankForm = () => ({ name: '', contact: '', problem: '', times: '', voices: [], caseId: '' });
-let S = { view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null };
+let S = { view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null };
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
 let pairReady = new Set(), navDepth = 0, sig = {};
 const requested = new Set(LS.get('binesh-requested', []));
 const markRequested = id => { if (!id) return; requested.add(id); LS.set('binesh-requested', [...requested].slice(-200)); };
-// the therapist forms this phone has sent, for the archive; what was written in them stays on this phone and goes with «پاک کردنِ اطلاعاتم»
+// the therapist forms this person has sent, for the archive: they come from the server with the stories. Where the words could put someone in danger
+// (`hush`), only that there was a form
 let forms = LS.get('binesh-forms', []); if (!Array.isArray(forms)) forms = [];
 const formOf = cid => forms.find(f => f.caseId && f.caseId === cid) || null;
-function keepForm(f) {
-  const c = getCase(f.caseId), hush = RISKY.test(f.problem) || FEAR.test(f.problem) || !!(c && c.quiet);
-  forms.unshift(Object.assign({ id: newId(), at: Date.now() }, hush ? { caseId: f.caseId, hush } : f)); forms = forms.slice(0, 60); LS.set('binesh-forms', forms);
+const hushed = f => { const c = getCase(f.caseId); return RISKY.test(f.problem) || FEAR.test(f.problem) || !!(c && c.quiet); };
+function keepForm(f, id) {
+  forms.unshift(Object.assign({ id: id || newId(), at: Date.now() }, hushed(f) ? { caseId: f.caseId, hush: true } : f)); forms = forms.slice(0, 60); LS.set('binesh-forms', forms);
 }
+const filled = () => cases.some(hasAny) || forms.length > 0;
+// AC: can codes be sent by e-mail here (`mail`), is this phone in an archive that opens by e-mail (`on`), on how many phones that archive is open, and
+// a hint of the address for its owner (kept on this phone only; the server does not know it)
+let AC = Object.assign({ mail: false, on: false, phones: 0, to: '' }, LS.get('binesh-mail', null));
 const admin = { key: LS.get('binesh-admin', ''), list: null, loading: false, err: '' };
 const sortCases = a => a.sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
 const getCase = id => cases.find(c => c.id === id) || null;
@@ -664,9 +702,9 @@ function upsert(c) {
   if (c.quiet && forms.some(f => f.caseId === c.id && !f.hush)) { forms = forms.map(f => f.caseId === c.id ? { id: f.id, at: f.at, caseId: f.caseId, hush: true } : f); LS.set('binesh-forms', forms); }
 }
 let saveT = 0;
-function saveState() {
-  clearTimeout(saveT);
-  saveT = setTimeout(() => { const { hist, ...rest } = S; LS.set('binesh-state', rest); }, 250);
+function saveState(now) {
+  const put = () => { const { hist, ...rest } = S; LS.set('binesh-state', rest); };
+  clearTimeout(saveT); if (now) put(); else saveT = setTimeout(put, 250);
 }
 
 // ---------- the lines around the pupil ----------
@@ -807,7 +845,14 @@ function errText(e) {
     file: 'این صدا ضبط نشد. دوباره امتحان کن.',
     pair: 'کدِ پارتنر دیگه معتبر نیست؛ بدونِ کد دوباره بزن.',
     solo: 'نتیجه‌ی دونفره الان در دسترس نیست. کد رو برداشتم؛ دوباره بزن تا همین ماجرا رو برای خودت ادامه بدی.',
-    form: 'فرم کامل نیست.'
+    form: 'فرم کامل نیست.',
+    mail: 'این ایمیل درست به نظر نمیاد. یه بار دیگه نگاش کن.',
+    mail_off: 'ورود با ایمیل الان کار نمی‌کنه. یه‌کم دیگه دوباره سر بزن.',
+    mail_failed: 'ایمیل نرفت. چند دقیقه دیگه دوباره امتحان کن.',
+    codes: 'امروز زیاد کد خواستی. فردا دوباره امتحان کن.',
+    code_bad: 'کد درست نیست. یه بار دیگه نگاش کن.',
+    code_old: 'این کد دیگه کار نمی‌کنه. یکی دیگه بگیر.',
+    wait: 'یه جوابت داره آماده میشه. تموم که شد، دوباره بزن.'
   })[c] || 'یه چیزی درست پیش نرفت. دوباره امتحان کن.';
 }
 
@@ -1114,7 +1159,7 @@ function openPart(c, part) {
 // ---------- partner codes ----------
 const ALPHA = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 function normCode(raw) {
-  let s = String(raw || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  let s = latin(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (s.startsWith('BN')) s = s.slice(2);
   return s.length === 6 && [...s].every(ch => ALPHA.includes(ch)) ? 'BN-' + s : null;
 }
@@ -1159,9 +1204,9 @@ async function submitSession(e) {
   if (!needConsent(submitSession)) return;
   const btn = $('#sessGo'); btn.disabled = true; msg.textContent = 'دارم می‌فرستم…';
   try {
-    await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '', risk: RISKY.test(f.problem) ? 'watch' : 'none' } });
+    const j = await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '', risk: RISKY.test(f.problem) ? 'watch' : 'none', hush: hushed(f) } });
     markRequested(f.caseId); sentText = f.problem;
-    keepForm({ caseId: f.caseId || '', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs });
+    keepForm({ caseId: f.caseId || '', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs }, j.id);
     S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact }); S.sent = true; msg.textContent = ''; fillSession(); sig = {}; render(); saveState();
   } catch (err) { msg.textContent = errText(err); }
   btn.disabled = false;
@@ -1199,10 +1244,105 @@ async function wipe() {
   const b = $('#wipeYes'); b.disabled = true;
   try { if (API) await call('wipe'); }
   catch (e) { b.disabled = false; toast(errText(e)); return; }
-  ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes'].forEach(k => LS.del(k));
-  try { sessionStorage.setItem('binesh-wiped', '1'); } catch (e) {}
+  forget('1');
+}
+function forget(why) { // this phone starts again as a new one
+  clearTimeout(saveT); ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes', 'binesh-mail'].forEach(k => LS.del(k));
+  try { sessionStorage.setItem('binesh-wiped', why); } catch (e) {}
   location.replace(location.pathname + location.search);
 }
+
+// ---------- an archive that opens on every phone: an e-mail address and a six-digit code, for whoever wants that ----------
+const masked = m => { const [a, b] = String(m).split('@'); return a.slice(0, a.length > 2 ? 2 : 1) + '…@' + b; };
+function setAC(j) {
+  const was = AC.on; AC = { mail: !!j.mail, on: !!j.on, phones: +j.phones || 0, to: j.on ? AC.to : '' };
+  LS.set('binesh-mail', AC); $('#consentMail').hidden = !AC.mail;
+  return was && !AC.on; // put out by another phone, or erased there
+}
+// everything this person has, as the server knows it; an answer that was overtaken by a later question is dropped
+let asked = 0, synced = 0;
+async function sync() {
+  const n = ++asked, j = await call('cases'); if (n !== asked) return;
+  const before = AC.phones, gone = setAC(j); synced = Date.now();
+  cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(hasAny)); saveCases();
+  if (Array.isArray(j.forms)) { forms = j.forms; LS.set('binesh-forms', forms); for (const f of forms) markRequested(f.caseId); }
+  if (!hasConsent() && filled()) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it
+  if (gone) { toast('این گوشی از آرشیوت خارج شده. با ایمیلت دوباره بازش کن.'); if (!['home', 'choose', 'session', 'method', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
+  if (AC.on && before && AC.phones > before) toast('آرشیوت رو یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ آرشیو بیرونش کن.');
+  sig = {}; render();
+}
+let mailBusy = false, mailT = 0;
+const waitLeft = () => S.mail ? Math.ceil((S.mail.at + 60000 - Date.now()) / 1000) : 0;
+function paintAgain() { const n = waitLeft(), b = $('#codeAgain'); b.disabled = n > 0 || mailBusy; b.textContent = n > 0 ? fa(n) + ' ثانیه‌ی دیگه می‌تونی دوباره بفرستی' : 'دوباره بفرست'; if (n <= 0 || S.view !== 'mail') { clearInterval(mailT); mailT = 0; } }
+function renderMail() {
+  if (AC.on) { S.view = 'archive'; render(); return; }
+  if (S.mail && Date.now() - S.mail.at > 15 * 60000) S.mail = null;
+  const m = S.mail, own = filled();
+  $('#mailForm').hidden = !!m; $('#codeMail').hidden = !m;
+  $('#mailT').textContent = m ? 'کد رو بزن' : own ? 'آرشیوت رو همه‌جا داشته باش' : 'آرشیوت رو باز کن';
+  $('#mailLead').innerHTML = m ? 'یه کدِ شش‌رقمی به <bdi class="ltr">' + esc(m.to) + '</bdi> فرستادیم؛ تا ۱۵ دقیقه کار می‌کنه.'
+    : own ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. از این به بعد آرشیوت با همین ایمیل رو هر گوشی و مرورگری باز میشه.' : 'همون ایمیلی رو بزن که آرشیوت رو بهش وصل کردی؛ یه کدِ شش‌رقمی برات میاد.';
+  $('#codeJoin').hidden = !own; // so that nobody puts what someone else told on this phone into their own archive without knowing
+  $('#mailGo').disabled = $('#codeGo').disabled = mailBusy;
+  if (m) { paintAgain(); if (!mailT && waitLeft() > 0) mailT = setInterval(paintAgain, 1000); }
+}
+async function mailSend(to) {
+  const msg = S.mail ? $('#codeNote') : $('#mailMsg'); if (mailBusy) return;
+  to = String(to || '').trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) { msg.textContent = errText({ code: 'mail' }); $('#mailIn').focus(); return; }
+  if (!whenVoiceDone(() => mailSend(to))) return; // a recording on its way belongs into the archive as well
+  mailBusy = true; msg.textContent = 'دارم می‌فرستمش…'; renderMail(); let say = '';
+  try { const j = await call('mailCode', { mail: to }); S.mail = { to: j.to || to, at: Date.now() }; }
+  catch (e) {
+    if (e && e.code === 'on') { mailBusy = false; msg.textContent = ''; S.mail = null; await sync().catch(() => {}); return; } // opened in another tab meanwhile
+    if (e && e.code === 'soon') { S.mail = { to, at: Date.now() }; say = 'کدِ قبلی تازه رفته؛ همون رو بزن.'; } else say = errText(e);
+  }
+  mailBusy = false; $('#mailMsg').textContent = $('#codeNote').textContent = '';
+  if (S.view === 'mail') { renderMail(); (S.mail ? $('#codeNote') : $('#mailMsg')).textContent = say; if (S.mail) { $('#codeNum').value = ''; $('#codeNum').focus(); scrollTo(0, 0); } }
+  saveState(true); // they may be off to their mailbox the next moment, and some browsers forget the page meanwhile
+}
+async function mailOpen() {
+  const inp = $('#codeNum'), msg = $('#codeNote'), code = inp.value, to = S.mail && S.mail.to; if (mailBusy || !to) return;
+  if (code.length !== 6) { msg.textContent = 'کد شش تا عدده.'; inp.focus(); return; }
+  if (!whenVoiceDone(mailOpen)) return;
+  const own = filled(); mailBusy = true; msg.textContent = 'دارم بازش می‌کنم…'; renderMail(); let j = null;
+  try { j = await call('mailOpen', { mail: to, code }); }
+  catch (e) {
+    if (e && e.code === 'on') j = { fresh: false };
+    else { mailBusy = false; renderMail(); msg.textContent = errText(e); if (e && ['code_bad', 'code_old'].includes(e.code)) { inp.value = ''; inp.focus(); } return; }
+  }
+  mailBusy = false; msg.textContent = ''; inp.value = ''; $('#mailIn').value = ''; S.mail = null; setAC({ mail: true, on: true }); AC.to = masked(to); LS.set('binesh-mail', AC); saveState(true); // the address itself does not stay here
+  await sync().catch(() => {}); checkPairs();
+  S.hist = []; S.view = 'archive'; sig = {}; render(); scrollTo(0, 0);
+  toast(j.fresh === false ? 'آرشیوت باز شد.' : own ? 'آرشیوت به ایمیلت وصل شد.' : 'به این ایمیل هنوز آرشیوی وصل نبود. از این به بعد هرچی بگی بهش وصله.');
+}
+const ASK = {
+  leave: ['از این گوشی خارج بشی؟', 'آرشیوت از این گوشی برداشته میشه، ولی پاک نمیشه؛ هر وقت خواستی با همون ایمیل دوباره بازش کن.', 'خارج شو', () => mailLeave()],
+  part: ['از این ایمیل جدا بشه؟', 'آرشیوت فقط رو همین گوشی می‌مونه و دیگه با این ایمیل جایی باز نمیشه. بعدش می‌تونی به یه ایمیلِ دیگه وصلش کنی.', 'جداش کن', () => mailPart()]
+};
+let asking = '';
+function ask(k) { asking = k; const a = ASK[k], b = $('#askYes'); $('#askT').textContent = a[0]; $('#askP').textContent = a[1]; b.textContent = a[2]; b.disabled = false; $('#askSheet').hidden = false; }
+async function mailLeave() {
+  const b = $('#askYes'); b.disabled = true; if (!whenVoiceDone(mailLeave)) return;
+  for (const v of S.draft.voices.concat(S.form.voices)) if (v.path) await call('voiceDel', { path: v.path }).catch(() => {}); // recorded here, never sent
+  try { await call('mailOut'); } catch (e) { b.disabled = false; toast(errText(e)); return; }
+  forget('out');
+}
+// the archive leaves its address: someone else's was there, or they want another one
+async function mailPart() {
+  const b = $('#askYes'); b.disabled = true; if (!whenVoiceDone(mailPart)) return; let j = null;
+  try { j = await call('mailPart'); } catch (e) { b.disabled = false; toast(errText(e)); return; }
+  for (const v of S.draft.voices.concat(S.form.voices)) if (v.path && j.from && v.path.startsWith(j.from + '/')) v.path = j.to + v.path.slice(j.from.length);
+  $('#askSheet').hidden = true; setAC({ mail: AC.mail, on: false }); await sync().catch(() => {}); sig = {}; render(); toast('آرشیوت از اون ایمیل جدا شد. الان فقط رو همین گوشیه.');
+}
+async function mailOthers(b) {
+  b.disabled = true;
+  try { await call('mailOut', { others: true }); setAC(Object.assign({}, AC, { phones: 1 })); renderArchive(); toast('آرشیوت الان فقط رو همین گوشی بازه.'); }
+  catch (e) { b.disabled = false; toast(errText(e)); }
+}
+// under a result, for someone who has not tied their archive to an address: where this answer is kept, and how to keep it for good
+// Not offered where someone at home is to be feared: whoever holds the phone could tie the archive to an address of their own
+const offer = () => AC.mail && !AC.on && !cases.some(c => c.quiet);
+const keepLine = () => offer() ? '<p class="hint" style="margin-top:10px">این جواب فعلاً فقط رو همین گوشی می‌مونه. <button class="linkish tiny" type="button" data-go="mail">به ایمیلت وصلش کن</button></p>' : '';
 
 // ---------- navigation ----------
 function pushNav() { try { history.pushState({ binesh: 1 }, ''); navDepth++; } catch (e) {} }
@@ -1230,15 +1370,16 @@ function render() {
   const came = document.body.dataset.view !== v;
   for (const s of $$('.view')) s.hidden = s.id !== 'v-' + v;
   document.body.dataset.view = v; document.body.classList.toggle('night', v === 'session' || v === 'team');
-  const tab = { archive: 'archive', story: 'archive', form: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', method: 'method' }[v] || 'home';
+  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', method: 'method' }[v] || 'home';
   for (const b of $$('.tab')) { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
-  $('#backBtn').hidden = !(['choose', 'story', 'form', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'admin'].includes(v) || (['plan', 'method', 'archive'].includes(v) && S.hist.length));
+  $('#backBtn').hidden = !(['choose', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'admin'].includes(v) || (['plan', 'method', 'archive'].includes(v) && S.hist.length));
   if (v !== 'admin' && location.hash === '#admin') { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   if (v === 'home') renderHome();
   if (v === 'choose') renderChoose();
   if (v === 'archive') renderArchive();
   if (v === 'story') renderStory();
   if (v === 'form') renderForm();
+  if (v === 'mail') { renderMail(); if (S.view !== 'mail') return; }
   if (v === 'team') renderTeam();
   if (v === 'contact') renderContact();
   if (v === 'plan') renderPlan();
@@ -1296,7 +1437,7 @@ function moreOptions(c, curPart, therapyNote) {
   return '<div class="sec"><h2>' + (curPart === 'analysis' ? 'حالا چی می‌خوای؟' : 'بقیه‌ی گزینه‌ها') + '</h2><div class="rows">' + rows.join('') + '</div></div>';
 }
 const firstCard = f => f && f.ev ? '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p style="margin-bottom:18px">از تمرینِ «' + esc(f.name) + '» میاد.</p>' + odds(f.ev) + '</div>' : '';
-const madeBy = what => '<p class="hint" style="margin-top:40px">' + what + ' رو هوش مصنوعی از روی حرفای خودت و پژوهش‌های منتشرشده نوشته؛ ممکنه اشتباه کنه و جای درمانگر رو نمی‌گیره. <button class="linkish tiny" type="button" data-go="method">چطور ساخته میشه؟</button></p>';
+const madeBy = what => '<p class="hint" style="margin-top:40px">' + what + ' رو هوش مصنوعی از روی حرفای خودت و پژوهش‌های منتشرشده نوشته؛ ممکنه اشتباه کنه و جای درمانگر رو نمی‌گیره. <button class="linkish tiny" type="button" data-go="method">چطور ساخته میشه؟</button></p>' + keepLine();
 function exRow(x, c) {
   const n = c.logs && c.logs[x.id] ? c.logs[x.id].length : 0;
   return '<button class="exrow" type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p>' + oddsLine(x.ev) + '<div class="meta"><span>' + esc(x.freq) + '</span>' + (n ? '<span>' + fa(n) + ' بار انجامش دادی</span>' : '') + '</div></button>';
@@ -1338,15 +1479,24 @@ function arCase(c) {
 }
 function renderArchive() {
   const p = S.pending, mine = cases.filter(hasAny), alone = forms.filter(f => !hasAny(getCase(f.caseId)));
-  const s = JSON.stringify([mine, forms.map(f => f.id), [...pairReady], requested.size, p && p.id]);
+  const s = JSON.stringify([mine, forms.map(f => f.id), [...pairReady], requested.size, p && p.id, AC]);
   if (sig.ar === s) return; sig.ar = s;
   const list = mine.map(c => ({ t: c.createdAt || 0, h: arCase(c) })).concat(alone.map(f => ({ t: f.at || 0, h: '<div class="ar plain">' + lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', esc(day(f.at)) + '؛ فرستاده شد', mark(f.id)) + '</div>' }))).sort((a, b) => b.t - a.t);
   const top = readyRows() + (p ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(p.id)) : ''), pl = mine.find(c => c.plan);
   let h = top && '<div class="rows">' + top + '</div>';
   if (pl) { const n = pl.plan.exercises.length, k = Object.values(pl.logs || {}).reduce((a, l) => a + l.length, 0); h += '<button class="svc bar" type="button" data-case="' + esc(pl.id) + '" data-to="plan"' + (top ? ' style="margin-top:24px"' : '') + '><b>تمرینام</b><span>' + fa(n) + ' تا تمرینِ مخصوصِ خودت' + (k ? '؛ تا حالا ' + fa(k) + ' بار انجامشون دادی' : '') + '</span></button>'; }
-  h += list.length ? '<div class="ars">' + list.map(x => x.h).join('') + '</div><p class="hint" style="margin-top:34px">آرشیوت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>'
-    : top ? '' : '<p class="pull">هنوز چیزی اینجا نیست.</p><button class="btn" style="margin-top:26px" type="button" data-tab="home">از اینجا شروع کن</button>';
+  h += list.length ? '<div class="ars">' + list.map(x => x.h).join('') + '</div>' : top ? '' : '<p class="pull">هنوز چیزی اینجا نیست.</p><button class="btn" style="margin-top:26px" type="button" data-tab="home">از اینجا شروع کن</button>';
+  h += arFoot(list.length > 0);
   $('#arBody').innerHTML = spread({ title: 'آرشیو', lead: 'هرچی گفتی و هر جوابی که گرفتی، اینجا برات می‌مونه.', body: h });
+}
+// where the archive opens, and how to leave or erase it
+function arFoot(has) {
+  const erase = '<button class="linkish" type="button" data-wipe="1">پاک کردنِ همش</button>';
+  if (AC.on) return '<div style="margin-top:34px"><p class="hint">آرشیوت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله و رو هر گوشی و مرورگری با همین ایمیل باز میشه.' + (AC.phones > 1 ? ' الان رو ' + fa(AC.phones - 1) + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" data-others="1">از اونا خارج شو</button>' : '') + '</p>'
+    + '<div class="links"><button class="linkish" type="button" data-ask="leave">خروج از این گوشی</button><button class="linkish" type="button" data-ask="part">جدا کردن از این ایمیل</button>' + (has ? erase : '') + '</div></div>';
+  if (!has) return AC.mail ? '<p class="hint" style="margin-top:26px">قبلاً آرشیوت رو به ایمیلت وصل کردی؟ <button class="linkish tiny" type="button" data-go="mail">بازش کن</button></p>' : '';
+  if (!offer()) return '<p class="hint" style="margin-top:34px">آرشیوت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>';
+  return '<div class="box"><h2>آرشیوت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. به ایمیلت وصلش کن تا جاهای دیگه هم با یه کد باز بشه.</p><button class="btn ghost" type="button" style="margin-top:16px" data-go="mail">به ایمیلم وصلش کن</button></div><div class="links" style="margin-top:22px">' + erase + '</div>';
 }
 function renderStory() {
   const c = getCase(S.caseId), s = JSON.stringify([c, requested.has(S.caseId), forms.length]);
@@ -1515,9 +1665,15 @@ document.addEventListener('click', e => {
   if (t.id === 'consentYes') { LS.set('binesh-consent', CONSENT_V); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
   if (t.id === 'consentNo') { $('#consent').hidden = true; afterConsent = null; toast('باشه. بدونِ این، نمی‌تونم حرفات رو نگه دارم.'); return; }
   if (t.id === 'consentOk') { $('#consent').hidden = true; return; }
-  if (ds.wipe) { $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
+  if (ds.wipe) { $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات از سرور و از همه‌ی گوشی‌هایی که آرشیوت روشون بازه پاک میشه و دیگه برنمی‌گرده.' : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.'; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
   if (t.id === 'wipeYes') { wipe(); return; }
   if (t.id === 'wipeNo') { $('#wipeSheet').hidden = true; return; }
+  if (ds.ask) { ask(ds.ask); return; }
+  if (t.id === 'askYes') { ASK[asking][3](); return; }
+  if (t.id === 'askNo') { $('#askSheet').hidden = true; return; }
+  if (ds.others) { mailOthers(t); return; }
+  if (t.id === 'codeAgain') { if (S.mail) mailSend(S.mail.to); return; }
+  if (t.id === 'codeOther') { const m = S.mail; S.mail = null; $('#mailMsg').textContent = $('#codeNote').textContent = ''; render(); $('#mailIn').value = m ? m.to : ''; $('#mailIn').focus(); return; }
 });
 document.addEventListener('input', e => {
   const t = e.target;
@@ -1528,6 +1684,7 @@ document.addEventListener('input', e => {
   else if (t.id === 'fContact' || t.id === 'pContact') S.form.contact = t.value;
   else if (t.id === 'fProblem') { S.form.problem = t.value; $('#fRisk').innerHTML = riskNote(t.value); }
   else if (t.id === 'fTimes' || t.id === 'pTimes') S.form.times = t.value;
+  else if (t.id === 'codeNum') { const v = latin(t.value).replace(/\D/g, '').slice(0, 6); if (t.value !== v) t.value = v; $('#codeNote').textContent = ''; if (v.length === 6) mailOpen(); return; }
   else return;
   saveState();
 });
@@ -1535,14 +1692,16 @@ $('#story').addEventListener('blur', paintRec); if (window.visualViewport) visua
 for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0], ['pointerup', 0], ['pointercancel', 0]]) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.mic')) IR.near(on); }, { passive: true });
 $('#codeForm').addEventListener('submit', e => { e.preventDefault(); joinPair($('#codeIn').value); });
 $('#sessForm').addEventListener('submit', submitSession);
+$('#mailForm').addEventListener('submit', e => { e.preventDefault(); mailSend($('#mailIn').value); });
+$('#codeMail').addEventListener('submit', e => { e.preventDefault(); mailOpen(); });
 $('#adminForm').addEventListener('submit', e => { e.preventDefault(); const k = $('#adminKey').value.trim(); if (!k) return; admin.key = k; LS.set('binesh-admin', k); $('#adminKey').value = ''; adminLoad(); });
 window.addEventListener('popstate', () => {
   if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; }
   if (navDepth > 0) navDepth--;
-  $('#consent').hidden = true; $('#wipeSheet').hidden = true; back();
+  $('#consent').hidden = true; $('#wipeSheet').hidden = true; $('#askSheet').hidden = true; back();
 });
 window.addEventListener('hashchange', () => { if (location.hash === '#admin' && S.view !== 'admin') go('admin', true); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkPairs(); if (S.pending) poll(0); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; checkPairs(); if (S.pending) poll(0); else if (AC.on && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
 
 // ---------- start ----------
 function restore() {
@@ -1556,7 +1715,8 @@ function restore() {
   }
   if (S.view === 'problem') S.view = S.step === 2 ? 'choose' : 'home'; // saved before 26 Dec 2026, when telling and choosing were two steps of one page
   delete S.step; delete S.fromTab;
-  if (!['home', 'choose', 'archive', 'story', 'form', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'method'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = 'home';
+  if (!S.mail || !S.mail.to || Date.now() - (S.mail.at || 0) > 15 * 60000) S.mail = null; // someone who went to their mailbox for the code finds this page as they left it
+  if (!['home', 'choose', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'method'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = 'home';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
   if (S.view === 'session') fillSession();
 }
@@ -1564,9 +1724,11 @@ async function boot() {
   restore(); render();
   if (S.view === 'admin') adminLoad();
   if (S.pending) { if (S.pending.wait) showBusy(); poll(0); }
-  try { if (sessionStorage.getItem('binesh-wiped')) { sessionStorage.removeItem('binesh-wiped'); toast('همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
-  if (!API || !hasConsent()) return;
-  try { const j = await call('cases'); cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(hasAny)); saveCases(); sig = {}; render(); } catch (e) {}
+  try { const w = sessionStorage.getItem('binesh-wiped'); if (w) { sessionStorage.removeItem('binesh-wiped'); toast(w === 'out' ? 'از این گوشی خارج شدی. آرشیوت سرِ جاشه.' : 'همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
+  $('#consentMail').hidden = !AC.mail;
+  if (!API) return;
+  if (!hasConsent() && !AC.on) { try { const n = ++asked, j = await call('me'); if (n === asked) { setAC(j); if (S.view === 'archive') render(); } } catch (e) {} return; }
+  try { await sync(); } catch (e) {}
   checkPairs();
   setInterval(checkPairs, 60000);
 }
