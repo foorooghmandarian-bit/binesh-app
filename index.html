@@ -208,7 +208,6 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .exrow{display:block;width:100%;text-align:right;padding:24px 0 22px;border:0;background:none;color:var(--ink)}
 .exrow>b{display:block;font:300 23px/1.6 var(--f)}.exrow p{font-size:15.5px;line-height:1.95;color:var(--soft);margin-top:2px}
 .exrow .meta{display:flex;justify-content:space-between;gap:10px;font:400 14px/1.7 var(--f);color:var(--faint);margin-top:10px}
-.samp{display:block;font:400 14.5px/1.9 var(--f);color:var(--mute)}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--hair)}
 .steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;padding:20px 0;border-bottom:1px solid var(--hair);color:var(--soft)}
 .steps li::before{content:counter(s,persian);font:150 36px/1.15 var(--f);color:var(--lit)}
@@ -547,16 +546,11 @@ const PARTS = ['analysis', 'plan', 'consult'];
 const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل', consult: 'احتمالات', therapy: 'درمان' };
 const hasAny = c => !!c && PARTS.some(p => c[p]);
 const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'analysis';
-const SAMPLE = { title: 'دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن', exercises: [
-  { tech: 'soft_startup', group: 'برای رابطه', title: 'شروعِ نرم', short: 'وقتی می‌خوای گله کنی، جوری شروع کنی که طرفت از همون اول گارد نگیره.', freq: 'یه بار تو همین هفته' },
-  { tech: 'time_out', group: 'برای رابطه', title: 'وقفه‌ی بیست‌دقیقه‌ای', short: 'وقتی وسطِ بحث قلبت تند می‌زنه و دیگه چیزی نمی‌شنوی، درست وقفه بدی.', freq: 'هر وقت لازم شد' },
-  { tech: 'name_it', group: 'برای خودت', title: 'اسم گذاشتن روی احساس', short: 'وقتی دلخوری هنوز داغه، دقیق بگی چی حس می‌کنی و کجای بدنت.', freq: 'هر شب، یه دقیقه' }
-] };
 const RISKY = /خودکشی|خودمو بکشم|خودم رو بکشم|بکشمش|نمی‌?خوام زنده|زنده نباشم|بمیرم|رگم|رگ ?زدن|خودزنی|آسیب بزنم|کتکم|کتک می‌?زنه|می‌?زنتم|تهدیدم می‌?کنه|تجاوز/;
 const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی تو سرته یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: تو ایران <b>۱۲۳</b> یا <b>۱۴۸۰</b>، تو آلمان <b class="ltr">0800 111 0 111</b>، و اگه خطر فوریه <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
 const SAFE_NOTE = '<div class="note"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE + '</div>';
 const QUIET_NOTE = '<div class="note"><b>حواست به امنیتت باشه.</b> اگه ممکنه کسی گوشیت رو ببینه، بعد از خوندن همش رو پاک کن. کسایی هستن که کارشون کمک تو همین موقعیته: تو ایران <b>۱۲۳</b>، تو آلمان <b class="ltr">116 016</b> (رایگان و شبانه‌روزی، فارسی هم دارن). اگه خطر فوریه، به پلیس زنگ بزن: <b>۱۱۰</b> (تو ایران و آلمان). <button class="linkish" type="button" data-wipe="1">همین حالا پاکش کن</button></div>';
-// How well it works. The numbers and sentences come ready from the server or model/library.json (model/evidence.mjs); nothing is worked out here.
+// How well it works. The numbers and sentences come ready from the server (model/evidence.mjs); nothing is worked out here.
 const ends = v => Array.isArray(v) ? v : [v, v];
 const pct = v => { const e = ends(v); return fa(e[0] === e[1] ? e[0] : e[0] + ' تا ' + e[1]) + '٪'; };
 const hasBase = e => e.b !== undefined && e.b !== null;
@@ -1127,16 +1121,6 @@ async function wipe() {
   location.replace(location.pathname + location.search);
 }
 
-// ---------- the numbers beside the sample exercises ----------
-let LIBRARY = null, libBusy = false;
-async function loadLibrary() {
-  if (LIBRARY || libBusy) return;
-  libBusy = true;
-  try { const r = await fetch('model/library.json'); if (r.ok) LIBRARY = await r.json(); } catch (e) {}
-  libBusy = false;
-  if (LIBRARY && S.view === 'plan') renderPlan();
-}
-
 // ---------- navigation ----------
 function pushNav() { try { history.pushState({ binesh: 1 }, ''); navDepth++; } catch (e) {} }
 function go(view, replace) {
@@ -1241,9 +1225,8 @@ function moreOptions(c, curPart, therapyNote) {
 const firstCard = f => f && f.ev ? '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p style="margin-bottom:18px">از تمرینِ «' + esc(f.name) + '» میاد.</p>' + odds(f.ev) + '</div>' : '';
 const madeBy = what => '<p class="hint" style="margin-top:40px">' + what + ' رو هوش مصنوعی از روی حرفای خودت و پژوهش‌های منتشرشده نوشته؛ ممکنه اشتباه کنه و جای درمانگر رو نمی‌گیره. <button class="linkish tiny" type="button" data-go="method">چطور ساخته میشه؟</button></p>';
 function exRow(x, c) {
-  const n = c && c.logs && c.logs[x.id] ? c.logs[x.id].length : 0;
-  const tag = c ? 'button' : 'div';
-  return '<' + tag + ' class="exrow"' + (c ? ' type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"' : '') + '><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p>' + oddsLine(x.ev) + '<div class="meta"><span>' + esc(x.freq) + '</span>' + (n ? '<span>' + fa(n) + ' بار انجامش دادی</span>' : '') + '</div></' + tag + '>';
+  const n = c.logs && c.logs[x.id] ? c.logs[x.id].length : 0;
+  return '<button class="exrow" type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p>' + oddsLine(x.ev) + '<div class="meta"><span>' + esc(x.freq) + '</span>' + (n ? '<span>' + fa(n) + ' بار انجامش دادی</span>' : '') + '</div></button>';
 }
 function groups(list) {
   const m = new Map(); for (const x of list) { const g = x.group || 'برای خودت'; if (!m.has(g)) m.set(g, []); m.get(g).push(x.html); }
@@ -1251,17 +1234,13 @@ function groups(list) {
 }
 function renderPlan() {
   const c = planCase();
-  const s = JSON.stringify([c, cases.map(x => x.id + (x.plan ? 'p' : '') + (x.analysis ? 'a' : '') + (x.consult ? 'c' : '')), [...pairReady], requested.size, !!LIBRARY]);
+  const s = JSON.stringify([c, cases.map(x => x.id + (x.plan ? 'p' : '') + (x.analysis ? 'a' : '') + (x.consult ? 'c' : '')), [...pairReady], requested.size]);
   if (sig.plan === s) return; sig.plan = s;
   let h = readyRows() ? '<div class="rows" style="margin-bottom:44px">' + readyRows() + '</div>' : '', top;
   if (!c) {
     const other = cases.find(x => (x.analysis || x.consult) && !x.plan);
-    top = { title: 'تمرینای من', lead: 'اینجا تمرین‌هایی میاد که برای مشکلِ خودت آماده شده. هر کدوم قدم‌به‌قدمه و اولش میگه چرا به دردت می‌خوره. بعد از هر بار انجام دادن، یه خط بنویس چی شد، تا بعداً ببینی چی عوض شده.' };
-    h += '<span class="samp">نمونه؛ برنامه‌ی خودت بعد از گفتنِ مشکلت اینجا میاد</span><div class="sec" style="margin-top:6px"><h2>' + esc(SAMPLE.title) + '</h2></div>';
-    const lib = LIBRARY ? new Map(LIBRARY.exercises.map(x => [x.id, x.ev])) : null;
-    if (lib) h += ODDS_KEY; else loadLibrary();
-    h += groups(SAMPLE.exercises.map(x => Object.assign({}, x, { html: exRow(lib ? Object.assign({ ev: lib.get(x.tech) }, x) : x, null) })));
-    h += '<div style="margin-top:40px">' + (other ? '<button class="btn" type="button" data-open="plan" data-case="' + esc(other.id) + '">برای «' + esc(titleOf(other)) + '» راه‌حل بگیر</button>' : '<button class="btn" type="button" data-go="problem">بگو مشکلت چیه</button>') + '</div>';
+    top = { title: 'تمرینای من', lead: 'مشکلت رو بگو و «راه‌حل» رو انتخاب کن؛ تمرین‌های مخصوصِ خودت، قدم‌به‌قدم، همین‌جا میاد.' };
+    h += other ? '<button class="btn" type="button" data-open="plan" data-case="' + esc(other.id) + '">برای «' + esc(titleOf(other)) + '» راه‌حل بگیر</button>' : '<button class="btn" type="button" data-go="problem">بگو مشکلت چیه</button>';
   } else {
     top = { eye: c.couple ? 'برنامه‌ی دونفره‌تون برای' : 'برنامه‌ی تو برای', title: esc(titleOf(c)) };
     h += headNote(c);

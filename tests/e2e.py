@@ -117,11 +117,12 @@ with sync_playwright() as p:
     A.click('#v-analysis [data-pair]'); A.wait_for_selector('#v-analysis .codebox')
     code = A.inner_text('#v-analysis .codebox').strip()
 
-    # ---- S: someone who has not said anything yet sees the sample, with real numbers
+    # ---- S: someone who has not said anything yet: one sentence and one button
     ctxS, S1 = new_page(browser, 'S')
-    S1.click('[data-tab=plan]'); S1.wait_for_selector('#v-plan .oline', timeout=8000)
-    ok('نمونه' in S1.inner_text('#v-plan') and '۶۷٪' in S1.inner_text('#v-plan .exrow >> nth=0') and S1.locator('#v-plan .oline').count() == 3, 'sample plan takes its numbers from the library')
-    shot(S1, 'M10-sample', True)
+    S1.click('[data-tab=plan]'); S1.wait_for_selector('#v-plan .btn', timeout=8000)
+    ok('انتخاب کن؛ تمرین‌های مخصوصِ خودت' in S1.inner_text('#v-plan .lead') and S1.locator('#v-plan .page .in > *').count() == 1 and S1.locator('#v-plan .exrow').count() == 0, 'exercises page before there is a plan: one sentence, one button, no sample')
+    shot(S1, 'M10-no-plan', True)
+    S1.click('#v-plan .btn'); S1.wait_for_selector('#v-problem:not([hidden]) .step[data-step="1"]:not([hidden])')
 
     # ---- B: joins by code; leaves the waiting screen; gets told when ready
     ctxB, B = new_page(browser, 'B')
