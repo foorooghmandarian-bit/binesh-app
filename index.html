@@ -228,14 +228,6 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .fhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .attach{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.9;color:var(--soft)}.attach b{font-weight:500;color:var(--ink)}.attach span{flex:1}
 .attach button{flex:none;background:none;border:0;padding:8px 0;color:var(--mute);font:400 14px/1 var(--f);text-decoration:underline;text-underline-offset:6px}
-.limits{margin:0;padding:0;list-style:none;border-top:1px solid var(--hair)}.limits li{padding:14px 0;border-bottom:1px solid var(--hair);color:var(--soft);line-height:2}.limits li b{font-weight:600;color:var(--ink)}
-.lib{border-bottom:1px solid var(--hair)}.libs{border-top:1px solid var(--hair)}
-.lib summary{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:18px 0;cursor:pointer;list-style:none;font:300 20px/1.6 var(--f);color:var(--ink)}
-.lib summary::-webkit-details-marker{display:none}.lib summary small{font:400 14.5px/1 var(--f);color:var(--faint)}.lib[open] summary{font-weight:450}
-.libin{padding-bottom:14px}.libin .rcard:last-child,.exo:last-child{border-bottom:0}
-.exo{padding:16px 0;border-top:1px solid var(--hair)}.exo h4{font:500 16.5px/1.8 var(--f);color:var(--ink)}.exo .oline{margin-top:6px}
-.exo p{font-size:15px;line-height:1.95;color:var(--soft);margin-top:8px}.exo .osrc{margin-top:8px}
-.bookby{font-size:14px!important;color:var(--mute)!important;margin-top:0!important;text-align:left}
 .req{padding:24px 0;display:grid;gap:8px;border-top:1px solid var(--hair)}.req h3{font:300 23px/1.6 var(--f);color:var(--ink)}.req .k{color:var(--mute);font-size:14px}
 .req .txt{white-space:pre-wrap;color:var(--soft);font-size:15.5px;line-height:2}.req audio{display:block;width:100%;height:44px;margin-top:6px}
 .adbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -350,7 +342,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <div class="rows links">
       <button class="lrow" type="button" data-go="plan"><span class="lt">تمرینای من<small>تمرین‌های مخصوصِ ماجرای خودت</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       <button class="lrow" type="button" data-go="session"><span class="lt">ارتباط با درمانگر<small>یه فرمِ کوتاه برای درمان یا مشاوره</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button class="lrow" type="button" data-go="method"><span class="lt">روشِ بینش<small>پشتوانه‌ی پژوهشی و مرزهاش</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="lrow" type="button" data-go="method"><span class="lt">روشِ بینش<small>چطور به حرفات جواب میده</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     </div>
   </div></div>
   <footer class="end"><div class="in">
@@ -474,31 +466,6 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <li><span><b>چرخه رو پیدا می‌کنه</b>دنبالِ چیزی می‌گرده که مشکل رو سرِ پا نگه داشته: چی شروعش می‌کنه، چه معنایی بهش میدی، چه حسی میاد، چی کار می‌کنی و نتیجه‌ش چطور دوباره همون رو می‌سازه.</span></li>
       <li><span><b>می‌نویسه</b>تحلیل، راه‌حل و احتمالات رو از روی همون چرخه‌ای می‌نویسه که تو ماجرات پیدا کرده. تمرین‌ها هم برای همون موقعیت‌هایی نوشته میشن که خودت تعریف کردی.</span></li>
     </ol>
-    <div class="sec"><h2>مرزهاش</h2>
-      <ul class="limits">
-        <li>تشخیص نمیده و برچسب نمی‌زنه.</li>
-        <li>درباره‌ی کسی که اینجا نیست حکم نمی‌کنه؛ فقط احتمال میده.</li>
-        <li>اگه مشکل شدید یا طولانی باشه، رک میگه که کارِ درمانگره و خودش فقط پله‌ی اوله.</li>
-        <li>اگه نشونه‌ی خطر ببینه، قبل از هر چیز میگه با یه آدمِ واقعی حرف بزنی.</li>
-        <li>نوشته‌ها رو هوش مصنوعی می‌سازه و ممکنه اشتباه کنه؛ جای درمانگر رو نمی‌گیره.</li>
-      </ul>
-    </div>
-    <div class="sec"><h2>درصدِ موفقیتِ هر تمرین</h2>
-      <p>کنارِ هر تمرین می‌بینی چقدر جواب داده و این رو کدوم پژوهش گفته. عددها از خودِ مقاله‌ها برداشته شدن، نه از هوش مصنوعی.</p>
-      <ul class="limits" style="margin-top:18px">
-        <li><b>۷۴٪ یعنی چی؟</b> یعنی از هر ۱۰۰ نفری که اون کار رو کردن، ۷۴ نفر نتیجه‌شون بهتر از حدِ وسطِ کسایی شد که نکردن. بدونِ هیچ کاری این عدد ۵۰ـه؛ پس ۵۰ یعنی بی‌اثر و هرچی بالاتر، بهتر.</li>
-        <li><b>«با درمانگر» یا «با کلِ برنامه»</b> یعنی تو اون پژوهش آدم‌ها تنها نبودن یا کارهای دیگه‌ای هم کنارش کردن؛ این تمرین تنهایی ممکنه کمتر اثر داشته باشه.</li>
-        <li>گاهی خودِ مقاله درصد داده، مثلِ «از هر ۱۰۰ زوج ۷۰ زوج»؛ اون‌جا همون رو نوشتیم.</li>
-        <li>بعضی تمرین‌ها عدد ندارن، چون پژوهشی پیدا نکردیم که جدا سنجیده باشدشون. اون‌جا عددی نساختیم.</li>
-        <li>این‌ها میانگینِ آدم‌هاست، نه قول؛ برای تو ممکنه بیشتر یا کمتر جواب بده. خیلی از پژوهش‌ها هم با کسایی مقایسه کردن که فقط منتظرِ نوبت بودن، و این اثر رو یه کم بزرگ‌تر نشون میده.</li>
-      </ul>
-      <p class="hint" style="margin:18px 0 14px"><span id="oddsCount"></span> روی هر مقاله بزن تا خودش رو ببینی.</p>
-      <div class="libs" id="oddsBody"></div>
-    </div>
-    <div class="sec"><h2>کتابخونه‌ی پژوهش‌ها</h2>
-      <p class="hint" style="margin:0 0 14px">پژوهش‌ها و مدل‌هایی که بینش بهشون تکیه می‌کنه. همه منتشر شدن و با همین اسم و سال پیدا میشن. <span id="libCount"></span></p>
-      <div class="libs" id="libBody"></div>
-    </div>
   </div></div>
 </section>
 
@@ -620,7 +587,7 @@ function odds(e) {
 }
 const oddsLine = e => !e ? '' : e.none ? '<div class="oline"><span>هنوز درصدِ پژوهشی نداره</span></div>'
   : '<div class="oline"><b>' + (e.kind === 'more' ? esc(e.big) : pct(e.w)) + '</b><span>' + esc(e.lab) + (e.tag ? ' ' + esc(e.tag) : '') + '</span>' + (hasBase(e) ? '<small>بدونش ' + pct(e.b) + '</small>' : '') + (e.kind === 'more' ? '' : strip(e)) + '</div>';
-const ODDS_KEY = '<p class="hint" style="margin-top:0">عددِ کنارِ هر تمرین از پژوهش‌ها میاد: از هر ۱۰۰ نفری که انجامش دادن، چند نفر نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن. ۵۰ یعنی بی‌اثر. میانگینه، نه قول. <button class="linkish tiny" type="button" data-go="method">بیشتر</button></p>';
+const ODDS_KEY = '<p class="hint" style="margin-top:0">عددِ کنارِ هر تمرین از پژوهش‌ها میاد: از هر ۱۰۰ نفری که انجامش دادن، چند نفر نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن. ۵۰ یعنی بی‌اثر. میانگینه، نه قول.</p>';
 const headNote = c => (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '') + (c.deaf ? '<p class="hint" style="margin-top:14px">این بار فقط از روی نوشته‌هات ساخته شد؛ صدات ذخیره‌ست.</p>' : '');
 const cite = s => s && s.name ? '<div class="who">' + esc([s.name, s.year].filter(Boolean).join(', ')) + (s.term ? '<i> — ' + esc(s.term) + '</i>' : '') + '</div>' : '';
 const rcards = list => '<div class="rlist">' + (list || []).filter(r => r && r.name).map(r => '<div class="rcard">' + cite(r) + (r.idea ? '<p>' + esc(r.idea) + '</p>' : '') + '</div>').join('') + '</div>';
@@ -1160,34 +1127,14 @@ async function wipe() {
   location.replace(location.pathname + location.search);
 }
 
-// ---------- the method page: how it works + the research library ----------
-let LIBRARY = null, libState = '';
+// ---------- the numbers beside the sample exercises ----------
+let LIBRARY = null, libBusy = false;
 async function loadLibrary() {
-  if (LIBRARY || libState === 'loading') return;
-  libState = 'loading'; renderMethod();
-  try { const r = await fetch('model/library.json'); if (!r.ok) throw 0; LIBRARY = await r.json(); libState = ''; }
-  catch (e) { libState = 'err'; }
-  renderMethod();
+  if (LIBRARY || libBusy) return;
+  libBusy = true;
+  try { const r = await fetch('model/library.json'); if (r.ok) LIBRARY = await r.json(); } catch (e) {}
+  libBusy = false;
   if (LIBRARY && S.view === 'plan') renderPlan();
-}
-function renderMethod() {
-  const el = $('#libBody');
-  if (!LIBRARY) { $('#oddsBody').innerHTML = el.innerHTML = '<p class="mute">' + (libState === 'err' ? 'کتابخونه بار نشد. <button class="linkish" type="button" data-lib="1">دوباره</button>' : 'دارم کتابخونه رو میارم…') + '</p>'; return; }
-  if (el.dataset.done) return; el.dataset.done = '1';
-  const num = LIBRARY.exercises.filter(x => x.ev && !x.ev.none).length;
-  $('#oddsCount').textContent = fa(num) + ' تمرین از ' + fa(LIBRARY.exercises.length) + ' تا عدد دارن، از ' + fa(LIBRARY.studies) + ' مقاله.';
-  $('#oddsBody').innerHTML = LIBRARY.groups.map(g => {
-    const xs = LIBRARY.exercises.filter(x => x.g === g.id && x.ev); if (!xs.length) return '';
-    // exercises that stand on the same study share one block; the ones without a number come last
-    const same = new Map(); for (const x of xs) { const k = JSON.stringify(x.ev); if (!same.has(k)) same.set(k, { ev: x.ev, names: [] }); same.get(k).names.push(x.fa); }
-    const blocks = [...same.values()].sort((a, b) => !!a.ev.none - !!b.ev.none);
-    return '<details class="lib"><summary><span>' + esc(g.fa) + '</span><small>' + fa(xs.length) + '</small></summary><div class="libin">' + blocks.map(({ ev, names }) => '<div class="exo"><h4>' + names.map(n => '<span>' + esc(n) + '</span>').join('، ') + '</h4>' + oddsLine(ev) + '<p>' + esc(ev.none || ev.line) + (ev.fit ? ' ' + esc(ev.fit) : '') + (ev.note ? ' ' + esc(ev.note) : '') + '</p>' + osrc(ev) + (ev.alt ? '<p>با درمانگر: ' + esc(ev.alt.line) + '</p>' + osrc(ev.alt) : '') + '</div>').join('') + '</div></details>';
-  }).join('');
-  $('#libCount').textContent = fa(LIBRARY.research.length) + ' پژوهش و مدل، ' + fa(LIBRARY.techniques) + ' تمرین';
-  el.innerHTML = LIBRARY.groups.map(g => {
-    const rs = LIBRARY.research.filter(r => r.g === g.id); if (!rs.length) return '';
-    return '<details class="lib"><summary><span>' + esc(g.fa) + '</span><small>' + fa(rs.length) + '</small></summary><div class="libin">' + rs.map(r => '<div class="rcard">' + cite({ name: r.who, year: r.year, term: r.term }) + '<p>' + esc(r.fa) + '</p></div>').join('') + '</div></details>';
-  }).join('') + ((LIBRARY.books || []).length ? '<details class="lib"><summary><span>کتاب‌هایی که روشِ تمرین‌ها ازشون اومده</span><small>' + fa(LIBRARY.books.length) + '</small></summary><div class="libin">' + LIBRARY.books.map(b => '<div class="rcard"><div class="who">' + esc(b.title) + '</div><p class="ltr bookby">' + esc(b.author) + '</p></div>').join('') + '</div></details>' : '');
 }
 
 // ---------- navigation ----------
@@ -1230,7 +1177,6 @@ function render() {
   if (v === 'exercise') renderExercise();
   if (v === 'session') renderSession();
   if (v === 'admin') renderAdmin();
-  if (v === 'method') { renderMethod(); loadLibrary(); }
   paintClips(); paintRec(); saveState();
   dock(); $$('.view:not([hidden]) textarea').forEach(grow);
   if (came) { document.body.classList.toggle('arrive', ['analysis', 'consult', 'plan', 'exercise'].includes(v)); clearTimeout(arriveT); arriveT = setTimeout(() => document.body.classList.remove('arrive'), 1200); }
@@ -1441,7 +1387,6 @@ document.addEventListener('click', e => {
   if (ds.write) { S.view = 'problem'; S.step = 1; S.hist = []; render(); scrollTo(0, 0); $('#story').focus(); return; }
   if (ds.tab) { S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
   if (ds.go) { if (ds.go === 'session') { S.sent = false; fillSession(); } go(ds.go); return; }
-  if (ds.lib) { libState = ''; loadLibrary(); return; }
   if (t.id === 'backBtn') { if (navDepth > 0) history.back(); else back(); return; }
   if (t.id === 'pairToggle') { const f = $('#codeForm'); f.hidden = !f.hidden; if (!f.hidden) $('#codeIn').focus(); return; }
   if (t.id === 's1next') { toStep2(); return; }

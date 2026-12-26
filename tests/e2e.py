@@ -10,8 +10,6 @@ HEARD = 'دیشب دوباره سرِ دیر اومدن دعوامون شد'
 STORY_B = 'سرِ کار جلسه طول کشید و گوشیم شارژ نداشت. وقتی رسیدم قبل از سلام شروع کرد به داد زدن. حس کردم هرچی بگم فایده نداره، پس رفتم تو اتاق.'
 STORY_C = 'چند ماهه شب‌ها خوابم نمی‌بره و صبح‌ها با دلشوره بیدار میشم. دیگه حوصله‌ی کار هم ندارم.'
 errors, checks = [], []
-LIBRARY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'model', 'library.json'), encoding='utf-8'))
-fa = lambda n: str(n).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
 
 def hook(q=''):
     return json.loads(urllib.request.urlopen('http://localhost:8001/' + q).read())
@@ -102,17 +100,10 @@ with sync_playwright() as p:
     ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['consult'], 'only the new part was written')
     shot(A, 'M4-possibilities', True)
 
-    # method page with the library
-    A.click('#v-consult [data-go="method"]'); A.wait_for_selector('#v-method:not([hidden]) details.lib', timeout=8000)
-    ok(A.locator('#libBody details.lib').count() == len(LIBRARY['groups']) + 1 and fa(len(LIBRARY['research'])) + ' پژوهش و مدل، ' + fa(LIBRARY['techniques']) + ' تمرین' in A.inner_text('#libCount'), 'method page lists the whole library by group, plus the books')
-    A.click('#v-method details.lib >> nth=-1 >> summary')
-    ok('Hold Me Tight' in A.inner_text('#v-method details.lib >> nth=-1') and A.locator('#v-method details.lib >> nth=-1 >> .rcard').count() == len(LIBRARY['books']), 'method page credits the books')
-    A.click('#libBody details.lib >> nth=0 >> summary')
-    ok('Carrère & Gottman, 1999 — Harsh start-up' in A.inner_text('#libBody details.lib >> nth=0'), 'library cards open')
-    rated = [x for x in LIBRARY['exercises'] if x.get('ev') and 'none' not in x['ev']]
-    ok(fa(len(rated)) + ' تمرین از ' + fa(len(LIBRARY['exercises'])) in A.inner_text('#oddsCount') and A.locator('#oddsBody .exo h4 span').count() == len([x for x in LIBRARY['exercises'] if x.get('ev')]) and A.locator('#oddsBody .oline b').count() == len({(x['g'], json.dumps(x['ev'])) for x in rated}), 'method page: success rate of every exercise, one block for each study')
-    A.click('#oddsBody details.lib >> nth=0 >> summary')
-    ok('شروعِ نرم' in A.inner_text('#oddsBody details.lib >> nth=0') and 'Hawkins et al., 2008' in A.inner_text('#oddsBody details.lib >> nth=0') and 'Coulter & Malouff, 2013' in A.inner_text('#oddsBody details.lib >> nth=0'), 'rates open with their studies')
+    # method page: the three steps and nothing under them
+    ok(A.locator('#v-plan [data-go="method"]').count() == A.locator('#v-analysis [data-go="method"]').count() == 1, 'only «چطور ساخته میشه؟» leads to the method page')
+    A.click('#v-consult [data-go="method"]'); A.wait_for_selector('#v-method:not([hidden]) .msteps li', timeout=8000)
+    ok(A.locator('#v-method .msteps li b').all_inner_texts() == ['گوش میده', 'چرخه رو پیدا می‌کنه', 'می‌نویسه'] and A.locator('#v-method .page .in > *').count() == 1, 'method page: three steps, nothing under them')
     shot(A, 'M5-method', True)
     A.go_back(); A.wait_for_selector('#v-consult:not([hidden])')
     A.click('[data-tab=home]')

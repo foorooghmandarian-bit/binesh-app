@@ -1,6 +1,6 @@
 // Builds the deployable function and the public library from the sources:
 //   src/api.ts + model/library.mjs + model/evidence.mjs  →  supabase/functions/api/index.ts   (what gets deployed)
-//   model/library.mjs + model/evidence.mjs               →  model/library.json                (what the site's method page shows)
+//   model/library.mjs + model/evidence.mjs               →  model/library.json                (the public copy; the sample exercises on the site take their numbers from it)
 // Usage: node tools/build.mjs
 import fs from 'node:fs';
 import { GROUPS, RESEARCH, TECH, ALWAYS, BOOKS } from '../model/library.mjs';
