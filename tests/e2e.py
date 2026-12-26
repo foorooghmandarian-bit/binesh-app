@@ -108,7 +108,7 @@ with sync_playwright() as p:
     # method page: the three steps and nothing under them
     ok(A.locator('#v-plan [data-go="method"]').count() == A.locator('#v-analysis [data-go="method"]').count() == 1, 'only «چطور ساخته میشه؟» leads to the method page')
     A.click('#v-consult [data-go="method"]'); A.wait_for_selector('#v-method:not([hidden]) .msteps li', timeout=8000)
-    ok(A.locator('#v-method .msteps li b').all_inner_texts() == ['گوش میده', 'چرخه رو پیدا می‌کنه', 'می‌نویسه'] and A.locator('#v-method .page .in > *').count() == 1, 'method page: three steps, nothing under them')
+    ok(A.locator('#v-method .msteps li b').all_inner_texts() == ['مشکلت بررسی میشه', 'چرخه‌ش رو پیدا می‌کنیم', 'جوابِ مخصوصِ خودت رو بهت می‌دیم'] and A.locator('#v-method .page .in > *').count() == 1, 'method page: three steps, nothing under them')
     shot(A, 'M5-method', True)
     A.go_back(); A.wait_for_selector('#v-consult:not([hidden])')
     A.click('[data-tab=home]')
