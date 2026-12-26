@@ -45,6 +45,7 @@ with sync_playwright() as p:
       const d = document.querySelector('#iris').getContext('2d').getImageData(0, 0, 720, 720).data; let ink = 0; for (let i = 3; i < d.length; i += 400) if (d[i]) ink++;
       return ink > 200 && Math.hypot(b.x + b.width / 2 - m.x - m.width / 2, b.y + b.height / 2 - m.y - m.height / 2) < 4 && Math.abs(b.width * .2 - m.width) < m.width * .15; })()"""), 'the lines are drawn and sit exactly around the pupil')
     ok(A.is_visible('#v-home #bigMic') and A.is_visible('#v-home #story') and 'میشه از نو شروع کرد' in A.inner_text('#v-home .lead'), 'the first page: speak or write, right there')
+    ok(A.locator('#v-home .intro li').count() == 3 and 'فضای روان‌شناسی' in A.inner_text('#v-home .intro p') and A.evaluate("document.querySelector('#v-home .intro').getBoundingClientRect().bottom < document.querySelector('#bigMic').getBoundingClientRect().top"), 'it begins with what this is and how it goes, before the microphone')
     ok(A.locator('#v-home [data-pick]').count() == 0 and A.is_hidden('#s1next') and A.evaluate("document.querySelector('#story').getBoundingClientRect().bottom < innerHeight - 70"), 'nothing to choose before telling; both ways are on the first screen')
     ok(A.locator('.tab:visible').all_inner_texts() == ['خانه', 'آرشیو', 'روشِ از نو'], 'the bottom of the screen: home, archive, method')
     A.click('[data-tab=archive]'); ok('هنوز چیزی اینجا نیست' in A.inner_text('#v-archive'), 'the archive is empty at first')
@@ -56,7 +57,8 @@ with sync_playwright() as p:
     A.click('#consentYes')
     A.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000); A.wait_for_timeout(2200); A.click('#recDone')
     A.wait_for_selector('[data-clips="story"] .cst:text("ذخیره شد")', timeout=15000)
-    ok(A.is_visible('#s1next') and A.is_visible('.tabs [data-tab=archive]'), 'after telling: «ادامه» above the tabs')
+    ok(A.is_visible('#s1next') and A.is_visible('.tabs [data-tab=archive]') and A.is_hidden('#v-home .intro'), 'after telling: «ادامه» above the tabs, and the introduction has made room')
+    A.wait_for_timeout(1300); ok(A.evaluate("""(() => { const b = document.querySelector('#irisBox').getBoundingClientRect(), m = document.querySelector('#bigMic').getBoundingClientRect(); return Math.hypot(b.x + b.width / 2 - m.x - m.width / 2, b.y + b.height / 2 - m.y - m.height / 2) < 4; })()"""), 'the lines are still exactly around the pupil')
     A.click('#s1next'); A.wait_for_selector('#v-choose:not([hidden])'); A.wait_for_timeout(200); shot(A, 'M0-choose')
     ok(A.locator('[data-pick] b').all_inner_texts() == ['تحلیل', 'احتمالات', 'راه‌حل', 'کار با درمانگر'], 'then the four choices, in his order')
     A.click('[data-pick="analysis"]'); A.click('[data-pick="plan"]'); A.click('[data-pick="therapy"]')
@@ -199,6 +201,10 @@ with sync_playwright() as p:
 
     # ---- F: the first page and the choices, in detail
     ctxF, F = new_page(browser, 'F')
+    for w, h in ((390, 664), (375, 667), (412, 700), (430, 739)): # phones as they are with the browser's own bars
+        F.set_viewport_size({'width': w, 'height': h}); F.wait_for_timeout(250)
+        ok(F.evaluate("document.querySelector('#bigMic').getBoundingClientRect().bottom <= document.querySelector('.capn').getBoundingClientRect().top + 2 && [...document.querySelectorAll('.intro li')].every(e => e.clientHeight < 40)"), f'{w}x{h}: the introduction and the whole microphone fit on the first screen')
+    F.set_viewport_size({'width': 390, 'height': 844})
     F.fill('#story', 'حالم بده'); F.click('#s1next')
     ok('بیشتر بگو' in F.inner_text('#s1Msg') and F.is_visible('#v-home'), 'too short to go on: says so right there')
     F.fill('#story', 'حالم خوب نیست و گاهی به خودکشی فکر می‌کنم.'); ok(F.inner_text('#s1Msg') == '', 'the note goes when more is written')

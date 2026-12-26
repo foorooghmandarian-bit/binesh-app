@@ -72,7 +72,7 @@ body.arrive .page{animation:rise .95s var(--ease) both}@keyframes rise{from{tran
 #irisBox::before{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,rgba(111,158,170,.2) 0%,rgba(111,158,170,.12) 28%,rgba(111,158,170,.04) 60%,rgba(111,158,170,0) 100%)}
 /* words come before the drawing: above --sky and below --cut the lines get faint; the pupil always stays whole */
 #irisFade{position:absolute;inset:0;--sky:39%;--over:1;--cut:80%;--fall:10%;--m:linear-gradient(180deg,rgba(0,0,0,var(--over)) calc(var(--sky) - var(--rise,14%)),#000 var(--sky),#000 var(--cut),rgba(0,0,0,.18) calc(var(--cut) + var(--fall)),transparent calc(var(--cut) + var(--fall) * 2));-webkit-mask-image:var(--m);mask-image:var(--m)}
-body[data-view=home] #irisFade{--sky:36%;--rise:6%;--over:.06;--cut:65%;--fall:3.5%}
+body[data-view=home] #irisFade{--sky:38%;--rise:5%;--over:.05;--cut:65%;--fall:3.5%}
 body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFade{--over:1;--cut:102%}
 #irisBox.set #irisFade{transition:--cut .95s cubic-bezier(.6,.02,.1,1),--fall .95s,--sky .95s,--over .95s}
 #iris{position:absolute;left:100px;top:100px;width:520px;height:520px;display:block}
@@ -124,10 +124,15 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 
 /* ---------- first page: tell it here, by voice or in writing ---------- */
 .first .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(min(11.5svh,98px) + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-.first .display{white-space:nowrap;font-size:min(12.6vw,7.6svh)}.first .lead{max-width:22em;text-wrap:balance;margin-top:min(1.8svh,14px)}
-.first :is(.again,.paired) .lead{display:none}.first .paired .talk{--d:min(27vw,13.4svh)}.first #homeExtra{margin-top:14px}.first #homeExtra .lrow{padding:14px 0}.first #homeExtra .lt{font-size:16px;line-height:1.7}.first #pairNote .note{background:rgba(255,255,255,.62);margin-top:18px}
+.first .display{white-space:nowrap;font-size:min(11.4vw,6.8svh)}.first .lead{max-width:22em;text-wrap:balance;margin-top:min(1.8svh,14px)}
+/* the introduction: what this is, and how it goes, as three stops on a line. Like the sentence above it, it makes room as soon as something is told */
+.intro{margin-top:min(1.7svh,14px);padding-top:min(1.6svh,13px);border-top:1px solid var(--hair)}.intro p{font-size:16px;line-height:1.9;color:var(--soft);text-wrap:pretty}
+.intro ol{position:relative;list-style:none;margin:min(1.2svh,10px) 0 0;padding:0 24px 0 0}.intro ol::before{content:"";position:absolute;right:5px;top:14px;bottom:14px;width:1px;background:var(--main)}
+.intro li{position:relative;padding:2px 0;font:400 13.5px/1.8 var(--f);color:var(--mute)}.intro li::before{content:"";position:absolute;right:-24px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}
+.intro b{font:600 1em/1.6 var(--fh);color:var(--ink)}.intro li b{font-size:15.5px;margin-left:5px}
+.first :is(.again,.paired) :is(.lead,.intro){display:none}.first .paired .talk{--d:min(27vw,13.4svh)}.first #homeExtra{margin-top:14px}.first #homeExtra .lrow{padding:14px 0}.first #homeExtra .lt{font-size:16px;line-height:1.7}.first #pairNote .note{background:rgba(255,255,255,.62);margin-top:18px}
 .first .talk{flex:1;align-content:center;--d:min(33vw,16.2svh);padding:min(5.4svh,44px) 0 min(5svh,42px)}
-.first .said .lead{display:none}.first .said .talk{--d:min(23vw,11.6svh);padding:min(4.4svh,34px) 0 min(4svh,30px)}
+.first .said :is(.lead,.intro){display:none}.first .said .talk{--d:min(23vw,11.6svh);padding:min(4.4svh,34px) 0 min(4svh,30px)}
 .said .mic svg{width:28px;height:28px}.said .mic .mtime{font-size:21px}.said .mic #micTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .write{position:relative}.write .clips{margin:0 0 18px}.write .field{min-height:58px;padding:8px 0 12px}.write .or{margin-bottom:0}
 /* on the first page «ادامه» stands above the tabs, so home, archive and method stay in reach */
@@ -184,7 +189,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
 .cover>.in{position:relative;padding-top:calc(106px + env(safe-area-inset-top));padding-bottom:138px}
-.cover .lead{margin-top:12px}:is(#v-archive,#v-contact) .cover>.in{padding-bottom:114px}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
+.first>.in{padding-top:calc(88px + env(safe-area-inset-top))}.cover .lead{margin-top:12px}:is(#v-archive,#v-contact) .cover>.in{padding-bottom:114px}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
 .cover .atitle{max-width:15em}.cover.dark{color:var(--ink)}
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
 .pull{font:400 19px/2.1 var(--f);color:var(--text);text-wrap:pretty}
@@ -294,10 +299,12 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 
 /* ---------- short phones: the microphone and the first line to write on, or all four choices and the button, on one screen ---------- */
 @media (max-height:730px) and (max-width:759px){
-  .first .talk{--d:min(30vw,16svh);padding:min(5.4svh,38px) 0 min(4.6svh,32px)}
+  .first>.in{padding-top:calc(80px + env(safe-area-inset-top))}.first .talk{--d:min(28vw,15svh);padding:min(5.6svh,39px) 0 min(4.6svh,32px)}
+  .first .mic{gap:7px}.first .mic span:not(.mtime){font-size:12.5px}
   .step{padding-top:calc(78px + env(safe-area-inset-top))}.sub{margin-top:0;font-size:15px}
   .svcs.picks{margin-top:12px;gap:10px}.picks .svc{min-height:138px;padding:13px 16px}.picks .svc span{line-height:1.65}#v-choose .dock{padding-top:22px}
 }
+@media (max-width:374px){.intro p{font-size:15.5px}.intro li{font-size:13px}.intro li b{font-size:15px}}
 @media (max-width:345px){.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
 @media (max-height:600px) and (max-width:759px){
   .first .hero{padding-top:calc(62px + env(safe-area-inset-top))}.first .lead{font-size:15px;line-height:1.9}.first .talk{padding:24px 0 20px}
@@ -321,7 +328,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .recbar{bottom:36px}.toast{bottom:36px}
   body[data-view=home] #irisFade{--over:1;--cut:102%}
   .first .hero{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;align-content:center;column-gap:4vw;padding-top:104px;padding-bottom:40px}
-  .first .said .lead{display:block}.first .said .talk{--d:min(16.5vw,29svh);padding:0}.said .mic svg{width:44px;height:44px}.said .mic .mtime{font-size:30px}.said .mic #micTxt{position:static;width:auto;height:auto;clip-path:none}
+  .first .said :is(.lead,.intro){display:block}.first .said .talk{--d:min(16.5vw,29svh);padding:0}.said .mic svg{width:44px;height:44px}.said .mic .mtime{font-size:30px}.said .mic #micTxt{position:static;width:auto;height:auto;clip-path:none}
   .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.first .lead{font-size:19px;margin-top:20px}
   .first .hd,.first .write,.first .dock{grid-column:1}.first .write{margin-top:34px;max-width:520px}.first .dock{margin-top:26px}.first .dock .btn{box-shadow:none}
   .first .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
@@ -352,6 +359,14 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div class="hd">
         <h1 class="display"><span data-path="0"><i>نزدیک به خود،</i></span> <span data-path="1"><i>نزدیک‌تر به هم.</i></span></h1>
         <p class="lead">از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده تا قدمِ اول رو با هم برداریم.</p>
+        <div class="intro">
+          <p><b>«از نو»</b> یه فضای روان‌شناسیه که کمکت می‌کنه خودت و رابطه‌هات رو بهتر بفهمی.</p>
+          <ol>
+            <li><b>میگی چی شده</b> <span>با صدای خودت یا با نوشتن</span></li>
+            <li><b>انتخاب می‌کنی</b> <span>تحلیل، احتمالات، راه‌حل یا درمانگر</span></li>
+            <li><b>جواب می‌گیری</b> <span>از روی پژوهش‌ها، با هوش مصنوعی</span></li>
+          </ol>
+        </div>
         <div id="homeExtra" hidden></div>
         <div id="pairNote"></div>
       </div>
@@ -1034,7 +1049,8 @@ function paintRec() {
   $('#micHint').textContent = saved ? 'اگه حرفی مونده، دوباره بزن یا بنویس' : 'یا اگه راحت‌تری، بنویس';
   $('#s1next').disabled = !begun() || !!cur || starting || ups > 0;
   const hero = $('#v-home .hero'), was = hero.classList.contains('said'), now = !begun() && !ups ? false : was || hasVoice() || ups > 0 || !typing();
-  if (was !== now) { hero.classList.toggle('said', now); IR.place(); }
+  if (was !== now) hero.classList.toggle('said', now);
+  if (S.view === 'home') IR.place(); // «ادامه» or a longer text moves the pupil too, on a tall phone without making the page any taller
 }
 
 // ---------- jobs: the server works in the background; the page asks how far it is ----------
