@@ -44,7 +44,7 @@ with sync_playwright() as p:
     ok(A.evaluate("""(() => { const b = document.querySelector('#irisBox').getBoundingClientRect(), m = document.querySelector('#v-home .mic').getBoundingClientRect();
       const d = document.querySelector('#iris').getContext('2d').getImageData(0, 0, 720, 720).data; let ink = 0; for (let i = 3; i < d.length; i += 400) if (d[i]) ink++;
       return ink > 200 && Math.hypot(b.x + b.width / 2 - m.x - m.width / 2, b.y + b.height / 2 - m.y - m.height / 2) < 4 && Math.abs(b.width * .2 - m.width) < m.width * .15; })()"""), 'the lines are drawn and sit exactly around the pupil')
-    ok('مشکلت چیه' not in A.inner_text('#v-home') and 'سایتِ روان‌شناسیه' in A.inner_text('#v-home .lead'), 'the first page says what the site is and leaves the question to its own page')
+    ok('مشکلت چیه' not in A.inner_text('#v-home') and 'میشه از نو شروع کرد' in A.inner_text('#v-home .lead'), 'the first page says what the site is and leaves the question to its own page')
     ok(A.locator('.tab:visible').all_inner_texts() == ['خانه', 'مشکلم'] and A.is_hidden('#v-home [data-go="plan"]'), 'no «تمرینام» before there is an exercise')
     A.click('#v-home [data-begin]'); A.wait_for_selector('.step[data-step="1"]:not([hidden])'); A.wait_for_timeout(300)
     A.click('#bigMic'); A.wait_for_selector('#consent:not([hidden])')
