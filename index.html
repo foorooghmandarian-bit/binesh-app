@@ -25,6 +25,7 @@
 <link rel="preload" href="fonts/Estedad-fa.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Vazirmatn-fa.woff2" as="font" type="font/woff2" crossorigin>
 <script src="config.js"></script>
+<script src="info.js"></script>
 <style>
 /* ---------- type: Estedad for headings, Vazirmatn for text, buttons and forms, Manrope for English ---------- */
 @font-face{font-family:Estedad;src:url(fonts/Estedad-fa.woff2) format("woff2");font-weight:600 700;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
@@ -51,7 +52,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 
 /* the field behind never scrolls; paper slides over it */
 #bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#F7F5F0 0%,#EDF1EF 42%,#D6E3E5 100%)}
-body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body[data-view=analysis] #bg,body[data-view=consult] #bg,body[data-view=method] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body[data-view=session] #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
+body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body:is([data-view=analysis],[data-view=consult],[data-view=method],[data-view=archive],[data-view=story],[data-view=form],[data-view=contact]) #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body.night #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
 main{position:relative;z-index:1;min-height:100vh;min-height:100svh;overflow:hidden;overflow:clip;display:flow-root}
 .view{position:relative;z-index:1;animation:show .55s .12s ease-out both}
 @keyframes show{from{opacity:0}to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
@@ -70,14 +71,14 @@ body.arrive .page{animation:rise .95s var(--ease) both}@keyframes rise{from{tran
 #irisBox.off{opacity:0}
 #irisBox::before{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,rgba(111,158,170,.2) 0%,rgba(111,158,170,.12) 28%,rgba(111,158,170,.04) 60%,rgba(111,158,170,0) 100%)}
 /* words come before the drawing: above --sky and below --cut the lines get faint; the pupil always stays whole */
-#irisFade{position:absolute;inset:0;--sky:39%;--over:1;--cut:80%;--fall:10%;--m:linear-gradient(180deg,rgba(0,0,0,var(--over)) calc(var(--sky) - 14%),#000 var(--sky),#000 var(--cut),rgba(0,0,0,.18) calc(var(--cut) + var(--fall)),transparent calc(var(--cut) + var(--fall) * 2));-webkit-mask-image:var(--m);mask-image:var(--m)}
-body[data-view=problem] #irisFade{--sky:36%;--over:.3;--cut:64%;--fall:8%}
+#irisFade{position:absolute;inset:0;--sky:39%;--over:1;--cut:80%;--fall:10%;--m:linear-gradient(180deg,rgba(0,0,0,var(--over)) calc(var(--sky) - var(--rise,14%)),#000 var(--sky),#000 var(--cut),rgba(0,0,0,.18) calc(var(--cut) + var(--fall)),transparent calc(var(--cut) + var(--fall) * 2));-webkit-mask-image:var(--m);mask-image:var(--m)}
+body[data-view=home] #irisFade{--sky:36%;--rise:6%;--over:.06;--cut:65%;--fall:3.5%}
 body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFade{--over:1;--cut:102%}
 #irisBox.set #irisFade{transition:--cut .95s cubic-bezier(.6,.02,.1,1),--fall .95s,--sky .95s,--over .95s}
 #iris{position:absolute;left:100px;top:100px;width:520px;height:520px;display:block}
 
 /* ---------- head ---------- */
-.top{position:absolute;z-index:3;top:0;left:0;right:0}body[data-view=session] .top{--ink:var(--paper);--mute:rgba(247,245,240,.86)}
+.top{position:absolute;z-index:3;top:0;left:0;right:0}body.night .top{--ink:var(--paper);--mute:rgba(247,245,240,.86)}
 .top .in{max-width:none;display:grid;grid-template-columns:1fr auto;align-items:center;height:calc(76px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
 .brand{grid-row:1;grid-column:1;justify-self:start;display:block;line-height:0;padding:0;border:0;background:none;color:var(--ink)}
 .brand svg{height:36px;width:auto;fill:currentColor;display:block}
@@ -121,20 +122,30 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .minimic{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair2);background:none;display:grid;place-items:center;padding:0;color:var(--ink);flex:none;transition:transform .12s linear,background .2s,color .2s}
 .minimic.on{background:var(--btn);border-color:var(--btn);color:var(--btnink);transform:scale(calc(1 + var(--lvl) * .16))}
 
-/* ---------- first page ---------- */
-.first .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(min(11.5svh,98px) + env(safe-area-inset-top));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.first .talk{flex:1;align-content:center;--d:min(37vw,17.6svh);padding:min(2svh,14px) 0 min(4svh,34px)}
-.first .display{white-space:nowrap}.first .lead{max-width:22em;text-wrap:balance;margin-top:min(1.8svh,14px)}.mic.go span{font:500 19px/1.6 var(--f)}
-.first .again .lead{display:none}.first #homeExtra{text-align:right;margin-top:18px}.first #homeExtra .lrow{padding:14px 0}.first #homeExtra .lt{font-size:16px;line-height:1.7}
-.svcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.svc{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:164px;padding:17px 18px;border:0;border-radius:26px;background:#B9D1D7;text-align:right;color:var(--deep);transition:transform .2s var(--ease)}.svc:active{transform:scale(.98)}
-.svc b{font:600 min(6.9vw,28px)/1.6 var(--fh)}.svc span{font:400 14px/1.75 var(--f);color:var(--text)}
+/* ---------- first page: tell it here, by voice or in writing ---------- */
+.first .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(min(11.5svh,98px) + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.first .display{white-space:nowrap;font-size:min(12.6vw,7.6svh)}.first .lead{max-width:22em;text-wrap:balance;margin-top:min(1.8svh,14px)}
+.first :is(.again,.paired) .lead{display:none}.first .paired .talk{--d:min(27vw,13.4svh)}.first #homeExtra{margin-top:14px}.first #homeExtra .lrow{padding:14px 0}.first #homeExtra .lt{font-size:16px;line-height:1.7}.first #pairNote .note{background:rgba(255,255,255,.62);margin-top:18px}
+.first .talk{flex:1;align-content:center;--d:min(33vw,16.2svh);padding:min(5.4svh,44px) 0 min(5svh,42px)}
+.first .said .lead{display:none}.first .said .talk{--d:min(23vw,11.6svh);padding:min(4.4svh,34px) 0 min(4svh,30px)}
+.said .mic svg{width:28px;height:28px}.said .mic .mtime{font-size:21px}.said .mic #micTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.write{position:relative}.write .clips{margin:0 0 18px}.write .field{min-height:58px;padding:8px 0 12px}.write .or{margin-bottom:0}
+/* on the first page «ادامه» stands above the tabs, so home, archive and method stay in reach */
+.first .dock{bottom:calc(80px + env(safe-area-inset-bottom));margin:22px 0 0;padding:0;background:none}.first .dock .btn{box-shadow:0 14px 34px -16px rgba(24,48,64,.55)}
+
+/* ---------- tiles: the four choices, and the two sections of the first page ---------- */
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.svcs.two{margin-top:0}#v-home .page{min-height:0;padding-bottom:58px}
+.svc{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:164px;padding:17px 18px;border:0;border-radius:26px;background:#B9D1D7;text-align:right;color:var(--deep);transition:transform .2s var(--ease),box-shadow .25s var(--ease)}.svc:active{transform:scale(.98)}
+.svc b{font:600 min(6.9vw,28px)/1.6 var(--fh)}.svc span{font:400 14px/1.75 var(--f);color:var(--text);text-wrap:balance}
 .svc::after{content:"";position:absolute;z-index:-1;left:-74px;bottom:-84px;width:190px;height:190px;border-radius:50%;opacity:.42;background:repeating-radial-gradient(circle,transparent 0 7px,currentColor 7.6px 8.4px,transparent 9px);-webkit-mask-image:radial-gradient(circle,transparent 26%,#000 27%,transparent 71%);mask-image:radial-gradient(circle,transparent 26%,#000 27%,transparent 71%)}
-.svc[data-want=plan]{background:var(--sage)}.svc[data-want=consult]{background:var(--lemon)}.svc[data-want=therapy]{background:var(--deep);color:var(--paper)}.svc[data-want=therapy] span{color:rgba(247,245,240,.92)}
-.links{margin-top:56px}
+.svc[data-pick=plan],.svc.bar{background:var(--sage)}.svc[data-pick=consult]{background:var(--lemon)}.svc[data-tone=night]{background:var(--deep);color:var(--paper)}.svc[data-tone=night] span{color:rgba(247,245,240,.92)}.svc[data-pick=therapy] span{text-wrap:wrap}
+.svc .ck{position:absolute;bottom:15px;left:15px;width:30px;height:30px;box-shadow:inset 0 0 0 1.5px rgba(36,75,99,.42)}.svc[data-tone=night] .ck{box-shadow:inset 0 0 0 1.5px rgba(247,245,240,.5)}
+.picks .svc::after{left:-65px;bottom:-65px}.svc[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
+.svc[data-tone=night][aria-checked=true]{box-shadow:inset 0 0 0 3px var(--lemon)}.svc[data-tone=night][aria-checked=true] .ck{background:var(--lemon)}.svc[data-tone=night] .ck::after{background:var(--deep)}
+.svc.bar{width:100%;min-height:0;padding:18px 20px 20px}.svc.bar b{font-size:22px}
 
 .rows{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.lrow{display:grid;grid-template-columns:1fr 20px;align-items:center;gap:18px;width:100%;padding:18px 0;border:0;background:none;text-align:right;color:var(--ink)}
+.lrow{text-decoration:none;display:grid;grid-template-columns:1fr 20px;align-items:center;gap:18px;width:100%;padding:18px 0;border:0;background:none;text-align:right;color:var(--ink)}
 .lrow.m{grid-template-columns:52px 1fr 20px}.lrow .mk{width:52px;height:52px;display:block;color:var(--lit)}
 .rows>:not([hidden])~*{border-top:1px solid var(--hair)}
 .lt{font:600 17px/1.7 var(--fh)}.lt small{display:block;font:400 13.5px/1.9 var(--f);color:var(--mute);margin-top:1px}
@@ -146,14 +157,11 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .foot{font:400 13.5px/2.1 var(--f);color:var(--mute);margin-top:52px}
 .foot button{background:none;border:0;padding:6px 12px;font:500 13.5px/2 var(--f);color:var(--ink);text-decoration:underline;text-decoration-color:var(--main);text-underline-offset:7px}
 
-/* ---------- telling it, then choosing ---------- */
+/* ---------- choosing ---------- */
 .step{padding-top:calc(94px + env(safe-area-inset-top));padding-bottom:calc(136px + env(safe-area-inset-bottom));min-height:100svh}
-.stepno{font:400 14px/1.8 var(--f);color:var(--mute);margin-bottom:2px}.stepno.pre{font:600 18px/1.8 var(--fh);color:var(--mute)}
 .sub{font-size:15.5px;line-height:2;color:var(--soft);margin-top:4px;max-width:24em}
-.step .talk{--d:min(36vw,144px);padding:min(16vw,66px) 0 44px}
-.step .hintline{max-width:23em;margin-top:56px;font:400 15px/2 var(--f);color:var(--soft);text-align:center;text-wrap:balance}
 .or{font:400 14px/1.8 var(--f);color:var(--mute)}
-.pair{margin-top:26px;text-align:center}.pair form{text-align:right;margin-top:10px}
+.pair{margin-top:34px;text-align:center}.pair form{text-align:right;margin-top:10px}
 .prow{display:flex;gap:14px;align-items:end;margin-top:10px}.prow .field{flex:1;width:auto}.prow .btn{flex:none}
 .past{margin-top:56px}.past h3{font:600 17px/1.7 var(--fh);color:var(--ink);margin-bottom:12px}
 .clips{display:grid;margin-top:14px}.clips:empty{display:none}
@@ -168,20 +176,15 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 /* on the second step the iris is small and stands beside the title */
 .small{position:absolute;left:calc(var(--gut) + 6px);top:calc(112px + env(safe-area-inset-top));width:46px;height:46px}
 .dock{position:sticky;bottom:0;z-index:3;margin:4px calc(-1 * var(--gut)) 0;padding:30px var(--gut) calc(16px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(180deg,rgba(219,230,231,0),rgba(219,230,231,.96) 46%)}.dock .btn{pointer-events:auto}.dock:has(:disabled){display:none}
-@media (max-width:999px){body[data-view=problem][data-dock] .tabs{display:none}body.rec .tabs{visibility:hidden}}
-.picks{margin-top:22px;border-top:1px solid var(--hair)}
-.pick{display:grid;grid-template-columns:1fr 28px;align-items:center;gap:18px;width:100%;padding:13px 0 15px;border:0;border-bottom:1px solid var(--hair);background:none;text-align:right;color:var(--ink)}
-.pick b{display:block;font:600 min(7vw,27px)/1.6 var(--fh)}
-.pick small{display:block;font:400 13.5px/1.9 var(--f);color:var(--mute)}
+@media (max-width:999px){body[data-view=choose] .tabs{display:none}body.rec .tabs{visibility:hidden}}
 .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;transition:box-shadow .3s var(--ease),background .3s var(--ease)}
 .ck::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--lemon);transform:scale(0);transition:transform .35s var(--ease)}
-.pick[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.pick[aria-checked=true] .ck::after{transform:scale(1)}
 #pickForm{margin-top:34px;scroll-margin:100px 0 130px}
 
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
 .cover>.in{position:relative;padding-top:calc(106px + env(safe-area-inset-top));padding-bottom:138px}
-.cover .lead{margin-top:12px}
+.cover .lead{margin-top:12px}:is(#v-archive,#v-contact) .cover>.in{padding-bottom:114px}
 .cover .atitle{max-width:15em}.cover.dark{color:var(--ink)}
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
 .pull{font:400 19px/2.1 var(--f);color:var(--text);text-wrap:pretty}
@@ -232,6 +235,20 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .asks{margin:0;padding:0;list-style:none;border-top:1px solid var(--hair)}.asks li{padding:15px 0;border-bottom:1px solid var(--hair);font:400 16.5px/2 var(--f);color:var(--ink)}
 .bookline{font-size:13.5px!important;color:var(--mute)!important;margin-top:10px!important}
 
+/* ---------- archive: what was told, and what came back ---------- */
+.ar{border-top:1px solid var(--hair);padding-bottom:20px}.ars{border-bottom:1px solid var(--hair)}.svc.bar+.ars{margin-top:34px}.rows+.ars{margin-top:34px;border-top:0}
+.ar.plain{padding-bottom:0}.chips{display:flex;flex-wrap:wrap;gap:8px 7px;padding-right:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 13px 6px 14px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--hair2);color:var(--ink);font:500 13.5px/1.5 var(--f)}
+.chip i{flex:none;width:11px;height:11px;border-radius:50%;background:#B9D1D7;box-shadow:0 0 0 1px var(--deep)}.chip[data-tone=plan] i{background:var(--sage)}.chip[data-tone=consult] i{background:var(--lemon)}.chip[data-tone=therapy] i{background:var(--deep)}
+.said p{font-size:17px;line-height:2.15;color:var(--text)}.said+.clips{margin-top:22px}
+
+/* ---------- therapists, contact ---------- */
+.tp{padding:38px 0;border-top:1px solid var(--hair)}.tp:first-child{border-top:0;padding-top:0}
+.tph{display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:center}.tph .mk,.tph img{width:84px;height:84px;display:block;border-radius:50%;object-fit:cover;color:var(--main)}
+.tph h2{font:700 24px/1.6 var(--fh);color:var(--ink)}.tph p{font-size:15px;line-height:1.9;color:var(--soft)}
+.pod{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;padding:11px 0;border-top:1px solid var(--hair)}.pods{border-bottom:1px solid var(--hair)}
+.pod b{font:600 17px/1.8 var(--fh);color:var(--ink)}.pod span{display:flex;gap:20px;margin-right:auto}.pod a{padding:8px 0;font:500 14px/1.8 var(--f);color:var(--soft);text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:1px;text-underline-offset:7px}
+
 /* ---------- therapist form, method, requests ---------- */
 .fhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .attach{display:flex;align-items:center;gap:14px;font-size:14.5px;line-height:2;color:var(--soft)}.attach b{color:var(--ink)}.attach span{flex:1}
@@ -273,12 +290,16 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 .dlg ul{margin:10px 0 0;padding:0;list-style:none;border-top:1px solid var(--hair)}.dlg li{padding:8px 0;border-bottom:1px solid var(--hair);color:var(--soft);font-size:14.5px;line-height:1.95}
 .dlg p{color:var(--soft);line-height:2;margin-top:10px}.acts2{display:grid;gap:10px;margin-top:20px}
 
-/* ---------- short phones: all four choices and the button on one screen ---------- */
+/* ---------- short phones: the microphone and the first line to write on, or all four choices and the button, on one screen ---------- */
 @media (max-height:730px) and (max-width:759px){
-  .first .talk{--d:min(33vw,16.4svh);padding:26px 0 0}
-  body[data-view=home] #irisFade{--sky:36%;--over:.8}
-  .step{padding-top:calc(82px + env(safe-area-inset-top))}.stepno{margin-bottom:0}.sub{margin-top:0;font-size:15px}
-  .picks{margin-top:12px}.pick{padding:7px 0 9px}.pick b{font-size:23px;line-height:1.5}.pick small{line-height:1.7}.dock{padding-top:22px}
+  .first .talk{--d:min(30vw,16svh);padding:min(5.4svh,38px) 0 min(4.6svh,32px)}
+  .step{padding-top:calc(78px + env(safe-area-inset-top))}.sub{margin-top:0;font-size:15px}
+  .svcs.picks{margin-top:12px;gap:10px}.picks .svc{min-height:138px;padding:13px 16px}.picks .svc span{line-height:1.65}#v-choose .dock{padding-top:22px}
+}
+@media (max-width:345px){.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
+@media (max-height:600px) and (max-width:759px){
+  .first .hero{padding-top:calc(62px + env(safe-area-inset-top))}.first .lead{font-size:15px;line-height:1.9}.first .talk{padding:24px 0 20px}
+  .first .mic{gap:4px}.first .mic svg{width:26px;height:26px}.first .mic span:not(.mtime){font-size:12.5px;line-height:1.45;max-width:62px}
 }
 /* ---------- wide screens ---------- */
 @media (min-width:760px){
@@ -288,24 +309,24 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .atitle{font-size:44px;line-height:1.5}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
   .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}
   .page{padding-top:70px}.ofig{grid-template-columns:190px 1fr;gap:40px}.oring{width:190px;height:190px}.oring b{font-size:37px}.oring b.two{font-size:24px}
-  .pick b{font-size:32px}.cap{font-size:25px}.small{width:64px;height:64px;top:132px}
+  .cap{font-size:25px}.small{width:64px;height:64px;top:132px}
 }
 @media (min-width:1000px){
   :root{--gut:max(56px,5.4vw)}
   .top .in{height:104px;grid-template-columns:auto 1fr auto}.brand svg{height:46px}.top .by{grid-column:3}.back:not([hidden])~.brand{grid-column:3}
   .tabs{position:absolute;top:0;bottom:auto;height:104px;align-items:center;z-index:4}
-  .capn{background:none;box-shadow:none;padding:0}.tab{font-size:15.5px;color:var(--mute)}.tab.on{color:var(--ink)}body[data-view=session] .tabs{--ink:var(--paper);--mute:rgba(247,245,240,.86)}.tab.on::after{width:24px;height:6px;margin-left:-12px;bottom:5px;border-radius:3px}
+  .capn{background:none;box-shadow:none;padding:0}.tab{font-size:15.5px;color:var(--mute)}.tab.on{color:var(--ink)}body.night .tabs{--ink:var(--paper);--mute:rgba(247,245,240,.86)}.tab.on::after{width:24px;height:6px;margin-left:-12px;bottom:5px;border-radius:3px}
   .recbar{bottom:36px}.toast{bottom:36px}
-  .first .hero{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:center;padding-top:104px;padding-bottom:40px}
-  .first .display{font-size:min(5.9vw,14svh);line-height:1.36}
-  .first .then{grid-column:1;grid-row:2}.first .lead{font-size:19px;margin-top:22px}.mic.go span{font-size:25px;max-width:150px}
-  .first .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/3;align-self:stretch}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
-  .first #homeExtra{margin-top:0;padding-bottom:60px}
+  body[data-view=home] #irisFade{--over:1;--cut:102%}
+  .first .hero{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;align-content:center;column-gap:4vw;padding-top:104px;padding-bottom:40px}
+  .first .said .lead{display:block}.first .said .talk{--d:min(16.5vw,29svh);padding:0}.said .mic svg{width:44px;height:44px}.said .mic .mtime{font-size:30px}.said .mic #micTxt{position:static;width:auto;height:auto;clip-path:none}
+  .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.first .lead{font-size:19px;margin-top:20px}
+  .first .hd,.first .write,.first .dock{grid-column:1}.first .write{margin-top:34px;max-width:520px}.first .dock{margin-top:26px}.first .dock .btn{box-shadow:none}
+  .first .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
   .wide{max-width:none}
-  .svcs{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}.svc{min-height:250px;padding:26px 28px;border-radius:32px}.svc b{font-size:min(2.7vw,40px)}.svc span{font-size:15.5px}.svc::after{width:270px;height:270px;left:-96px;bottom:-112px}
-  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 28px;border:0}.links>*{border-top:1px solid var(--hair)!important;border-bottom:1px solid var(--hair)}
-  .dock{position:static;background:none;padding:34px 0 0;margin:0}.step{padding-top:118px;padding-bottom:60px}.st{font-size:56px}.step .talk{--d:176px;padding:92px 0 50px}
-  .small{left:calc(50% - 330px + 20px);top:150px}.pick b{font-size:30px}.pick{padding:10px 0 13px}
+  .svcs{gap:18px;margin-top:26px}.svcs.two .svc{min-height:230px}.svc{padding:26px 28px;border-radius:32px}.svcs.two .svc b{font-size:min(2.9vw,42px)}.svc span{font-size:15.5px}.svcs.two .svc::after{width:270px;height:270px;left:-96px;bottom:-112px}.svc.bar{padding:22px 28px 24px}
+  .dock{position:static;background:none;padding:34px 0 0;margin:0}.step{padding-top:118px;padding-bottom:60px}.st{font-size:56px}
+  .small{left:calc(50% - 330px + 20px);top:150px}
 }
 @media (hover:hover){.lrow:hover>svg.i{transform:translateX(-6px)}.btn:not(:disabled):hover{opacity:.92}.svc:hover b,.exrow:is(button):hover>b{text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:1px;text-underline-offset:.42em}.tab:hover{color:#fff}@media (min-width:1000px){.tab:hover{color:var(--ink)}}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.minimic.on,.rdot{transform:none!important}}
@@ -326,29 +347,37 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <section class="view" id="v-home">
   <div class="cover first">
     <div class="in hero">
-      <div>
+      <div class="hd">
         <h1 class="display"><span data-path="0"><i>نزدیک به خود،</i></span> <span data-path="1"><i>نزدیک‌تر به هم.</i></span></h1>
         <p class="lead">از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده تا قدمِ اول رو با هم برداریم.</p>
+        <div id="homeExtra" hidden></div>
+        <div id="pairNote"></div>
       </div>
       <div class="talk">
-        <button class="mic go" type="button" data-begin="1" data-iris><span>شروع کن</span></button>
+        <button class="mic" type="button" data-mic="story" data-iris id="bigMic" aria-label="بزن و حرف بزن"><svg class="mici" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg><span class="mtime" id="micTime"></span><span id="micTxt" aria-live="polite">بزن و حرف بزن</span></button>
       </div>
-      <div class="then">
-        <div id="homeExtra" hidden></div>
+      <div class="write">
+        <div class="clips" data-clips="story"></div>
+        <p class="or" id="micHint">یا اگه راحت‌تری، بنویس</p>
+        <textarea dir="auto" class="field" id="story" rows="1" placeholder="چی شده، از کِی شروع شده و چه حسی داری؟" aria-label="مشکلت با حرفای خودت"></textarea>
+        <p class="hint" id="kbHint" style="margin-top:14px" hidden>تو این مرورگر ضبط کار نمی‌کنه؛ میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن، خودش می‌نویسه.</p>
+        <div class="msg" id="s1Msg" role="alert"></div>
       </div>
+      <div class="dock"><button class="btn" type="button" id="s1next" disabled>ادامه</button></div>
     </div>
   </div>
   <div class="page"><div class="in wide">
-    <p class="cap">چی لازم داری؟</p>
-    <div class="svcs">
-      <button class="svc" type="button" data-want="analysis"><b>تحلیل</b><span>بدونی موضوع چیه</span></button>
-      <button class="svc" type="button" data-want="plan"><b>راه‌حل</b><span>برنامه‌ی عملیِ قدم‌به‌قدم</span></button>
-      <button class="svc" type="button" data-want="consult"><b>احتمالات</b><span>راه‌های مختلفِ پیشِ روت</span></button>
-      <button class="svc" type="button" data-want="therapy"><b>درمان</b><span>جلسه با درمانگرِ مناسبت</span></button>
+    <div class="svcs two">
+      <button class="svc" type="button" data-go="team" data-tone="night"><b>درمانگرها</b><span>با درمانگرهای «از نو» آشنا شو</span></button>
+      <button class="svc" type="button" data-go="contact"><b>ارتباط با ما</b><span>پیج‌ها، پادکست‌ها و راه‌های تماس</span></button>
     </div>
-    <div class="rows links">
-      <button class="lrow" type="button" data-go="plan" hidden><span class="lt">تمرینای من<small>تمرین‌های مخصوصِ ماجرای خودت</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button class="lrow" type="button" data-go="method"><span class="lt">روشِ «از نو»<small>چطور به حرفات جواب میده</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="pair" id="pairBox">
+      <button class="linkish" type="button" id="pairToggle">پارتنرت برات کد فرستاده؟</button>
+      <form id="codeForm" hidden>
+        <p class="hint">کدش رو بزن تا روایتِ تو کنارِ روایتِ اون خونده بشه.</p>
+        <div class="prow"><input class="field ltr" id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BN-XXXXXX" aria-label="کدِ پارتنر"><button class="btn sm" type="submit">وصل شو</button></div>
+        <div class="msg" id="codeMsg" role="status"></div>
+      </form>
     </div>
   </div></div>
   <footer class="end dark"><div class="in">
@@ -358,46 +387,20 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   </div></footer>
 </section>
 
-<section class="view" id="v-problem" hidden>
-  <div class="step" data-step="1"><div class="in">
-    <p class="stepno" id="stepOne">قدمِ ۱ از ۲</p>
-    <h2 class="st">مشکلت چیه؟</h2>
-    <div id="pairNote"></div>
-    <div class="talk">
-      <button class="mic" type="button" data-mic="story" data-iris id="bigMic" aria-label="بزن و حرف بزن"><svg class="mici" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg><span class="mtime" id="micTime"></span><span id="micTxt" aria-live="polite">بزن و حرف بزن</span></button>
-      <p class="hintline" id="micHint">هرچی تو دلته بگو: چی شده، از کِی شروع شده و چه حسی داری.</p>
-    </div>
-    <p class="or">اگه هم راحت‌تری، بنویس</p>
-    <textarea dir="auto" class="field" id="story" placeholder="هرچی تو دلته…" aria-label="مشکلت با حرفای خودت"></textarea>
-    <div class="clips" data-clips="story"></div>
-    <p class="hint" id="kbHint" style="margin-top:14px" hidden>تو این مرورگر ضبط کار نمی‌کنه؛ میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن، خودش می‌نویسه.</p>
-    <div class="msg" id="s1Msg" role="alert"></div>
-    <div class="dock"><button class="btn" type="button" id="s1next" disabled>ادامه</button></div>
-    <div class="pair" id="pairBox">
-      <button class="linkish" type="button" id="pairToggle">پارتنرت برات کد فرستاده؟</button>
-      <form id="codeForm" hidden>
-        <p class="hint">کدش رو بزن تا روایتِ تو کنارِ روایتِ اون خونده بشه.</p>
-        <div class="prow"><input class="field ltr" id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BN-XXXXXX" aria-label="کدِ پارتنر"><button class="btn sm" type="submit">وصل شو</button></div>
-        <div class="msg" id="codeMsg" role="status"></div>
-      </form>
-    </div>
-    <div class="past" id="pastCases" hidden></div>
-  </div></div>
-
-  <div class="step" data-step="2" hidden><div class="in">
+<section class="view" id="v-choose" hidden>
+  <div class="step"><div class="in">
     <i class="small" data-iris="full"></i>
-    <p class="stepno">قدمِ ۲ از ۲</p>
     <h2 class="st">چی می‌خوای؟</h2>
     <p class="sub">می‌تونی چند تا رو با هم انتخاب کنی.</p>
     <div id="riskBox"></div>
-    <div class="picks" role="group" aria-label="چی می‌خوای؟">
-      <button class="pick" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><span><b>تحلیل</b><small>بدونی موضوع چیه و تحلیلش چیه</small></span><i class="ck" aria-hidden="true"></i></button>
-      <button class="pick" type="button" role="checkbox" aria-checked="false" data-pick="plan"><span><b>راه‌حل</b><small>یه برنامه‌ی عملی و قدم‌به‌قدم بگیری</small></span><i class="ck" aria-hidden="true"></i></button>
-      <button class="pick" type="button" role="checkbox" aria-checked="false" data-pick="consult"><span><b>احتمالات</b><small>احتمالاتِ مختلف و راه‌های پیشِ روت رو بدونی</small></span><i class="ck" aria-hidden="true"></i></button>
-      <button class="pick" type="button" role="checkbox" aria-checked="false" data-pick="therapy"><span><b>درمان</b><small>درباره‌ش درمان بشی و با درمانگر جلسه داشته باشی</small></span><i class="ck" aria-hidden="true"></i></button>
+    <div class="svcs picks" role="group" aria-label="چی می‌خوای؟">
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><i class="ck" aria-hidden="true"></i><b>تحلیل</b><span>بدونی موضوع چیه</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="consult"><i class="ck" aria-hidden="true"></i><b>احتمالات</b><span>راه‌های مختلفِ پیشِ روت</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="plan"><i class="ck" aria-hidden="true"></i><b>راه‌حل</b><span>برنامه‌ی عملیِ قدم‌به‌قدم</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="therapy" data-tone="night"><i class="ck" aria-hidden="true"></i><b>کار با درمانگر</b><span>جلسه با درمانگرِ مناسبت</span></button>
     </div>
     <div class="form" id="pickForm" hidden>
-      <p class="hint">برای درمان: آقای فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه و بعد برای هماهنگی بهت پیام می‌دیم.</p>
+      <p class="hint">آقای فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه و بعد برای هماهنگی بهت پیام می‌دیم. <button class="linkish tiny" type="button" data-go="team">درمانگرها رو ببین</button></p>
       <div><label for="pName">اسمت</label><input dir="auto" class="field" id="pName" placeholder="یا یه اسمِ مستعار" autocomplete="name"></div>
       <div><label for="pContact">از کجا بهت پیام بدیم؟</label><input dir="auto" class="field" id="pContact" placeholder="آیدیِ تلگرام یا شماره‌ی واتساپ" autocomplete="off"></div>
       <div><label for="pTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="pTimes" placeholder="مثلاً شنبه‌ها، عصر، به وقت ایران"></div>
@@ -407,6 +410,9 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   </div></div>
 </section>
 
+<section class="view" id="v-archive" hidden><div id="arBody"></div></section>
+<section class="view" id="v-story" hidden><div id="stBody"></div></section>
+<section class="view" id="v-form" hidden><div id="foBody"></div></section>
 <section class="view" id="v-plan" hidden><div id="planBody"></div></section>
 <section class="view" id="v-analysis" hidden><div id="anBody"></div></section>
 <section class="view" id="v-consult" hidden><div id="coBody"></div></section>
@@ -424,6 +430,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <div class="cover dark"><div class="in">
     <h1 class="atitle">ارتباط با درمانگر</h1>
     <p class="lead">این فرم رو پر کن. آقای فروغمند فرمت رو می‌خونه و یه درمانگرِ مناسب برات انتخاب می‌کنه، بعد برای هماهنگی بهت پیام می‌دیم.</p>
+    <button class="linkish" type="button" data-go="team">درمانگرها رو ببین</button>
     <i class="at" data-iris="whole" data-tone="night"></i>
   </div></div>
   <div class="page"><div class="in">
@@ -444,6 +451,24 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     </form>
     <div class="sec" id="sessDone" hidden><h2>فرمت رسید</h2><p>آقای فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر برای هماهنگی بهت پیام می‌دیم.</p><div id="doneRisk"></div></div>
   </div></div>
+</section>
+
+<section class="view" id="v-team" hidden>
+  <div class="cover dark"><div class="in">
+    <h1 class="atitle">درمانگرها</h1>
+    <p class="lead">آقای فروغمند فرمت رو می‌خونه و درمانگرِ مناسبت رو خودش انتخاب می‌کنه.</p>
+    <i class="at" data-iris="whole" data-tone="night"></i>
+  </div></div>
+  <div class="page"><div class="in" id="teamBody"></div></div>
+</section>
+
+<section class="view" id="v-contact" hidden>
+  <div class="cover"><div class="in">
+    <h1 class="atitle">ارتباط با ما</h1>
+    <p class="lead">هر جا راحت‌تری، همون‌جا پیدامون کن.</p>
+    <i class="at" data-iris="whole"></i>
+  </div></div>
+  <div class="page"><div class="in" id="contactBody"></div></div>
 </section>
 
 <section class="view" id="v-admin" hidden>
@@ -494,8 +519,8 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 
 <nav class="tabs" aria-label="بخش‌ها"><div class="capn">
   <button class="tab" type="button" data-tab="home">خانه</button>
-  <button class="tab" type="button" data-tab="problem">مشکلم</button>
-  <button class="tab" type="button" data-tab="plan" hidden>تمرینام</button>
+  <button class="tab" type="button" data-tab="archive">آرشیو</button>
+  <button class="tab" type="button" data-tab="method">روشِ از نو</button>
 </div></nav>
 
 <div class="recbar" id="recBar" hidden><div role="status" aria-live="polite">
@@ -510,7 +535,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <ul>
     <li>صدا یا نوشته‌هات، بدون اسم، روی سرورِ «از نو» ذخیره میشه تا چیزهایی که انتخاب می‌کنی برات آماده بشه و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
     <li>برای تحلیل، راه‌حل و احتمالات، حرفات با سرویس‌های هوش مصنوعی پردازش میشه.</li>
-    <li>اگه درمان بخوای، آقای فروغمند حرف‌ها و صداهایی که می‌فرستی رو می‌بینه تا درمانگرِ مناسبت رو انتخاب کنه.</li>
+    <li>اگه درمانگر بخوای، آقای فروغمند حرف‌ها و صداهایی که می‌فرستی رو می‌بینه تا درمانگرِ مناسبت رو انتخاب کنه.</li>
     <li>هر وقت خواستی، از پایینِ صفحه‌ی اول همش رو پاک کن.</li>
     <li>«از نو» جای درمانگر رو نمی‌گیره و برای شرایطِ اضطراری نیست.</li>
     <li>این سایت برای افرادِ ۱۸ سال به بالاست.</li>
@@ -534,12 +559,13 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 {
 const CFG = window.BINESH || {};
 const API = String(CFG.api || '').trim().replace(/\/+$/, '');
+const INFO = window.AZNO || {}; // info.js: the therapists, the pages, the podcasts, the numbers
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fa = s => String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const paras = s => String(s || '').split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => '<p>' + esc(t) + '</p>').join('');
-const day = t => { try { return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long' }).format(new Date(t)); } catch (e) { return ''; } };
+const day = t => { try { return new Intl.DateTimeFormat('fa-IR', Object.assign({ day: 'numeric', month: 'long' }, Date.now() - t > 300 * 864e5 ? { year: 'numeric' } : {})).format(new Date(t)); } catch (e) { return ''; } };
 const dayTime = t => { try { return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(t)); } catch (e) { return ''; } };
 // same seed, same numbers
 const rng = seed => { let h = 2166136261; for (const c of String(seed)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
@@ -552,11 +578,12 @@ const XSVG = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/
 const titleOf = c => c.title || c.topic || 'ماجرای تو';
 const rowTitle = c => c.quiet ? 'یه ماجرای قبلی' : titleOf(c); // in lists others might see
 const PARTS = ['analysis', 'plan', 'consult'];
-const PRE_BTN = { analysis: 'تحلیلش رو بگیر', plan: 'راه‌حلش رو بگیر', consult: 'احتمالاتش رو بگیر' };
-const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل', consult: 'احتمالات', therapy: 'درمان' };
+const SHOWN = ['analysis', 'consult', 'plan']; // the order in which they are offered and listed
+const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل', consult: 'احتمالات', therapy: 'کار با درمانگر' };
 const hasAny = c => !!c && PARTS.some(p => c[p]);
 const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'analysis';
 const RISKY = /خودکشی|خودمو بکشم|خودم رو بکشم|بکشمش|نمی‌?خوام زنده|زنده نباشم|بمیرم|رگم|رگ ?زدن|خودزنی|آسیب بزنم|کتکم|کتک می‌?زنه|می‌?زنتم|تهدیدم می‌?کنه|تجاوز/;
+const FEAR = /می‌?ترسم ازش|ازش می‌?ترسم|واکنشش می‌?ترسم|گوشی‌?(م|مو|م رو) ?چک|خشونت|دست بلند|کتک|تهدید|تجاوز|آزارم/; // words of a form that are better not left on a phone
 const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی تو سرته یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: تو ایران <b>۱۲۳</b> یا <b>۱۴۸۰</b>، تو آلمان <b class="ltr">0800 111 0 111</b>، و اگه خطر فوریه <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
 const riskNote = t => RISKY.test(t || '') ? '<div class="note" style="margin-top:18px"><b>قبل از هر چیزی، حالِ خودت مهم‌تره.</b> ' + SAFE + '</div>' : '';
 const SAFE_NOTE = '<div class="note"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE + '</div>';
@@ -610,13 +637,20 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 }
 
 // ---------- state ----------
-const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], pre: '', cid: '', sig: '' }); // pre = chosen on the first page, before telling it
+const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '' });
 const blankForm = () => ({ name: '', contact: '', problem: '', times: '', voices: [], caseId: '' });
-let S = { view: 'home', step: 1, draft: blankDraft(), form: blankForm(), caseId: null, exId: null, hist: [], logDraft: '', sent: false, pending: null };
+let S = { view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null };
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
 let pairReady = new Set(), navDepth = 0, sig = {};
 const requested = new Set(LS.get('binesh-requested', []));
 const markRequested = id => { if (!id) return; requested.add(id); LS.set('binesh-requested', [...requested].slice(-200)); };
+// the therapist forms this phone has sent, for the archive; what was written in them stays on this phone and goes with «پاک کردنِ اطلاعاتم»
+let forms = LS.get('binesh-forms', []); if (!Array.isArray(forms)) forms = [];
+const formOf = cid => forms.find(f => f.caseId && f.caseId === cid) || null;
+function keepForm(f) {
+  const c = getCase(f.caseId), hush = RISKY.test(f.problem) || FEAR.test(f.problem) || !!(c && c.quiet);
+  forms.unshift(Object.assign({ id: newId(), at: Date.now() }, hush ? { caseId: f.caseId, hush } : f)); forms = forms.slice(0, 60); LS.set('binesh-forms', forms);
+}
 const admin = { key: LS.get('binesh-admin', ''), list: null, loading: false, err: '' };
 const sortCases = a => a.sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
 const getCase = id => cases.find(c => c.id === id) || null;
@@ -626,6 +660,8 @@ function upsert(c) {
   const i = cases.findIndex(x => x.id === c.id);
   if (i < 0) cases.push(c); else cases[i] = c;
   sortCases(cases); saveCases();
+  // the server found signs of fear at home: a form that went out with this story keeps no words here either
+  if (c.quiet && forms.some(f => f.caseId === c.id && !f.hush)) { forms = forms.map(f => f.caseId === c.id ? { id: f.id, at: f.at, caseId: f.caseId, hush: true } : f); LS.set('binesh-forms', forms); }
 }
 let saveT = 0;
 function saveState() {
@@ -738,7 +774,7 @@ const IR = (() => {
 // the two halves of the slogan are two paths: closer to yourself, closer to each other. They light up in turn, in the words and in the drawing; a tap picks one.
 const PATHS = $$('.display [data-path]'); let pathT = 0;
 function lightPath(i) { PATHS.forEach((e, k) => e.classList.toggle('on', k === i)); IR.path(i); }
-function turnPaths(i) { clearInterval(pathT); lightPath(i); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pathT = setInterval(() => { if (S.view === 'home' && !document.hidden) lightPath(PATHS[0].classList.contains('on') ? 1 : 0); }, 4200); }
+function turnPaths(i) { clearInterval(pathT); lightPath(i); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pathT = setInterval(() => { if (S.view === 'home' && !document.hidden && !cur && document.activeElement !== $('#story')) lightPath(PATHS[0].classList.contains('on') ? 1 : 0); }, 4200); }
 PATHS.forEach((e, i) => { e.onclick = () => turnPaths(i); e.onpointerenter = v => { if (v.pointerType === 'mouse') turnPaths(i); }; });
 
 // ---------- server ----------
@@ -760,6 +796,7 @@ function errText(e) {
     offline: 'به سرور وصل نشد. اینترنتت رو چک کن و دوباره امتحان کن.',
     limit: 'امروز به سقفِ استفاده رسیدی. فردا دوباره سر بزن.',
     busy: 'الان درخواست‌ها زیاد شده. چند دقیقه دیگه دوباره امتحان کن.',
+    full: 'ظرفیتِ امروزِ «از نو» پر شده. فردا دوباره سر بزن.',
     short: 'یه‌کم بیشتر بگو؛ با صدا یا نوشتن.',
     thin: 'از حرفات چیزِ زیادی دستگیرم نشد. یه‌کم بیشتر بگو: چی شده، از کِی، و چه حسی داری.',
     voice_off: 'صدات ذخیره شد. فعلاً جواب فقط از روی نوشته ساخته میشه؛ برگرد، همین ماجرا رو چند خط بنویس و دوباره بزن.',
@@ -797,6 +834,8 @@ let playingId = '';
 const voicesOf = t => t === 'fProblem' ? S.form.voices : S.draft.voices;
 const hasVoice = () => S.draft.voices.some(v => v.path);
 const storyReady = () => S.draft.story.trim().length >= 20 || hasVoice();
+const begun = () => S.draft.story.trim().length > 1 || hasVoice();
+const typing = () => document.activeElement === $('#story') && !!window.visualViewport && visualViewport.height < document.documentElement.clientHeight * .78; // the phone's keyboard is open
 function micClick(target, b) {
   if (cur && cur.target === target) { recStop(true); return; }
   if (!canRecord()) { const ta = document.getElementById(target); if (ta) ta.focus(); toast('ضبطِ صدا تو این مرورگر کار نمی‌کنه؛ لطفاً بنویس.'); return; }
@@ -897,7 +936,7 @@ function unclip(id) {
     const u = blobs.get(id); if (u) URL.revokeObjectURL(u);
     blobs.delete(id); raws.delete(id); if (playingId === id) player.pause();
   }
-  if (S.view === 'problem') IR.shape(draftShape());
+  if (S.view === 'home') IR.shape(draftShape());
   paintClips(); paintRec(); saveState();
 }
 function playClip(id) {
@@ -918,7 +957,25 @@ function clipsHtml(target) {
       + '<button class="cx" type="button" data-unclip="' + esc(v.id) + '" aria-label="پاک کردنِ این صدا">' + XSVG + '</button></div>';
   }).join('');
 }
-function paintClips() { for (const el of $$('[data-clips]')) { const h = clipsHtml(el.dataset.clips); if (el.innerHTML !== h) el.innerHTML = h; } }
+function paintClips() { for (const el of $$('[data-clips]')) { const h = clipsHtml(el.dataset.clips); if (el.innerHTML !== h) el.innerHTML = h; } paintKept(); }
+// recordings that were sent earlier: their links come from the server, last an hour and are kept only while the page is open
+const kept = new Map(); // path of a recording → when its link was made (0 = could not be fetched)
+const keptBox = paths => (paths || []).length ? '<div class="clips" data-kept="' + esc(paths.join(' ')) + '"></div>' : '';
+function paintKept() {
+  for (const el of $$('.view:not([hidden]) [data-kept]')) {
+    const h = el.dataset.kept.split(' ').map((p, i) => { const u = blobs.get(p), on = playingId === p && !player.paused;
+      return '<div class="clip">' + (u ? '<button class="cplay' + (on ? ' playing' : '') + '" type="button" data-play="' + esc(p) + '" aria-label="' + (on ? 'مکث' : 'پخش') + '">' + PLAY + '</button>' : '<span class="cdot">' + WAVE + '</span>') + '<span class="clen">صدای ' + fa(i + 1) + '</span><span class="cst">' + (u ? '' : kept.get(p) === 0 ? 'ذخیره‌ست؛ الان پخش نشد' : 'ذخیره‌ست') + '</span></div>'; }).join('');
+    if (el.innerHTML !== h) el.innerHTML = h;
+  }
+}
+async function loadKept() {
+  const need = [...new Set($$('.view:not([hidden]) [data-kept]').flatMap(el => el.dataset.kept.split(' ')))].filter(p => !kept.get(p) || Date.now() - kept.get(p) > 50 * 60000);
+  if (!need.length || !API) return;
+  for (const p of need) kept.set(p, Date.now()); // asked for; not twice
+  try { const j = await call('voiceUrls', { paths: need }); for (const p of need) if (j.urls && j.urls[p]) blobs.set(p, j.urls[p]); else kept.set(p, 0); }
+  catch (e) { for (const p of need) kept.set(p, 0); }
+  paintKept();
+}
 function paintRec() {
   for (const b of $$('[data-mic]')) b.classList.toggle('on', !!cur && b.dataset.mic === cur.target);
   const bar = $('#recBar'), secs = cur ? (Date.now() - cur.t0) / 1000 : 0;
@@ -929,9 +986,10 @@ function paintRec() {
   document.body.classList.toggle('rec', !bar.hidden);
   $('#micTime').textContent = on ? mmss(secs) : '';
   $('#micTxt').textContent = on ? 'دارم گوش می‌دم' : starting ? 'یه لحظه…' : ups ? 'دارم ذخیره‌ش می‌کنم' : saved ? 'ذخیره شد' : 'بزن و حرف بزن';
-  $('#micHint').textContent = saved ? 'اگه حرفی مونده، دوباره بزن.' : 'هرچی تو دلته بگو: چی شده، از کِی شروع شده و چه حسی داری.';
-  dock();
-  const n = $('#s1next'); if (n) n.disabled = !storyReady();
+  $('#micHint').textContent = saved ? 'اگه حرفی مونده، دوباره بزن یا بنویس' : 'یا اگه راحت‌تری، بنویس';
+  $('#s1next').disabled = !begun() || !!cur || starting || ups > 0;
+  const hero = $('#v-home .hero'), was = hero.classList.contains('said'), now = !begun() && !ups ? false : was || hasVoice() || ups > 0 || !typing();
+  if (was !== now) { hero.classList.toggle('said', now); IR.place(); }
 }
 
 // ---------- jobs: the server works in the background; the page asks how far it is ----------
@@ -981,18 +1039,18 @@ function finishJob(c, code) {
   S.pending = null; clearTimeout(pollT); hideBusy();
   if (hasAny(c) && p.parts.some(x => c[x])) {
     upsert(c); sig = {};
-    if (p.draft && S.draft.cid === p.id) { S.draft = blankDraft(); S.step = 1; }
+    if (p.draft && S.draft.cid === p.id) S.draft = blankDraft();
     const failed = (c.job && c.job.failed) || [];
     if (p.wait) {
       S.caseId = c.id;
       if (p.more) go(firstView(c, p.parts)); else { S.hist = []; go(firstView(c, p.parts), true); }
       if (failed.length) toast('«' + failed.map(x => PART_NAME[x]).join('» و «') + '» این بار آماده نشد؛ از پایینِ صفحه دوباره بزن.');
-      else if (p.req) toast('فرمِ درمانت هم رسید؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
-    } else { render(); toast(c.quiet ? 'نتیجه‌ت آماده شد؛ از صفحه‌ی اول بازش کن.' : '«' + titleOf(c) + '» آماده شد؛ از صفحه‌ی اول بازش کن.'); }
+      else if (p.req) toast('فرمت هم رسید؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
+    } else { render(); toast(c.quiet ? 'نتیجه‌ت آماده شد؛ از آرشیو بازش کن.' : '«' + titleOf(c) + '» آماده شد؛ از آرشیو بازش کن.'); }
   } else {
     if (code === 'solo' && p.draft && S.draft.cid === p.id) S.draft.pair = null;
-    const m = errText({ code: code || 'server' }) + (p.req ? ' فرمِ درمانت رسید.' : '');
-    if (p.draft && S.view === 'problem' && (S.step === 2 || S.draft.pre)) { msgBox().textContent = m; renderProblem(true); }
+    const m = errText({ code: code || 'server' }) + (p.req ? ' فرمت رسید.' : '');
+    if (p.draft && S.view === 'choose') $('#genMsg').textContent = m;
     else toast(m);
     render();
   }
@@ -1008,19 +1066,18 @@ async function startJob(parts, body, pairCode, opt) {
   showBusy(); paintBusy(c); poll(1200);
   return c;
 }
-const msgBox = () => $(S.step === 1 ? '#s1Msg' : '#genMsg');
 async function submitPicks() {
   if (!whenVoiceDone(submitPicks)) return;
-  const d = S.draft, f = S.form, msg = msgBox(); msg.textContent = '';
+  const d = S.draft, f = S.form, msg = $('#genMsg'); msg.textContent = '';
   const ai = PARTS.filter(p => d.picks.includes(p)), therapy = d.picks.includes('therapy');
   if (!ai.length && !therapy) return;
   if (S.pending && S.pending.draft && S.pending.id === d.cid) { S.pending.wait = true; showBusy(); return; }
   const story = d.story.trim(), vs = d.voices.filter(v => v.path).map(v => v.path);
   if (story.length < 20 && !vs.length) { msg.textContent = 'اول بگو مشکلت چیه؛ با صدا یا نوشتن.'; return; }
-  if (therapy && (!f.name.trim() || !f.contact.trim())) { msg.textContent = 'برای درمان، اسم و راهِ پیام دادن رو بنویس.'; (f.name.trim() ? $('#pContact') : $('#pName')).focus(); return; }
+  if (therapy && (!f.name.trim() || !f.contact.trim())) { msg.textContent = 'برای کار با درمانگر، اسم و راهِ پیام دادن رو بنویس.'; (f.name.trim() ? $('#pContact') : $('#pName')).focus(); return; }
   if (!needConsent(submitPicks)) return;
   if (S.pending) { msg.textContent = 'یه لحظه؛ قبلی هنوز داره آماده میشه.'; return; }
-  const one = S.step === 1, btn = $(one ? '#s1next' : '#s2next'); btn.disabled = true;
+  const btn = $('#s2next'); btn.disabled = true;
   const hint = RISKY.test(story) ? 'watch' : 'none';
   let started = null, startErr = null, reqOk = false;
   if (ai.length) {
@@ -1033,15 +1090,16 @@ async function submitPicks() {
     try {
       await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, caseId: started ? started.id : '', risk: hint } });
       reqOk = true; if (started) markRequested(started.id);
+      keepForm({ caseId: started ? started.id : '', name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs });
       d.picks = d.picks.filter(p => p !== 'therapy');
       S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact });
       if (S.pending) S.pending.req = true;
-    } catch (e) { if (!started) { msg.textContent = errText(e); btn.disabled = false; saveState(); return; } toast('فرمِ درمان نرسید؛ بعداً از صفحه‌ی نتیجه دوباره بفرستش.'); }
+    } catch (e) { if (!started) { msg.textContent = errText(e); btn.disabled = false; saveState(); return; } toast('فرمِ درمانگر نرسید؛ بعداً از صفحه‌ی نتیجه دوباره بفرستش.'); }
   }
-  if (!ai.length) { sentText = story; S.draft = blankDraft(); S.step = 1; S.sent = true; S.hist = []; go('session', true); return; }
-  if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمِ درمانت رسید.' : '')).trim(); renderProblem(true); }
-  else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِ درمانت هم رسید؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
-  btn.disabled = one ? !storyReady() : !d.picks.length; saveState();
+  if (!ai.length) { sentText = story; S.draft = blankDraft(); S.sent = true; S.hist = []; go('session', true); return; }
+  if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمت رسید.' : '')).trim(); renderChoose(); }
+  else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمت هم رسید؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
+  btn.disabled = !d.picks.length; saveState();
 }
 async function buildMore(cid, part) {
   if (S.pending) { if (S.pending.id === cid) { S.pending.wait = true; showBusy(); } else toast('یه لحظه؛ قبلی هنوز داره آماده میشه.'); return; }
@@ -1081,7 +1139,7 @@ async function checkPairs() {
   if (!API || document.hidden || !cases.some(c => c.pair && c.pair.role === 'a' && !c.pair.done)) return;
   try {
     const j = await call('pairCheck'), n = new Set(j.ready || []);
-    if ([...n].some(id => !pairReady.has(id))) toast('نتیجه‌ی دونفره‌تون آماده‌ست؛ از صفحه‌ی اول بازش کن.');
+    if ([...n].some(id => !pairReady.has(id))) toast('نتیجه‌ی دونفره‌تون آماده‌ست؛ از آرشیو بازش کن.');
     if ([...n].join() !== [...pairReady].join()) { pairReady = n; sig = {}; render(); }
   } catch (e) {}
 }
@@ -1103,6 +1161,7 @@ async function submitSession(e) {
   try {
     await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '', risk: RISKY.test(f.problem) ? 'watch' : 'none' } });
     markRequested(f.caseId); sentText = f.problem;
+    keepForm({ caseId: f.caseId || '', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs });
     S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact }); S.sent = true; msg.textContent = ''; fillSession(); sig = {}; render(); saveState();
   } catch (err) { msg.textContent = errText(err); }
   btn.disabled = false;
@@ -1140,7 +1199,7 @@ async function wipe() {
   const b = $('#wipeYes'); b.disabled = true;
   try { if (API) await call('wipe'); }
   catch (e) { b.disabled = false; toast(errText(e)); return; }
-  ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-shapes'].forEach(k => LS.del(k));
+  ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes'].forEach(k => LS.del(k));
   try { sessionStorage.setItem('binesh-wiped', '1'); } catch (e) {}
   location.replace(location.pathname + location.search);
 }
@@ -1153,47 +1212,45 @@ function go(view, replace) {
   if (view === 'admin') adminLoad();
 }
 function back() {
-  if (S.view === 'problem' && S.step > 1) { S.step--; render(); scrollTo(0, 0); return; }
   S.view = S.hist.pop() || 'home'; render(); scrollTo(0, 0);
 }
-function toStep2() {
-  if (!whenVoiceDone(toStep2)) return;
-  if (!storyReady()) { toast('اول بگو مشکلت چیه؛ با صدا یا نوشتن.'); return; }
-  if (!needConsent(toStep2)) return;
-  // chosen on the first page: nothing left to ask. With signs of danger the second step still comes, because its note comes first.
-  if (S.draft.pre && !RISKY.test(S.draft.story)) { submitPicks(); return; }
-  S.step = 2; pushNav(); render(); scrollTo(0, 0);
+function toChoose() {
+  if (!whenVoiceDone(toChoose)) return;
+  if (!storyReady()) { $('#s1Msg').textContent = errText({ code: 'short' }); $('#story').focus(); return; }
+  if (!needConsent(toChoose)) return;
+  $('#genMsg').textContent = ''; go('choose');
 }
 
 // ---------- rendering ----------
-// the bottom of the screen always holds the one control that matters now: the tabs, the recorder, or «ادامه»
-function dock() { const on = S.view === 'problem' && (S.step === 2 || (storyReady() && !cur && !ups)); if (on) document.body.dataset.dock = '1'; else delete document.body.dataset.dock; }
 let arriveT = 0;
-const grow = t => { if (t && t.offsetParent) { t.style.height = 'auto'; t.style.height = Math.max(120, t.scrollHeight + 2) + 'px'; } };
+const grow = t => { if (t && t.offsetParent) { t.style.height = 'auto'; t.style.height = Math.max(t.id === 'story' ? 58 : 120, t.scrollHeight + 2) + 'px'; } };
 function render() {
-  // «تمرینام» exists once there is something in it
-  const trained = cases.some(c => c.plan); $('.tab[data-tab=plan]').hidden = $('#v-home [data-go=plan]').hidden = !trained;
-  if (S.view === 'plan' && !trained) S.view = 'home';
+  if (S.view === 'plan' && !cases.some(c => c.plan)) S.view = 'archive';
   const v = S.view;
   const came = document.body.dataset.view !== v;
   for (const s of $$('.view')) s.hidden = s.id !== 'v-' + v;
-  document.body.dataset.view = v;
-  const tab = { home: 'home', problem: 'problem', plan: 'plan', exercise: 'plan', analysis: 'problem', consult: 'problem' }[v] || 'home';
-  for (const b of $$('.tab')) b.classList.toggle('on', b.dataset.tab === tab);
-  $('#backBtn').hidden = !(['analysis', 'consult', 'exercise', 'session', 'admin', 'method'].includes(v) || (v === 'problem' && (S.step > 1 || S.hist.length)) || (v === 'plan' && S.hist.length));
+  document.body.dataset.view = v; document.body.classList.toggle('night', v === 'session' || v === 'team');
+  const tab = { archive: 'archive', story: 'archive', form: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', method: 'method' }[v] || 'home';
+  for (const b of $$('.tab')) { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  $('#backBtn').hidden = !(['choose', 'story', 'form', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'admin'].includes(v) || (['plan', 'method', 'archive'].includes(v) && S.hist.length));
   if (v !== 'admin' && location.hash === '#admin') { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   if (v === 'home') renderHome();
-  if (v === 'problem') renderProblem();
+  if (v === 'choose') renderChoose();
+  if (v === 'archive') renderArchive();
+  if (v === 'story') renderStory();
+  if (v === 'form') renderForm();
+  if (v === 'team') renderTeam();
+  if (v === 'contact') renderContact();
   if (v === 'plan') renderPlan();
   if (v === 'analysis') renderAnalysis();
   if (v === 'consult') renderConsult();
   if (v === 'exercise') renderExercise();
   if (v === 'session') renderSession();
   if (v === 'admin') renderAdmin();
-  paintClips(); paintRec(); saveState();
-  dock(); $$('.view:not([hidden]) textarea').forEach(grow);
-  if (came) { document.body.classList.toggle('arrive', ['analysis', 'consult', 'plan', 'exercise'].includes(v)); clearTimeout(arriveT); arriveT = setTimeout(() => document.body.classList.remove('arrive'), 1200); }
-  IR.shape(v === 'problem' ? draftShape() : v === 'analysis' || v === 'consult' || v === 'exercise' ? shapeOf(S.caseId) : v === 'plan' && planCase() ? shapeOf(planCase().id) : null); IR.place();
+  paintClips(); paintRec(); saveState(); loadKept();
+  $$('.view:not([hidden]) textarea').forEach(grow);
+  if (came) { document.body.classList.toggle('arrive', ['analysis', 'consult', 'plan', 'exercise', 'story', 'form'].includes(v)); clearTimeout(arriveT); arriveT = setTimeout(() => document.body.classList.remove('arrive'), 1200); }
+  IR.shape(v === 'home' || v === 'choose' ? draftShape() : v === 'form' ? shapeOf(S.formId) : ['story', 'analysis', 'consult', 'exercise'].includes(v) ? shapeOf(S.caseId) : v === 'plan' && planCase() ? shapeOf(planCase().id) : null); IR.place();
 }
 const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.caseId) : cases.find(c => c.plan) || null;
 const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '') + '" type="button" ' + attrs + '>' + (mk || '') + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>';
@@ -1204,53 +1261,38 @@ function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
 }
 function renderHome() {
-  const last = cases.find(hasAny), p = S.pending;
-  const s = JSON.stringify([last && last.id, last && last.title, [...pairReady], cases.length, p && p.id]);
-  if (sig.home === s) return; sig.home = s;
-  const h = readyRows()
-    + (p ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(p.id)) : '')
-    + (last ? lrow('data-case="' + esc(last.id) + '" data-to="' + firstView(last) + '"', esc(rowTitle(last)), 'آخرین ماجرات', mark(last.id)) : '');
-  $('#homeExtra').innerHTML = h && '<div class="rows">' + h + '</div>'; $('#homeExtra').hidden = !h; $('#v-home .hero').classList.toggle('again', !!h); IR.place();
+  const p = S.pending, d = S.draft, s = JSON.stringify([[...pairReady], cases.length, p && p.id]);
+  if (sig.home !== s) {
+    sig.home = s;
+    const h = readyRows() + (p ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(p.id)) : '');
+    $('#homeExtra').innerHTML = h && '<div class="rows">' + h + '</div>'; $('#homeExtra').hidden = !h; $('#v-home .hero').classList.toggle('again', !!h);
+  }
+  const n = pairNote(); if ($('#pairNote').innerHTML !== n) $('#pairNote').innerHTML = n;
+  $('#pairBox').hidden = !!d.pair; $('#v-home .hero').classList.toggle('paired', !!d.pair);
+  const ta = $('#story'); if (document.activeElement !== ta && ta.value !== d.story) ta.value = d.story;
+  $('#kbHint').hidden = canRecord();
 }
 function pairNote() {
   const p = S.draft.pair; if (!p) return '';
   return '<div class="note">به کدِ پارتنرت وصل شدی (<span class="ltr">' + esc(p.code) + '</span>). حالا همین ماجرا رو از نگاهِ خودت بگو. حرفای اون رو نمی‌بینی؛ حرفای هر دوتون با هم در نظر گرفته میشه و نتیجه‌ی دونفره به هر دوتون نشون داده میشه.</div>';
 }
-function renderProblem(force) {
-  const d = S.draft, st = S.step;
-  for (const el of $$('.step')) el.hidden = +el.dataset.step !== st;
-  if (st === 1) {
-    $('#pairNote').innerHTML = pairNote();
-    const no = $('#stepOne'); no.classList.toggle('pre', !!d.pre); no.textContent = d.pre ? 'برای ' + PART_NAME[d.pre] + '، اول بگو' : 'قدمِ ۱ از ۲';
-    $('#s1next').textContent = d.pre ? PRE_BTN[d.pre] : 'ادامه';
-    $('#pairBox').hidden = !!d.pair || !S.fromTab;
-    const ta = $('#story'); if (document.activeElement !== ta && ta.value !== d.story) ta.value = d.story;
-    $('#kbHint').hidden = canRecord();
-    $('#s1next').disabled = !storyReady();
-    const past = cases.filter(hasAny), ps = JSON.stringify(past.map(c => [c.id, c.title]));
-    if (force || sig.past !== ps) {
-      sig.past = ps; $('#pastCases').hidden = !past.length;
-      $('#pastCases').innerHTML = past.length ? '<h3>ماجراهای قبلیت</h3><div class="rows">' + past.slice(0, 12).map(c => lrow('data-case="' + esc(c.id) + '" data-to="' + firstView(c) + '"', esc(rowTitle(c)), esc(day(c.createdAt)), mark(c.id))).join('') + '</div>' : '';
-    }
-  }
-  if (st === 2) {
-    $('#riskBox').innerHTML = riskNote(d.story);
-    for (const b of $$('[data-pick]')) b.setAttribute('aria-checked', d.picks.includes(b.dataset.pick) ? 'true' : 'false');
-    const therapy = d.picks.includes('therapy');
-    $('#pickForm').hidden = !therapy;
-    for (const [id, k] of [['pName', 'name'], ['pContact', 'contact'], ['pTimes', 'times']]) { const el = $('#' + id); if (document.activeElement !== el && el.value !== S.form[k]) el.value = S.form[k]; }
-    const btn = $('#s2next'); btn.disabled = !d.picks.length; btn.textContent = therapy && d.picks.length === 1 ? 'فرستادن' : 'ادامه';
-  }
+function renderChoose() {
+  const d = S.draft, therapy = d.picks.includes('therapy');
+  $('#riskBox').innerHTML = riskNote(d.story);
+  for (const b of $$('[data-pick]')) b.setAttribute('aria-checked', d.picks.includes(b.dataset.pick) ? 'true' : 'false');
+  $('#pickForm').hidden = !therapy;
+  for (const [id, k] of [['pName', 'name'], ['pContact', 'contact'], ['pTimes', 'times']]) { const el = $('#' + id); if (document.activeElement !== el && el.value !== S.form[k]) el.value = S.form[k]; }
+  const btn = $('#s2next'); btn.disabled = !d.picks.length; btn.textContent = therapy && d.picks.length === 1 ? 'فرستادن' : 'ادامه';
 }
+const urgent = c => c.level === 'therapy' || c.risk === 'high';
+const PART_READY = { analysis: 'تحلیلش آماده‌ست؛ ببینش', plan: 'برنامه‌ت آماده‌ست؛ ببینش', consult: 'آماده‌ست؛ ببینش' };
+const PART_WHAT = { analysis: 'بدونی موضوع چیه و تحلیلش چیه', plan: 'یه برنامه‌ی عملی و قدم‌به‌قدم', consult: 'احتمالاتِ مختلف و راه‌های پیشِ روت' };
+const partRow = (c, p) => lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', PART_NAME[p], c[p] ? PART_READY[p] : PART_WHAT[p]);
+const therapyRow = (c, note) => lrow('data-open="therapy" data-case="' + esc(c.id) + '"', PART_NAME.therapy, requested.has(c.id) ? 'فرمت رسیده؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه'
+  : urgent(c) ? 'برای این موضوع، قدمِ بعدیِ درست حرف زدن با درمانگره' : esc(note || 'جلسه با درمانگر؛ آقای فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه'));
 function moreOptions(c, curPart, therapyNote) {
-  const id = esc(c.id), rows = [], urgent = c.level === 'therapy' || c.risk === 'high';
-  const therapy = lrow('data-open="therapy" data-case="' + id + '"', 'درمان', requested.has(c.id) ? 'فرمت رسیده؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه'
-    : urgent ? 'برای این موضوع، قدمِ بعدیِ درست حرف زدن با درمانگره' : esc(therapyNote || 'جلسه با درمانگر؛ آقای فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه'));
-  if (urgent) rows.push(therapy);
-  if (curPart !== 'analysis') rows.push(lrow('data-open="analysis" data-case="' + id + '"', 'تحلیل', c.analysis ? 'تحلیلش آماده‌ست؛ ببینش' : 'بدونی موضوع چیه و تحلیلش چیه'));
-  if (curPart !== 'plan') rows.push(lrow('data-open="plan" data-case="' + id + '"', 'راه‌حل', c.plan ? 'برنامه‌ت آماده‌ست؛ ببینش' : 'یه برنامه‌ی عملی و قدم‌به‌قدم'));
-  if (curPart !== 'consult') rows.push(lrow('data-open="consult" data-case="' + id + '"', 'احتمالات', c.consult ? 'آماده‌ست؛ ببینش' : 'احتمالاتِ مختلف و راه‌های پیشِ روت'));
-  if (!urgent) rows.push(therapy);
+  const rows = SHOWN.filter(p => p !== curPart).map(p => partRow(c, p)), th = therapyRow(c, therapyNote);
+  if (urgent(c)) rows.unshift(th); else rows.push(th);
   return '<div class="sec"><h2>' + (curPart === 'analysis' ? 'حالا چی می‌خوای؟' : 'بقیه‌ی گزینه‌ها') + '</h2><div class="rows">' + rows.join('') + '</div></div>';
 }
 const firstCard = f => f && f.ev ? '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p style="margin-bottom:18px">از تمرینِ «' + esc(f.name) + '» میاد.</p>' + odds(f.ev) + '</div>' : '';
@@ -1280,11 +1322,71 @@ function renderPlan() {
 function pairInvite(c) {
   if (!c || c.couple || (c.area || 'self') !== 'rel' || c.risk === 'high' || c.quiet) return '';
   if (c.pair && c.pair.role === 'a' && !c.pair.done) {
-    const text = 'کدِ «از نو»: ' + c.pair.code + ' — تو بخشِ «مشکلم» بزنش تا ماجرا رو از نگاهِ خودت هم بگی و یه نتیجه‌ی دونفره بگیریم. ' + location.origin + location.pathname;
+    const text = 'کدِ «از نو»: ' + c.pair.code + ' — تو صفحه‌ی اول، روی «پارتنرت برات کد فرستاده؟» بزن و واردش کن تا ماجرا رو از نگاهِ خودت هم بگی و یه نتیجه‌ی دونفره بگیریم. ' + location.origin + location.pathname;
     return '<div class="box"><h2>کدت رو برای پارتنرت بفرست</h2><div class="codebox">' + esc(c.pair.code) + '</div><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با کد</button></div>';
   }
   if (c.pair) return '';
   return '<div class="box"><h2>پارتنرت هم حرفِ خودش رو بزنه؟</h2><p>یه کد بساز و براش بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">کد بساز</button></div>';
+}
+// ---------- archive: everything this person has told and got here ----------
+const chip = (attrs, tone, label) => '<button class="chip" type="button" data-tone="' + tone + '" ' + attrs + '><i aria-hidden="true"></i>' + label + '</button>';
+function arCase(c) {
+  const id = esc(c.id), f = formOf(c.id);
+  const chips = SHOWN.filter(p => c[p]).map(p => chip('data-case="' + id + '" data-to="' + p + '"', p, PART_NAME[p])).join('')
+    + (f ? chip('data-form="' + esc(f.id) + '"', 'therapy', 'فرمِ درمانگر') : requested.has(c.id) ? chip('data-story="' + id + '"', 'therapy', 'فرمِ درمانگر') : '');
+  return '<div class="ar">' + lrow('data-story="' + id + '"', esc(rowTitle(c)), esc(day(c.createdAt)) + (c.couple ? '، دونفره' : ''), mark(c.id)) + '<div class="chips">' + chips + '</div></div>';
+}
+function renderArchive() {
+  const p = S.pending, mine = cases.filter(hasAny), alone = forms.filter(f => !hasAny(getCase(f.caseId)));
+  const s = JSON.stringify([mine, forms.map(f => f.id), [...pairReady], requested.size, p && p.id]);
+  if (sig.ar === s) return; sig.ar = s;
+  const list = mine.map(c => ({ t: c.createdAt || 0, h: arCase(c) })).concat(alone.map(f => ({ t: f.at || 0, h: '<div class="ar plain">' + lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', esc(day(f.at)) + '؛ فرستاده شد', mark(f.id)) + '</div>' }))).sort((a, b) => b.t - a.t);
+  const top = readyRows() + (p ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(p.id)) : ''), pl = mine.find(c => c.plan);
+  let h = top && '<div class="rows">' + top + '</div>';
+  if (pl) { const n = pl.plan.exercises.length, k = Object.values(pl.logs || {}).reduce((a, l) => a + l.length, 0); h += '<button class="svc bar" type="button" data-case="' + esc(pl.id) + '" data-to="plan"' + (top ? ' style="margin-top:24px"' : '') + '><b>تمرینام</b><span>' + fa(n) + ' تا تمرینِ مخصوصِ خودت' + (k ? '؛ تا حالا ' + fa(k) + ' بار انجامشون دادی' : '') + '</span></button>'; }
+  h += list.length ? '<div class="ars">' + list.map(x => x.h).join('') + '</div><p class="hint" style="margin-top:34px">آرشیوت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>'
+    : top ? '' : '<p class="pull">هنوز چیزی اینجا نیست.</p><button class="btn" style="margin-top:26px" type="button" data-tab="home">از اینجا شروع کن</button>';
+  $('#arBody').innerHTML = spread({ title: 'آرشیو', lead: 'هرچی گفتی و هر جوابی که گرفتی، اینجا برات می‌مونه.', body: h });
+}
+function renderStory() {
+  const c = getCase(S.caseId), s = JSON.stringify([c, requested.has(S.caseId), forms.length]);
+  if (sig.st === s) return; sig.st = s;
+  if (!c) { $('#stBody').innerHTML = lost('این ماجرا پیدا نشد.'); return; }
+  const got = SHOWN.filter(p => c[p]), rest = SHOWN.filter(p => !c[p]), f = formOf(c.id), sent = !!f || requested.has(c.id);
+  const words = c.quiet ? '' : (c.story ? '<div class="said">' + paras(c.story) + '</div>' : '') + keptBox(c.voices);
+  const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه') : therapyRow(c);
+  const rows = got.map(p => partRow(c, p)), more = rest.map(p => partRow(c, p));
+  if (sent) rows.push(ther); else if (urgent(c)) more.unshift(ther); else more.push(ther);
+  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: esc(rowTitle(c)), body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
+    + (words ? '<div class="sec"' + (c.risk === 'high' ? ' style="margin-top:34px"' : '') + '>' + words + '</div>' : '')
+    + '<div class="sec"><h2>چیزایی که گرفتی</h2><div class="rows">' + rows.join('') + '</div></div>'
+    + (more.length ? '<div class="sec"><h2>چیزای دیگه‌ای که می‌تونی بگیری</h2><div class="rows">' + more.join('') + '</div></div>' : '') });
+}
+function renderForm() {
+  const f = forms.find(x => x.id === S.formId), c = f && getCase(f.caseId);
+  if (!f) { $('#foBody').innerHTML = lost('این فرم پیدا نشد.'); return; }
+  const kv = [['اسمت', f.name], ['از کجا بهت پیام بدیم', f.contact], ['وقت‌هایی که برات بهتره', f.times]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p><bdi>' + esc(x[1]) + '</bdi></p></div>').join('');
+  $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: 'آقای فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر برای هماهنگی بهت پیام می‌دیم.', body:
+    (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم رو گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">کلِ آرشیو رو پاک کن</button></div>' : '')
+    + (f.problem || (f.voices || []).length ? '<div class="sec">' + (f.problem ? '<div class="said">' + paras(f.problem) + '</div>' : '') + keptBox(f.voices) + '</div>' : '') + (kv && '<div class="kv"' + (f.problem || (f.voices || []).length ? ' style="margin-top:34px"' : '') + '>' + kv + '</div>')
+    + (c && hasAny(c) ? '<div class="sec"><div class="rows">' + lrow('data-story="' + esc(c.id) + '"', esc(rowTitle(c)), 'ماجرایی که همراهِ فرم رفت', mark(c.id)) + '</div></div>' : '') });
+}
+
+// ---------- therapists and contact: written from info.js ----------
+const out = (url, html, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(url) + '" target="_blank" rel="noopener">' + html + '</a>';
+function renderTeam() {
+  if (sig.team) return; sig.team = 1;
+  $('#teamBody').innerHTML = (INFO.therapists || []).map(t => '<article class="tp"><div class="tph">' + (t.photo ? '<img src="' + esc(t.photo) + '" alt="" loading="lazy">' : mark(t.id)) + '<div><h2>' + esc(t.name) + '</h2><p>' + esc(t.role) + '</p></div></div>'
+    + '<div class="kv">' + (t.facts || []).map(x => '<div><small>' + esc(x[0]) + '</small><p>' + esc(x[1]) + '</p></div>').join('') + '</div></article>').join('')
+    + '<button class="btn" type="button" data-go="session" style="margin-top:44px">فرمِ درمانگر رو پر کن</button>';
+}
+function renderContact() {
+  if (sig.contact) return; sig.contact = 1;
+  const row = x => out(x.url, '<span class="lt">' + esc(x.name) + '<small>' + (x.note ? esc(x.note) + (x.at ? '، ' : '') : '') + (x.at ? '<span class="ltr">' + esc(x.at) + '</span>' : '') + '</small></span>' + CHEV, 'lrow');
+  const sec = (t, h) => h ? '<div class="sec"><h2>' + t + '</h2>' + h + '</div>' : '', rows = l => (l || []).length ? '<div class="rows">' + l.map(row).join('') + '</div>' : '';
+  $('#contactBody').innerHTML = sec('شماره‌ها', rows(INFO.phones)) + sec('پیج‌ها و کانال‌ها', rows(INFO.pages))
+    + sec('پادکست‌ها', (INFO.podcasts || []).length ? '<div class="pods">' + INFO.podcasts.map(p => '<div class="pod"><b>' + esc(p.name) + '</b><span>' + (p.insta ? out(p.insta, 'اینستاگرام') : '') + out(p.listen, 'گوش بده') + '</span></div>').join('') + '</div>' : '')
+    + sec('می‌خوای با درمانگر کار کنی؟', '<p>فرم رو پر کن؛ آقای فروغمند خودش می‌خوندش و بعد بهت پیام می‌دیم.</p><button class="btn" type="button" data-go="session" style="margin-top:20px">فرمِ درمانگر</button>');
 }
 function renderAnalysis() {
   const c = getCase(S.caseId);
@@ -1387,15 +1489,14 @@ document.addEventListener('click', e => {
   if (ds.play) { playClip(ds.play); return; }
   if (ds.unclip) { unclip(ds.unclip); return; }
   if (ds.retry) { const v = S.draft.voices.concat(S.form.voices).find(x => x.id === ds.retry); if (v) sendVoice(v); return; }
-  if (ds.want === 'therapy') { S.sent = false; fillSession(); go('session'); return; }
-  if (ds.want) { S.draft.pre = ds.want; S.draft.picks = [ds.want]; S.fromTab = false; S.step = 1; $('#s1Msg').textContent = ''; go('problem'); return; }
-  if (ds.begin) { S.draft.pre = ''; S.fromTab = false; S.step = 1; go('problem'); return; }
-  if (ds.tab) { if (ds.tab === 'problem') { S.draft.pre = ''; S.fromTab = true; } S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
-  if (ds.go) { if (ds.go === 'problem') { S.draft.pre = ''; S.fromTab = false; } if (ds.go === 'session') { S.sent = false; fillSession(); } go(ds.go); return; }
+  if (ds.tab) { S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
+  if (ds.go) { if (ds.go === 'session') { S.sent = false; fillSession(); } go(ds.go); return; }
+  if (ds.story) { S.caseId = ds.story; go('story'); return; }
+  if (ds.form) { S.formId = ds.form; go('form'); return; }
   if (t.id === 'backBtn') { if (navDepth > 0) history.back(); else back(); return; }
   if (t.id === 'pairToggle') { const f = $('#codeForm'); f.hidden = !f.hidden; if (!f.hidden) $('#codeIn').focus(); return; }
-  if (t.id === 's1next') { toStep2(); return; }
-  if (ds.pick) { const p = S.draft.picks, i = p.indexOf(ds.pick); if (i < 0) p.push(ds.pick); else p.splice(i, 1); $('#genMsg').textContent = ''; renderProblem(true); saveState(); if (ds.pick === 'therapy' && i < 0 && !S.form.name) { $('#pName').focus({ preventScroll: true }); $('#pickForm').scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
+  if (t.id === 's1next') { toChoose(); return; }
+  if (ds.pick) { const p = S.draft.picks, i = p.indexOf(ds.pick); if (i < 0) p.push(ds.pick); else p.splice(i, 1); $('#genMsg').textContent = ''; renderChoose(); saveState(); if (ds.pick === 'therapy' && i < 0 && !S.form.name) { $('#pName').focus({ preventScroll: true }); $('#pickForm').scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
   if (t.id === 's2next') { submitPicks(); return; }
   if (ds.detach) { S.form.caseId = ''; renderSession(); saveState(); return; }
   if (ds.open) { const c = getCase(ds.case); if (c) openPart(c, ds.open); return; }
@@ -1421,7 +1522,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.tagName === 'TEXTAREA') grow(t);
-  if (t.id === 'story') { S.draft.story = t.value; $('#s1Msg').textContent = ''; $('#s1next').disabled = !storyReady(); IR.shape(draftShape()); dock(); }
+  if (t.id === 'story') { S.draft.story = t.value; $('#s1Msg').textContent = ''; paintRec(); IR.shape(draftShape()); }
   else if (t.id === 'logIn') { S.logDraft = t.value; $('#logSave').disabled = !t.value.trim(); }
   else if (t.id === 'fName' || t.id === 'pName') S.form.name = t.value;
   else if (t.id === 'fContact' || t.id === 'pContact') S.form.contact = t.value;
@@ -1430,6 +1531,7 @@ document.addEventListener('input', e => {
   else return;
   saveState();
 });
+$('#story').addEventListener('blur', paintRec); if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (S.view === 'home') paintRec(); });
 for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0], ['pointerup', 0], ['pointercancel', 0]]) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.mic')) IR.near(on); }, { passive: true });
 $('#codeForm').addEventListener('submit', e => { e.preventDefault(); joinPair($('#codeIn').value); });
 $('#sessForm').addEventListener('submit', submitSession);
@@ -1447,13 +1549,14 @@ function restore() {
   const d = LS.get('binesh-state', null);
   if (d && typeof d === 'object') {
     const dr = d.draft || {};
-    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: String(dr.story || ''), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || ''), pre: PARTS.includes(dr.pre) ? dr.pre : '' }), form: Object.assign(blankForm(), d.form || {}) });
+    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: String(dr.story || ''), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || '') }), form: Object.assign(blankForm(), d.form || {}) });
     for (const list of [S.draft.voices, S.form.voices]) for (let i = list.length - 1; i >= 0; i--) if (!list[i] || !list[i].path) list.splice(i, 1); else if (list[i].state !== 'saved') list[i].state = 'saved';
     const p = d.pending;
     S.pending = p && p.id && Array.isArray(p.parts) && Date.now() - (p.t0 || 0) < 30 * 60000 ? Object.assign({}, p, { miss: 0, ts: 0 }) : null;
   }
-  if (!['home', 'problem', 'plan', 'analysis', 'consult', 'exercise', 'session', 'method'].includes(S.view)) S.view = 'home';
-  if (S.step > 2 || (S.step === 2 && !storyReady())) S.step = 1;
+  if (S.view === 'problem') S.view = S.step === 2 ? 'choose' : 'home'; // saved before 26 Dec 2026, when telling and choosing were two steps of one page
+  delete S.step; delete S.fromTab;
+  if (!['home', 'choose', 'archive', 'story', 'form', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'method'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = 'home';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
   if (S.view === 'session') fillSession();
 }

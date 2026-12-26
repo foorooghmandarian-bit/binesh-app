@@ -1,6 +1,6 @@
 # A short check of the real site with a fake microphone: python3 tests/live.py
 # It records one voice, asks for an analysis (a real one, if the keys are set) and sends a therapy form with test values, opens the
-# method page, then wipes everything it made (the app's own "wipe"), so nothing is left on the server.
+# archive and the method page, then wipes everything it made (the app's own "wipe"), so nothing is left on the server.
 import os, re, sys
 from playwright.sync_api import sync_playwright
 
@@ -35,11 +35,10 @@ with sync_playwright() as p:
     try:
         ok(page.evaluate("document.fonts.ready.then(() => document.fonts.check('16px Estedad', 'از نو'))"), 'font is loaded')
         ok(page.evaluate("fetch('manifest.webmanifest').then(r => r.json()).then(m => m.icons.length)") == 3, 'app manifest is served')
-        ok(page.is_visible('#v-home [data-go="method"]'), 'home has the method row')
+        ok(page.is_visible('#bigMic') and page.is_visible('#story') and page.locator('.tab:visible').count() == 3, 'the first page: speak or write; home, archive and method below')
         shot(page, 'L1-home')
 
         # one voice
-        page.click('#v-home [data-begin]'); page.wait_for_selector('.step[data-step="1"]:not([hidden])')
         page.click('#bigMic'); page.wait_for_selector('#consent:not([hidden])')
         ok('۱۸ سال' in page.inner_text('#consent'), 'consent names the 18+ rule')
         page.click('#consentYes')
@@ -49,7 +48,7 @@ with sync_playwright() as p:
         shot(page, 'L2-saved')
 
         # analysis + therapy together
-        page.click('#s1next'); page.wait_for_selector('.step[data-step="2"]:not([hidden])')
+        page.click('#s1next'); page.wait_for_selector('#v-choose:not([hidden])')
         page.click('[data-pick="analysis"]'); page.click('[data-pick="therapy"]')
         page.fill('#pName', 'تستِ فنی'); page.fill('#pContact', '@binesh_test'); page.fill('#pTimes', 'تست')
         page.click('#s2next')
@@ -58,8 +57,8 @@ with sync_playwright() as p:
         msg = page.inner_text('#genMsg').strip()
         if msg and 'راه‌اندازی' not in msg: # the test microphone only beeps, so there is nothing to understand in it
             ok('بنویس' in msg or 'بیشتر بگو' in msg, 'a voice with no words in it: nothing is invented, the page asks for more → ' + msg)
-            page.go_back(); page.wait_for_selector('.step[data-step="1"]:not([hidden])')
-            page.fill('#story', STORY); page.click('#s1next'); page.wait_for_selector('.step[data-step="2"]:not([hidden])')
+            page.go_back(); page.wait_for_selector('#v-home:not([hidden])')
+            page.fill('#story', STORY); page.click('#s1next'); page.wait_for_selector('#v-choose:not([hidden])')
             page.click('#s2next'); page.wait_for_function("!document.querySelector('#busy').hidden", timeout=20000)
             page.wait_for_function("document.querySelector('#busy').hidden", timeout=240000); page.wait_for_timeout(800)
             msg = page.inner_text('#genMsg').strip()
@@ -69,12 +68,16 @@ with sync_playwright() as p:
             shot(page, 'L3-analysis', True)
             print('ANALYSIS:\n' + text[:3000])
         else:
-            ok('راه‌اندازی' in msg and 'فرمِ درمانت رسید' in msg, 'without the AI key: a calm "not ready yet" note, and the therapy form still arrives → ' + msg)
+            ok('راه‌اندازی' in msg and 'فرمت رسید' in msg, 'without the AI key: a calm "not ready yet" note, and the therapy form still arrives → ' + msg)
             shot(page, 'L3-not-ready')
 
+        # archive: the form that was sent, with its voice to listen to again
+        page.click('[data-tab=archive]'); page.wait_for_selector('#v-archive [data-form]'); shot(page, 'L5-archive', True)
+        page.click('#v-archive [data-form]'); page.wait_for_selector('#v-form [data-kept] .cplay', timeout=20000); page.click('#v-form [data-kept] .cplay')
+        page.wait_for_selector('#v-form [data-kept] .cplay.playing', timeout=20000); ok(True, 'archive: the voice of the form plays again')
+
         # method page
-        page.click('[data-tab=home]'); page.wait_for_selector('#v-home:not([hidden])')
-        page.click('#v-home [data-go="method"]'); page.wait_for_selector('#v-method:not([hidden]) .msteps li', timeout=15000)
+        page.click('[data-tab=method]'); page.wait_for_selector('#v-method:not([hidden]) .msteps li', timeout=15000)
         ok(page.locator('#v-method .msteps li').count() == 3 and page.locator('#v-method .page .in > *').count() == 1, 'method page: three steps, nothing under them')
         lib = page.evaluate("fetch('model/library.json').then(r => r.json())")
         ok(len(lib['research']) >= 131 and len(lib['books']) >= 37, 'the public library file is served')
@@ -83,7 +86,7 @@ with sync_playwright() as p:
         # always remove what this run made
         try:
             page.goto(BASE); page.wait_for_load_state('networkidle')
-            page.click('[data-tab=home]'); page.click('[data-wipe]'); page.click('#wipeYes')
+            page.click('[data-tab=home]'); page.click('#v-home [data-wipe]'); page.click('#wipeYes')
             page.wait_for_timeout(2500)
             ok(page.evaluate("localStorage.getItem('binesh-cases')") is None, 'wipe clears the phone')
         except Exception as e:
