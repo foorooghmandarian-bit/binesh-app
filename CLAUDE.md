@@ -1,6 +1,8 @@
-# CLAUDE.md: working on «بینش» (Binesh)
+# CLAUDE.md: working on «از نو | AZNO»
 
-This repo is all of Binesh: a Persian self-help site, its server, and the analysis model behind it. The owner is the psychologist Arian Foorooghmand («فروغمند»). More than one Claude account works here, so this file is what the accounts share. Read it first and keep it true.
+This repo is all of «از نو»: a Persian self-help site, its server, and the analysis model behind it. The owner is the psychologist Arian Foorooghmand («فروغمند»). More than one Claude account works here, so this file is what the accounts share. Read it first and keep it true.
+
+Until 26 Dec 2026 the site was called «بینش» (Binesh). The repo, the address, the Supabase project, the partner codes (`BN-`) and the names in the phone's storage keep the old word; changing them would break links or lose people's data.
 
 - Site: https://foorooghmandarian-bit.github.io/binesh-app/
 - The model explained, in Persian: [MODEL.md](MODEL.md)
@@ -33,7 +35,7 @@ They need no access to anything: the repo is public. They copy it (Fork), work i
 
 ## Using the model in a conversation
 
-When the owner tells a story and wants the Binesh analysis, no code is needed:
+When the owner tells a story and wants the site's analysis, no code is needed:
 
 1. Read `SYS_UNDERSTAND`, `SYS_WRITE` and `TASK` in `src/api.ts`, and `model/library.mjs`.
 2. Make the formulation first, the way `SYS_UNDERSTAND` describes it: the loop that keeps the problem going, what may lie underneath, strengths, level of care, risk and flags, and 2 to 4 research cards whose "when" matches details of this story. The owner may see the formulation; a visitor of the site never does.
@@ -75,12 +77,14 @@ If you cannot push from a shell: clone the repo there, build and test, then comm
 
 Everything visual is in `index.html`: one style block, then the markup, then the script.
 
-- **Colour.** Lapis blue (`#bg`) for speaking, choosing and titles; paper (`.page.light`) for reading. The colour names (`--ink`, `--soft`, `--hair`, `--lit` ...) are set once for the blue and once in `.light`, so a component works on both. Gold is only the inner edge of the iris, the chosen dot and the small tick.
-- **Type.** Estedad only, very thin when large (110 to 170), 400 for text. The name «بینش» is a drawing (`#wm`), not a font.
-- **The iris** is the one bold thing; keep the rest quiet: hairlines instead of boxes, no icons, no shadows. It is one canvas (`IR` in the script) that glides to whichever visible element carries `data-iris`; that element is the pupil. While someone speaks, their voice draws it; typed words shape it too. The shape is a list of numbers in `binesh-shapes` on the phone. It is never sent to the server.
-- **Success rates** use the same fibres: one for each of a hundred people (`ring` on a page, `strip` in a list), with a thin line where people without the exercise stand.
+- **The brand is his (26 Dec 2026).** Name «از نو | AZNO»; slogan «نزدیک به خود، نزدیک‌تر به هم.»; main colour `#718FA3`, deep colour `#344F60`, background `#F7F5F0`; headings Estedad, text Vazirmatn, English Manrope.
+- **Colour.** Only these three and tints of them; the one exception is the red «فوری» tag in `#admin`. `--deep` is for words, buttons, the pupil and the dark foot of the page (`.dark` turns the colour names round, so a component works on both). `--main` is for the drawing, the large numerals, arrows and dots. Never set small text in `--main`, nor small text on it: against the background it reaches only 3.1:1.
+- **Type.** Main heading Estedad 700, section headings Estedad 600 (`--fh`); text and forms Vazirmatn 400, buttons, tabs and links Vazirmatn 500 (`--f`); English Manrope 400 to 600 (`--fe`; inside a Persian line it comes by itself). The files in `fonts/` hold only these weights and the characters the site needs. For another weight or character cut them again with fontTools; the full Estedad is in commit `d6d76e6`, the others are `vazirmatn` 33.0.3 and `@fontsource-variable/manrope` 6.0.0 on npm.
+- **The logo** is a drawing, not a font: `#wm` (the name) and `#wmx` (the name with AZNO) at the top of the markup. Estedad's own letters at weight 650, with round dots, a round eye in the «و», and the alef cut at the slant of its neighbours. The dot of the «ن» is in the main colour (`--near`) and stands exactly over its tooth. He chose this one on 26 Dec 2026 over ten others (thin, calligraphic, drawn in lines). In sentences the name stands in quotes, «از نو», because the words also mean "again".
+- **The lines around the pupil** are the one bold thing (his choice out of five, 26 Dec 2026, in place of a sun-like iris); keep the rest quiet: hairlines instead of boxes, no icons, no shadows. Fine lines nested around a dark centre, like a fingerprint, on one canvas (`IR` in the script) that glides to whichever visible element carries `data-iris`; that element is the pupil. While someone speaks, their voice bends the lines; typed words shape them too (`lineAt`). They get faint where words stand over them (`--sky`, `--over`, `--cut`, `--fall` on `#irisFade`). The shape is a list of numbers in `binesh-shapes` on the phone. It is never sent to the server.
+- **Success rates** are a hundred dots, one for each of a hundred people (`ring` on a page, `strip` in a list), with a thin line where people without the exercise stand.
 - **The bottom of the phone screen** holds one control at a time: the tabs, the recorder, or «ادامه» (`dock`).
-- A result page is `spread({ eye, title, lead, body })`: title on blue, text on paper.
+- A result page is `spread({ eye, title, lead, body })`: title on the tinted field, text on plain paper.
 - Test on 360 and 390 px and on a wide screen. `tests/e2e.py` with `SHOTS=<folder>` saves pictures of every page.
 
 ## Deploying the server
@@ -100,16 +104,17 @@ Change these only if he asks:
 - The problem is one open question, answered by voice or by typing. No categories to tick.
 - After a recording the page says only «ذخیره شد». That voices and words are processed by AI services is said in the consent sheet, before anyone speaks; keep that sentence. On 26 Dec 2026 he took the names of the services out of it (people would go and use those directly), and «در اروپا» too. The names belong in the Datenschutzerklärung.
 - Then analysis, solution, possibilities and therapy, several at once if they like.
-- The first page has two ways in (26 Dec 2026): tell it first and choose on the second step, or choose first. Chosen first, the question page says «برای تحلیل، اول بگو» and goes straight to making that part, without asking again; only with signs of danger does the second step still come, because its note has to be read first. «درمان» opens the therapist form itself. The partner's code is offered only in the tab «مشکلم».
+- The name, the line under it and the look are his (26 Dec 2026): «از نو | AZNO», «نزدیک به خود، نزدیک‌تر به هم.», the fonts with their weights and the three colours in "The look".
+- The first page says what the site is and leads on; «مشکلت چیه؟» is asked on one page only, «مشکلم» (26 Dec 2026). «شروع کن» opens it, and there people choose on the second step. Someone who taps «تحلیل», «راه‌حل» or «احتمالات» on the first page has chosen already: the question page says «برای تحلیل، اول بگو» and goes straight to making that part, without asking again; only with signs of danger does the second step still come, because its note has to be read first. «درمان» opens the therapist form itself. The partner's code is offered only in the tab «مشکلم».
 - Every exercise shows its success rate and the study behind it; the same for a path in the possibilities and for the first step. If there is no study, the page says so.
 - Therapy is a form. Foroughmand chooses the therapist himself; there is no automatic matching. The form no longer asks «درمان» or «مشاوره»: he sees them as the same (26 Dec 2026), so the site only says «درمانگر».
 - The method page is a title, one sentence and three steps: it listens, finds the loop, writes. On 26 Dec 2026 he took out the step about matching with research, every pointer to sources in «می‌نویسه» (the words there are his choice), and everything under the steps: the limits, the success rates of all exercises and the library. The studies and books still stand beside each result and exercise; the warnings are in the consent sheet and under every result.
-- «تمرینای من» before there is a plan is one sentence and one button, and the button has the solution chosen already: tell it once and the exercises come to that page. On 26 Dec 2026 he had the sample exercises taken out.
+- «تمرینام» is hidden, in the tabs and on the first page, until there is an exercise in it (26 Dec 2026).
 - The line at the foot of the first page is his wording (26 Dec 2026). It says «محرمانه» and leaves the server out, because that word can worry people; where things are kept is said in the consent sheet, before anything is recorded, and has to stay there.
 - In sentences he is «آقای فروغمند». The titles and the signature at the top stay «فروغمند».
 - The first two lines of the consent sheet are his wording. On the site it is «همش», not «همه‌ش».
 - This app is separate from the older site in the repo `binesh`. Do not touch that one from here.
-- Look: very chic and minimal, in blue. On 23 Dec 2026 he asked for this after 162 foreign sites were looked at; before that it was a red glow on black (commit `3b250be`; its `index.html`, `fonts/`, `icons/` and `manifest.webmanifest` bring it back). See "The look".
+- Look: very chic and minimal. On 26 Dec 2026 he gave the name, the slogan, the fonts with their weights and the three colours; see "The look". Before that it was lapis blue with very thin type (commit `d6d76e6`), and before 23 Dec 2026 a red glow on black (commit `3b250be`); the `index.html`, `fonts/`, `icons/` and `manifest.webmanifest` of a commit bring its look back.
 
 ## Still open (25 Dec 2026)
 
@@ -117,6 +122,7 @@ Change these only if he asks:
 - **One real run:** a real phone and voice, a therapy form sent and then opened in `#admin`.
 - **The server's plan:** Supabase Free pauses a project after about a week with too little use; its data stays and it can be resumed. The paid plan before the site is promoted.
 - **The daily ceiling:** 300 AI answers for the whole site (`DAILY_AI_TOTAL`) is a default; the owner has not decided on it yet. When it is reached, the site says to try again shortly, although it opens again the next day. Correct that sentence with the next server change.
+- **The old name:** the instructions in `src/api.ts` still say «بینش». Visitors never see them; change them with the next server change. The address has it too; a domain of his own would solve that.
 - **New forms:** nothing tells the owner. A message to him is possible if he wants it.
 
 Cost as worked out in December 2026: about 7 to 13 US cents for an analysis alone, 17 to 30 with solution and possibilities, about 1 cent for three minutes of voice. A day that reaches the ceiling: about 17 to 40 dollars.

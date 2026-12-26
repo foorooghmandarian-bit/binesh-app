@@ -1,8 +1,13 @@
-Estedad-arabic.woff2, Estedad-latin.woff2: the text of the site.
-The name «بینش» in the page and in icons/og.jpg is drawn from Noto Nastaliq Urdu,
-Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nastaliq), under the same licence.
+The fonts of the site, cut to the weights and characters it uses.
 
+Estedad-fa.woff2, Estedad-marks.woff2 (headings; the logo is drawn from its letters):
 Copyright 2026 The Estedad Project Authors (https://github.com/aminabedi68/Estedad)
+
+Vazirmatn-fa.woff2 (text, buttons, forms):
+Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)
+
+Manrope-latin.woff2 (English):
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

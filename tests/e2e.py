@@ -41,10 +41,13 @@ with sync_playwright() as p:
     ctxA, A = new_page(browser, 'A')
     ok(A.evaluate("fetch('manifest.webmanifest').then(r=>r.json()).then(m=>m.icons.length)") == 3 and A.evaluate("fetch('icons/og.jpg').then(r=>r.status)") == 200, 'app manifest, icons and preview image are served')
     A.wait_for_timeout(900)
-    ok(A.evaluate("""(() => { const b = document.querySelector('#iris').getBoundingClientRect(), m = document.querySelector('#v-home .mic').getBoundingClientRect();
+    ok(A.evaluate("""(() => { const b = document.querySelector('#irisBox').getBoundingClientRect(), m = document.querySelector('#v-home .mic').getBoundingClientRect();
       const d = document.querySelector('#iris').getContext('2d').getImageData(0, 0, 720, 720).data; let ink = 0; for (let i = 3; i < d.length; i += 400) if (d[i]) ink++;
-      return ink > 200 && Math.hypot(b.x + b.width / 2 - m.x - m.width / 2, b.y + b.height / 2 - m.y - m.height / 2) < 4 && Math.abs(b.width * .2 - m.width) < m.width * .15; })()"""), 'the iris is drawn and sits exactly around the microphone')
-    A.click('#v-home .mic'); A.wait_for_selector('#consent:not([hidden])')
+      return ink > 200 && Math.hypot(b.x + b.width / 2 - m.x - m.width / 2, b.y + b.height / 2 - m.y - m.height / 2) < 4 && Math.abs(b.width * .2 - m.width) < m.width * .15; })()"""), 'the lines are drawn and sit exactly around the pupil')
+    ok('مشکلت چیه' not in A.inner_text('#v-home') and 'سایتِ روان‌شناسیه' in A.inner_text('#v-home .lead'), 'the first page says what the site is and leaves the question to its own page')
+    ok(A.locator('.tab:visible').all_inner_texts() == ['خانه', 'مشکلم'] and A.is_hidden('#v-home [data-go="plan"]'), 'no «تمرینام» before there is an exercise')
+    A.click('#v-home [data-begin]'); A.wait_for_selector('.step[data-step="1"]:not([hidden])'); A.wait_for_timeout(300)
+    A.click('#bigMic'); A.wait_for_selector('#consent:not([hidden])')
     consent = A.inner_text('#consent')
     ok('۱۸ سال' in consent, 'consent names the 18+ rule')
     ok('هوش مصنوعی' in consent and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that AI processes what they say, without naming the services')
@@ -109,6 +112,7 @@ with sync_playwright() as p:
     shot(A, 'M5-method', True)
     A.go_back(); A.wait_for_selector('#v-consult:not([hidden])')
     A.click('[data-tab=home]')
+    ok(A.locator('.tab:visible').all_inner_texts() == ['خانه', 'مشکلم', 'تمرینام'] and A.is_visible('#v-home [data-go="plan"]'), '«تمرینام» is there once a plan is')
     ok('آخرین ماجرات' in A.inner_text('#homeExtra') and A.is_visible('#v-home [data-go="method"]'), 'home shows the latest result and the method row')
     shot(A, 'M6-home', True)
 
@@ -116,17 +120,6 @@ with sync_playwright() as p:
     A.click('#homeExtra [data-to]'); A.wait_for_selector('#v-analysis:not([hidden]) [data-pair]')
     A.click('#v-analysis [data-pair]'); A.wait_for_selector('#v-analysis .codebox')
     code = A.inner_text('#v-analysis .codebox').strip()
-
-    # ---- S: someone who has not said anything yet: one sentence and one button
-    ctxS, S1 = new_page(browser, 'S')
-    S1.click('[data-tab=plan]'); S1.wait_for_selector('#v-plan .btn', timeout=8000)
-    ok('مشکلت رو بگو؛ تمرین‌های مخصوصِ خودت' in S1.inner_text('#v-plan .lead') and S1.locator('#v-plan .page .in > *').count() == 1 and S1.locator('#v-plan .exrow').count() == 0, 'exercises page before there is a plan: one sentence, one button, no sample')
-    shot(S1, 'M10-no-plan', True)
-    S1.click('#v-plan .btn'); S1.wait_for_selector('#v-problem:not([hidden]) .step[data-step="1"]:not([hidden])')
-    ok(S1.inner_text('#stepOne') == 'برای راه‌حل، اول بگو', 'its button has the solution chosen already')
-    S1.fill('#story', STORY_C); S1.click('#s1next'); S1.wait_for_selector('#consent:not([hidden])'); S1.click('#consentYes')
-    S1.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=30000)
-    ok(S1.locator('#v-plan .exrow').count() == 4 and S1.get_attribute('.tab.on', 'data-tab') == 'plan', 'told once, the exercises come to the same page')
 
     # ---- B: joins by code; leaves the waiting screen; gets told when ready
     ctxB, B = new_page(browser, 'B')
@@ -153,7 +146,7 @@ with sync_playwright() as p:
     # ---- C: reload in the middle of a job; it resumes and finishes
     hook('?slow=2500')
     ctxC, C = new_page(browser, 'C')
-    C.click('[data-write]'); C.fill('#story', STORY_C); C.click('#s1next'); C.wait_for_selector('#consent:not([hidden])'); C.click('#consentYes')
+    C.click('#v-home [data-begin]'); C.fill('#story', STORY_C); C.click('#s1next'); C.wait_for_selector('#consent:not([hidden])'); C.click('#consentYes')
     C.click('[data-pick="plan"]'); C.click('#s2next'); C.wait_for_selector('#busy:not([hidden])')
     C.wait_for_timeout(600); C.reload(); C.wait_for_load_state('networkidle')
     ok(C.is_visible('#busy'), 'after a reload the waiting screen comes back')
@@ -194,7 +187,7 @@ with sync_playwright() as p:
     # ---- E: failures speak plainly; urgent material is handled as urgent
     hook('?thin=1')
     ctxE, E = new_page(browser, 'E')
-    E.click('[data-write]'); E.fill('#story', 'سلام این فقط یه تسته همین'); E.click('#s1next'); E.wait_for_selector('#consent:not([hidden])'); E.click('#consentYes')
+    E.click('#v-home [data-begin]'); E.fill('#story', 'سلام این فقط یه تسته همین'); E.click('#s1next'); E.wait_for_selector('#consent:not([hidden])'); E.click('#consentYes')
     E.click('[data-pick="analysis"]'); E.click('#s2next')
     E.wait_for_selector('#genMsg:has-text("چیزِ زیادی دستگیرم نشد")', timeout=20000)
     ok(E.is_visible('.step[data-step="2"]') and E.is_hidden('#busy') and E.is_enabled('#s2next'), 'too little to go on: asks for more, invents nothing')
@@ -214,7 +207,7 @@ with sync_playwright() as p:
     # ---- Q: someone they fear may look at the phone
     hook('?flags=violence&risk=watch')
     ctxQ, Q = new_page(browser, 'Q')
-    Q.click('[data-write]'); Q.fill('#story', 'از واکنشش می‌ترسم. گوشیم رو چک می‌کنه و نمی‌ذاره دوستام رو ببینم.'); Q.click('#s1next'); Q.wait_for_selector('#consent:not([hidden])'); Q.click('#consentYes')
+    Q.click('#v-home [data-begin]'); Q.fill('#story', 'از واکنشش می‌ترسم. گوشیم رو چک می‌کنه و نمی‌ذاره دوستام رو ببینم.'); Q.click('#s1next'); Q.wait_for_selector('#consent:not([hidden])'); Q.click('#consentYes')
     Q.click('[data-pick="plan"]'); Q.click('#s2next'); Q.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=30000)
     qp = Q.inner_text('#v-plan')
     ok(Q.locator('#v-plan .oline').count() == 0 and 'بی‌اثر' not in qp, 'fear at home: no success rates')

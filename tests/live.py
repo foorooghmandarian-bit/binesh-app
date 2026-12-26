@@ -33,13 +33,14 @@ with sync_playwright() as p:
     page.goto(BASE + '?t=' + os.urandom(3).hex())
     page.wait_for_load_state('networkidle')
     try:
-        ok(page.evaluate("document.fonts.ready.then(() => document.fonts.check('16px Estedad', 'بینش'))"), 'font is loaded')
+        ok(page.evaluate("document.fonts.ready.then(() => document.fonts.check('16px Estedad', 'از نو'))"), 'font is loaded')
         ok(page.evaluate("fetch('manifest.webmanifest').then(r => r.json()).then(m => m.icons.length)") == 3, 'app manifest is served')
         ok(page.is_visible('#v-home [data-go="method"]'), 'home has the method row')
         shot(page, 'L1-home')
 
         # one voice
-        page.click('#v-home .mic'); page.wait_for_selector('#consent:not([hidden])')
+        page.click('#v-home [data-begin]'); page.wait_for_selector('.step[data-step="1"]:not([hidden])')
+        page.click('#bigMic'); page.wait_for_selector('#consent:not([hidden])')
         ok('۱۸ سال' in page.inner_text('#consent'), 'consent names the 18+ rule')
         page.click('#consentYes')
         page.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=10000); page.wait_for_timeout(2500); page.click('#recDone')

@@ -1,15 +1,15 @@
 {
-  "name": "بینش · فروغمند",
-  "short_name": "بینش",
-  "description": "مشکلت رو با صدای خودت بگو یا بنویس؛ بعد خودت انتخاب کن: تحلیل، راه‌حل، احتمالات یا درمان.",
+  "name": "از نو | AZNO",
+  "short_name": "از نو",
+  "description": "«از نو» یه سایتِ روان‌شناسیه که کمکت می‌کنه ببینی چرا یه مشکل تکرار میشه و چطور میشه عوضش کرد.",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1024a0",
-  "theme_color": "#0b1868",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
   "icons": [
     {
       "src": "icons/icon-192.png",
