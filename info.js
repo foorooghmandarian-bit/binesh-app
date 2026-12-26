@@ -1,4 +1,4 @@
-// «درمانگرها» و «ارتباط با ما» از روی همین فایل ساخته میشن؛ برای عوض کردنشون فقط همین‌جا رو عوض کن.
+// «انتخابِ درمانگر» و «ارتباط با ما» از روی همین فایل ساخته میشن؛ برای عوض کردنشون فقط همین‌جا رو عوض کن.
 // The therapists page and the contact page are written from this file. Only facts the owner has published or given himself.
 window.AZNO = {
   // photo: an image file in this repo (square, about 400 px); without one the page draws lines of their own for each person.

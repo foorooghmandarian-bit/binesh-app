@@ -35,8 +35,9 @@ with sync_playwright() as p:
     try:
         ok(page.evaluate("document.fonts.ready.then(() => document.fonts.check('16px Estedad', 'از نو'))"), 'font is loaded')
         ok(page.evaluate("fetch('manifest.webmanifest').then(r => r.json()).then(m => m.icons.length)") == 3, 'app manifest is served')
-        ok(page.is_visible('#bigMic') and page.is_visible('#story') and page.locator('.tab:visible').count() == 3, 'the first page: speak or write; home, archive and method below')
+        ok(page.locator('#v-home .intro li').count() == 3 and page.locator('.tab:visible').count() == 6, 'the first page: what this is and how it goes; the six pages below')
         shot(page, 'L1-home')
+        page.click('#toTell'); page.wait_for_selector('#v-tell:not([hidden])'); ok(page.is_visible('#bigMic') and page.is_visible('#story'), '«روایتِ من»: speak or write'); shot(page, 'L1-tell')
 
         # one voice
         page.click('#bigMic'); page.wait_for_selector('#consent:not([hidden])')
@@ -57,7 +58,7 @@ with sync_playwright() as p:
         msg = page.inner_text('#genMsg').strip()
         if msg and 'راه‌اندازی' not in msg: # the test microphone only beeps, so there is nothing to understand in it
             ok('بنویس' in msg or 'بیشتر بگو' in msg, 'a voice with no words in it: nothing is invented, the page asks for more → ' + msg)
-            page.go_back(); page.wait_for_selector('#v-home:not([hidden])')
+            page.go_back(); page.wait_for_selector('#v-tell:not([hidden])')
             page.fill('#story', STORY); page.click('#s1next'); page.wait_for_selector('#v-choose:not([hidden])')
             page.click('#s2next'); page.wait_for_function("!document.querySelector('#busy').hidden", timeout=20000)
             page.wait_for_function("document.querySelector('#busy').hidden", timeout=240000); page.wait_for_timeout(800)

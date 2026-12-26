@@ -72,7 +72,7 @@ body.arrive .page{animation:rise .95s var(--ease) both}@keyframes rise{from{tran
 #irisBox::before{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,rgba(111,158,170,.2) 0%,rgba(111,158,170,.12) 28%,rgba(111,158,170,.04) 60%,rgba(111,158,170,0) 100%)}
 /* words come before the drawing: above --sky and below --cut the lines get faint; the pupil always stays whole */
 #irisFade{position:absolute;inset:0;--sky:39%;--over:1;--cut:80%;--fall:10%;--m:linear-gradient(180deg,rgba(0,0,0,var(--over)) calc(var(--sky) - var(--rise,14%)),#000 var(--sky),#000 var(--cut),rgba(0,0,0,.18) calc(var(--cut) + var(--fall)),transparent calc(var(--cut) + var(--fall) * 2));-webkit-mask-image:var(--m);mask-image:var(--m)}
-body[data-view=home] #irisFade{--sky:38%;--rise:5%;--over:.05;--cut:65%;--fall:3.5%}
+body[data-view=tell] #irisFade{--sky:32%;--rise:5%;--over:.05;--cut:67%;--fall:3%}
 body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFade{--over:1;--cut:102%}
 #irisBox.set #irisFade{transition:--cut .95s cubic-bezier(.6,.02,.1,1),--fall .95s,--sky .95s,--over .95s}
 #iris{position:absolute;left:100px;top:100px;width:520px;height:520px;display:block}
@@ -122,21 +122,28 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .minimic{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair2);background:none;display:grid;place-items:center;padding:0;color:var(--ink);flex:none;transition:transform .12s linear,background .2s,color .2s}
 .minimic.on{background:var(--btn);border-color:var(--btn);color:var(--btnink);transform:scale(calc(1 + var(--lvl) * .16))}
 
-/* ---------- first page: tell it here, by voice or in writing ---------- */
-.first .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(min(11.5svh,98px) + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-.first .display{white-space:nowrap;font-size:min(11.4vw,6.8svh)}.first .lead{max-width:22em;text-wrap:balance;margin-top:min(1.8svh,14px)}
-/* the introduction: what this is, and how it goes, as three stops on a line. Like the sentence above it, it makes room as soon as something is told */
-.intro{margin-top:min(1.7svh,14px);padding-top:min(1.4svh,11px);border-top:1px solid var(--hair)}.intro p{font-size:20px;line-height:1.7;color:var(--ink);text-wrap:pretty}.intro p b{font:600 1em/1.6 var(--fh)}
-.intro ol{list-style:none;margin:min(1.1svh,9px) 0 0;padding:0 25px 0 0}.intro li{position:relative;display:flex;align-items:baseline;gap:12px;padding:3px 0;font:400 min(3.5vw,14.5px)/1.65 var(--f);color:var(--mute)}
+/* ---------- first page: what this is, how it goes, and the way to «روایتِ من» ---------- */
+.first{--e:min(31vw,124px)}.first .display{white-space:nowrap}
+/* the introduction: one sentence, then three stops on a line */
+.intro{margin-top:min(2.7svh,20px)}.intro p{font-size:20px;line-height:1.7;color:var(--ink);text-wrap:pretty}.intro p b{font:600 1em/1.6 var(--fh)}
+.intro ol{list-style:none;margin:min(1.9svh,14px) 0 0;padding:0 25px 0 0}.intro li{--y:15px;position:relative;display:flex;align-items:baseline;gap:12px;padding:6px 0;font:400 min(3.5vw,14.5px)/1.65 var(--f);color:var(--mute)}
 .intro li b{flex:0 0 5.75em;font:600 20px/1.5 var(--fh);color:var(--ink);white-space:nowrap}
-.intro li::before{content:"";position:absolute;right:-25px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}.intro li:not(:last-child)::after{content:"";position:absolute;right:-19.5px;top:26px;height:calc(100% - 15px);width:1px;background:var(--main)}
-.first :is(.again,.paired) :is(.lead,.intro){display:none}.first .paired .talk{--d:min(27vw,13.4svh)}.first #homeExtra{margin-top:14px}.first #homeExtra .lrow{padding:14px 0}.first #homeExtra .lt{font-size:16px;line-height:1.7}.first #pairNote .note{background:rgba(255,255,255,.62);margin-top:18px}
-.first .talk{flex:1;align-content:center;--d:min(33vw,16.2svh);padding:min(5.4svh,44px) 0 min(5svh,42px)}
-.first :is(.said,.speaking) :is(.lead,.intro){display:none}.first .said .talk{--d:min(23vw,11.6svh);padding:min(4.4svh,34px) 0 min(4svh,30px)}
-.said .mic svg{width:28px;height:28px}.said .mic .mtime{font-size:21px}.said .mic #micTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.intro li::before{content:"";position:absolute;right:-25px;top:var(--y);width:12px;height:12px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}.intro li:not(:last-child)::after{content:"";position:absolute;right:-19.5px;top:calc(var(--y) + 14px);height:calc(100% - 15px);width:1px;background:var(--main)}
+.first .btn{margin-top:min(3.8svh,30px)}.first .again .intro{display:none}
+/* the pupil rises over the edge of the paper; it leads to «روایتِ من» too, where it becomes the microphone */
+.first .at.eye{border:0;padding:0;background:none;border-radius:50%;width:var(--e);height:var(--e);bottom:calc(var(--e) / -2)}
+:is(#homeExtra,#tellExtra){margin-top:14px}:is(#homeExtra,#tellExtra) .lrow{padding:14px 0}:is(#homeExtra,#tellExtra) .lt{font-size:16px;line-height:1.7}
+
+/* ---------- «روایتِ من»: tell it here, by voice or in writing. Title, sentence, microphone and the first line to write on fit one screen ---------- */
+.tell .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.tell .lead{max-width:22em;text-wrap:balance;margin-top:4px}.tell #pairNote .note{background:rgba(255,255,255,.62);margin-top:18px}.tell .full .lead{display:none}
+.tell .talk{flex:1;align-content:center;--d:max(84px,min(42vw,26svh - 52px));padding:min(7svh,60px) 0}.tell .full .talk{--d:max(84px,min(28vw,15.6svh))}
+/* once something is told, the pupil draws back, so that the words, the recording and «ادامه» fit one screen */
+.tell .said .lead{display:none}.tell .said .talk{--d:max(52px,min(34vw,26svh - 96px));padding:min(4.4svh,34px) 0 min(4svh,30px)}
+.said .mic svg{width:clamp(26px,4.2svh,36px);height:clamp(26px,4.2svh,36px)}.said .mic .mtime{font-size:21px}.said .mic #micTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .write{position:relative}.write .clips{margin:0 0 18px}.write .field{min-height:58px;padding:8px 0 12px}.write .or{margin-bottom:0}
-/* on the first page «ادامه» stands above the tabs, so home, archive and method stay in reach */
-.first .dock{bottom:calc(80px + env(safe-area-inset-bottom));margin:22px 0 0;padding:0;background:none}.first .dock .btn{box-shadow:0 14px 34px -16px rgba(24,48,64,.55)}
+/* «ادامه» stands above the tabs here, so that they stay in reach */
+.tell .dock{bottom:calc(88px + env(safe-area-inset-bottom));margin:22px 0 0;padding:0;background:none}.tell .dock .btn{box-shadow:0 14px 34px -16px rgba(24,48,64,.55)}
 
 /* ---------- tiles: the four choices, and the two sections of the first page ---------- */
 .svcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.svcs.two{margin-top:0}#v-home .page{min-height:0;padding-bottom:58px}
@@ -189,8 +196,8 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
 .cover>.in{position:relative;padding-top:calc(106px + env(safe-area-inset-top));padding-bottom:138px}
-.first>.in{padding-top:calc(88px + env(safe-area-inset-top))}.cover .lead{margin-top:12px}:is(#v-archive,#v-contact) .cover>.in{padding-bottom:114px}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
-.cover .atitle{max-width:15em}.cover.dark{color:var(--ink)}
+.first>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(var(--e) * 1.27)}.tell>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cover .lead{margin-top:12px}:is(#v-archive,#v-contact) .cover>.in{padding-bottom:114px}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
+.cover .atitle{max-width:15em}.atitle br{display:none}.cover.dark{color:var(--ink)}
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
 .pull{font:400 19px/2.1 var(--f);color:var(--text);text-wrap:pretty}
 .sec{margin-top:50px}.sec:first-child{margin-top:0}.sec h2,.box h2{font:600 21px/1.7 var(--fh);color:var(--ink);margin-bottom:10px}
@@ -245,7 +252,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .ar.plain{padding-bottom:0}.chips{display:flex;flex-wrap:wrap;gap:8px 7px;padding-right:70px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 13px 6px 14px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--hair2);color:var(--ink);font:500 13.5px/1.5 var(--f)}
 .chip i{flex:none;width:11px;height:11px;border-radius:50%;background:#B9D1D7;box-shadow:0 0 0 1px var(--deep)}.chip[data-tone=plan] i{background:var(--sage)}.chip[data-tone=consult] i{background:var(--lemon)}.chip[data-tone=therapy] i{background:var(--deep)}
-.said p{font-size:17px;line-height:2.15;color:var(--text)}.said+.clips{margin-top:22px}
+.said>p{font-size:17px;line-height:2.15;color:var(--text)}.said+.clips{margin-top:22px}
 .links{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:8px}.linkish:disabled{color:var(--mute);text-decoration:none;cursor:default}
 .field.code{font:600 32px/1.5 var(--fe);letter-spacing:.34em;text-align:center;padding-left:.34em;font-feature-settings:"tnum"}
 
@@ -266,11 +273,11 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .tags{display:flex;flex-wrap:wrap;gap:6px 14px}.tag{font:500 13.5px/1.8 var(--f);color:var(--mute)}.tag.hot{background:#A5433A;color:#fff;border-radius:999px;padding:1px 12px}
 .heard summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
 
-/* ---------- always at hand ---------- */
+/* ---------- always at hand: the six pages. On a phone each name stands on two short lines, where there is room on one ---------- */
 .tabs{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center;pointer-events:none}
-.capn{pointer-events:auto;display:flex;padding:0 8px;border-radius:999px;background:var(--deep);box-shadow:0 0 0 1px rgba(247,245,240,.2),0 14px 34px -16px rgba(24,48,64,.55)}
-.tab{position:relative;height:52px;padding:0 21px;border:0;background:none;color:rgba(247,245,240,.84);font:500 14.5px/1 var(--f);transition:color .25s}
-.tab.on{color:#fff}.tab.on::after{content:"";position:absolute;left:50%;bottom:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--lemon)}
+.capn{pointer-events:auto;display:flex;width:min(392px,calc(100% - 24px));padding:0 9px;border-radius:999px;background:var(--deep);box-shadow:0 0 0 1px rgba(247,245,240,.2),0 14px 34px -16px rgba(24,48,64,.55)}
+.tab{position:relative;flex:1 1 0;display:grid;place-items:center;height:62px;padding:0 0 8px;border:0;background:none;color:rgba(247,245,240,.8);font:500 12.8px/1.45 var(--f);transition:color .25s}.tab span{width:min-content}
+.tab.on{color:#fff}.tab.on::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--lemon)}
 .recbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;pointer-events:none}
 .recbar>div{pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(372px,calc(100% - 32px));min-height:62px;padding:7px 8px 7px 10px;border-radius:999px;background:var(--deep);color:var(--paper);box-shadow:0 16px 38px -16px rgba(24,48,64,.6)}
 .rdot{width:10px;height:10px;border-radius:50%;background:var(--lemon);transform:scale(calc(.8 + var(--lvl) * 1.1));transition:transform .08s linear;flex:none}
@@ -299,23 +306,23 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 
 /* ---------- short phones: the microphone and the first line to write on, or all four choices and the button, on one screen ---------- */
 @media (max-height:730px) and (max-width:759px){
-  .first>.in{padding-top:calc(80px + env(safe-area-inset-top))}.first .talk{--d:min(28vw,15svh);padding:min(4.4svh,31px) 0 min(4.6svh,32px)}
-  .first .mic{gap:7px}.first .mic span:not(.mtime){font-size:12.5px}
+  .first>.in,.tell>.in{padding-top:calc(80px + env(safe-area-inset-top))}.tell .mic{gap:7px}
   .step{padding-top:calc(78px + env(safe-area-inset-top))}.sub{margin-top:0;font-size:15px}
   .svcs.picks{margin-top:12px;gap:10px}.picks .svc{min-height:138px;padding:13px 16px}.picks .svc span{line-height:1.65}#v-choose .dock{padding-top:22px}
 }
-@media (max-width:374px){.intro p,.intro li b{font-size:18px}.intro li{font-size:13px;gap:9px}.intro li::before{top:10px}.intro li:not(:last-child)::after{top:24px}}
-@media (max-width:345px){.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
+@media (max-width:374px){.intro p,.intro li b{font-size:18px}.intro li{--y:13.5px;font-size:13px;gap:9px}}
+@media (max-width:345px){.recbar:not(.up) #recLabel{display:none}.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
 @media (max-height:600px) and (max-width:759px){
-  .first .hero{padding-top:calc(62px + env(safe-area-inset-top))}.first .lead{font-size:15px;line-height:1.9}.first .talk{padding:24px 0 20px}
-  .first .mic{gap:4px}.first .mic svg{width:26px;height:26px}.first .mic span:not(.mtime){font-size:12.5px;line-height:1.45;max-width:62px}
+  .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
+  .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:12.5px;line-height:1.45;max-width:62px}
 }
 /* ---------- wide screens ---------- */
+@media (min-width:620px){.capn{width:auto}.tab{flex:none;height:52px;padding:0 17px;font-size:14.5px}.tab span{width:auto;white-space:nowrap}}
 @media (min-width:760px){
   :root{--gut:44px}
   .dlg{align-items:center;padding:24px}.dlg>div{border-radius:30px;padding:44px}
   .btn{width:auto;min-width:240px}.btn.sm{min-width:0}.acts2 .btn{width:100%}
-  .atitle{font-size:44px;line-height:1.5}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
+  .atitle{font-size:44px;line-height:1.5}.atitle br{display:inline}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
   .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}
   .page{padding-top:70px}.ofig{grid-template-columns:190px 1fr;gap:40px}.oring{width:190px;height:190px}.oring b{font-size:37px}.oring b.two{font-size:24px}
   .cap{font-size:25px}.small{width:64px;height:64px;top:132px}
@@ -324,15 +331,16 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   :root{--gut:max(56px,5.4vw)}
   .top .in{height:104px;grid-template-columns:auto 1fr auto}.brand svg{height:46px}.top .by{grid-column:3}.back:not([hidden])~.brand{grid-column:3}
   .tabs{position:absolute;top:0;bottom:auto;height:104px;align-items:center;z-index:4}
-  .capn{background:none;box-shadow:none;padding:0}.tab{font-size:15.5px;color:var(--mute)}.tab.on{color:var(--ink)}body.night .tabs{--ink:var(--paper);--mute:rgba(247,245,240,.86)}.tab.on::after{width:24px;height:6px;margin-left:-12px;bottom:5px;border-radius:3px}
+  .capn{background:none;box-shadow:none;padding:0}.tab{padding:0 min(1.3vw,19px);font-size:15.5px;color:var(--mute)}.tab.on{color:var(--ink)}body.night .tabs{--ink:var(--paper);--mute:rgba(247,245,240,.86)}.tab.on::after{width:24px;height:6px;margin-left:-12px;bottom:5px;border-radius:3px}
   .recbar{bottom:36px}.toast{bottom:36px}
-  body[data-view=home] #irisFade{--over:1;--cut:102%}
-  .first .hero{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;align-content:center;column-gap:4vw;padding-top:104px;padding-bottom:40px}
-  .first :is(.said,.speaking) :is(.lead,.intro){display:block}.first .said .talk{--d:min(16.5vw,29svh);padding:0}.said .mic svg{width:44px;height:44px}.said .mic .mtime{font-size:30px}.said .mic #micTxt{position:static;width:auto;height:auto;clip-path:none}
-  .intro p,.intro li b{font-size:22px}.intro li{font-size:15.5px;gap:16px}.intro li::before{top:13.5px}.intro li:not(:last-child)::after{top:27.5px}
-  .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.first .lead{font-size:19px;margin-top:20px}
-  .first .hd,.first .write,.first .dock{grid-column:1}.first .write{margin-top:34px;max-width:520px}.first .dock{margin-top:26px}.first .dock .btn{box-shadow:none}
-  .first .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
+  body[data-view=tell] #irisFade{--over:1;--cut:102%}
+  :is(.first,.tell) .hero{max-width:none;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-content:center;column-gap:4vw;padding-top:104px;padding-bottom:40px}.tell .hero{grid-template-rows:auto auto auto}
+  .first{--e:min(16.5vw,29svh)}.first .at.eye{position:static;place-self:center}
+  .tell .said .lead{display:block}.tell .said .talk{--d:min(16.5vw,29svh);padding:0}.said .mic svg{width:44px;height:44px}.said .mic .mtime{font-size:30px}.said .mic #micTxt{position:static;width:auto;height:auto;clip-path:none}
+  .intro p,.intro li b{font-size:22px}.intro li{--y:16.5px;font-size:15.5px;gap:16px}
+  .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.tell .st{font-size:min(5.4vw,12svh)}.tell .lead{font-size:19px;margin-top:12px}
+  .tell :is(.hd,.write,.dock){grid-column:1}.tell .write{margin-top:34px;max-width:520px}.tell .dock{margin-top:26px}.tell .dock .btn{box-shadow:none}
+  .tell .talk,.tell .full .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
   .wide{max-width:none}
   .svcs{gap:18px;margin-top:26px}.svcs.two .svc{min-height:230px}.svc{padding:26px 28px;border-radius:32px}.svcs.two .svc b{font-size:min(2.9vw,42px)}.svc span{font-size:15.5px}.svcs.two .svc::after{width:270px;height:270px;left:-96px;bottom:-112px}.svc.bar{padding:22px 28px 24px}
   .dock{position:static;background:none;padding:34px 0 0;margin:0}.step{padding-top:118px;padding-bottom:60px}.st{font-size:56px}
@@ -359,34 +367,23 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <div class="in hero">
       <div class="hd">
         <h1 class="display"><span data-path="0"><i>نزدیک به خود،</i></span> <span data-path="1"><i>نزدیک‌تر به هم.</i></span></h1>
-        <p class="lead">از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده تا قدمِ اول رو با هم برداریم.</p>
+        <div id="homeExtra" hidden></div>
         <div class="intro">
           <p><b>«از نو»</b> یه فضای روان‌شناسیه که کمکت می‌کنه خودت و رابطه‌هات رو بهتر بفهمی.</p>
           <ol>
             <li><b>میگی چی شده</b> <span>با صدای خودت یا با نوشتن</span></li>
             <li><b>انتخاب می‌کنی</b> <span>تحلیل، احتمالات، راه‌حل یا درمانگر</span></li>
-            <li><b>جواب می‌گیری</b> <span>و تو آرشیوت برات می‌مونه</span></li>
+            <li><b>جواب می‌گیری</b> <span>و تو «مسیرِ من» برات می‌مونه</span></li>
           </ol>
         </div>
-        <div id="homeExtra" hidden></div>
-        <div id="pairNote"></div>
+        <button class="btn" type="button" data-go="tell" id="toTell">روایتت رو بگو</button>
       </div>
-      <div class="talk">
-        <button class="mic" type="button" data-mic="story" data-iris id="bigMic" aria-label="بزن و حرف بزن"><svg class="mici" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg><span class="mtime" id="micTime"></span><span id="micTxt" aria-live="polite">بزن و حرف بزن</span></button>
-      </div>
-      <div class="write">
-        <div class="clips" data-clips="story"></div>
-        <p class="or" id="micHint">یا اگه راحت‌تری، بنویس</p>
-        <textarea dir="auto" class="field" id="story" rows="1" placeholder="چی شده، از کِی شروع شده و چه حسی داری؟" aria-label="مشکلت با حرفای خودت"></textarea>
-        <p class="hint" id="kbHint" style="margin-top:14px" hidden>تو این مرورگر ضبط کار نمی‌کنه؛ میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن، خودش می‌نویسه.</p>
-        <div class="msg" id="s1Msg" role="alert"></div>
-      </div>
-      <div class="dock"><button class="btn" type="button" id="s1next" disabled>ادامه</button></div>
+      <button class="at eye" type="button" data-go="tell" data-iris="whole" tabindex="-1" aria-hidden="true"></button>
     </div>
   </div>
   <div class="page"><div class="in wide">
     <div class="svcs two">
-      <button class="svc" type="button" data-go="team" data-tone="night"><b>درمانگرها</b><span>با درمانگرهای «از نو» آشنا شو</span></button>
+      <button class="svc" type="button" data-go="team" data-tone="night"><b>انتخابِ درمانگر</b><span>با درمانگرهای «از نو» آشنا شو</span></button>
       <button class="svc" type="button" data-go="contact"><b>ارتباط با ما</b><span>پیج‌ها، پادکست‌ها و راه‌های تماس</span></button>
     </div>
     <div class="pair" id="pairBox">
@@ -403,6 +400,30 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <p class="en">AZNO</p>
     <p class="foot">خیالت راحت باشه؛ حرفات اینجا محرمانه می‌مونه. هر وقت دلت خواست، می‌تونی کامل پاکشون کنی.<br><button type="button" data-privacy="1">حریمِ خصوصی</button><button type="button" data-wipe="1">پاک کردنِ اطلاعاتم</button></p>
   </div></footer>
+</section>
+
+<section class="view" id="v-tell" hidden>
+  <div class="cover tell">
+    <div class="in hero">
+      <div class="hd">
+        <h1 class="st">روایتِ من</h1>
+        <p class="lead">از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده تا قدمِ اول رو با هم برداریم.</p>
+        <div id="tellExtra" hidden></div>
+        <div id="pairNote"></div>
+      </div>
+      <div class="talk">
+        <button class="mic" type="button" data-mic="story" data-iris id="bigMic" aria-label="بزن و حرف بزن"><svg class="mici" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg><span class="mtime" id="micTime"></span><span id="micTxt" aria-live="polite">بزن و حرف بزن</span></button>
+      </div>
+      <div class="write">
+        <div class="clips" data-clips="story"></div>
+        <p class="or" id="micHint">یا اگه راحت‌تری، بنویس</p>
+        <textarea dir="auto" class="field" id="story" rows="1" placeholder="چی شده، از کِی شروع شده و چه حسی داری؟" aria-label="مشکلت با حرفای خودت"></textarea>
+        <p class="hint" id="kbHint" style="margin-top:14px" hidden>تو این مرورگر ضبط کار نمی‌کنه؛ میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن، خودش می‌نویسه.</p>
+        <div class="msg" id="s1Msg" role="alert"></div>
+      </div>
+      <div class="dock"><button class="btn" type="button" id="s1next" disabled>ادامه</button></div>
+    </div>
+  </div>
 </section>
 
 <section class="view" id="v-choose" hidden>
@@ -442,13 +463,13 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div><label for="mailIn">ایمیلت</label><input class="field ltr" id="mailIn" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="name@example.com"></div>
       <div><div class="msg" id="mailMsg" role="status" style="margin:0 0 14px"></div>
       <button class="btn" type="submit" id="mailGo">کد رو بفرست</button></div>
-      <p class="hint">هر کی به این ایمیل دسترسی داشته باشه، آرشیوت رو هم می‌تونه باز کنه؛ ایمیلی رو بزن که فقط دستِ خودته. فقط برای فرستادنِ همین کد ازش استفاده می‌کنیم.</p>
+      <p class="hint">هر کی به این ایمیل دسترسی داشته باشه، مسیرت رو هم می‌تونه باز کنه؛ ایمیلی رو بزن که فقط دستِ خودته. فقط برای فرستادنِ همین کد ازش استفاده می‌کنیم.</p>
     </form>
     <form class="form" id="codeMail" novalidate hidden>
       <div><label for="codeNum">کدِ شش‌رقمی</label><input class="field ltr code" id="codeNum" inputmode="numeric" autocomplete="one-time-code" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>
       <div><div class="msg" id="codeNote" role="status" style="margin:0 0 14px"></div>
       <button class="btn" type="submit" id="codeGo">باز کن</button></div>
-      <div><p class="hint" id="codeJoin" style="margin-bottom:14px">هرچی رو همین گوشی گفتی هم میره تو همون آرشیو.</p>
+      <div><p class="hint" id="codeJoin" style="margin-bottom:14px">هرچی رو همین گوشی گفتی هم میره تو همون مسیر.</p>
       <p class="hint">کد نیومد؟ پوشه‌ی اسپم رو هم نگاه کن.</p>
       <div class="links"><button class="linkish" type="button" id="codeAgain">دوباره بفرست</button><button class="linkish" type="button" id="codeOther">یه ایمیلِ دیگه</button></div></div>
     </form>
@@ -496,8 +517,9 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 
 <section class="view" id="v-team" hidden>
   <div class="cover dark"><div class="in">
-    <h1 class="atitle">درمانگرها</h1>
-    <p class="lead">آقای فروغمند فرمت رو می‌خونه و درمانگرِ مناسبت رو خودش انتخاب می‌کنه.</p>
+    <p class="eyebrow">انتخابِ درمانگر</p>
+    <h1 class="atitle">برای قدم بعدی، <br>همراه مناسب خودت را پیدا کن.</h1>
+    <p class="lead">در «از نو» می‌توانی با بررسی تخصص، رویکرد و تجربه درمانگران، آگاهانه همراهی را انتخاب کنی که با نیازهایت هماهنگ‌تر است.</p>
     <i class="at" data-iris="whole" data-tone="night"></i>
   </div></div>
   <div class="page"><div class="in" id="teamBody"></div></div>
@@ -559,9 +581,12 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 </main>
 
 <nav class="tabs" aria-label="بخش‌ها"><div class="capn">
-  <button class="tab" type="button" data-tab="home">خانه</button>
-  <button class="tab" type="button" data-tab="method">روشِ از نو</button>
-  <button class="tab" type="button" data-tab="archive">آرشیو</button>
+  <button class="tab" type="button" data-tab="home"><span>خانه</span></button>
+  <button class="tab" type="button" data-tab="method"><span>روشِ از&nbsp;نو</span></button>
+  <button class="tab" type="button" data-tab="tell"><span>روایتِ من</span></button>
+  <button class="tab" type="button" data-tab="archive"><span>مسیرِ من</span></button>
+  <button class="tab" type="button" data-tab="team"><span>انتخابِ درمانگر</span></button>
+  <button class="tab" type="button" data-tab="contact"><span>ارتباط با&nbsp;ما</span></button>
 </div></nav>
 
 <div class="recbar" id="recBar" hidden><div role="status" aria-live="polite">
@@ -576,7 +601,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <ul>
     <li>صدا یا نوشته‌هات، بدون اسم، روی سرورِ «از نو» ذخیره میشه تا چیزهایی که انتخاب می‌کنی برات آماده بشه و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
     <li>برای تحلیل، راه‌حل و احتمالات، حرفات با سرویس‌های هوش مصنوعی پردازش میشه.</li>
-    <li id="consentMail" hidden>اگه خودت آرشیوت رو به ایمیلت وصل کنی، با کدی که به همون ایمیل میاد رو گوشی‌ها و مرورگرهای دیگه هم باز میشه.</li>
+    <li id="consentMail" hidden>اگه خودت «مسیرِ من» رو به ایمیلت وصل کنی، با کدی که به همون ایمیل میاد رو گوشی‌ها و مرورگرهای دیگه هم باز میشه.</li>
     <li>اگه درمانگر بخوای، آقای فروغمند حرف‌ها و صداهایی که می‌فرستی رو می‌بینه تا درمانگرِ مناسبت رو انتخاب کنه.</li>
     <li>هر وقت خواستی، از پایینِ صفحه‌ی اول همش رو پاک کن.</li>
     <li>«از نو» جای درمانگر رو نمی‌گیره و برای شرایطِ اضطراری نیست.</li>
@@ -624,7 +649,7 @@ const CHEV = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19
 const PLAY = '<svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="pz" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
 const WAVE = '<svg class="i" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>';
 const XSVG = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-const titleOf = c => c.title || c.topic || 'ماجرای تو';
+const titleOf = c => c.title || c.topic || 'روایتِ من';
 const rowTitle = c => c.quiet ? 'یه ماجرای قبلی' : titleOf(c); // in lists others might see
 const PARTS = ['analysis', 'plan', 'consult'];
 const SHOWN = ['analysis', 'consult', 'plan']; // the order in which they are offered and listed
@@ -688,7 +713,7 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 // ---------- state ----------
 const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '' });
 const blankForm = () => ({ name: '', contact: '', problem: '', times: '', voices: [], caseId: '' });
-let S = { view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null };
+let S = { ver: 2, view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null };
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
 let pairReady = new Set(), navDepth = 0, sig = {};
 const requested = new Set(LS.get('binesh-requested', []));
@@ -750,13 +775,14 @@ function mark(id) {
   }
   return '<svg class="mk" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><circle cx="26" cy="26" r="8.4" fill="var(--deep)" stroke="none"/><path d="' + d + '"/></svg>';
 }
+const twoPaths = v => v === 'home' || v === 'tell';
 const IR = (() => {
   const box = $('#irisBox'), cv = $('#iris'), x = cv.getContext && cv.getContext('2d');
   if (!x) { box.hidden = true; document.body.classList.add('flat'); const no = () => {}; return { shape: no, hear: no, rest: no, near: no, fill: no, place: no, start: no }; }
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2, U = 720, PUPIL = .2, C = 260, P0 = U / 2 * PUPIL, M = 180, FLAT = .3;
   const CO = [], SI = [], AN = []; for (let i = 0; i <= M; i++) { const a = i / M * TAU - Math.PI / 2; AN.push(a); CO.push(Math.cos(a)); SI.push(Math.sin(a)); }
   const V = new Float32Array(M).fill(FLAT), past = new Float32Array(48); let T = Array(M).fill(FLAT); // the hills now, and where they are heading
-  let night = false, lemon = false, walk = 0, W0 = 0, W1 = 0; // night = on the deep blue; lemon = a lemon pupil; walk = which of the two paths is lit on the first page
+  let night = false, lemon = false, walk = 0, W0 = 0, W1 = 0; // night = on the deep blue; lemon = a lemon pupil; walk = which of the two paths is lit
   let D = 1, S1 = 1, K = 15, raf = 0, idle = 0, last = 0, open = 0, lvl = 0, want = 0, full = 1, shp = null, live = false, away = false, slow = 0, pos = '';
   function size() {
     const d = Math.min(slow < 0 ? 1.25 : 2.5, (window.devicePixelRatio || 1) * Math.max(1, S1)); K = (S1 < .42 ? 8 : S1 < .8 ? 12 : 15) - (slow < 0 ? 4 : 0);
@@ -771,7 +797,7 @@ const IR = (() => {
       x.closePath(); x.lineWidth = P0 * (.0155 - .005 * f) * thin; x.strokeStyle = (f < .16 ? night ? 'rgba(245,217,91,' : 'rgba(36,75,99,' : night ? 'rgba(170,200,208,' : 'rgba(111,158,170,') + ((f < .16 ? .8 : 1) * Math.pow(1 - f * .93, .9)).toFixed(3) + ')'; x.stroke();
     }
     // two dots on two paths, one near the self and one further out, each going its own way; the lit one is larger
-    if (document.body.dataset.view === 'home') for (const [f, way, w, at] of [[.30, .34, W0, 2.2], [.74, -.21, W1, -.7]]) {
+    if (twoPaths(document.body.dataset.view)) for (const [f, way, w, at] of [[.30, .34, W0, 2.2], [.74, -.21, W1, -.7]]) {
       const a = at + t * way, i = ((a + Math.PI / 2) / TAU % 1 + 1) % 1 * M, j = Math.floor(i), q = V[j % M] + (V[(j + 1) % M] - V[j % M]) * (i - j), r = p0 * (1 + (lineAt(f, a, q, t) - 1) * open);
       x.beginPath(); for (let n = 0; n <= M; n++) { const rr = p0 * (1 + (lineAt(f, AN[n], V[n % M], t) - 1) * open); n ? x.lineTo(CO[n] * rr, SI[n] * rr) : x.moveTo(CO[n] * rr, SI[n] * rr); } x.closePath(); x.lineWidth = P0 * (.02 + .012 * w); x.strokeStyle = 'rgba(36,75,99,' + (.42 + .5 * w).toFixed(3) + ')'; x.stroke();
       x.beginPath(); x.arc(Math.cos(a) * r, Math.sin(a) * r, P0 * (.085 + .045 * w) * open, 0, TAU); x.fillStyle = '#F5D95B'; x.fill(); x.lineWidth = P0 * .024; x.strokeStyle = '#244B63'; x.stroke();
@@ -826,9 +852,10 @@ const IR = (() => {
   };
 })();
 // the two halves of the slogan are two paths: closer to yourself, closer to each other. They light up in turn, in the words and in the drawing; a tap picks one.
+// The drawing keeps them where it becomes the microphone.
 const PATHS = $$('.display [data-path]'); let pathT = 0;
 function lightPath(i) { PATHS.forEach((e, k) => e.classList.toggle('on', k === i)); IR.path(i); }
-function turnPaths(i) { clearInterval(pathT); lightPath(i); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pathT = setInterval(() => { if (S.view === 'home' && !document.hidden && !cur && document.activeElement !== $('#story')) lightPath(PATHS[0].classList.contains('on') ? 1 : 0); }, 4200); }
+function turnPaths(i) { clearInterval(pathT); lightPath(i); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pathT = setInterval(() => { if (twoPaths(S.view) && !document.hidden && !cur && document.activeElement !== $('#story')) lightPath(PATHS[0].classList.contains('on') ? 1 : 0); }, 4200); }
 PATHS.forEach((e, i) => { e.onclick = () => turnPaths(i); e.onpointerenter = v => { if (v.pointerType === 'mouse') turnPaths(i); }; });
 
 // ---------- server ----------
@@ -997,7 +1024,7 @@ function unclip(id) {
     const u = blobs.get(id); if (u) URL.revokeObjectURL(u);
     blobs.delete(id); raws.delete(id); if (playingId === id) player.pause();
   }
-  if (S.view === 'home') IR.shape(draftShape());
+  if (S.view === 'tell') IR.shape(draftShape());
   paintClips(); paintRec(); saveState();
 }
 function playClip(id) {
@@ -1049,10 +1076,9 @@ function paintRec() {
   $('#micTxt').textContent = on ? 'دارم گوش می‌دم' : starting ? 'یه لحظه…' : ups ? 'دارم ذخیره‌ش می‌کنم' : saved ? 'ذخیره شد' : 'بزن و حرف بزن';
   $('#micHint').textContent = saved ? 'اگه حرفی مونده، دوباره بزن یا بنویس' : 'یا اگه راحت‌تری، بنویس';
   $('#s1next').disabled = !begun() || !!cur || starting || ups > 0;
-  const hero = $('#v-home .hero'), was = hero.classList.contains('said'), now = !begun() && !ups ? false : was || hasVoice() || ups > 0 || !typing();
+  const hero = $('#v-tell .hero'), was = hero.classList.contains('said'), now = !begun() && !ups ? false : was || hasVoice() || ups > 0 || !typing();
   if (was !== now) hero.classList.toggle('said', now);
-  hero.classList.toggle('speaking', on || starting); // the lines that the voice bends need the room more than the words above them
-  if (S.view === 'home') IR.place(); // «ادامه» or a longer text moves the pupil too, on a tall phone without making the page any taller
+  if (S.view === 'tell') IR.place(); // «ادامه» or a longer text moves the pupil too, on a tall phone without making the page any taller
 }
 
 // ---------- jobs: the server works in the background; the page asks how far it is ----------
@@ -1109,7 +1135,7 @@ function finishJob(c, code) {
       if (p.more) go(firstView(c, p.parts)); else { S.hist = []; go(firstView(c, p.parts), true); }
       if (failed.length) toast('«' + failed.map(x => PART_NAME[x]).join('» و «') + '» این بار آماده نشد؛ از پایینِ صفحه دوباره بزن.');
       else if (p.req) toast('فرمت هم رسید؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
-    } else { render(); toast(c.quiet ? 'نتیجه‌ت آماده شد؛ از آرشیو بازش کن.' : '«' + titleOf(c) + '» آماده شد؛ از آرشیو بازش کن.'); }
+    } else { render(); toast(c.quiet ? 'نتیجه‌ت آماده شد؛ از «مسیرِ من» بازش کن.' : '«' + titleOf(c) + '» آماده شد؛ از «مسیرِ من» بازش کن.'); }
   } else {
     if (code === 'solo' && p.draft && S.draft.cid === p.id) S.draft.pair = null;
     const m = errText({ code: code || 'server' }) + (p.req ? ' فرمت رسید.' : '');
@@ -1193,7 +1219,7 @@ async function joinPair(raw) {
   try {
     const j = await call('pairJoin', { code });
     S.draft.pair = { code: j.code, role: 'b', topic: j.topic || '' };
-    msg.textContent = ''; $('#codeIn').value = ''; $('#codeForm').hidden = true; render(); scrollTo(0, 0); saveState();
+    msg.textContent = ''; $('#codeIn').value = ''; $('#codeForm').hidden = true; go('tell'); saveState();
   } catch (e) {
     msg.textContent = ({ nocode: 'این کد پیدا نشد. یه بار دیگه نگاش کن.', used: 'با این کد قبلاً نتیجه‌ی دونفره ساخته شده.', self: 'این کدِ خودته؛ باید پارتنرت تو گوشیِ خودش بزنتش.', code: 'کد رو کامل بزن؛ شش تا حرف و عدد بعد از BN.' })[e && e.code] || errText(e);
   }
@@ -1202,7 +1228,7 @@ async function checkPairs() {
   if (!API || document.hidden || !cases.some(c => c.pair && c.pair.role === 'a' && !c.pair.done)) return;
   try {
     const j = await call('pairCheck'), n = new Set(j.ready || []);
-    if ([...n].some(id => !pairReady.has(id))) toast('نتیجه‌ی دونفره‌تون آماده‌ست؛ از آرشیو بازش کن.');
+    if ([...n].some(id => !pairReady.has(id))) toast('نتیجه‌ی دونفره‌تون آماده‌ست؛ از «مسیرِ من» بازش کن.');
     if ([...n].join() !== [...pairReady].join()) { pairReady = n; sig = {}; render(); }
   } catch (e) {}
 }
@@ -1285,8 +1311,8 @@ async function sync() {
   cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(hasAny)); saveCases();
   if (Array.isArray(j.forms)) { forms = j.forms; LS.set('binesh-forms', forms); for (const f of forms) markRequested(f.caseId); }
   if (!hasConsent() && filled()) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it
-  if (gone) { toast('این گوشی از آرشیوت خارج شده. با ایمیلت دوباره بازش کن.'); if (!['home', 'choose', 'session', 'method', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
-  if (AC.on && before && AC.phones > before) toast('آرشیوت رو یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ آرشیو بیرونش کن.');
+  if (gone) { toast('مسیرت دیگه رو این گوشی باز نیست. با ایمیلت دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'method', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
+  if (AC.on && before && AC.phones > before) toast('مسیرت رو یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ «مسیرِ من» بیرونش کن.');
   sig = {}; render();
 }
 let mailBusy = false, mailT = 0;
@@ -1297,9 +1323,9 @@ function renderMail() {
   if (S.mail && Date.now() - S.mail.at > 15 * 60000) S.mail = null;
   const m = S.mail, own = filled();
   $('#mailForm').hidden = !!m; $('#codeMail').hidden = !m;
-  $('#mailT').textContent = m ? 'کد رو بزن' : own ? 'آرشیوت رو همه‌جا داشته باش' : 'آرشیوت رو باز کن';
+  $('#mailT').textContent = m ? 'کد رو بزن' : own ? 'مسیرت رو همه‌جا داشته باش' : 'مسیرت رو باز کن';
   $('#mailLead').innerHTML = m ? 'یه کدِ شش‌رقمی به <bdi class="ltr">' + esc(m.to) + '</bdi> فرستادیم؛ تا ۱۵ دقیقه کار می‌کنه.'
-    : own ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. از این به بعد آرشیوت با همین ایمیل رو هر گوشی و مرورگری باز میشه.' : 'همون ایمیلی رو بزن که آرشیوت رو بهش وصل کردی؛ یه کدِ شش‌رقمی برات میاد.';
+    : own ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. از این به بعد مسیرت با همین ایمیل رو هر گوشی و مرورگری باز میشه.' : 'همون ایمیلی رو بزن که مسیرت رو بهش وصل کردی؛ یه کدِ شش‌رقمی برات میاد.';
   $('#codeJoin').hidden = !own; // so that nobody puts what someone else told on this phone into their own archive without knowing
   $('#mailGo').disabled = $('#codeGo').disabled = mailBusy;
   if (m) { paintAgain(); if (!mailT && waitLeft() > 0) mailT = setInterval(paintAgain, 1000); }
@@ -1331,11 +1357,11 @@ async function mailOpen() {
   mailBusy = false; msg.textContent = ''; inp.value = ''; $('#mailIn').value = ''; S.mail = null; setAC({ mail: true, on: true }); AC.to = masked(to); LS.set('binesh-mail', AC); saveState(true); // the address itself does not stay here
   await sync().catch(() => {}); checkPairs();
   S.hist = []; S.view = 'archive'; sig = {}; render(); scrollTo(0, 0);
-  toast(j.fresh === false ? 'آرشیوت باز شد.' : own ? 'آرشیوت به ایمیلت وصل شد.' : 'به این ایمیل هنوز آرشیوی وصل نبود. از این به بعد هرچی بگی بهش وصله.');
+  toast(j.fresh === false ? 'مسیرت باز شد.' : own ? 'مسیرت به ایمیلت وصل شد.' : 'به این ایمیل هنوز چیزی وصل نبود. از این به بعد هرچی بگی بهش وصله.');
 }
 const ASK = {
-  leave: ['از این گوشی خارج بشی؟', 'آرشیوت از این گوشی برداشته میشه، ولی پاک نمیشه؛ هر وقت خواستی با همون ایمیل دوباره بازش کن.', 'خارج شو', () => mailLeave()],
-  part: ['از این ایمیل جدا بشه؟', 'آرشیوت فقط رو همین گوشی می‌مونه و دیگه با این ایمیل جایی باز نمیشه. بعدش می‌تونی به یه ایمیلِ دیگه وصلش کنی.', 'جداش کن', () => mailPart()]
+  leave: ['از این گوشی خارج بشی؟', 'مسیرت از این گوشی برداشته میشه، ولی پاک نمیشه؛ هر وقت خواستی با همون ایمیل دوباره بازش کن.', 'خارج شو', () => mailLeave()],
+  part: ['از این ایمیل جدا بشه؟', 'مسیرت فقط رو همین گوشی می‌مونه و دیگه با این ایمیل جایی باز نمیشه. بعدش می‌تونی به یه ایمیلِ دیگه وصلش کنی.', 'جداش کن', () => mailPart()]
 };
 let asking = '';
 function ask(k) { asking = k; const a = ASK[k], b = $('#askYes'); $('#askT').textContent = a[0]; $('#askP').textContent = a[1]; b.textContent = a[2]; b.disabled = false; $('#askSheet').hidden = false; }
@@ -1350,11 +1376,11 @@ async function mailPart() {
   const b = $('#askYes'); b.disabled = true; if (!whenVoiceDone(mailPart)) return; let j = null;
   try { j = await call('mailPart'); } catch (e) { b.disabled = false; toast(errText(e)); return; }
   for (const v of S.draft.voices.concat(S.form.voices)) if (v.path && j.from && v.path.startsWith(j.from + '/')) v.path = j.to + v.path.slice(j.from.length);
-  $('#askSheet').hidden = true; setAC({ mail: AC.mail, on: false }); await sync().catch(() => {}); sig = {}; render(); toast('آرشیوت از اون ایمیل جدا شد. الان فقط رو همین گوشیه.');
+  $('#askSheet').hidden = true; setAC({ mail: AC.mail, on: false }); await sync().catch(() => {}); sig = {}; render(); toast('مسیرت از اون ایمیل جدا شد. الان فقط رو همین گوشیه.');
 }
 async function mailOthers(b) {
   b.disabled = true;
-  try { await call('mailOut', { others: true }); setAC(Object.assign({}, AC, { phones: 1 })); renderArchive(); toast('آرشیوت الان فقط رو همین گوشی بازه.'); }
+  try { await call('mailOut', { others: true }); setAC(Object.assign({}, AC, { phones: 1 })); renderArchive(); toast('مسیرت الان فقط رو همین گوشی بازه.'); }
   catch (e) { b.disabled = false; toast(errText(e)); }
 }
 // under a result, for someone who has not tied their archive to an address: where this answer is kept, and how to keep it for good
@@ -1370,7 +1396,7 @@ function go(view, replace) {
   if (view === 'admin') adminLoad();
 }
 function back() {
-  S.view = S.hist.pop() || 'home'; render(); scrollTo(0, 0);
+  S.view = S.hist.pop() || (S.view === 'choose' ? 'tell' : 'home'); render(); scrollTo(0, 0);
 }
 function toChoose() {
   if (!whenVoiceDone(toChoose)) return;
@@ -1388,11 +1414,12 @@ function render() {
   const came = document.body.dataset.view !== v;
   for (const s of $$('.view')) s.hidden = s.id !== 'v-' + v;
   document.body.dataset.view = v; document.body.classList.toggle('night', v === 'session' || v === 'team');
-  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', method: 'method' }[v] || 'home';
+  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', method: 'method', tell: 'tell', choose: 'tell', team: 'team', session: 'team', contact: 'contact' }[v] || 'home';
   for (const b of $$('.tab')) { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
-  $('#backBtn').hidden = !(['choose', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'admin'].includes(v) || (['plan', 'method', 'archive'].includes(v) && S.hist.length));
+  $('#backBtn').hidden = !(['choose', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'admin'].includes(v) || (['plan', 'method', 'archive', 'team', 'contact'].includes(v) && S.hist.length));
   if (v !== 'admin' && location.hash === '#admin') { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   if (v === 'home') renderHome();
+  if (v === 'tell') renderTell();
   if (v === 'choose') renderChoose();
   if (v === 'archive') renderArchive();
   if (v === 'story') renderStory();
@@ -1409,7 +1436,7 @@ function render() {
   paintClips(); paintRec(); saveState(); loadKept();
   $$('.view:not([hidden]) textarea').forEach(grow);
   if (came) { document.body.classList.toggle('arrive', ['analysis', 'consult', 'plan', 'exercise', 'story', 'form'].includes(v)); clearTimeout(arriveT); arriveT = setTimeout(() => document.body.classList.remove('arrive'), 1200); }
-  IR.shape(v === 'home' || v === 'choose' ? draftShape() : v === 'form' ? shapeOf(S.formId) : ['story', 'analysis', 'consult', 'exercise'].includes(v) ? shapeOf(S.caseId) : v === 'plan' && planCase() ? shapeOf(planCase().id) : null); IR.place();
+  IR.shape(twoPaths(v) || v === 'choose' ? draftShape() : v === 'form' ? shapeOf(S.formId) : ['story', 'analysis', 'consult', 'exercise'].includes(v) ? shapeOf(S.caseId) : v === 'plan' && planCase() ? shapeOf(planCase().id) : null); IR.place();
 }
 const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.caseId) : cases.find(c => c.plan) || null;
 const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '') + '" type="button" ' + attrs + '>' + (mk || '') + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>';
@@ -1419,15 +1446,22 @@ const lost = t => spread({ title: t, body: '<button class="btn" type="button" da
 function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
 }
+const waitRow = () => S.pending ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(S.pending.id)) : '';
 function renderHome() {
   const p = S.pending, d = S.draft, s = JSON.stringify([[...pairReady], cases.length, p && p.id]);
   if (sig.home !== s) {
     sig.home = s;
-    const h = readyRows() + (p ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(p.id)) : '');
+    const h = readyRows() + waitRow();
     $('#homeExtra').innerHTML = h && '<div class="rows">' + h + '</div>'; $('#homeExtra').hidden = !h; $('#v-home .hero').classList.toggle('again', !!h);
   }
-  const n = pairNote(); if ($('#pairNote').innerHTML !== n) $('#pairNote').innerHTML = n;
-  $('#pairBox').hidden = !!d.pair; $('#v-home .hero').classList.toggle('paired', !!d.pair);
+  $('#toTell').textContent = begun() ? 'ادامه‌ی روایتت' : 'روایتت رو بگو';
+  $('#pairBox').hidden = !!d.pair;
+}
+function renderTell() {
+  const d = S.draft, h = waitRow(), n = pairNote();
+  $('#tellExtra').innerHTML = h && '<div class="rows">' + h + '</div>'; $('#tellExtra').hidden = !h;
+  if ($('#pairNote').innerHTML !== n) $('#pairNote').innerHTML = n;
+  $('#v-tell .hero').classList.toggle('full', !!(h || n)); // the row or the note takes the place of the sentence
   const ta = $('#story'); if (document.activeElement !== ta && ta.value !== d.story) ta.value = d.story;
   $('#kbHint').hidden = canRecord();
 }
@@ -1500,21 +1534,21 @@ function renderArchive() {
   const s = JSON.stringify([mine, forms.map(f => f.id), [...pairReady], requested.size, p && p.id, AC]);
   if (sig.ar === s) return; sig.ar = s;
   const list = mine.map(c => ({ t: c.createdAt || 0, h: arCase(c) })).concat(alone.map(f => ({ t: f.at || 0, h: '<div class="ar plain">' + lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', esc(day(f.at)) + '؛ فرستاده شد', mark(f.id)) + '</div>' }))).sort((a, b) => b.t - a.t);
-  const top = readyRows() + (p ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(p.id)) : ''), pl = mine.find(c => c.plan);
+  const top = readyRows() + waitRow(), pl = mine.find(c => c.plan);
   let h = top && '<div class="rows">' + top + '</div>';
   if (pl) { const n = pl.plan.exercises.length, k = Object.values(pl.logs || {}).reduce((a, l) => a + l.length, 0); h += '<button class="svc bar" type="button" data-case="' + esc(pl.id) + '" data-to="plan"' + (top ? ' style="margin-top:24px"' : '') + '><b>تمرینام</b><span>' + fa(n) + ' تا تمرینِ مخصوصِ خودت' + (k ? '؛ تا حالا ' + fa(k) + ' بار انجامشون دادی' : '') + '</span></button>'; }
-  h += list.length ? '<div class="ars">' + list.map(x => x.h).join('') + '</div>' : top ? '' : '<p class="pull">هنوز چیزی اینجا نیست.</p><button class="btn" style="margin-top:26px" type="button" data-tab="home">از اینجا شروع کن</button>';
+  h += list.length ? '<div class="ars">' + list.map(x => x.h).join('') + '</div>' : top ? '' : '<p class="pull">هنوز چیزی اینجا نیست.</p><button class="btn" style="margin-top:26px" type="button" data-tab="tell">از اینجا شروع کن</button>';
   h += arFoot(list.length > 0);
-  $('#arBody').innerHTML = spread({ title: 'آرشیو', lead: 'هرچی گفتی و هر جوابی که گرفتی، اینجا برات می‌مونه.', body: h });
+  $('#arBody').innerHTML = spread({ title: 'مسیرِ من', lead: 'هرچی گفتی و هر جوابی که گرفتی، اینجا برات می‌مونه.', body: h });
 }
 // where the archive opens, and how to leave or erase it
 function arFoot(has) {
   const erase = '<button class="linkish" type="button" data-wipe="1">پاک کردنِ همش</button>';
-  if (AC.on) return '<div style="margin-top:34px"><p class="hint">آرشیوت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله و رو هر گوشی و مرورگری با همین ایمیل باز میشه.' + (AC.phones > 1 ? ' الان رو ' + (AC.phones > 2 ? fa(AC.phones - 1) : 'یه') + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" data-others="1">از ' + (AC.phones > 2 ? 'اونا' : 'اون') + ' خارج شو</button>' : '') + '</p>'
+  if (AC.on) return '<div style="margin-top:34px"><p class="hint">مسیرت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله و رو هر گوشی و مرورگری با همین ایمیل باز میشه.' + (AC.phones > 1 ? ' الان رو ' + (AC.phones > 2 ? fa(AC.phones - 1) : 'یه') + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" data-others="1">از ' + (AC.phones > 2 ? 'اونا' : 'اون') + ' خارج شو</button>' : '') + '</p>'
     + '<div class="links"><button class="linkish" type="button" data-ask="leave">خروج از این گوشی</button><button class="linkish" type="button" data-ask="part">جدا کردن از این ایمیل</button>' + (has ? erase : '') + '</div></div>';
-  if (!has) return AC.mail ? '<p class="hint" style="margin-top:26px">قبلاً آرشیوت رو به ایمیلت وصل کردی؟ <button class="linkish tiny" type="button" data-go="mail">بازش کن</button></p>' : '';
-  if (!offer()) return '<p class="hint" style="margin-top:34px">آرشیوت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>';
-  return '<div class="box"><h2>آرشیوت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. به ایمیلت وصلش کن تا جاهای دیگه هم با یه کد باز بشه.</p><button class="btn ghost" type="button" style="margin-top:16px" data-go="mail">به ایمیلم وصلش کن</button></div><div class="links" style="margin-top:22px">' + erase + '</div>';
+  if (!has) return AC.mail ? '<p class="hint" style="margin-top:26px">قبلاً مسیرت رو به ایمیلت وصل کردی؟ <button class="linkish tiny" type="button" data-go="mail">بازش کن</button></p>' : '';
+  if (!offer()) return '<p class="hint" style="margin-top:34px">مسیرت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>';
+  return '<div class="box"><h2>مسیرت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. به ایمیلت وصلش کن تا جاهای دیگه هم با یه کد باز بشه.</p><button class="btn ghost" type="button" style="margin-top:16px" data-go="mail">به ایمیلم وصلش کن</button></div><div class="links" style="margin-top:22px">' + erase + '</div>';
 }
 function renderStory() {
   const c = getCase(S.caseId), s = JSON.stringify([c, requested.has(S.caseId), forms.length]);
@@ -1535,7 +1569,7 @@ function renderForm() {
   if (!f) { $('#foBody').innerHTML = lost('این فرم پیدا نشد.'); return; }
   const kv = [['اسمت', f.name], ['از کجا بهت پیام بدیم', f.contact], ['وقت‌هایی که برات بهتره', f.times]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p><bdi>' + esc(x[1]) + '</bdi></p></div>').join('');
   $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: 'آقای فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر برای هماهنگی بهت پیام می‌دیم.', body:
-    (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم رو گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">کلِ آرشیو رو پاک کن</button></div>' : '')
+    (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم رو گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">همش رو پاک کن</button></div>' : '')
     + (f.problem || (f.voices || []).length ? '<div class="sec">' + (f.problem ? '<div class="said">' + paras(f.problem) + '</div>' : '') + keptBox(f.voices) + '</div>' : '') + (kv && '<div class="kv"' + (f.problem || (f.voices || []).length ? ' style="margin-top:34px"' : '') + '>' + kv + '</div>')
     + (c && hasAny(c) ? '<div class="sec"><div class="rows">' + lrow('data-story="' + esc(c.id) + '"', esc(rowTitle(c)), 'ماجرایی که همراهِ فرم رفت', mark(c.id)) + '</div></div>' : '') });
 }
@@ -1573,7 +1607,7 @@ function renderAnalysis() {
     h += madeBy('این تحلیل');
   }
   h += moreOptions(c, 'analysis') + pairInvite(c);
-  $('#anBody').innerHTML = spread({ eye: c.couple ? 'تحلیلِ ماجرای شما' : 'تحلیلِ ماجرای تو', title: esc(titleOf(c)), body: h });
+  $('#anBody').innerHTML = spread({ eye: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', title: esc(titleOf(c)), body: h });
 }
 function renderConsult() {
   const c = getCase(S.caseId);
@@ -1683,7 +1717,7 @@ document.addEventListener('click', e => {
   if (t.id === 'consentYes') { LS.set('binesh-consent', CONSENT_V); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
   if (t.id === 'consentNo') { $('#consent').hidden = true; afterConsent = null; toast('باشه. بدونِ این، نمی‌تونم حرفات رو نگه دارم.'); return; }
   if (t.id === 'consentOk') { $('#consent').hidden = true; return; }
-  if (ds.wipe) { $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات از سرور و از همه‌ی گوشی‌هایی که آرشیوت روشون بازه پاک میشه و دیگه برنمی‌گرده.' : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.'; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
+  if (ds.wipe) { $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات از سرور و از همه‌ی گوشی‌هایی که مسیرت روشون بازه پاک میشه و دیگه برنمی‌گرده.' : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.'; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
   if (t.id === 'wipeYes') { wipe(); return; }
   if (t.id === 'wipeNo') { $('#wipeSheet').hidden = true; return; }
   if (ds.ask) { ask(ds.ask); return; }
@@ -1706,8 +1740,8 @@ document.addEventListener('input', e => {
   else return;
   saveState();
 });
-$('#story').addEventListener('blur', paintRec); if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (S.view === 'home') paintRec(); });
-for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0], ['pointerup', 0], ['pointercancel', 0]]) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.mic')) IR.near(on); }, { passive: true });
+$('#story').addEventListener('blur', paintRec); if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (S.view === 'tell') paintRec(); });
+for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0], ['pointerup', 0], ['pointercancel', 0]]) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.mic,.eye')) IR.near(on); }, { passive: true });
 $('#codeForm').addEventListener('submit', e => { e.preventDefault(); joinPair($('#codeIn').value); });
 $('#sessForm').addEventListener('submit', submitSession);
 $('#mailForm').addEventListener('submit', e => { e.preventDefault(); mailSend($('#mailIn').value); });
@@ -1731,10 +1765,11 @@ function restore() {
     const p = d.pending;
     S.pending = p && p.id && Array.isArray(p.parts) && Date.now() - (p.t0 || 0) < 30 * 60000 ? Object.assign({}, p, { miss: 0, ts: 0 }) : null;
   }
-  if (S.view === 'problem') S.view = S.step === 2 ? 'choose' : 'home'; // saved before 26 Dec 2026, when telling and choosing were two steps of one page
+  if (S.view === 'problem') S.view = S.step === 2 ? 'choose' : 'tell'; // saved before 26 Dec 2026, when telling and choosing were two steps of one page
+  if (d && !d.ver && S.view === 'home' && begun()) S.view = 'tell'; // saved before 27 Dec 2026, when people told it on the first page
   delete S.step; delete S.fromTab;
   if (!S.mail || !S.mail.to || Date.now() - (S.mail.at || 0) > 15 * 60000) S.mail = null; // someone who went to their mailbox for the code finds this page as they left it
-  if (!['home', 'choose', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'method'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = 'home';
+  if (!['home', 'tell', 'choose', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact', 'method'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = S.view === 'choose' ? 'tell' : 'home';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
   if (S.view === 'session') fillSession();
 }
@@ -1742,7 +1777,7 @@ async function boot() {
   restore(); render();
   if (S.view === 'admin') adminLoad();
   if (S.pending) { if (S.pending.wait) showBusy(); poll(0); }
-  try { const w = sessionStorage.getItem('binesh-wiped'); if (w) { sessionStorage.removeItem('binesh-wiped'); toast(w === 'out' ? 'از این گوشی خارج شدی. آرشیوت سرِ جاشه.' : 'همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
+  try { const w = sessionStorage.getItem('binesh-wiped'); if (w) { sessionStorage.removeItem('binesh-wiped'); toast(w === 'out' ? 'از این گوشی خارج شدی. مسیرت سرِ جاشه.' : 'همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
   $('#consentMail').hidden = !AC.mail;
   if (!API) return;
   if (!hasConsent() && !AC.on) { try { const n = ++asked, j = await call('me'); if (n === asked) { setAC(j); if (S.view === 'archive') render(); } } catch (e) {} return; }
