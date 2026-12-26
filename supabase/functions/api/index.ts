@@ -7,6 +7,7 @@
 // Secrets: ANTHROPIC_API_KEY, ELEVENLABS_API_KEY, ADMIN_KEY (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and
 // SUPABASE_ANON_KEY come from Supabase). Optional: CLAUDE_MODEL, STT_MODEL, EFFORT_UNDERSTAND, EFFORT_WRITE,
 // DAILY_AI_PER_DEVICE, DAILY_AI_PER_IP, DAILY_AI_TOTAL, DAILY_VOICE_PER_DEVICE, DAILY_VOICE_PER_IP, DAILY_VOICE_TOTAL.
+// Opening an archive by e-mail: MAIL_LOGIN (see mailbox() below); until it is there the page does not offer it.
 //
 // The model (see MODEL.md):
 //   1. hear        voice notes are stored when they arrive and turned into text here, out of sight, once;
@@ -40,6 +41,7 @@ const LIM_AI_ALL = +env("DAILY_AI_TOTAL", "300");
 const LIM_VOICE = +env("DAILY_VOICE_PER_DEVICE", "25");
 const LIM_VOICE_IP = +env("DAILY_VOICE_PER_IP", "150");
 const LIM_VOICE_ALL = +env("DAILY_VOICE_TOTAL", "300");
+const LIM_MAIL_ALL = +env("DAILY_MAIL_TOTAL", "300"); // Gmail itself stops at about 500 a day
 const STALE = 170_000; // a job step that has not moved for this long is dead (the platform stops a function at 150 s)
 
 const CORS = {
@@ -79,6 +81,12 @@ async function deviceOf(token: unknown) {
   if (typeof token !== "string" || token.length < 32 || token.length > 200) throw new Fail("token", 401);
   return (await sha("binesh:" + token)).slice(0, 40);
 }
+// The id a person's rows carry: their phone's own, or, once the phone has opened an archive by e-mail, that of the archive.
+async function ownerOf(raw: string): Promise<string> {
+  const { data, error } = await SB.from("logins").select("owner").eq("device", raw).maybeSingle();
+  if (error) throw error;
+  return data?.owner || raw;
+}
 async function ipOf(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
   return ip ? "ip" + (await sha("binesh-ip:" + ip)).slice(0, 16) : "";
@@ -103,17 +111,16 @@ function sameKey(a: string, b: string) {
   return r === 0;
 }
 const newId = () => Date.now().toString(36) + crypto.randomUUID().replace(/-/g, "").slice(0, 8);
+const latin = (v: unknown) => String(v ?? "").replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 const ALPHA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 const genCode = () => "BN-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => ALPHA[b % ALPHA.length]).join("");
 function normCode(raw: unknown) {
-  let s = String(raw ?? "")
-    .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
-    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
-    .toUpperCase().replace(/[^A-Z0-9]/g, "");
+  let s = latin(raw).toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (s.startsWith("BN")) s = s.slice(2);
   return s.length === 6 && [...s].every((c) => ALPHA.includes(c)) ? "BN-" + s : null;
 }
-const ownVoices = (dev: string, v: unknown, n = 10) => arr(v).map((p: unknown) => str(p, 200)).filter((p: string) => p.startsWith(dev + "/")).slice(0, n);
+// a person's own recordings only; one that still carries the phone's own id (from before the phone opened its archive) is found under the archive's
+const ownVoices = (dev: string, v: unknown, n = 10, raw = dev) => arr(v).map((p: unknown) => str(p, 200)).map((p: string) => p.startsWith(raw + "/") ? dev + p.slice(raw.length) : p).filter((p: string) => p.startsWith(dev + "/")).slice(0, n);
 const RISKS = ["none", "watch", "high"];
 const riskOf = (r: Any) => (RISKS.includes(r?.risk) ? r.risk : "none");
 const maxRisk = (a: string, b: string) => RISKS[Math.max(RISKS.indexOf(a), RISKS.indexOf(b), 0)];
@@ -545,6 +552,124 @@ async function partnerOf(c: Any) {
   return side && (side.story || side.heard) ? side : null;
 }
 
+// ---------- e-mail: one short message with a code, sent through the site's own mailbox ----------
+// MAIL_LOGIN holds the address and its password in one line («name@gmail.com abcd efgh ijkl mnop»; for Gmail that is an app password).
+// Kept in two secrets, or under a name that is only nearly right, it is found as well. For another provider: MAIL_HOST, and MAIL_PORT
+// if it is not 465 (Supabase keeps 25 and 587 closed).
+function mailbox() {
+  let line = env("MAIL_LOGIN").trim();
+  if (!line) try { line = Object.entries(Deno.env.toObject()).filter(([k, v]) => !k.startsWith("SUPABASE_") && /mail|smtp|app.?pass|@/i.test(k) && !/host|port|total|_ca$/i.test(k) && v.trim()).map(([k, v]) => (k.includes("@") ? k + " " : "") + v.trim()).join(" "); } catch { /* listing not allowed here */ }
+  const user = (line.match(/[^\s<>,;:"'()|]+@[a-z0-9.-]+\.[a-z]{2,}/i) || [""])[0];
+  let pass = user ? line.replace(user, " ").replace(/^[\s:;,|]+|[\s;,|]+$/g, "") : "";
+  if (/^[a-z]{4}(\s*[a-z]{4}){3}$/i.test(pass)) pass = pass.replace(/\s/g, ""); // an app password the way Google shows it, in four groups
+  return user && pass ? { user, pass } : null;
+}
+const b64 = (s: string) => { let r = ""; for (const x of new TextEncoder().encode(s)) r += String.fromCharCode(x); return btoa(r); };
+const folded = (s: string) => b64(s).replace(/.{76}/g, "$&\r\n");
+// a header in Persian: pieces of at most 75 characters that never cut a letter in two
+const word = (s: string) => {
+  const parts: string[] = [""];
+  for (const ch of s) { if (new TextEncoder().encode(parts[parts.length - 1] + ch).length > 42) parts.push(""); parts[parts.length - 1] += ch; }
+  return parts.map((p) => "=?UTF-8?B?" + b64(p) + "?=").join("\r\n ");
+};
+async function sendMail(to: string, subject: string, text: string, html: string) {
+  const box = mailbox();
+  if (!box) throw new Fail("mail_off", 503);
+  const home = box.user.split("@")[1], edge = "azno-" + crypto.randomUUID();
+  const part = (type: string, s: string) => ["--" + edge, `Content-Type: ${type}; charset=utf-8`, "Content-Transfer-Encoding: base64", "", folded(s)];
+  const msg = [`From: ${word("از نو | AZNO")} <${box.user}>`, `To: <${to}>`, `Subject: ${word(subject)}`, `Date: ${new Date().toUTCString().replace("GMT", "+0000")}`, `Message-ID: <${crypto.randomUUID()}@${home}>`,
+    "Auto-Submitted: auto-generated", "MIME-Version: 1.0", `Content-Type: multipart/alternative; boundary="${edge}"`, "", ...part("text/plain", text), ...part("text/html", html), `--${edge}--`].join("\r\n");
+  const say = new TextEncoder(), hear = new TextDecoder(), buf = new Uint8Array(4096), ca = env("MAIL_CA"); // MAIL_CA: only for the tests' own mail server
+  let c: Any = null, left = "", at = "connect", timer = 0;
+  // twenty seconds for all of it: a line that is still being opened is given up, an open one is cut
+  const late = new Promise<never>((_, no) => { timer = setTimeout(() => { no(new Error("no answer")); try { c?.close(); } catch { /* closed already */ } }, 20_000); });
+  late.catch(() => {});
+  // says one thing and waits for the answer; an answer can have several lines («250-…»), the last one has no dash after the number
+  const talk = async (step: string, line: string, want: string) => {
+    at = step;
+    if (line) { let b = say.encode(line + "\r\n"); while (b.length) b = b.subarray(await c.write(b)); }
+    for (;;) {
+      const m = left.match(/^(?:\d{3}-[^\n]*\n)*(\d{3})(?: [^\n]*)?\r?\n/);
+      if (m) {
+        left = left.slice(m[0].length);
+        if (m[1][0] === want) return;
+        console.error("mail", step, m[0].trim().slice(0, 300));
+        throw new Fail(step === "login" ? "mail_off" : step === "to" && m[1][0] === "5" ? "mail" : "mail_failed", 502);
+      }
+      const n = await c.read(buf);
+      if (n === null) throw new Error("the mail server hung up");
+      left += hear.decode(buf.subarray(0, n), { stream: true });
+    }
+  };
+  try {
+    c = await Promise.race([Deno.connectTls({ hostname: env("MAIL_HOST", "smtp.gmail.com"), port: +env("MAIL_PORT", "465"), ...(ca ? { caCerts: [ca] } : {}) }), late]);
+    await talk("hello", "", "2");
+    await talk("ehlo", "EHLO " + home, "2");
+    await talk("login", "AUTH PLAIN " + b64("\0" + box.user + "\0" + box.pass), "2");
+    await talk("from", `MAIL FROM:<${box.user}>`, "2");
+    await talk("to", `RCPT TO:<${to}>`, "2");
+    await talk("data", "DATA", "3");
+    await talk("message", msg + "\r\n.", "2");
+  } catch (e) {
+    if (e instanceof Fail) throw e;
+    console.error("mail", at, e);
+    throw new Fail("mail_failed", 502);
+  } finally { clearTimeout(timer); try { c?.close(); } catch { /* closed already */ } }
+}
+
+// ---------- an archive that opens on every phone ----------
+// Tied to an e-mail address if its owner wants that. There is no password: whoever can read the code in that mailbox opens the archive.
+// This database keeps no address, only a fingerprint of it (mail_print in 003_mail.sql).
+function mailOf(v: unknown) {
+  const m = latin(v).replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, "").trim().toLowerCase();
+  if (m.length > 254 || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/.test(m)) throw new Fail("mail");
+  return m;
+}
+async function printOf(mail: string): Promise<string> {
+  let [name, home] = mail.split("@"); // one Gmail box has many spellings
+  if (home === "googlemail.com") home = "gmail.com";
+  if (home === "gmail.com") name = name.replace(/\+.*$/, "").replace(/\./g, "");
+  const { data, error } = await SB.rpc("mail_print", { p_mail: name + "@" + home });
+  if (error || !data) throw error || new Error("mail_print");
+  return String(data);
+}
+const codeHash = (print: string, code: string) => sha("binesh-code:" + print + ":" + code);
+const randomId = async () => (await sha("binesh-archive:" + crypto.randomUUID() + crypto.randomUUID())).slice(0, 40);
+// what a phone needs to know: can codes be sent, is it in an archive that opens by e-mail, and on how many phones that archive is open
+async function mailState(dev: string, raw: string) {
+  if (dev === raw) return { mail: !!mailbox(), on: false, phones: 0 };
+  const { data, error } = await SB.from("logins").select("device").eq("owner", dev).limit(50);
+  if (error) throw error;
+  return { mail: !!mailbox(), on: true, phones: (data || []).length };
+}
+async function filesOf(id: string): Promise<string[]> {
+  const { data, error } = await SB.storage.from("voices").list(id, { limit: 1000 });
+  if (error) throw error;
+  return arr(data).map((f: Any) => f.name);
+}
+// everything goes from one id to another: the recordings first, then every row in one step (`rpc`). If anything fails, the recordings go back to
+// where their rows expect them
+async function carry(from: string, to: string, rpc: string, args: Body) {
+  const box = SB.storage.from("voices"), names = await filesOf(from), there: string[] = [];
+  try {
+    for (let i = 0; i < names.length; i += 6) {
+      const r = await Promise.allSettled(names.slice(i, i + 6).map(async (n) => { const { error } = await box.move(from + "/" + n, to + "/" + n); if (error) throw error; there.push(n); }));
+      for (const x of r) if (x.status === "rejected") throw x.reason;
+    }
+    const { error } = await SB.rpc(rpc, args);
+    if (error) throw error;
+  } catch (e) {
+    for (const n of there) try { await box.move(to + "/" + n, from + "/" + n); } catch (x) { console.error("back", x); }
+    throw e;
+  }
+}
+// an answer in the making has to find its story where it left it
+async function idle(id: string) {
+  const { data, error } = await SB.from("cases").select("data").eq("device", id).limit(100);
+  if (error) throw error;
+  if ((data || []).some((r: Any) => running(r.data))) throw new Fail("wait", 409);
+}
+
 // ---------- the pipeline ----------
 // A: hear + understand, then hand the writing to a fresh run of this function (each run may last 150 s).
 async function runA(dev: string, id: string, k: string) {
@@ -612,8 +737,8 @@ async function runB(dev: string, id: string, k: string) {
 // ---------- actions ----------
 const hasPart = (c: Any) => PARTS.some((p) => c?.[p]);
 const running = (c: Any) => c?.job?.state === "run" && Date.now() - (c.job.t || c.job.at || 0) < STALE;
-const actions: Record<string, (dev: string, b: Body, ip: string) => Promise<Response>> = {
-  async cases(dev) {
+const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) => Promise<Response>> = {
+  async cases(dev, _b, _ip, raw) {
     const { data, error } = await SB.from("cases").select("data").eq("device", dev).order("created_at", { ascending: false }).limit(100);
     if (error) throw error;
     const keep: Any[] = [], junk: string[] = [];
@@ -623,11 +748,76 @@ const actions: Record<string, (dev: string, b: Body, ip: string) => Promise<Resp
       else if (Date.now() - (Number(c.createdAt) || 0) > 3_600_000) junk.push(c.id);
     }
     if (junk.length) await SB.from("cases").delete().eq("device", dev).in("id", junk);
-    return out({ cases: keep });
+    // the forms they sent; where the words could put someone in danger, only that there was one
+    const { data: sent, error: e2 } = await SB.from("requests").select("id,name,contact,problem,times,voices,case_id,risk,hush,created_at").eq("device", dev).order("created_at", { ascending: false }).limit(60);
+    if (e2) throw e2;
+    const quiet = new Set(keep.filter((c) => c.quiet).map((c) => c.id));
+    const forms = (sent || []).map((r: Any) => {
+      const f = { id: r.id, at: Date.parse(r.created_at) || 0, caseId: r.case_id || "" };
+      return r.hush || (r.risk && r.risk !== "none") || quiet.has(r.case_id) ? { ...f, hush: true } : { ...f, name: r.name, contact: r.contact, problem: r.problem, times: r.times, voices: arr(r.voices) };
+    });
+    return out({ cases: keep, forms, ...(await mailState(dev, raw)) });
+  },
+
+  // only that: can codes be sent here, and is this phone in an archive that opens by e-mail?
+  async me(dev, _b, _ip, raw) { return out(await mailState(dev, raw)); },
+
+  // sends a code; the answer is the same whether the address has an archive or not
+  async mailCode(dev, b, ip, raw) {
+    const mail = mailOf(b.mail);
+    if (!mailbox()) throw new Fail("mail_off", 503);
+    if (dev !== raw) throw new Fail("on");
+    const print = await printOf(mail);
+    if ((await bump("mail:" + raw)) > 8 || (ip && (await bump("mail:" + ip)) > 40) || (await bump("mail:" + print.slice(0, 40))) > 10) throw new Fail("codes", 429);
+    if ((await bump("mail:all")) > LIM_MAIL_ALL) throw new Fail("full", 429);
+    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, "0");
+    const { data, error } = await SB.rpc("code_put", { p_mail: print, p_device: raw, p_code: await codeHash(print, code) });
+    if (error) throw error;
+    if (data !== "ok") throw new Fail("soon", 429);
+    try {
+      await sendMail(mail, "کدِ ورودت به «از نو»: " + code,
+        `کدِ ورودت: ${code}\n\nتا ۱۵ دقیقه کار می‌کنه. به کسی نده.\nاگه تو نخواستیش، لازم نیست کاری بکنی.\n\nاز نو | AZNO\n`,
+        `<div dir="rtl" style="background:#F7F5F0;padding:36px 22px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:2;color:#293A46;text-align:right"><div style="max-width:400px;margin:0 auto"><p style="margin:0">کدِ ورودت:</p><p dir="ltr" style="margin:14px 0 18px;padding:12px 0;font-size:34px;line-height:1.4;letter-spacing:8px;font-weight:bold;color:#244B63;text-align:center;border-top:1px solid #C9D3D8;border-bottom:1px solid #C9D3D8">${code}</p><p style="margin:0">تا ۱۵ دقیقه کار می‌کنه. به کسی نده.</p><p style="margin:0;font-size:14px">اگه تو نخواستیش، لازم نیست کاری بکنی.</p><p style="margin:26px 0 0;font-size:14px;color:#244B63">از نو | AZNO</p></div></div>`);
+    } catch (e) { await SB.from("codes").delete().eq("mail", print).eq("device", raw); throw e; } // so that the next try is not «too soon»
+    return out({ ok: true, to: mail });
+  },
+
+  // the right code opens the archive of that address on this phone (a new one if there is none yet); what the phone already had joins it
+  async mailOpen(dev, b, _ip, raw) {
+    const mail = mailOf(b.mail), code = latin(str(b.code, 40)).replace(/\D/g, "");
+    if (code.length !== 6) throw new Fail("code_bad");
+    if (dev !== raw) throw new Fail("on");
+    await idle(raw);
+    const print = await printOf(mail);
+    const { data: ok, error: e1 } = await SB.rpc("code_check", { p_mail: print, p_device: raw, p_code: await codeHash(print, code) });
+    if (e1) throw e1;
+    if (ok !== "ok") throw new Fail(ok === "wrong" ? "code_bad" : "code_old");
+    const mint = await randomId();
+    const { data: owner, error: e2 } = await SB.rpc("archive_of", { p_mail: print, p_new: mint });
+    if (e2 || !owner) throw e2 || new Error("archive_of");
+    await carry(raw, String(owner), "archive_join", { p_device: raw, p_owner: owner });
+    return out({ ok: true, fresh: owner === mint });
+  },
+
+  // this phone leaves the archive, or all the others do; the archive itself stays
+  async mailOut(dev, b, _ip, raw) {
+    if (dev === raw) return out({ ok: true });
+    const q = SB.from("logins").delete().eq("owner", dev);
+    const { error } = await (b.others ? q.neq("device", raw) : q.eq("device", raw));
+    if (error) throw error;
+    return out({ ok: true });
+  },
+
+  // the archive leaves its address and belongs to this phone alone again: for someone who finds a stranger's address there, or wants another one
+  async mailPart(dev, _b, _ip, raw) {
+    if (dev === raw) return out({ ok: true });
+    await idle(dev);
+    await carry(dev, raw, "archive_part", { p_owner: dev, p_device: raw });
+    return out({ ok: true, from: dev, to: raw });
   },
 
   // starts (or resumes) the work for the chosen parts and answers at once; the phone then asks `status`
-  async start(dev, b, ip) {
+  async start(dev, b, ip, raw) {
     const parts = uniq(arr(b.parts).map(String)).filter(isPart);
     if (!parts.length) throw new Fail("part");
     const inp = b.case || {};
@@ -637,7 +827,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string) => Promise<Resp
     let c = await getCase(dev, id);
     if (running(c)) return out({ case: strip(c) });
     if (!c) {
-      const story = str(inp.story, 8000), voices = ownVoices(dev, inp.voices);
+      const story = str(inp.story, 8000), voices = ownVoices(dev, inp.voices, 10, raw);
       if (story.length < 10 && !voices.length) throw new Fail("short");
       c = {
         id, createdAt: Number(inp.createdAt) || Date.now(), story, heard: "", fx: null, title: "", topic: "", area: "self", level: "",
@@ -683,37 +873,38 @@ const actions: Record<string, (dev: string, b: Body, ip: string) => Promise<Resp
   },
 
   // the person's own recordings, to listen to again in the archive; nobody else's can be asked for, and a link lasts an hour
-  async voiceUrls(dev, b) {
+  async voiceUrls(dev, b, _ip, raw) {
     const urls: Record<string, string> = {};
-    for (const p of uniq(ownVoices(dev, b.paths, 12))) {
+    for (const p of uniq(ownVoices(dev, b.paths, 12, raw))) {
       const { data } = await SB.storage.from("voices").createSignedUrl(p, 60 * 60);
       if (data?.signedUrl) urls[p] = data.signedUrl;
     }
     return out({ urls });
   },
 
-  async voiceDel(dev, b) {
-    const p = str(b.path, 200);
-    if (p.startsWith(dev + "/")) await SB.storage.from("voices").remove([p]);
+  async voiceDel(dev, b, _ip, raw) {
+    const mine = ownVoices(dev, [b.path], 1, raw);
+    if (mine.length) await SB.storage.from("voices").remove(mine);
     return out({ ok: true });
   },
 
-  async request(dev, b) {
+  async request(dev, b, _ip, raw) {
     const f = b.form || {};
     const name = str(f.name, 80), contact = str(f.contact, 120), problem = str(f.problem, 6000);
-    let voices = ownVoices(dev, f.voices);
+    let voices = ownVoices(dev, f.voices, 10, raw);
     const cid = str(f.caseId, 40);
     const c = cid ? await getCase(dev, cid) : null;
     if (!name || !contact || (problem.length < 5 && !voices.length && !c)) throw new Fail("form");
     if ((await bump("req:" + dev)) > 10) throw new Fail("limit", 429);
     // a case sent along brings its own recordings; its analysis is looked up when the form is read
     if (c) voices = uniq([...voices, ...ownVoices(dev, c.voices)]).slice(0, 12);
+    const id = crypto.randomUUID();
     const { error } = await SB.from("requests").insert({
-      device: dev, type: f.type === "مشاوره" ? "مشاوره" : "درمان", name, contact, problem, times: str(f.times, 200), voices,
+      id, hush: !!f.hush || !!(c && strip(c).quiet), device: dev, type: f.type === "مشاوره" ? "مشاوره" : "درمان", name, contact, problem, times: str(f.times, 200), voices,
       case_id: c ? cid : null, risk: maxRisk(RISKS.includes(f.risk) ? f.risk : "none", c?.risk || "none"),
     });
     if (error) throw error;
-    return out({ ok: true });
+    return out({ ok: true, id });
   },
 
   async pairCreate(dev, b) {
@@ -768,13 +959,17 @@ const actions: Record<string, (dev: string, b: Body, ip: string) => Promise<Resp
     return out({ base: strip(done), case: strip(n) });
   },
 
-  async wipe(dev) {
-    await SB.from("cases").delete().eq("device", dev);
-    await SB.from("requests").delete().eq("device", dev);
-    await SB.from("pairs").delete().eq("a_device", dev);
-    await SB.from("pairs").update({ b_side: null }).eq("b_device", dev);
-    const { data } = await SB.storage.from("voices").list(dev, { limit: 1000 });
-    if (data && data.length) await SB.storage.from("voices").remove(data.map((f) => dev + "/" + f.name));
+  // everything goes, on every phone that has opened this archive. The recordings first (if that fails, nothing is gone yet and it can be
+  // tried again), then every row in one step, then once more whatever came in meanwhile
+  async wipe(dev, _b, _ip, raw) {
+    const clear = async (id: string) => {
+      const names = await filesOf(id);
+      if (names.length) { const { error } = await SB.storage.from("voices").remove(names.map((n) => id + "/" + n)); if (error) throw error; }
+    };
+    await clear(dev);
+    const { error } = await SB.rpc("archive_wipe", { p_owner: dev, p_device: raw });
+    if (error) throw error;
+    await clear(dev);
     return out({ ok: true });
   },
 };
@@ -820,7 +1015,7 @@ const admin: Record<string, (b: Body) => Promise<Response>> = {
 // ---------- voice: only store the recording ----------
 async function voice(req: Request) {
   const form = await req.formData();
-  const dev = await deviceOf(form.get("token"));
+  const dev = await ownerOf(await deviceOf(form.get("token")));
   const file = form.get("file");
   if (!(file instanceof File) || file.size < 500) throw new Fail("file");
   if (file.size > 10 * 1024 * 1024) throw new Fail("too_big");
@@ -858,7 +1053,8 @@ Deno.serve(async (req) => {
     }
     const fn = actions[a];
     if (!fn) return fail("action");
-    return await fn(await deviceOf(b.token), b, await ipOf(req));
+    const raw = await deviceOf(b.token);
+    return await fn(await ownerOf(raw), b, await ipOf(req), raw);
   } catch (e) {
     if (e instanceof Fail) return fail(e.code, e.status);
     console.error(e);

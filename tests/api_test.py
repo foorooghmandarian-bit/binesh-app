@@ -1,6 +1,6 @@
 # Server tests: the real function against a fake database, fake Claude and fake speech-to-text.
 # Run tests/serve.sh first (in "bg" or "inline" mode), then: python3 tests/api_test.py bg|inline
-import json, os, subprocess, sys, time, uuid, urllib.request, secrets
+import json, os, re, subprocess, sys, time, uuid, urllib.request, secrets, email, email.policy
 if not os.path.exists('/tmp/t.webm'):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-c:a', 'libopus', '-b:a', '32k', '/tmp/t.webm'], check=True)
 API, HOOK = 'http://localhost:8000', 'http://localhost:8001/'
@@ -11,8 +11,8 @@ def ok(cond, label):
     if not cond: print('FAIL', label, file=sys.stderr)
 def hook(q=''):
     return json.loads(urllib.request.urlopen(HOOK + q).read())
-def call(action, tok, **body):
-    req = urllib.request.Request(API, data=json.dumps({'action': action, 'token': tok, **body}).encode(), headers={'content-type': 'application/json', 'x-forwarded-for': '203.0.113.7'})
+def call(action, tok, ip='203.0.113.7', **body):
+    req = urllib.request.Request(API, data=json.dumps({'action': action, 'token': tok, **body}).encode(), headers={'content-type': 'application/json', 'x-forwarded-for': ip})
     try:
         with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read())
     except urllib.error.HTTPError as e:
@@ -202,6 +202,100 @@ if mode == 'bg':
     c7 = call('status', D, caseId=cid7)['case']
     ok(c7['job']['state'] == 'fail' and c7['job']['code'] == 'timeout', 'a job that stopped moving is reported as timed out')
     hook('?slow=500'); time.sleep(5)
+
+# 8b. an archive that opens by e-mail: a code, a second phone, leaving, erasing
+def ask(t, mail, **k):
+    r = call('mailCode', t, mail=mail, **k)
+    return (r.get('error') or re.search(r'\d{6}', hook()['MAILS'][-1]['subject']).group())
+def rows(st, *tables): return sum(len(st['DB'][k]) for k in tables)
+hook('?reset=1&risk=none&flags=&slow=300'); P1, P2, P3 = tok(), tok(), tok()
+ok(call('me', P1) == {'mail': True, 'on': False, 'phones': 0}, 'e-mail: a phone starts outside, and hears that codes can be sent')
+odd = ['', 'ali', 'ali@home', 'a b@example.com', 'ali@example..com', 'علی@example.com', '<ali@example.com>', 'ali@example.com\r\nBcc: other@example.com', 'a@b.de, c@d.de', 'x' * 65 + '@example.com', '@example.com', 'ali@-example.com']
+ok([call('mailCode', tok(), mail=m).get('error') for m in odd] == ['mail'] * len(odd) and not hook()['MAILS'] and not rows(hook(), 'usage'), 'e-mail: what is no address is refused, and nothing is sent')
+v1, v2 = upload(P1), upload(P1); m1 = new_id()
+call('start', P1, case={'id': m1, 'createdAt': 10, 'story': STORY, 'voices': [v1]}, parts=['analysis']); wait(P1, m1)
+f1 = call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'می‌خوام با درمانگر حرف بزنم.', 'times': 'عصرها', 'voices': [v2], 'caseId': m1, 'risk': 'none'})
+pc3 = call('pairCreate', P1, caseId=m1)['case']['pair']['code']; raw1 = v1.split('/')[0]
+cd = ask(P1, ' \u200fAli۱۲۳@Example.COM '); M = hook()['MAILS'][-1]; msg = email.message_from_string(M['raw'], policy=email.policy.default)
+kinds = {p.get_content_type(): p.get_content() for p in msg.walk() if not p.is_multipart()}
+ok(M['to'] == '<ali123@example.com>' and M['from'] == '<codes@azno.test>' and cd in msg['subject'] and msg['from'].addresses[0].display_name == 'از نو | AZNO' and set(kinds) == {'text/plain', 'text/html'} and all(cd in x for x in kinds.values()) and not msg.defects,
+   'e-mail: the address is tidied up; the message is well formed and holds the code')
+ok(max(len(l) for l in M['raw'].split('\r\n')) <= 200 and M['raw'].isascii() and not re.search('روان|درمان|مشکل|تحلیل', msg['subject'] + ''.join(kinds.values())), 'e-mail: and says nothing about what the site is for')
+wrong = '%06d' % ((int(cd) + 1) % 1000000)
+ok(call('mailOpen', P1, mail='ali123@example.com', code=wrong)['error'] == 'code_bad' and call('mailOpen', P1, mail='ali123@example.com', code='12')['error'] == 'code_bad' and call('mailOpen', P2, mail='ali123@example.com', code=cd)['error'] == 'code_old' and call('mailOpen', P1, mail='ali124@example.com', code=cd)['error'] == 'code_old', 'e-mail: a wrong code, another phone, another address: no')
+ok(call('mailCode', P1, mail='ali123@example.com')['error'] == 'soon', 'e-mail: not two codes in the same minute')
+hook('?codeage=60000'); cd2 = ask(P1, 'ali123@example.com')
+ok(cd2 != cd and call('mailOpen', P1, mail='ali123@example.com', code=cd)['error'] == 'code_bad', 'e-mail: a new code takes the place of the old one')
+r = call('mailOpen', P1, mail='ali123@example.com', code=' ' + ''.join('۰۱۲۳۴۵۶۷۸۹'[int(d)] for d in cd2[:3]) + '-' + cd2[3:]); st = hook()
+own = st['DB']['accounts'][0]['owner']
+ok(r == {'ok': True, 'fresh': True} and call('me', P1) == {'mail': True, 'on': True, 'phones': 1} and call('mailOpen', P1, mail='ali123@example.com', code=cd2)['error'] == 'on', 'e-mail: the right code opens it (Persian digits too)')
+ok(own != raw1 and all(x['device'] == own for k in ('cases', 'requests') for x in st['DB'][k]) and st['DB']['pairs'][0]['a_device'] == own and all(f.startswith(own + '/') for f in st['files']) and len(st['files']) == 2, 'e-mail: rows and recordings now belong to the archive, not to the phone')
+ok('ali123' not in json.dumps(st['DB']) and 'example' not in json.dumps(st['DB']), 'e-mail: the address itself is in no table')
+g = call('cases', P1); c1 = g['cases'][0]
+ok(g['on'] and c1['id'] == m1 and c1['voices'] == [own + '/' + v1.split('/')[1]] and len(call('voiceUrls', P1, paths=c1['voices'])['urls']) == 1 and len(call('voiceUrls', P1, paths=[v1])['urls']) == 1 and call('voiceUrls', P2, paths=c1['voices'] + [v1])['urls'] == {}, 'e-mail: everything is still there, recordings play, also by their old path, and only here')
+F1 = g['forms']
+ok(len(F1) == 1 and F1[0]['id'] == f1['id'] and F1[0]['name'] == 'سارا' and F1[0]['caseId'] == m1 and len(F1[0]['voices']) == 2 and F1[0]['at'] > 1e12, 'the forms a person sent come back with the archive')
+call('start', P1, case={'id': m1}, parts=['plan']); c1 = wait(P1, m1); v3 = upload(P1)
+ok(c1.get('plan') and call('logAdd', P1, caseId=m1, exId='e0', text='انجام شد')['case']['logs']['e0'] and v3.startswith(own + '/'), 'e-mail: work goes on in the archive')
+# a second phone that already has something of its own, and a recording that was not sent yet
+u1, u2 = upload(P2), upload(P2); m2 = new_id(); hook('?slow=1500' if mode == 'bg' else '')
+call('start', P2, case={'id': m2, 'createdAt': 20, 'story': STORY + ' دو', 'voices': [u1]}, parts=['analysis']); cd = ask(P2, 'ali123@example.com')
+if mode == 'bg': ok(call('mailOpen', P2, mail='ali123@example.com', code=cd)['error'] == 'wait', 'e-mail: not while an answer is being made')
+wait(P2, m2); hook('?slow=300'); r = call('mailOpen', P2, mail='ali123@example.com', code=cd)
+ok(r == {'ok': True, 'fresh': False} and [c['id'] for c in call('cases', P2)['cases']] == [m2, m1] == [c['id'] for c in call('cases', P1)['cases']] and call('me', P1)['phones'] == 2 and len(call('cases', P2)['forms']) == 1, 'e-mail: a second phone opens the same archive, and what it had joins it')
+m3 = new_id(); call('start', P2, case={'id': m3, 'createdAt': 30, 'story': '', 'voices': [u2]}, parts=['analysis']); c3 = wait(P2, m3)
+ok(c3.get('analysis') and c3['voices'] == [own + '/' + u2.split('/')[1]] and not c3.get('deaf'), 'e-mail: a recording made before signing in is still heard afterwards')
+ok(call('pairJoin', P2, code=pc3)['error'] == 'self', 'e-mail: one person on two phones is not a couple')
+ok(call('mailCode', P2, mail='x@example.com')['error'] == 'on', 'e-mail: a phone is in one archive at a time')
+# leaving
+call('mailOut', P2); ok(call('cases', P2) == {'cases': [], 'forms': [], 'mail': True, 'on': False, 'phones': 0} and len(call('cases', P1)['cases']) == 3 and call('voiceUrls', P2, paths=c3['voices'])['urls'] == {}, 'e-mail: a phone leaves; the archive stays, but not on that phone')
+cd = ask(P2, 'ali123@example.com'); hook('?codeage=900001'); ok(call('mailOpen', P2, mail='ali123@example.com', code=cd)['error'] == 'code_old', 'e-mail: a code is good for a quarter of an hour')
+cd = ask(P2, 'ali123@example.com'); wrong = '%06d' % ((int(cd) + 7) % 1000000)
+tries = [call('mailOpen', P2, mail='ali123@example.com', code=wrong)['error'] for _ in range(5)] + [call('mailOpen', P2, mail='ali123@example.com', code=cd)['error']]
+ok(tries == ['code_bad'] * 5 + ['code_old'], 'e-mail: five wrong tries, and the code is worth nothing')
+hook('?codeage=60000'); call('mailOpen', P2, mail='ali123@example.com', code=ask(P2, 'ali123@example.com')); call('mailOpen', P3, mail='ali123@example.com', code=ask(P3, 'ali123@example.com')); n = call('me', P1)['phones']
+call('mailOut', P1, others=True); ok(n == 3 and [call('me', p)['on'] for p in (P1, P2, P3)] == [True, False, False] and call('cases', P3)['cases'] == [], 'e-mail: one phone can put all the others out')
+# when something breaks half-way, everything is where it was
+hook('?newday=1')
+raw3 = upload(P3); m6 = new_id(); upload(P3); call('start', P3, case={'id': m6, 'createdAt': 50, 'story': STORY, 'voices': [raw3]}, parts=['analysis']); wait(P3, m6)
+for how in ('breakrpc=archive_join', 'breakmove=2'):
+    cd = ask(P3, 'ali123@example.com'); hook('?' + how); r = call('mailOpen', P3, mail='ali123@example.com', code=cd); hook('?breakrpc=&breakmove=0'); st = hook()
+    ok(r.get('error') == 'server' and call('me', P3)['on'] is False and sum(f.startswith(raw3.split('/')[0] + '/') for f in st['files']) == 2 and len(call('voiceUrls', P3, paths=[raw3])['urls']) == 1 and [c['id'] for c in call('cases', P3)['cases']] == [m6], 'e-mail: if joining breaks (' + how.split('=')[0] + '), the phone keeps what it had, recordings too')
+# leaving the address: the archive is on this phone only, and can be tied to another address
+call('mailOpen', P2, mail='ali123@example.com', code=ask(P2, 'ali123@example.com')); before = [c['id'] for c in call('cases', P1)['cases']]; v9 = upload(P1)
+if mode == 'bg':
+    hook('?slow=1500'); m7 = new_id(); call('start', P2, case={'id': m7, 'createdAt': 5, 'story': STORY}, parts=['analysis']); ok(call('mailPart', P1)['error'] == 'wait', 'e-mail: an archive does not leave its address while an answer is being made'); wait(P2, m7); hook('?slow=300'); before.insert(0, m7) # the newest comes first
+r = call('mailPart', P1); st = hook(); g = call('cases', P1)
+ok(r['ok'] and r['from'] == own and r['to'] == raw1 and v9.replace(r['from'], r['to']) in st['files'] and not any(f.startswith(own) for f in st['files']) and not st['DB']['accounts'] and [c['id'] for c in g['cases']] == before and g['on'] is False and len(call('voiceUrls', P1, paths=g['cases'][-1]['voices'] or g['cases'][-2]['voices'])['urls']) == 1, 'e-mail: an archive leaves its address and stays on this phone, whole')
+ok(call('me', P2)['on'] is False and call('cases', P2)['cases'] == [], 'e-mail: and on no other')
+hook('?codeage=60000'); r = call('mailOpen', P2, mail='ali123@example.com', code=ask(P2, 'ali123@example.com')); ok(r == {'ok': True, 'fresh': True} and call('cases', P2)['cases'] == [], 'e-mail: the old address opens nothing of it any more'); call('wipe', P2)
+r = call('mailOpen', P1, mail='new@example.com', code=ask(P1, 'new@example.com')); own = hook()['DB']['accounts'][0]['owner']; ok(r == {'ok': True, 'fresh': True} and [c['id'] for c in call('cases', P1)['cases']] == before, 'e-mail: it can be tied to another address')
+# words that could put someone in danger do not come back to a phone
+call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'ازش می‌ترسم.', 'hush': True}); hook('?flags=violence&risk=watch'); m4 = new_id()
+call('start', P1, case={'id': m4, 'createdAt': 40, 'story': STORY}, parts=['analysis']); wait(P1, m4); call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'همین ماجرا', 'caseId': m4}); hook('?flags=&risk=none')
+F = call('cases', P1)['forms']; ok([set(f) for f in F[:2]] == [{'id', 'at', 'caseId', 'hush'}] * 2 and F[0]['caseId'] == m4 and 'name' in F[2] and hook()['DB']['requests'][-1]['hush'] is True, 'a form that speaks of fear at home comes back without its words')
+# erasing, on every phone
+hook('?newday=1')
+cd = ask(P2, 'NEW@example.com'); call('mailOpen', P2, mail='new@example.com', code=cd); other = tok(); vo = upload(other); call('request', other, form={'name': 'رضا', 'contact': '@reza', 'problem': 'یه نفرِ دیگه', 'voices': [vo]})
+ok(call('wipe', P2) == {'ok': True}, 'e-mail: erasing answers'); st = hook()
+ok(rows(st, 'accounts', 'logins', 'codes', 'pairs') == 0 and [c['id'] for c in st['DB']['cases']] == [m6] and [x['name'] for x in st['DB']['requests']] == ['رضا'] and len(st['files']) == 3 and vo in st['files'] and call('me', P1)['on'] is False and call('cases', P1)['cases'] == [], 'e-mail: erased for every phone, and nothing of anyone else')
+cd = ask(P1, 'new@example.com'); ok(call('mailOpen', P1, mail='new@example.com', code=cd) == {'ok': True, 'fresh': True} and call('cases', P1)['cases'] == [], 'e-mail: the same address can start again, from nothing')
+# spellings, limits, and a mailbox that fails
+G1, G2 = tok(), tok(); call('mailOpen', G1, mail='sara.k@gmail.com', code=ask(G1, 'sara.k@gmail.com')); r = call('mailOpen', G2, mail='sarak@gmail.com', code=ask(G2, 'Sara.K+az@googlemail.com')); ok(r == {'ok': True, 'fresh': False}, 'e-mail: the spellings of one Gmail box are one address')
+L = tok(); res = []
+for i in range(9): res.append(call('mailCode', L, mail=f'l{i}@example.com', ip='198.51.100.1').get('error')); hook('?codeage=60000')
+ok(res == [None] * 8 + ['codes'], 'e-mail: eight codes a day for one phone')
+res = [call('mailCode', tok(), mail='target@example.com', ip=f'198.51.100.{i + 10}').get('error') for i in range(11)]; ok(res == [None] * 10 + ['codes'], 'e-mail: ten codes a day to one address, whoever asks')
+res = [call('mailCode', tok(), mail=f'm{i}@example.com', ip='198.51.100.99').get('error') for i in range(41)]; ok(res == [None] * 40 + ['codes'], 'e-mail: forty codes a day from one connection')
+X = tok(); n = len(hook()['MAILS']); bad = []
+for flag in ('login', 'refuse', 'later'): hook('?mail=' + flag); bad.append(call('mailCode', X, mail='x1@example.com', ip='198.51.100.2')['error'])
+if mode == 'bg': hook('?mail=mute'); t0 = time.time(); bad.append(call('mailCode', X, mail='x1@example.com', ip='198.51.100.2')['error']); ok(18 < time.time() - t0 < 24, 'e-mail: a mail server that does not answer is given up after 20 seconds')
+hook('?mail=ok'); ok(bad == ['mail_off', 'mail', 'mail_failed', 'mail_failed'][:len(bad)] and len(hook()['MAILS']) == n and call('mailCode', X, mail='x1@example.com', ip='198.51.100.2') == {'ok': True, 'to': 'x1@example.com'}, 'e-mail: when sending fails the page hears why, and can try again at once')
+hook('?maillogin='); ok(call('me', X)['mail'] is False and call('mailCode', tok(), mail='x2@example.com')['error'] == 'mail_off', 'e-mail: without a mailbox the page does not offer it')
+q = urllib.parse.quote; hook('?mailodd=' + q('Gmail app password') + '&value=' + q('abcd efgh ijkl mnop')); hook('?mailodd=' + q('my gmail') + '&value=' + q('codes@azno.test'))
+ok(call('me', X)['mail'] and call('mailCode', tok(), mail='x3@example.com', ip='198.51.100.3').get('ok'), 'e-mail: a mailbox saved in two secrets with names of their own is found')
+hook('?mailodd=' + q('my gmail')); hook('?mailodd=' + q('Gmail app password')); hook('?mailodd=' + q('codes@azno.test') + '&value=abcdefghijklmnop'); r = [call('me', X)['mail']]; hook('?mailodd=' + q('codes@azno.test')); hook('?maillogin=' + q('codes@azno.test : abcd efgh ijkl mnop')); r.append(call('mailCode', tok(), mail='x4@example.com', ip='198.51.100.3').get('ok')); ok(r == [True, True], 'e-mail: so is one whose name is the address, and one with a colon between the two')
+hook('?reset=1&slow=500')
 
 # 9. limits
 E = tok(); res = []

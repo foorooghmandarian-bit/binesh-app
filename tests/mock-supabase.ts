@@ -1,12 +1,12 @@
 // In-memory stand-in for the parts of supabase-js the Binesh API uses.
 type Row = Record<string, any>;
-export const DB: Record<string, Row[]> = { cases: [], requests: [], pairs: [], usage: [] };
+export const DB: Record<string, Row[]> = { cases: [], requests: [], pairs: [], usage: [], accounts: [], logins: [], codes: [] };
 export const FILES = new Map<string, { bytes: Uint8Array; type: string }>();
 let clock = Date.now();
 const now = () => new Date(++clock).toISOString();
-const KEYS: Record<string, string> = { cases: "id", requests: "id", pairs: "code", usage: "k" };
+const KEYS: Record<string, string> = { cases: "id", requests: "id", pairs: "code", usage: "k", accounts: "mail", logins: "device", codes: "" }; // codes: mail and device together
 function defaults(t: string, r: Row): Row {
-  if (t === "requests") return { id: crypto.randomUUID(), status: "new", therapist: "", context: "", risk: "none", problem: "", times: "", voices: [], case_id: null, created_at: now(), ...r };
+  if (t === "requests") return { id: crypto.randomUUID(), status: "new", therapist: "", context: "", risk: "none", problem: "", times: "", voices: [], case_id: null, hush: false, created_at: now(), ...r };
   if (t === "pairs") return { b_device: null, b_side: null, result: null, created_at: now(), ...r };
   if (t === "cases") return { created_at: now(), updated_at: now(), ...r };
   return { ...r };
@@ -20,6 +20,7 @@ class Q {
   update(p: any) { this.op = "update"; this.payload = p; return this; }
   delete() { this.op = "delete"; return this; }
   eq(c: string, v: any) { this.filters.push((r) => r[c] === v); return this; }
+  neq(c: string, v: any) { this.filters.push((r) => r[c] !== v); return this; }
   in(c: string, vs: any[]) { this.filters.push((r) => vs.includes(r[c])); return this; }
   not(c: string, _op: string, v: any) { this.filters.push((r) => r[c] !== v && r[c] !== undefined); return this; }
   order(c: string, o: { ascending?: boolean } = {}) { this.ord = [c, o.ascending !== false]; return this; }
@@ -59,10 +60,50 @@ const storage = {
         FILES.set(path, { bytes, type: o.contentType || "" }); return { data: { path }, error: null };
       },
       async list(prefix: string) { return { data: [...FILES.keys()].filter((k) => k.startsWith(prefix + "/")).map((k) => ({ name: k.slice(prefix.length + 1) })), error: null }; },
+      async move(a: string, b: string) { if (BREAK.move && !--BREAK.move) return { data: null, error: { message: "broken on purpose: move" } }; const f = FILES.get(a); if (!f || FILES.has(b)) return { data: null, error: { message: f ? "exists" : "not found" } }; FILES.set(b, f); FILES.delete(a); return { data: { message: "ok" }, error: null }; },
       async remove(paths: string[]) { for (const p of paths) FILES.delete(p); return { data: null, error: null }; },
       async download(p: string) { const f = FILES.get(p); return f ? { data: new Blob([f.bytes], { type: f.type }), error: null } : { data: null, error: { message: "not found" } }; },
       async createSignedUrl(p: string) { const f = FILES.get(p); return f ? { data: { signedUrl: "data:" + f.type + ";base64," + b64(f.bytes) }, error: null } : { data: null, error: { message: "not found" } }; },
     };
+  },
+};
+export const BREAK = { rpc: "", move: 0 }; // what a test wants to go wrong: a database function, or the n-th move of a recording from now
+// the functions of 003_mail.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
+const moved = (v: any, a: string, b: string) => (Array.isArray(v) ? v.map((p: string) => (p.startsWith(a + "/") ? b + p.slice(a.length) : p)) : v);
+const MAIL: Record<string, (a: any) => any> = {
+  mail_print: (a) => "print:" + btoa(a.p_mail),
+  code_put(a) {
+    DB.codes = DB.codes.filter((c) => c.expires > Date.now());
+    const old = DB.codes.find((c) => c.mail === a.p_mail && c.device === a.p_device);
+    if (old && old.expires > Date.now() + 855_000) return "soon";
+    DB.codes = DB.codes.filter((c) => c !== old).concat([{ mail: a.p_mail, device: a.p_device, code: a.p_code, tries: 0, expires: Date.now() + 900_000 }]);
+    return "ok";
+  },
+  code_check(a) {
+    const c = DB.codes.find((x) => x.mail === a.p_mail && x.device === a.p_device);
+    if (!c || c.expires < Date.now() || c.tries >= 5) return "old";
+    if (c.code !== a.p_code) { c.tries++; return "wrong"; }
+    DB.codes = DB.codes.filter((x) => x !== c); return "ok";
+  },
+  archive_of(a) { if (!DB.accounts.some((x) => x.mail === a.p_mail)) DB.accounts.push({ mail: a.p_mail, owner: a.p_new }); return DB.accounts.find((x) => x.mail === a.p_mail)!.owner; },
+  archive_move({ p_from: a, p_to: b }) {
+    for (const c of DB.cases) if (c.device === a) { c.device = b; c.data = { ...c.data, voices: moved(c.data.voices, a, b) }; }
+    for (const r of DB.requests) if (r.device === a) { r.device = b; r.voices = moved(r.voices, a, b); }
+    for (const p of DB.pairs) { if (p.a_device === a) p.a_device = b; if (p.b_device === a) p.b_device = b; }
+  },
+  archive_join(a) {
+    if (!DB.accounts.some((x) => x.owner === a.p_owner)) throw new Error("foreign key");
+    DB.logins = DB.logins.filter((x) => x.device !== a.p_device).concat([{ device: a.p_device, owner: a.p_owner }]);
+    MAIL.archive_move({ p_from: a.p_device, p_to: a.p_owner });
+  },
+  archive_part(a) {
+    DB.accounts = DB.accounts.filter((x) => x.owner !== a.p_owner); DB.logins = DB.logins.filter((x) => x.owner !== a.p_owner);
+    MAIL.archive_move({ p_from: a.p_owner, p_to: a.p_device });
+  },
+  archive_wipe(a) {
+    DB.accounts = DB.accounts.filter((x) => x.owner !== a.p_owner); DB.logins = DB.logins.filter((x) => x.owner !== a.p_owner); DB.codes = DB.codes.filter((x) => x.device !== a.p_device);
+    DB.cases = DB.cases.filter((x) => x.device !== a.p_owner); DB.requests = DB.requests.filter((x) => x.device !== a.p_owner); DB.pairs = DB.pairs.filter((x) => x.a_device !== a.p_owner);
+    for (const p of DB.pairs) if (p.b_device === a.p_owner) p.b_side = null;
   },
 };
 export function createClient(_url: string, _key: string, _o?: unknown) {
@@ -79,6 +120,8 @@ export function createClient(_url: string, _key: string, _o?: unknown) {
         row.updated_at = now();
         return { data: structuredClone(row.data), error: null };
       }
+      if (fn === BREAK.rpc) return { data: null, error: { message: "broken on purpose: " + fn } };
+      if (fn in MAIL) return { data: MAIL[fn](a) ?? null, error: null };
       if (fn !== "bump") throw new Error("rpc " + fn);
       const today = new Date().toISOString().slice(0, 10);
       let r = DB.usage.find((x) => x.k === a.k);

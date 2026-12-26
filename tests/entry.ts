@@ -1,7 +1,7 @@
-// Test entry: fakes Claude and ElevenLabs, exposes test hooks on :8001, then runs the real Binesh API on :8000.
+// Test entry: fakes Claude, ElevenLabs and a mail server (:8465), exposes test hooks on :8001, then runs the real Binesh API on :8000.
 // BG=1 gives the function a fake EdgeRuntime.waitUntil so the background-job path is exercised.
-import { DB, FILES } from "./mock-supabase.ts";
-export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600" };
+import { BREAK, DB, FILES } from "./mock-supabase.ts";
+export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok" };
 export const LOG: { prompts: { kind: string; system: string; user: string; model: string; effort: string; version: string }[]; stt: { model: string; lang: string; size: number; type: string }[] } = { prompts: [], stt: [] };
 if (Deno.env.get("BG") === "1") (globalThis as any).EdgeRuntime = { waitUntil(_p: Promise<unknown>) {} };
 const realFetch = globalThis.fetch;
@@ -32,6 +32,39 @@ const CO = { risk: "none", question: "بمونم و روش کار کنم یا ف
   { name: "فاصله گرفتن", what: "یه مدت فاصله.", likely: "ممکنه آروم‌تر بشی.", src: "zzz", tech: "beside_them", gain: "آرامش", cost: "دوری", fits: "اگه خسته‌ای.", ev: { big: "۹۸٪" } },
   { name: "زوج‌درمانی", what: "با هم پیشِ یه زوج‌درمانگر.", likely: "بیشترِ زوج‌ها ازش نتیجه می‌گیرن.", src: "couplerx", gain: "کمکِ حرفه‌ای", cost: "وقت و پول", fits: "اگه هر دو می‌خواین بمونین." }],
   ask: ["چی واقعاً می‌خوام؟", "از چی می‌ترسم؟", "یه سال دیگه کجام؟"], step: "این هفته یه بار حرف بزن.", first: "worry_time", counselor: "درمانگر کمکت می‌کنه با جزئیات بسنجی.", research: [{ id: "statusquo", idea: "موندن هم یه انتخابه با هزینه‌ی خودش." }] };
+// a mail server of our own, spoken to over real TLS: it checks the login and keeps what it was given
+export const MAILS: { from: string; to: string; subject: string; name: string; text: string; html: string; raw: string }[] = [];
+const un64 = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+const unword = (s: string) => un64s(s.replace(/\r\n /g, ""));
+const un64s = (s: string) => { const parts = [...s.matchAll(/=\?UTF-8\?B\?([^?]*)\?=/g)].map((m) => m[1]); return parts.length ? parts.map(un64).join("") : s; };
+async function mailman(c: Deno.TlsConn) {
+  const enc = new TextEncoder(), dec = new TextDecoder(), buf = new Uint8Array(65536); let left = "", from = "", to = "", ok = false;
+  const say = (s: string) => c.write(enc.encode(s + "\r\n"));
+  const until = async (end: string) => { for (;;) { const i = left.indexOf(end); if (i >= 0) { const r = left.slice(0, i); left = left.slice(i + end.length); return r; } const n = await c.read(buf); if (n === null) return null; left += dec.decode(buf.subarray(0, n)); } };
+  try {
+    if (FLAGS.mail === "mute") { await sleep(60_000); return; }
+    await say("220 mail.test ESMTP");
+    for (;;) {
+      const l = await until("\r\n"); if (l === null) return;
+      if (l.startsWith("EHLO")) { await say("250-mail.test at your service"); await say("250-SIZE 35882577"); await say("250-AUTH LOGIN PLAIN"); await say("250 SMTPUTF8"); }
+      else if (l.startsWith("AUTH PLAIN ")) { ok = atob(l.slice(11)) === "\0codes@azno.test\0abcdefghijklmnop" && FLAGS.mail !== "login"; await say(ok ? "235 2.7.0 Accepted" : "535-5.7.8 Username and Password not accepted.\r\n535 5.7.8 see help"); }
+      else if (!ok) await say("530 login first");
+      else if (l.startsWith("MAIL FROM:")) { from = l.slice(10); await say("250 ok"); }
+      else if (l.startsWith("RCPT TO:")) { to = l.slice(8); await say(FLAGS.mail === "refuse" ? "550 5.1.1 no such user" : FLAGS.mail === "later" ? "451 4.7.1 try later" : "250 ok"); }
+      else if (l === "DATA") {
+        await say("354 go ahead"); const raw = await until("\r\n.\r\n"); if (raw === null) return;
+        const [head, ...rest] = raw.split("\r\n\r\n"), body = rest.join("\r\n\r\n"), h = (n: string) => (head.match(new RegExp("^" + n + ": ((?:.*)(?:\\r\\n .*)*)", "m")) || [])[1] || "";
+        const parts = body.split(/--azno-[0-9a-f-]+/).map((p) => p.split("\r\n\r\n")[1] || "").filter(Boolean).map(un64);
+        MAILS.push({ from, to, subject: unword(h("Subject")), name: unword(h("From")), text: parts[0] || "", html: parts[1] || "", raw }); await say("250 2.0.0 OK");
+      } else await say("502 what?");
+    }
+  } catch { /* the other side hung up */ } finally { try { c.close(); } catch { /* closed */ } }
+}
+if (Deno.env.get("TEST_CERT")) {
+  const l = Deno.listenTls({ port: 8465, cert: Deno.readTextFileSync(Deno.env.get("TEST_CERT")!), key: Deno.readTextFileSync(Deno.env.get("TEST_CERT")!.replace(/crt$/, "key")) });
+  Deno.env.set("MAIL_CA", Deno.readTextFileSync(Deno.env.get("TEST_CERT")!));
+  (async () => { for (;;) try { mailman(await l.accept()); } catch { /* not a mail client */ } })();
+}
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 const err = (status: number, type: string, message: string) => new Response(JSON.stringify({ type: "error", error: { type, message } }), { status, headers: { "content-type": "application/json" } });
 globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -68,8 +101,14 @@ Deno.serve({ port: 8001 }, (req) => {
   for (const [k, v] of u.searchParams) if (k in FLAGS) FLAGS[k] = v;
   if (u.searchParams.has("voicekey")) Deno.env.set("ELEVENLABS_API_KEY", u.searchParams.get("voicekey")!); // "" = the key is not set yet
   if (u.searchParams.has("oddkey")) Deno.env.set("Key elevnlabs", u.searchParams.get("oddkey")!); // set by hand under a name that is only nearly right
+  if (u.searchParams.has("breakrpc")) BREAK.rpc = u.searchParams.get("breakrpc")!;
+  if (u.searchParams.has("breakmove")) BREAK.move = +u.searchParams.get("breakmove")!;
+  if (u.searchParams.has("maillogin")) Deno.env.set("MAIL_LOGIN", u.searchParams.get("maillogin")!); // "" = the site has no mailbox yet
+  if (u.searchParams.has("mailodd")) { const [k, v] = [u.searchParams.get("mailodd")!, u.searchParams.get("value") || ""]; if (v) Deno.env.set(k, v); else Deno.env.delete(k); }
+  if (u.searchParams.get("newday")) DB.usage.length = 0; // the day's counts start again
+  if (u.searchParams.get("codeage")) for (const c of DB.codes) c.expires -= +u.searchParams.get("codeage")!; // time goes by for the codes
   if (u.searchParams.get("age")) for (const c of DB.cases) if (c.data.job) c.data.job.t -= +u.searchParams.get("age")!;
-  if (u.searchParams.get("reset")) { for (const k of Object.keys(DB)) DB[k].length = 0; FILES.clear(); LOG.prompts.length = 0; LOG.stt.length = 0; }
-  return new Response(JSON.stringify({ DB, files: [...FILES.keys()], LOG, FLAGS }), { headers: { "content-type": "application/json" } });
+  if (u.searchParams.get("reset")) { for (const k of Object.keys(DB)) DB[k].length = 0; FILES.clear(); LOG.prompts.length = 0; LOG.stt.length = 0; MAILS.length = 0; }
+  return new Response(JSON.stringify({ DB, files: [...FILES.keys()], LOG, FLAGS, MAILS }), { headers: { "content-type": "application/json" } });
 });
 await import(new URL("../supabase/functions/api/index.ts", import.meta.url).href);
