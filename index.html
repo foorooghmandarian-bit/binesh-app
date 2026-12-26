@@ -221,9 +221,6 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .bookline{font-size:14px!important;color:var(--mute)!important;margin-top:10px!important}
 
 /* ---------- therapist form, method, requests ---------- */
-.seg{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--hair2)}
-.segb{height:56px;border:0;background:none;color:var(--faint);font:200 26px/1 var(--f);position:relative;text-align:right;padding:0}
-.segb.on{color:var(--ink);font-weight:350}.segb.on::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--ink)}
 .fhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .attach{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.9;color:var(--soft)}.attach b{font-weight:500;color:var(--ink)}.attach span{flex:1}
 .attach button{flex:none;background:none;border:0;padding:8px 0;color:var(--mute);font:400 14px/1 var(--f);text-decoration:underline;text-underline-offset:6px}
@@ -414,12 +411,11 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <section class="view" id="v-session" hidden>
   <div class="cover"><div class="in">
     <h1 class="atitle">ارتباط با درمانگر</h1>
-    <p class="lead">این فرم رو پر کن. آقای فروغمند فرمت رو می‌خونه و یه درمانگر یا مشاورِ مناسب برات انتخاب می‌کنه، بعد برای هماهنگی بهت پیام می‌دیم.</p>
+    <p class="lead">این فرم رو پر کن. آقای فروغمند فرمت رو می‌خونه و یه درمانگرِ مناسب برات انتخاب می‌کنه، بعد برای هماهنگی بهت پیام می‌دیم.</p>
     <i class="at" data-iris="whole"></i>
   </div></div>
   <div class="page light"><div class="in">
     <form class="form" id="sessForm" novalidate>
-      <div><label>دنبالِ چی هستی؟</label><div class="seg" id="fType"><button class="segb" type="button" data-type="درمان">درمان</button><button class="segb" type="button" data-type="مشاوره">مشاوره</button></div></div>
       <div><label for="fName">اسمت</label><input dir="auto" class="field" id="fName" placeholder="یا یه اسمِ مستعار" autocomplete="name"></div>
       <div><label for="fContact">از کجا بهت پیام بدیم؟</label><input dir="auto" class="field" id="fContact" placeholder="آیدیِ تلگرام یا شماره‌ی واتساپ" autocomplete="off"></div>
       <div>
@@ -434,7 +430,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div class="msg" id="sessMsg" role="status"></div>
       <button class="btn" type="submit" id="sessGo">فرستادن</button>
     </form>
-    <div class="sec" id="sessDone" hidden><h2>فرمت رسید</h2><p>آقای فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر یا مشاور برای هماهنگی بهت پیام می‌دیم.</p><div id="doneRisk"></div></div>
+    <div class="sec" id="sessDone" hidden><h2>فرمت رسید</h2><p>آقای فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر برای هماهنگی بهت پیام می‌دیم.</p><div id="doneRisk"></div></div>
   </div></div>
 </section>
 
@@ -603,7 +599,7 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 
 // ---------- state ----------
 const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], pre: '', cid: '', sig: '' }); // pre = chosen on the first page, before telling it
-const blankForm = () => ({ type: 'درمان', name: '', contact: '', problem: '', times: '', voices: [], caseId: '' });
+const blankForm = () => ({ name: '', contact: '', problem: '', times: '', voices: [], caseId: '' });
 let S = { view: 'home', step: 1, draft: blankDraft(), form: blankForm(), caseId: null, exId: null, hist: [], logDraft: '', sent: false, pending: null };
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
 let pairReady = new Set(), navDepth = 0, sig = {};
@@ -1030,7 +1026,7 @@ async function buildMore(cid, part) {
   catch (e) { const m = errText(e); if (m) toast(m); }
 }
 function openPart(c, part) {
-  if (part === 'therapy') { S.sent = false; S.form.type = 'درمان'; S.form.caseId = c.id; fillSession(); go('session'); return; }
+  if (part === 'therapy') { S.sent = false; S.form.caseId = c.id; fillSession(); go('session'); return; }
   if (c[part]) { S.caseId = c.id; go(part); } else buildMore(c.id, part);
 }
 
@@ -1082,7 +1078,7 @@ async function submitSession(e) {
   if (!needConsent(submitSession)) return;
   const btn = $('#sessGo'); btn.disabled = true; msg.textContent = 'دارم می‌فرستم…';
   try {
-    await call('request', { form: { type: f.type === 'مشاوره' ? 'مشاوره' : 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '', risk: RISKY.test(f.problem) ? 'watch' : 'none' } });
+    await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '', risk: RISKY.test(f.problem) ? 'watch' : 'none' } });
     markRequested(f.caseId); sentText = f.problem;
     S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact }); S.sent = true; msg.textContent = ''; fillSession(); sig = {}; render(); saveState();
   } catch (err) { msg.textContent = errText(err); }
@@ -1334,7 +1330,6 @@ function fillSession() { const f = S.form; $('#fName').value = f.name; $('#fCont
 function renderSession() {
   $('#fRisk').innerHTML = riskNote(S.form.problem); $('#doneRisk').innerHTML = S.sent ? riskNote(sentText) : '';
   $('#sessForm').hidden = S.sent; $('#sessDone').hidden = !S.sent;
-  $$('#fType .segb').forEach(b => b.classList.toggle('on', b.dataset.type === S.form.type));
   const c = S.form.caseId ? getCase(S.form.caseId) : null;
   $('#fAttach').hidden = !c; if (c) $('#fAttachT').textContent = '«' + titleOf(c) + '»';
   $('#fMic').hidden = !canRecord();
@@ -1372,7 +1367,7 @@ document.addEventListener('click', e => {
   if (ds.play) { playClip(ds.play); return; }
   if (ds.unclip) { unclip(ds.unclip); return; }
   if (ds.retry) { const v = S.draft.voices.concat(S.form.voices).find(x => x.id === ds.retry); if (v) sendVoice(v); return; }
-  if (ds.want === 'therapy') { S.sent = false; S.form.type = 'درمان'; fillSession(); go('session'); return; }
+  if (ds.want === 'therapy') { S.sent = false; fillSession(); go('session'); return; }
   if (ds.want) { S.draft.pre = ds.want; S.draft.picks = [ds.want]; S.fromTab = false; S.step = 1; $('#s1Msg').textContent = ''; go('problem'); return; }
   if (ds.write) { S.draft.pre = ''; S.fromTab = false; S.view = 'problem'; S.step = 1; S.hist = []; render(); scrollTo(0, 0); $('#story').focus(); return; }
   if (ds.tab) { if (ds.tab === 'problem') { S.draft.pre = ''; S.fromTab = true; } S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
@@ -1382,7 +1377,6 @@ document.addEventListener('click', e => {
   if (t.id === 's1next') { toStep2(); return; }
   if (ds.pick) { const p = S.draft.picks, i = p.indexOf(ds.pick); if (i < 0) p.push(ds.pick); else p.splice(i, 1); $('#genMsg').textContent = ''; renderProblem(true); saveState(); if (ds.pick === 'therapy' && i < 0 && !S.form.name) { $('#pName').focus({ preventScroll: true }); $('#pickForm').scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
   if (t.id === 's2next') { submitPicks(); return; }
-  if (ds.type) { S.form.type = ds.type; renderSession(); saveState(); return; }
   if (ds.detach) { S.form.caseId = ''; renderSession(); saveState(); return; }
   if (ds.open) { const c = getCase(ds.case); if (c) openPart(c, ds.open); return; }
   if (ds.resume) { if (S.pending) { S.pending.wait = true; showBusy(); poll(0); } return; }
@@ -1440,7 +1434,6 @@ function restore() {
   }
   if (!['home', 'problem', 'plan', 'analysis', 'consult', 'exercise', 'session', 'method'].includes(S.view)) S.view = 'home';
   if (S.step > 2 || (S.step === 2 && !storyReady())) S.step = 1;
-  if (!['درمان', 'مشاوره'].includes(S.form.type)) S.form.type = 'درمان';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
   if (S.view === 'session') fillSession();
 }
