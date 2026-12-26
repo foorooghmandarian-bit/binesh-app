@@ -157,13 +157,35 @@ with sync_playwright() as p:
     ok(C.locator('#v-plan .exrow').count() == 4 and C.input_value('#story') == '', 'job finished across the reload')
     hook('?slow=900')
 
-    # ---- D: therapy only, nothing else
+    # ---- D: «درمان» on the first page is the therapist form itself
     ctxD, D = new_page(browser, 'D')
-    D.click('#v-home [data-want="therapy"]'); D.fill('#story', STORY_C); D.click('#s1next'); D.wait_for_selector('#consent:not([hidden])'); D.click('#consentYes')
-    ok(D.get_attribute('[data-pick="therapy"]', 'aria-checked') == 'true' and D.get_attribute('[data-pick="plan"]', 'aria-checked') == 'false', 'tapping «درمان» on the first page has it chosen already')
-    D.fill('#pName', 'سارا'); D.fill('#pContact', '+49 170 0000000')
-    n = len(hook()['LOG']['prompts']); D.click('#s2next'); D.wait_for_selector('#sessDone:not([hidden])', timeout=10000)
-    ok(len(hook()['LOG']['prompts']) == n, 'therapy alone uses no AI')
+    D.click('#v-home [data-want="therapy"]'); D.wait_for_selector('#v-session:not([hidden])')
+    n = len(hook()['LOG']['prompts']); had = len(hook()['DB']['requests'])
+    D.fill('#fName', 'سارا'); D.fill('#fContact', '+49 170 0000000'); D.fill('#fProblem', STORY_C)
+    ok(D.locator('#fRisk .note').count() == 0, 'therapist form: no crisis note without a reason')
+    D.click('#sessGo'); D.wait_for_selector('#consent:not([hidden])'); D.click('#consentYes'); D.wait_for_selector('#sessDone:not([hidden])', timeout=10000)
+    ok(len(hook()['LOG']['prompts']) == n and len(hook()['DB']['requests']) == had + 1, '«درمان» on the first page: the form went out, no AI used')
+    D.go_back(); D.wait_for_selector('#v-home:not([hidden])'); D.click('#v-home [data-want="therapy"]')
+    D.fill('#fProblem', 'دیگه نمی‌کشم، گاهی به خودکشی فکر می‌کنم.')
+    ok('۱۴۸۰' in D.inner_text('#fRisk'), 'therapist form: signs of danger bring the crisis note at once')
+
+    # ---- F: a choice on the first page: the question page says what for, and asks nothing twice
+    ctxF, F = new_page(browser, 'F')
+    F.click('#v-home [data-want="analysis"]'); F.wait_for_selector('.step[data-step="1"]:not([hidden])')
+    ok(F.inner_text('#stepOne') == 'برای تحلیل، اول بگو' and F.is_hidden('#pairBox') and F.is_visible('#backBtn'), 'chosen first: the page says what for, no partner code, a way back')
+    shot(F, 'M11-chosen-first')
+    F.click('#backBtn'); F.wait_for_selector('#v-home:not([hidden])'); F.click('#v-home [data-want="plan"]')
+    ok(F.inner_text('#stepOne') == 'برای راه‌حل، اول بگو', 'another choice replaces the first')
+    hook('?thin=1'); F.fill('#story', 'سلام این فقط یه تسته همین'); F.click('#s1next'); F.wait_for_selector('#consent:not([hidden])'); F.click('#consentYes')
+    F.wait_for_selector('#s1Msg:has-text("چیزِ زیادی دستگیرم نشد")', timeout=20000)
+    ok(F.is_visible('.step[data-step="1"]') and F.is_enabled('#s1next'), 'chosen first, too little to go on: asks for more right there')
+    hook('?thin='); n = len(hook()['LOG']['prompts']); F.fill('#story', STORY_C)
+    ok(F.inner_text('#s1Msg') == '' and F.inner_text('#s1next') == 'راه‌حلش رو بگیر', 'chosen first: the button says what comes next')
+    F.click('#s1next'); F.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=30000)
+    ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['fx', 'plan'], 'chosen first: only that part is made')
+    F.click('[data-tab=home]'); F.click('#v-home [data-want="consult"]'); F.fill('#story', 'حالم خوب نیست و گاهی به خودکشی فکر می‌کنم.'); F.click('#s1next')
+    F.wait_for_selector('.step[data-step="2"]:not([hidden])')
+    ok('۱۴۸۰' in F.inner_text('#riskBox') and F.get_attribute('[data-pick="consult"]', 'aria-checked') == 'true', 'chosen first, signs of danger: the crisis note comes before anything else')
 
     # ---- E: failures speak plainly; urgent material is handled as urgent
     hook('?thin=1')

@@ -136,7 +136,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 
 /* ---------- telling it, then choosing ---------- */
 .step{padding-top:calc(92px + env(safe-area-inset-top));padding-bottom:calc(136px + env(safe-area-inset-bottom));min-height:100svh}
-.stepno{font:400 14px/1.7 var(--f);color:var(--mute);margin-bottom:4px}
+.stepno{font:400 14px/1.7 var(--f);color:var(--mute);margin-bottom:4px}.stepno.pre{font:300 21px/1.7 var(--f);color:var(--ink)}
 .sub{font-weight:350;font-size:16.5px;line-height:2;color:var(--soft);margin-top:8px;max-width:24em}
 .step .talk{--d:min(36vw,144px);padding:min(16vw,66px) 0 44px}
 .step .hintline{max-width:23em;margin-top:34px;font:350 16px/1.95 var(--f);color:var(--soft);text-align:center}
@@ -331,7 +331,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     </div>
   </div>
   <div class="page light"><div class="in wide">
-    <p class="cap">بعدش خودت انتخاب می‌کنی؛ چند تا هم میشه</p>
+    <p class="cap">یا اول انتخاب کن چی می‌خوای</p>
     <div class="svcs">
       <button class="svc" type="button" data-want="analysis"><b>تحلیل</b><span>بدونی موضوع چیه</span></button>
       <button class="svc" type="button" data-want="plan"><b>راه‌حل</b><span>برنامه‌ی عملیِ قدم‌به‌قدم</span></button>
@@ -340,7 +340,6 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     </div>
     <div class="rows links">
       <button class="lrow" type="button" data-go="plan"><span class="lt">تمرینای من<small>تمرین‌های مخصوصِ ماجرای خودت</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button class="lrow" type="button" data-go="session"><span class="lt">ارتباط با درمانگر<small>یه فرمِ کوتاه برای درمان یا مشاوره</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       <button class="lrow" type="button" data-go="method"><span class="lt">روشِ بینش<small>چطور به حرفات جواب میده</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     </div>
   </div></div>
@@ -352,7 +351,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 
 <section class="view" id="v-problem" hidden>
   <div class="step" data-step="1"><div class="in">
-    <p class="stepno">قدمِ ۱ از ۲</p>
+    <p class="stepno" id="stepOne">قدمِ ۱ از ۲</p>
     <h2 class="st">مشکلت چیه؟</h2>
     <div id="pairNote"></div>
     <div class="talk">
@@ -363,6 +362,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <textarea dir="auto" class="field" id="story" placeholder="هرچی تو دلته…" aria-label="مشکلت با حرفای خودت"></textarea>
     <div class="clips" data-clips="story"></div>
     <p class="hint" id="kbHint" style="margin-top:14px" hidden>تو این مرورگر ضبط کار نمی‌کنه؛ میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن، خودش می‌نویسه.</p>
+    <div class="msg" id="s1Msg" role="alert"></div>
     <div class="dock"><button class="btn" type="button" id="s1next" disabled>ادامه</button></div>
     <div class="pair" id="pairBox">
       <button class="linkish" type="button" id="pairToggle">پارتنرت برات کد فرستاده؟</button>
@@ -426,6 +426,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
         <div class="fhead"><label for="fProblem" style="margin:0">مشکلت چیه؟</label><button class="minimic" id="fMic" type="button" data-mic="fProblem" aria-label="با صدای خودت بگو"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg></button></div>
         <textarea dir="auto" class="field" id="fProblem" placeholder="با حرفای خودت بگو؛ لازم نیست دسته‌بندیش کنی."></textarea>
         <div class="clips" data-clips="fProblem"></div>
+        <div id="fRisk"></div>
         <p class="hint" id="fHint" style="margin-top:12px">میکروفون رو بزن و با صدای خودت بگو، یا بنویس. صدات هم همراهِ فرم فرستاده میشه.</p>
       </div>
       <div class="attach" id="fAttach" hidden><span>همراهِ فرم: تحلیل و صدای ماجرای <b id="fAttachT"></b></span><button type="button" data-detach="1">برداشتن</button></div>
@@ -433,7 +434,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div class="msg" id="sessMsg" role="status"></div>
       <button class="btn" type="submit" id="sessGo">فرستادن</button>
     </form>
-    <div class="sec" id="sessDone" hidden><h2>فرمت رسید</h2><p>آقای فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر یا مشاور برای هماهنگی بهت پیام می‌دیم.</p></div>
+    <div class="sec" id="sessDone" hidden><h2>فرمت رسید</h2><p>آقای فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر یا مشاور برای هماهنگی بهت پیام می‌دیم.</p><div id="doneRisk"></div></div>
   </div></div>
 </section>
 
@@ -543,11 +544,13 @@ const XSVG = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/
 const titleOf = c => c.title || c.topic || 'ماجرای تو';
 const rowTitle = c => c.quiet ? 'یه ماجرای قبلی' : titleOf(c); // in lists others might see
 const PARTS = ['analysis', 'plan', 'consult'];
+const PRE_BTN = { analysis: 'تحلیلش رو بگیر', plan: 'راه‌حلش رو بگیر', consult: 'احتمالاتش رو بگیر' };
 const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل', consult: 'احتمالات', therapy: 'درمان' };
 const hasAny = c => !!c && PARTS.some(p => c[p]);
 const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'analysis';
 const RISKY = /خودکشی|خودمو بکشم|خودم رو بکشم|بکشمش|نمی‌?خوام زنده|زنده نباشم|بمیرم|رگم|رگ ?زدن|خودزنی|آسیب بزنم|کتکم|کتک می‌?زنه|می‌?زنتم|تهدیدم می‌?کنه|تجاوز/;
 const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی تو سرته یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: تو ایران <b>۱۲۳</b> یا <b>۱۴۸۰</b>، تو آلمان <b class="ltr">0800 111 0 111</b>، و اگه خطر فوریه <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
+const riskNote = t => RISKY.test(t || '') ? '<div class="note" style="margin-top:18px"><b>قبل از هر چیزی، حالِ خودت مهم‌تره.</b> ' + SAFE + '</div>' : '';
 const SAFE_NOTE = '<div class="note"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE + '</div>';
 const QUIET_NOTE = '<div class="note"><b>حواست به امنیتت باشه.</b> اگه ممکنه کسی گوشیت رو ببینه، بعد از خوندن همش رو پاک کن. کسایی هستن که کارشون کمک تو همین موقعیته: تو ایران <b>۱۲۳</b>، تو آلمان <b class="ltr">116 016</b> (رایگان و شبانه‌روزی، فارسی هم دارن). اگه خطر فوریه، به پلیس زنگ بزن: <b>۱۱۰</b> (تو ایران و آلمان). <button class="linkish" type="button" data-wipe="1">همین حالا پاکش کن</button></div>';
 // How well it works. The numbers and sentences come ready from the server (model/evidence.mjs); nothing is worked out here.
@@ -599,7 +602,7 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 }
 
 // ---------- state ----------
-const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '' });
+const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], pre: '', cid: '', sig: '' }); // pre = chosen on the first page, before telling it
 const blankForm = () => ({ type: 'درمان', name: '', contact: '', problem: '', times: '', voices: [], caseId: '' });
 let S = { view: 'home', step: 1, draft: blankDraft(), form: blankForm(), caseId: null, exId: null, hist: [], logDraft: '', sent: false, pending: null };
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
@@ -775,7 +778,7 @@ const voicesOf = t => t === 'fProblem' ? S.form.voices : S.draft.voices;
 const hasVoice = () => S.draft.voices.some(v => v.path);
 const storyReady = () => S.draft.story.trim().length >= 20 || hasVoice();
 function micClick(target, b) {
-  if (b && b.dataset.start) { S.view = 'problem'; S.step = 1; S.hist = []; render(); scrollTo(0, 0); }
+  if (b && b.dataset.start) { S.draft.pre = ''; S.fromTab = false; S.view = 'problem'; S.step = 1; S.hist = []; render(); scrollTo(0, 0); }
   if (cur && cur.target === target) { recStop(true); return; }
   if (!canRecord()) { const ta = document.getElementById(target); if (ta) ta.focus(); toast('ضبطِ صدا تو این مرورگر کار نمی‌کنه؛ لطفاً بنویس.'); return; }
   if (!needConsent(() => recStart(target))) return;
@@ -970,7 +973,7 @@ function finishJob(c, code) {
   } else {
     if (code === 'solo' && p.draft && S.draft.cid === p.id) S.draft.pair = null;
     const m = errText({ code: code || 'server' }) + (p.req ? ' فرمِ درمانت رسید.' : '');
-    if (p.draft && S.view === 'problem' && S.step === 2) { $('#genMsg').textContent = m; renderProblem(true); }
+    if (p.draft && S.view === 'problem' && (S.step === 2 || S.draft.pre)) { msgBox().textContent = m; renderProblem(true); }
     else toast(m);
     render();
   }
@@ -986,9 +989,10 @@ async function startJob(parts, body, pairCode, opt) {
   showBusy(); paintBusy(c); poll(1200);
   return c;
 }
+const msgBox = () => $(S.step === 1 ? '#s1Msg' : '#genMsg');
 async function submitPicks() {
   if (!whenVoiceDone(submitPicks)) return;
-  const d = S.draft, f = S.form, msg = $('#genMsg'); msg.textContent = '';
+  const d = S.draft, f = S.form, msg = msgBox(); msg.textContent = '';
   const ai = PARTS.filter(p => d.picks.includes(p)), therapy = d.picks.includes('therapy');
   if (!ai.length && !therapy) return;
   if (S.pending && S.pending.draft && S.pending.id === d.cid) { S.pending.wait = true; showBusy(); return; }
@@ -997,7 +1001,7 @@ async function submitPicks() {
   if (therapy && (!f.name.trim() || !f.contact.trim())) { msg.textContent = 'برای درمان، اسم و راهِ پیام دادن رو بنویس.'; (f.name.trim() ? $('#pContact') : $('#pName')).focus(); return; }
   if (!needConsent(submitPicks)) return;
   if (S.pending) { msg.textContent = 'یه لحظه؛ قبلی هنوز داره آماده میشه.'; return; }
-  const btn = $('#s2next'); btn.disabled = true;
+  const one = S.step === 1, btn = $(one ? '#s1next' : '#s2next'); btn.disabled = true;
   const hint = RISKY.test(story) ? 'watch' : 'none';
   let started = null, startErr = null, reqOk = false;
   if (ai.length) {
@@ -1015,10 +1019,10 @@ async function submitPicks() {
       if (S.pending) S.pending.req = true;
     } catch (e) { if (!started) { msg.textContent = errText(e); btn.disabled = false; saveState(); return; } toast('فرمِ درمان نرسید؛ بعداً از صفحه‌ی نتیجه دوباره بفرستش.'); }
   }
-  if (!ai.length) { S.draft = blankDraft(); S.step = 1; S.sent = true; S.hist = []; go('session', true); return; }
+  if (!ai.length) { sentText = story; S.draft = blankDraft(); S.step = 1; S.sent = true; S.hist = []; go('session', true); return; }
   if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمِ درمانت رسید.' : '')).trim(); renderProblem(true); }
   else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِ درمانت هم رسید؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
-  btn.disabled = !d.picks.length; saveState();
+  btn.disabled = one ? !storyReady() : !d.picks.length; saveState();
 }
 async function buildMore(cid, part) {
   if (S.pending) { if (S.pending.id === cid) { S.pending.wait = true; showBusy(); } else toast('یه لحظه؛ قبلی هنوز داره آماده میشه.'); return; }
@@ -1068,6 +1072,7 @@ async function importPair(cid) {
 }
 
 // ---------- therapist form (from the home page or a result) ----------
+let sentText = ''; // only for the note on the page after sending; not kept
 async function submitSession(e) {
   if (e && e.preventDefault) e.preventDefault();
   if (!whenVoiceDone(submitSession)) return;
@@ -1078,7 +1083,7 @@ async function submitSession(e) {
   const btn = $('#sessGo'); btn.disabled = true; msg.textContent = 'دارم می‌فرستم…';
   try {
     await call('request', { form: { type: f.type === 'مشاوره' ? 'مشاوره' : 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '', risk: RISKY.test(f.problem) ? 'watch' : 'none' } });
-    markRequested(f.caseId);
+    markRequested(f.caseId); sentText = f.problem;
     S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact }); S.sent = true; msg.textContent = ''; fillSession(); sig = {}; render(); saveState();
   } catch (err) { msg.textContent = errText(err); }
   btn.disabled = false;
@@ -1136,6 +1141,8 @@ function toStep2() {
   if (!whenVoiceDone(toStep2)) return;
   if (!storyReady()) { toast('اول بگو مشکلت چیه؛ با صدا یا نوشتن.'); return; }
   if (!needConsent(toStep2)) return;
+  // chosen on the first page: nothing left to ask. With signs of danger the second step still comes, because its note comes first.
+  if (S.draft.pre && !RISKY.test(S.draft.story)) { submitPicks(); return; }
   S.step = 2; pushNav(); render(); scrollTo(0, 0);
 }
 
@@ -1151,7 +1158,7 @@ function render() {
   document.body.dataset.view = v;
   const tab = { home: 'home', problem: 'problem', plan: 'plan', exercise: 'plan', analysis: 'problem', consult: 'problem' }[v] || 'home';
   for (const b of $$('.tab')) b.classList.toggle('on', b.dataset.tab === tab);
-  $('#backBtn').hidden = !(['analysis', 'consult', 'exercise', 'session', 'admin', 'method'].includes(v) || (v === 'problem' && S.step > 1) || (v === 'plan' && S.hist.length));
+  $('#backBtn').hidden = !(['analysis', 'consult', 'exercise', 'session', 'admin', 'method'].includes(v) || (v === 'problem' && (S.step > 1 || S.hist.length)) || (v === 'plan' && S.hist.length));
   if (v !== 'admin' && location.hash === '#admin') { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   if (v === 'home') renderHome();
   if (v === 'problem') renderProblem();
@@ -1192,7 +1199,9 @@ function renderProblem(force) {
   for (const el of $$('.step')) el.hidden = +el.dataset.step !== st;
   if (st === 1) {
     $('#pairNote').innerHTML = pairNote();
-    $('#pairBox').hidden = !!d.pair;
+    const no = $('#stepOne'); no.classList.toggle('pre', !!d.pre); no.textContent = d.pre ? 'برای ' + PART_NAME[d.pre] + '، اول بگو' : 'قدمِ ۱ از ۲';
+    $('#s1next').textContent = d.pre ? PRE_BTN[d.pre] : 'ادامه';
+    $('#pairBox').hidden = !!d.pair || !S.fromTab;
     const ta = $('#story'); if (document.activeElement !== ta && ta.value !== d.story) ta.value = d.story;
     $('#kbHint').hidden = canRecord();
     $('#s1next').disabled = !storyReady();
@@ -1203,7 +1212,7 @@ function renderProblem(force) {
     }
   }
   if (st === 2) {
-    $('#riskBox').innerHTML = RISKY.test(d.story) ? '<div class="note"><b>قبل از هر چیزی، حالِ خودت مهم‌تره.</b> ' + SAFE + '</div>' : '';
+    $('#riskBox').innerHTML = riskNote(d.story);
     for (const b of $$('[data-pick]')) b.setAttribute('aria-checked', d.picks.includes(b.dataset.pick) ? 'true' : 'false');
     const therapy = d.picks.includes('therapy');
     $('#pickForm').hidden = !therapy;
@@ -1323,6 +1332,7 @@ function renderExercise() {
 }
 function fillSession() { const f = S.form; $('#fName').value = f.name; $('#fContact').value = f.contact; $('#fProblem').value = f.problem; $('#fTimes').value = f.times; }
 function renderSession() {
+  $('#fRisk').innerHTML = riskNote(S.form.problem); $('#doneRisk').innerHTML = S.sent ? riskNote(sentText) : '';
   $('#sessForm').hidden = S.sent; $('#sessDone').hidden = !S.sent;
   $$('#fType .segb').forEach(b => b.classList.toggle('on', b.dataset.type === S.form.type));
   const c = S.form.caseId ? getCase(S.form.caseId) : null;
@@ -1362,10 +1372,11 @@ document.addEventListener('click', e => {
   if (ds.play) { playClip(ds.play); return; }
   if (ds.unclip) { unclip(ds.unclip); return; }
   if (ds.retry) { const v = S.draft.voices.concat(S.form.voices).find(x => x.id === ds.retry); if (v) sendVoice(v); return; }
-  if (ds.want) { if (!S.draft.picks.includes(ds.want)) S.draft.picks.push(ds.want); S.hist = []; S.step = 1; S.view = 'problem'; render(); scrollTo(0, 0); return; }
-  if (ds.write) { S.view = 'problem'; S.step = 1; S.hist = []; render(); scrollTo(0, 0); $('#story').focus(); return; }
-  if (ds.tab) { S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
-  if (ds.go) { if (ds.go === 'session') { S.sent = false; fillSession(); } go(ds.go); return; }
+  if (ds.want === 'therapy') { S.sent = false; S.form.type = 'درمان'; fillSession(); go('session'); return; }
+  if (ds.want) { S.draft.pre = ds.want; S.draft.picks = [ds.want]; S.fromTab = false; S.step = 1; $('#s1Msg').textContent = ''; go('problem'); return; }
+  if (ds.write) { S.draft.pre = ''; S.fromTab = false; S.view = 'problem'; S.step = 1; S.hist = []; render(); scrollTo(0, 0); $('#story').focus(); return; }
+  if (ds.tab) { if (ds.tab === 'problem') { S.draft.pre = ''; S.fromTab = true; } S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
+  if (ds.go) { if (ds.go === 'problem') { S.draft.pre = ''; S.fromTab = false; } if (ds.go === 'session') { S.sent = false; fillSession(); } go(ds.go); return; }
   if (t.id === 'backBtn') { if (navDepth > 0) history.back(); else back(); return; }
   if (t.id === 'pairToggle') { const f = $('#codeForm'); f.hidden = !f.hidden; if (!f.hidden) $('#codeIn').focus(); return; }
   if (t.id === 's1next') { toStep2(); return; }
@@ -1396,11 +1407,11 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.tagName === 'TEXTAREA') grow(t);
-  if (t.id === 'story') { S.draft.story = t.value; $('#s1next').disabled = !storyReady(); IR.shape(draftShape()); dock(); }
+  if (t.id === 'story') { S.draft.story = t.value; $('#s1Msg').textContent = ''; $('#s1next').disabled = !storyReady(); IR.shape(draftShape()); dock(); }
   else if (t.id === 'logIn') { S.logDraft = t.value; $('#logSave').disabled = !t.value.trim(); }
   else if (t.id === 'fName' || t.id === 'pName') S.form.name = t.value;
   else if (t.id === 'fContact' || t.id === 'pContact') S.form.contact = t.value;
-  else if (t.id === 'fProblem') S.form.problem = t.value;
+  else if (t.id === 'fProblem') { S.form.problem = t.value; $('#fRisk').innerHTML = riskNote(t.value); }
   else if (t.id === 'fTimes' || t.id === 'pTimes') S.form.times = t.value;
   else return;
   saveState();
@@ -1422,7 +1433,7 @@ function restore() {
   const d = LS.get('binesh-state', null);
   if (d && typeof d === 'object') {
     const dr = d.draft || {};
-    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: String(dr.story || ''), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || '') }), form: Object.assign(blankForm(), d.form || {}) });
+    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: String(dr.story || ''), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || ''), pre: PARTS.includes(dr.pre) ? dr.pre : '' }), form: Object.assign(blankForm(), d.form || {}) });
     for (const list of [S.draft.voices, S.form.voices]) for (let i = list.length - 1; i >= 0; i--) if (!list[i] || !list[i].path) list.splice(i, 1); else if (list[i].state !== 'saved') list[i].state = 'saved';
     const p = d.pending;
     S.pending = p && p.id && Array.isArray(p.parts) && Date.now() - (p.t0 || 0) < 30 * 60000 ? Object.assign({}, p, { miss: 0, ts: 0 }) : null;
