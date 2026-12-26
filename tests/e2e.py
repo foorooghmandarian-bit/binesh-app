@@ -204,7 +204,7 @@ with sync_playwright() as p:
     ctxF, F = new_page(browser, 'F')
     for w, h in ((390, 664), (375, 667), (412, 700), (430, 739)): # phones as they are with the browser's own bars
         F.set_viewport_size({'width': w, 'height': h}); F.wait_for_timeout(250)
-        ok(F.evaluate("document.querySelector('#bigMic .mici').getBoundingClientRect().bottom < document.querySelector('.capn').getBoundingClientRect().top && [...document.querySelectorAll('.intro li')].every((e, i) => e.clientHeight < (i < 2 ? 42 : 64))"), f'{w}x{h}: the whole introduction and the sign of the microphone are on the first screen')
+        ok(F.evaluate("document.querySelector('#bigMic .mici').getBoundingClientRect().bottom < document.querySelector('.capn').getBoundingClientRect().top && [...document.querySelectorAll('.intro li')].every(e => e.clientHeight < 42)"), f'{w}x{h}: the whole introduction and the sign of the microphone are on the first screen')
     F.set_viewport_size({'width': 390, 'height': 844})
     F.fill('#story', 'حالم بده'); F.click('#s1next')
     ok('بیشتر بگو' in F.inner_text('#s1Msg') and F.is_visible('#v-home'), 'too short to go on: says so right there')
