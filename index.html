@@ -1244,8 +1244,8 @@ function renderPlan() {
   let h = readyRows() ? '<div class="rows" style="margin-bottom:44px">' + readyRows() + '</div>' : '', top;
   if (!c) {
     const other = cases.find(x => (x.analysis || x.consult) && !x.plan);
-    top = { title: 'تمرینای من', lead: 'مشکلت رو بگو و «راه‌حل» رو انتخاب کن؛ تمرین‌های مخصوصِ خودت، قدم‌به‌قدم، همین‌جا میاد.' };
-    h += other ? '<button class="btn" type="button" data-open="plan" data-case="' + esc(other.id) + '">برای «' + esc(titleOf(other)) + '» راه‌حل بگیر</button>' : '<button class="btn" type="button" data-go="problem">بگو مشکلت چیه</button>';
+    top = { title: 'تمرینای من', lead: 'مشکلت رو بگو؛ تمرین‌های مخصوصِ خودت، قدم‌به‌قدم، همین‌جا میاد.' };
+    h += other ? '<button class="btn" type="button" data-open="plan" data-case="' + esc(other.id) + '">برای «' + esc(titleOf(other)) + '» راه‌حل بگیر</button>' : '<button class="btn" type="button" data-want="plan">بگو مشکلت چیه</button>';
   } else {
     top = { eye: c.couple ? 'برنامه‌ی دونفره‌تون برای' : 'برنامه‌ی تو برای', title: esc(titleOf(c)) };
     h += headNote(c);

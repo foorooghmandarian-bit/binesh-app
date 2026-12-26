@@ -120,9 +120,13 @@ with sync_playwright() as p:
     # ---- S: someone who has not said anything yet: one sentence and one button
     ctxS, S1 = new_page(browser, 'S')
     S1.click('[data-tab=plan]'); S1.wait_for_selector('#v-plan .btn', timeout=8000)
-    ok('انتخاب کن؛ تمرین‌های مخصوصِ خودت' in S1.inner_text('#v-plan .lead') and S1.locator('#v-plan .page .in > *').count() == 1 and S1.locator('#v-plan .exrow').count() == 0, 'exercises page before there is a plan: one sentence, one button, no sample')
+    ok('مشکلت رو بگو؛ تمرین‌های مخصوصِ خودت' in S1.inner_text('#v-plan .lead') and S1.locator('#v-plan .page .in > *').count() == 1 and S1.locator('#v-plan .exrow').count() == 0, 'exercises page before there is a plan: one sentence, one button, no sample')
     shot(S1, 'M10-no-plan', True)
     S1.click('#v-plan .btn'); S1.wait_for_selector('#v-problem:not([hidden]) .step[data-step="1"]:not([hidden])')
+    ok(S1.inner_text('#stepOne') == 'برای راه‌حل، اول بگو', 'its button has the solution chosen already')
+    S1.fill('#story', STORY_C); S1.click('#s1next'); S1.wait_for_selector('#consent:not([hidden])'); S1.click('#consentYes')
+    S1.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=30000)
+    ok(S1.locator('#v-plan .exrow').count() == 4 and S1.get_attribute('.tab.on', 'data-tab') == 'plan', 'told once, the exercises come to the same page')
 
     # ---- B: joins by code; leaves the waiting screen; gets told when ready
     ctxB, B = new_page(browser, 'B')

@@ -104,7 +104,7 @@ Change these only if he asks:
 - Every exercise shows its success rate and the study behind it; the same for a path in the possibilities and for the first step. If there is no study, the page says so.
 - Therapy is a form. Foroughmand chooses the therapist himself; there is no automatic matching. The form no longer asks «درمان» or «مشاوره»: he sees them as the same (26 Dec 2026), so the site only says «درمانگر».
 - The method page is a title, one sentence and three steps: it listens, finds the loop, writes. On 26 Dec 2026 he took out the step about matching with research, every pointer to sources in «می‌نویسه» (the words there are his choice), and everything under the steps: the limits, the success rates of all exercises and the library. The studies and books still stand beside each result and exercise; the warnings are in the consent sheet and under every result.
-- «تمرینای من» before there is a plan is one sentence and one button. On 26 Dec 2026 he had the sample exercises taken out.
+- «تمرینای من» before there is a plan is one sentence and one button, and the button has the solution chosen already: tell it once and the exercises come to that page. On 26 Dec 2026 he had the sample exercises taken out.
 - The line at the foot of the first page is his wording (26 Dec 2026). It says «محرمانه» and leaves the server out, because that word can worry people; where things are kept is said in the consent sheet, before anything is recorded, and has to stay there.
 - In sentences he is «آقای فروغمند». The titles and the signature at the top stay «فروغمند».
 - The first two lines of the consent sheet are his wording. On the site it is «همش», not «همه‌ش».
