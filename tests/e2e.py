@@ -45,7 +45,9 @@ with sync_playwright() as p:
       const d = document.querySelector('#iris').getContext('2d').getImageData(0, 0, 720, 720).data; let ink = 0; for (let i = 3; i < d.length; i += 400) if (d[i]) ink++;
       return ink > 200 && Math.hypot(b.x + b.width / 2 - m.x - m.width / 2, b.y + b.height / 2 - m.y - m.height / 2) < 4 && Math.abs(b.width * .2 - m.width) < m.width * .15; })()"""), 'the iris is drawn and sits exactly around the microphone')
     A.click('#v-home .mic'); A.wait_for_selector('#consent:not([hidden])')
-    ok('۱۸ سال' in A.inner_text('#consent'), 'consent names the 18+ rule')
+    consent = A.inner_text('#consent')
+    ok('۱۸ سال' in consent, 'consent names the 18+ rule')
+    ok('هوش مصنوعی' in consent and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that AI processes what they say, without naming the services')
     A.click('#consentYes')
     A.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000); A.wait_for_timeout(2200); A.click('#recDone')
     A.wait_for_selector('[data-clips="story"] .cst:text("ذخیره شد")', timeout=15000)

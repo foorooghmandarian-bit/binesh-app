@@ -389,7 +389,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <button class="pick" type="button" role="checkbox" aria-checked="false" data-pick="therapy"><span><b>درمان</b><small>درباره‌ش درمان بشی و با درمانگر جلسه داشته باشی</small></span><i class="ck" aria-hidden="true"></i></button>
     </div>
     <div class="form" id="pickForm" hidden>
-      <p class="hint">برای درمان: فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه و بعد برای هماهنگی بهت پیام می‌دیم.</p>
+      <p class="hint">برای درمان: آقای فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه و بعد برای هماهنگی بهت پیام می‌دیم.</p>
       <div><label for="pName">اسمت</label><input dir="auto" class="field" id="pName" placeholder="یا یه اسمِ مستعار" autocomplete="name"></div>
       <div><label for="pContact">از کجا بهت پیام بدیم؟</label><input dir="auto" class="field" id="pContact" placeholder="آیدیِ تلگرام یا شماره‌ی واتساپ" autocomplete="off"></div>
       <div><label for="pTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="pTimes" placeholder="مثلاً عصرهای هفته"></div>
@@ -415,7 +415,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <section class="view" id="v-session" hidden>
   <div class="cover"><div class="in">
     <h1 class="atitle">ارتباط با درمانگر</h1>
-    <p class="lead">این فرم رو پر کن. فروغمند فرمت رو می‌خونه و یه درمانگر یا مشاورِ مناسب برات انتخاب می‌کنه، بعد برای هماهنگی بهت پیام می‌دیم.</p>
+    <p class="lead">این فرم رو پر کن. آقای فروغمند فرمت رو می‌خونه و یه درمانگر یا مشاورِ مناسب برات انتخاب می‌کنه، بعد برای هماهنگی بهت پیام می‌دیم.</p>
     <i class="at" data-iris="whole"></i>
   </div></div>
   <div class="page light"><div class="in">
@@ -434,7 +434,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div class="msg" id="sessMsg" role="status"></div>
       <button class="btn" type="submit" id="sessGo">فرستادن</button>
     </form>
-    <div class="sec" id="sessDone" hidden><h2>فرمت رسید</h2><p>فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر یا مشاور برای هماهنگی بهت پیام می‌دیم.</p></div>
+    <div class="sec" id="sessDone" hidden><h2>فرمت رسید</h2><p>آقای فروغمند فرمت رو می‌خونه و بعد از انتخابِ درمانگر یا مشاور برای هماهنگی بهت پیام می‌دیم.</p></div>
   </div></div>
 </section>
 
@@ -500,9 +500,9 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <div class="dlg" id="consent" hidden><div class="light" role="dialog" aria-modal="true" aria-labelledby="consentT">
   <h2 id="consentT">قبل از شروع</h2>
   <ul>
-    <li>حرفات و صدات روی سرورِ «بینش» (در اروپا) ذخیره میشه تا چیزهایی که انتخاب می‌کنی برات آماده بشه. به اسمت ذخیره نمیشه و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
-    <li>برای ساختنِ تحلیل، راه‌حل و احتمالات، صدات با سرویسِ <span class="ltr">ElevenLabs</span> پردازش میشه و حرفات با هوش مصنوعیِ <span class="ltr">Claude</span>.</li>
-    <li>اگه درمان بخوای، فروغمند حرف‌ها و صداهایی که می‌فرستی رو می‌بینه تا درمانگرِ مناسبت رو انتخاب کنه.</li>
+    <li>حرفات و صدات روی سرورِ «بینش» ذخیره میشه تا چیزهایی که انتخاب می‌کنی برات آماده بشه. به اسمت ذخیره نمیشه و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
+    <li>برای ساختنِ تحلیل، راه‌حل و احتمالات، صدا و حرفات با سرویس‌های هوش مصنوعی پردازش میشه.</li>
+    <li>اگه درمان بخوای، آقای فروغمند حرف‌ها و صداهایی که می‌فرستی رو می‌بینه تا درمانگرِ مناسبت رو انتخاب کنه.</li>
     <li>هر وقت خواستی، از پایینِ صفحه‌ی اول همه‌ش رو پاک کن.</li>
     <li>«بینش» جای درمانگر رو نمی‌گیره و برای شرایطِ اضطراری نیست.</li>
     <li>این سایت برای افرادِ ۱۸ سال به بالاست.</li>
@@ -971,7 +971,7 @@ function finishJob(c, code) {
       S.caseId = c.id;
       if (p.more) go(firstView(c, p.parts)); else { S.hist = []; go(firstView(c, p.parts), true); }
       if (failed.length) toast('«' + failed.map(x => PART_NAME[x]).join('» و «') + '» این بار آماده نشد؛ از پایینِ صفحه دوباره بزن.');
-      else if (p.req) toast('فرمِ درمانت هم رسید؛ فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
+      else if (p.req) toast('فرمِ درمانت هم رسید؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
     } else { render(); toast(c.quiet ? 'نتیجه‌ت آماده شد؛ از صفحه‌ی اول بازش کن.' : '«' + titleOf(c) + '» آماده شد؛ از صفحه‌ی اول بازش کن.'); }
   } else {
     if (code === 'solo' && p.draft && S.draft.cid === p.id) S.draft.pair = null;
@@ -1023,7 +1023,7 @@ async function submitPicks() {
   }
   if (!ai.length) { S.draft = blankDraft(); S.step = 1; S.sent = true; S.hist = []; go('session', true); return; }
   if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمِ درمانت رسید.' : '')).trim(); renderProblem(true); }
-  else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِ درمانت هم رسید؛ فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
+  else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِ درمانت هم رسید؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه و بهت پیام می‌دیم.');
   btn.disabled = !d.picks.length; saveState();
 }
 async function buildMore(cid, part) {
@@ -1229,8 +1229,8 @@ function renderProblem(force) {
 }
 function moreOptions(c, curPart, therapyNote) {
   const id = esc(c.id), rows = [], urgent = c.level === 'therapy' || c.risk === 'high';
-  const therapy = lrow('data-open="therapy" data-case="' + id + '"', 'درمان', requested.has(c.id) ? 'فرمت رسیده؛ فروغمند درمانگرت رو انتخاب می‌کنه'
-    : urgent ? 'برای این موضوع، قدمِ بعدیِ درست حرف زدن با درمانگره' : esc(therapyNote || 'جلسه با درمانگر؛ فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه'));
+  const therapy = lrow('data-open="therapy" data-case="' + id + '"', 'درمان', requested.has(c.id) ? 'فرمت رسیده؛ آقای فروغمند درمانگرت رو انتخاب می‌کنه'
+    : urgent ? 'برای این موضوع، قدمِ بعدیِ درست حرف زدن با درمانگره' : esc(therapyNote || 'جلسه با درمانگر؛ آقای فروغمند درمانگرِ مناسبت رو انتخاب می‌کنه'));
   if (urgent) rows.push(therapy);
   if (curPart !== 'analysis') rows.push(lrow('data-open="analysis" data-case="' + id + '"', 'تحلیل', c.analysis ? 'تحلیلش آماده‌ست؛ ببینش' : 'بدونی موضوع چیه و تحلیلش چیه'));
   if (curPart !== 'plan') rows.push(lrow('data-open="plan" data-case="' + id + '"', 'راه‌حل', c.plan ? 'برنامه‌ت آماده‌ست؛ ببینش' : 'یه برنامه‌ی عملی و قدم‌به‌قدم'));

@@ -98,18 +98,19 @@ Change these only if he asks:
 
 - No "urgent help" section. Crisis numbers appear only on results that need them.
 - The problem is one open question, answered by voice or by typing. No categories to tick.
-- After a recording the page says only «ذخیره شد». How voices are processed is stated in the consent sheet and the privacy text; keep it there.
+- After a recording the page says only «ذخیره شد». That voices and words are processed by AI services is said in the consent sheet, before anyone speaks; keep that sentence. On 26 Dec 2026 he took the names of the services out of it (people would go and use those directly), and «در اروپا» too. The names belong in the Datenschutzerklärung.
 - Then analysis, solution, possibilities and therapy, several at once if they like.
 - Every exercise shows its success rate and the study behind it; the same for a path in the possibilities and for the first step. If there is no study, the page says so.
 - Therapy is a form. Foroughmand chooses the therapist himself; there is no automatic matching.
 - The method page is a title, one sentence and three steps: it listens, finds the loop, writes. On 26 Dec 2026 he took out the step about matching with research, every pointer to sources in «می‌نویسه» (the words there are his choice), and everything under the steps: the limits, the success rates of all exercises and the library. The studies and books still stand beside each result and exercise; the warnings are in the consent sheet and under every result.
 - The line at the foot of the first page is his wording (26 Dec 2026). It says «محرمانه» and leaves the server out, because that word can worry people; where things are kept is said in the consent sheet, before anything is recorded, and has to stay there.
+- In sentences he is «آقای فروغمند». The titles and the signature at the top stay «فروغمند».
 - This app is separate from the older site in the repo `binesh`. Do not touch that one from here.
 - Look: very chic and minimal, in blue. On 23 Dec 2026 he asked for this after 162 foreign sites were looked at; before that it was a red glow on black (commit `3b250be`; its `index.html`, `fonts/`, `icons/` and `manifest.webmanifest` bring it back). See "The look".
 
 ## Still open (25 Dec 2026)
 
-- **Impressum and Datenschutzerklärung:** waiting for the name, address and e-mail the owner wants to publish. A lawyer should read both before the site is promoted.
+- **Impressum and Datenschutzerklärung:** waiting for the name, address and e-mail the owner wants to publish. It has to name the services that receive words and voices (Anthropic, ElevenLabs, Supabase), because the consent sheet no longer does. A lawyer should read both before the site is promoted.
 - **One real run:** a real phone and voice, a therapy form sent and then opened in `#admin`.
 - **The server's plan:** Supabase Free pauses a project after about a week with too little use; its data stays and it can be resumed. The paid plan before the site is promoted.
 - **The daily ceiling:** 300 AI answers for the whole site (`DAILY_AI_TOTAL`) is a default; the owner has not decided on it yet. When it is reached, the site says to try again shortly, although it opens again the next day. Correct that sentence with the next server change.
