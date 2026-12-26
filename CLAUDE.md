@@ -105,6 +105,7 @@ Change these only if he asks:
 - The method page is a title, one sentence and three steps: it listens, finds the loop, writes. On 26 Dec 2026 he took out the step about matching with research, every pointer to sources in «می‌نویسه» (the words there are his choice), and everything under the steps: the limits, the success rates of all exercises and the library. The studies and books still stand beside each result and exercise; the warnings are in the consent sheet and under every result.
 - The line at the foot of the first page is his wording (26 Dec 2026). It says «محرمانه» and leaves the server out, because that word can worry people; where things are kept is said in the consent sheet, before anything is recorded, and has to stay there.
 - In sentences he is «آقای فروغمند». The titles and the signature at the top stay «فروغمند».
+- The first two lines of the consent sheet are his wording. On the site it is «همش», not «همه‌ش».
 - This app is separate from the older site in the repo `binesh`. Do not touch that one from here.
 - Look: very chic and minimal, in blue. On 23 Dec 2026 he asked for this after 162 foreign sites were looked at; before that it was a red glow on black (commit `3b250be`; its `index.html`, `fonts/`, `icons/` and `manifest.webmanifest` bring it back). See "The look".
 
