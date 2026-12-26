@@ -420,10 +420,10 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div><label for="fContact">از کجا بهت پیام بدیم؟</label><input dir="auto" class="field" id="fContact" placeholder="آیدیِ تلگرام یا شماره‌ی واتساپ" autocomplete="off"></div>
       <div>
         <div class="fhead"><label for="fProblem" style="margin:0">مشکلت چیه؟</label><button class="minimic" id="fMic" type="button" data-mic="fProblem" aria-label="با صدای خودت بگو"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg></button></div>
-        <textarea dir="auto" class="field" id="fProblem" placeholder="لازم نیست مرتب باشه؛ هرچی تو دلته بنویس."></textarea>
+        <textarea dir="auto" class="field" id="fProblem" placeholder="لازم نیست مرتب باشه؛ هرچی تو دلته…"></textarea>
         <div class="clips" data-clips="fProblem"></div>
         <div id="fRisk"></div>
-        <p class="hint" id="fHint" style="margin-top:12px">میکروفون رو بزن و با صدای خودت بگو، یا بنویس. صدات هم همراهِ فرم فرستاده میشه.</p>
+        <p class="hint" id="fHint" style="margin-top:12px">بنویس یا میکروفون رو بزن و با صدای خودت بگو، صدات هم همراهِ فرم فرستاده میشه.</p>
       </div>
       <div class="attach" id="fAttach" hidden><span>همراهِ فرم: تحلیل و صدای ماجرای <b id="fAttachT"></b></span><button type="button" data-detach="1">برداشتن</button></div>
       <div><label for="fTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="fTimes" placeholder="مثلاً عصرهای هفته"></div>
@@ -1333,7 +1333,7 @@ function renderSession() {
   const c = S.form.caseId ? getCase(S.form.caseId) : null;
   $('#fAttach').hidden = !c; if (c) $('#fAttachT').textContent = '«' + titleOf(c) + '»';
   $('#fMic').hidden = !canRecord();
-  $('#fHint').textContent = canRecord() ? 'میکروفون رو بزن و با صدای خودت بگو، یا بنویس. صدات هم همراهِ فرم فرستاده میشه.' : 'تو گوشی، میکروفونِ کیبورد رو بزن و حرف بزن.';
+  $('#fHint').textContent = canRecord() ? 'بنویس یا میکروفون رو بزن و با صدای خودت بگو، صدات هم همراهِ فرم فرستاده میشه.' : 'تو گوشی، میکروفونِ کیبورد رو بزن و حرف بزن.';
 }
 function renderAdmin() {
   $('#adminForm').hidden = !!admin.key; $('#adminBox').hidden = !admin.key;
