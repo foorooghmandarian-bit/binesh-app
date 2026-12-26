@@ -1492,7 +1492,7 @@ function renderArchive() {
 // where the archive opens, and how to leave or erase it
 function arFoot(has) {
   const erase = '<button class="linkish" type="button" data-wipe="1">پاک کردنِ همش</button>';
-  if (AC.on) return '<div style="margin-top:34px"><p class="hint">آرشیوت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله و رو هر گوشی و مرورگری با همین ایمیل باز میشه.' + (AC.phones > 1 ? ' الان رو ' + fa(AC.phones - 1) + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" data-others="1">از اونا خارج شو</button>' : '') + '</p>'
+  if (AC.on) return '<div style="margin-top:34px"><p class="hint">آرشیوت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله و رو هر گوشی و مرورگری با همین ایمیل باز میشه.' + (AC.phones > 1 ? ' الان رو ' + (AC.phones > 2 ? fa(AC.phones - 1) : 'یه') + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" data-others="1">از ' + (AC.phones > 2 ? 'اونا' : 'اون') + ' خارج شو</button>' : '') + '</p>'
     + '<div class="links"><button class="linkish" type="button" data-ask="leave">خروج از این گوشی</button><button class="linkish" type="button" data-ask="part">جدا کردن از این ایمیل</button>' + (has ? erase : '') + '</div></div>';
   if (!has) return AC.mail ? '<p class="hint" style="margin-top:26px">قبلاً آرشیوت رو به ایمیلت وصل کردی؟ <button class="linkish tiny" type="button" data-go="mail">بازش کن</button></p>' : '';
   if (!offer()) return '<p class="hint" style="margin-top:34px">آرشیوت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>';

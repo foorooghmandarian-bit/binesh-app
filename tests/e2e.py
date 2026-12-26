@@ -304,7 +304,7 @@ with sync_playwright() as p:
     G.reload(); G.wait_for_load_state('networkidle'); G.click('[data-tab=archive]'); ok(G.locator('#v-archive .ar').count() == n + 1 and G.is_hidden('#consent'), 'e-mail: and it stays, without asking for consent twice')
     G.click('[data-tab=home]'); G.fill('#story', 'از گوشیِ دوم هم یه چیزی میگم که تو همون آرشیو باشه.'); G.click('#s1next'); G.click('[data-pick="consult"]'); G.click('#s2next'); G.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=30000)
     A.reload(); A.wait_for_selector('#toast:has-text("اگه خودت نبودی")', timeout=8000); ok(True, 'e-mail: when another phone has come in, the first one says so')
-    A.click('[data-tab=archive]'); A.wait_for_timeout(300); ok(A.locator('#v-archive .ar').count() == n + 2 and '۱ گوشی یا مرورگرِ دیگه' in A.inner_text('#v-archive'), 'e-mail: what is told on one phone is there on the other; it says how many are in')
+    A.click('[data-tab=archive]'); A.wait_for_timeout(300); ok(A.locator('#v-archive .ar').count() == n + 2 and 'رو یه گوشی یا مرورگرِ دیگه هم بازه' in A.inner_text('#v-archive'), 'e-mail: what is told on one phone is there on the other; it says how many are in')
     # leaving, from here and from there
     A.click('#v-archive [data-others]'); A.wait_for_selector('#toast:has-text("فقط رو همین گوشی")', timeout=8000); ok(A.locator('#v-archive [data-others]').count() == 0 and A.locator('#v-archive .ar').count() == n + 2, 'e-mail: the other phones can be put out')
     G.reload(); G.wait_for_selector('#toast:has-text("خارج شده")', timeout=8000); ok(G.is_visible('#v-archive') and 'هنوز چیزی اینجا نیست' in G.inner_text('#v-archive') and 'دیر اومدن' not in G.evaluate('JSON.stringify(localStorage)'), 'e-mail: the phone that was put out keeps nothing')
