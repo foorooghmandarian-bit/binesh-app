@@ -94,7 +94,7 @@ body.arrive .page{animation:rise .95s var(--ease) both}@keyframes rise{from{tran
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2)}
 .btn.sm{width:auto;min-height:48px;padding:8px 24px;font-size:15px}
 .field{display:block;width:100%;min-height:54px;border:0;border-bottom:1px solid var(--hair2);border-radius:0;background:none;color:var(--ink);padding:12px 0;font:350 17.5px/1.9 var(--f);transition:border-color .2s}
-textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{color:var(--faint);opacity:1}
+textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{color:var(--faint);opacity:1}#fProblem{min-height:160px}
 .field:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1px 0 0 var(--ink)}
 .field:not(.ltr):placeholder-shown{direction:rtl;text-align:right}
 .form{display:grid;gap:30px}.form label{display:block;font:400 14.5px/1.7 var(--f);color:var(--mute);margin-bottom:2px}
@@ -420,10 +420,10 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div><label for="fContact">از کجا بهت پیام بدیم؟</label><input dir="auto" class="field" id="fContact" placeholder="آیدیِ تلگرام یا شماره‌ی واتساپ" autocomplete="off"></div>
       <div>
         <div class="fhead"><label for="fProblem" style="margin:0">مشکلت چیه؟</label><button class="minimic" id="fMic" type="button" data-mic="fProblem" aria-label="با صدای خودت بگو"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg></button></div>
-        <textarea dir="auto" class="field" id="fProblem" placeholder="لازم نیست مرتب باشه؛ هرچی تو دلته…"></textarea>
+        <textarea dir="auto" class="field" id="fProblem" placeholder="لازم نیست مرتب باشه؛ هرچی تو دلته بنویس یا میکروفون رو بزن و با صدای خودت بگو، صدات هم همراهِ فرم فرستاده میشه."></textarea>
         <div class="clips" data-clips="fProblem"></div>
         <div id="fRisk"></div>
-        <p class="hint" id="fHint" style="margin-top:12px">بنویس یا میکروفون رو بزن و با صدای خودت بگو، صدات هم همراهِ فرم فرستاده میشه.</p>
+        <p class="hint" id="fHint" style="margin-top:12px" hidden>تو گوشی، میکروفونِ کیبورد رو بزن و حرف بزن.</p>
       </div>
       <div class="attach" id="fAttach" hidden><span>همراهِ فرم: تحلیل و صدای ماجرای <b id="fAttachT"></b></span><button type="button" data-detach="1">برداشتن</button></div>
       <div><label for="fTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="fTimes" placeholder="مثلاً عصرهای هفته"></div>
@@ -1333,7 +1333,7 @@ function renderSession() {
   const c = S.form.caseId ? getCase(S.form.caseId) : null;
   $('#fAttach').hidden = !c; if (c) $('#fAttachT').textContent = '«' + titleOf(c) + '»';
   $('#fMic').hidden = !canRecord();
-  $('#fHint').textContent = canRecord() ? 'بنویس یا میکروفون رو بزن و با صدای خودت بگو، صدات هم همراهِ فرم فرستاده میشه.' : 'تو گوشی، میکروفونِ کیبورد رو بزن و حرف بزن.';
+  $('#fHint').hidden = canRecord(); if (!canRecord()) $('#fProblem').placeholder = 'لازم نیست مرتب باشه؛ هرچی تو دلته بنویس.'; // no microphone here, so no word about it
 }
 function renderAdmin() {
   $('#adminForm').hidden = !!admin.key; $('#adminBox').hidden = !admin.key;
