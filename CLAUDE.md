@@ -102,6 +102,7 @@ Change these only if he asks:
 - Then analysis, solution, possibilities and therapy, several at once if they like.
 - Every exercise shows its success rate and the study behind it; the same for a path in the possibilities and for the first step. If there is no study, the page says so.
 - Therapy is a form. Foroughmand chooses the therapist himself; there is no automatic matching.
+- The method page explains three steps: it listens, finds the loop, writes. On 26 Dec 2026 he took out the step about matching with research, and every pointer to sources in «می‌نویسه». Nothing else on that page was changed.
 - This app is separate from the older site in the repo `binesh`. Do not touch that one from here.
 - Look: very chic and minimal, in blue. On 23 Dec 2026 he asked for this after 162 foreign sites were looked at; before that it was a red glow on black (commit `3b250be`; its `index.html`, `fonts/`, `icons/` and `manifest.webmanifest` bring it back). See "The look".
 
