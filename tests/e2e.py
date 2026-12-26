@@ -47,7 +47,7 @@ with sync_playwright() as p:
     ok(A.is_visible('#v-home #bigMic') and A.is_visible('#v-home #story') and 'میشه از نو شروع کرد' in A.inner_text('#v-home .lead'), 'the first page: speak or write, right there')
     ok(A.locator('#v-home .intro li').count() == 3 and 'فضای روان‌شناسی' in A.inner_text('#v-home .intro p') and A.evaluate("document.querySelector('#v-home .intro').getBoundingClientRect().bottom < document.querySelector('#bigMic').getBoundingClientRect().top"), 'it begins with what this is and how it goes, before the microphone')
     ok(A.locator('#v-home [data-pick]').count() == 0 and A.is_hidden('#s1next') and A.evaluate("document.querySelector('#micHint').getBoundingClientRect().bottom < document.querySelector('.capn').getBoundingClientRect().top"), 'nothing to choose before telling; the microphone and the word that one can write as well are on the first screen')
-    ok(A.locator('.tab:visible').all_inner_texts() == ['خانه', 'آرشیو', 'روشِ از نو'], 'the bottom of the screen: home, archive, method')
+    ok(A.locator('.tab:visible').all_inner_texts() == ['خانه', 'روشِ از نو', 'آرشیو'], 'the bottom of the screen, in his order: home, method, archive')
     A.click('[data-tab=archive]'); ok('هنوز چیزی اینجا نیست' in A.inner_text('#v-archive'), 'the archive is empty at first')
     A.click('#v-archive [data-tab=home]'); A.wait_for_selector('#v-home:not([hidden])'); A.wait_for_timeout(300)
     A.click('#bigMic'); A.wait_for_selector('#consent:not([hidden])')
