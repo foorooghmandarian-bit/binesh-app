@@ -87,7 +87,7 @@ with sync_playwright() as p:
         try:
             page.goto(BASE); page.wait_for_load_state('networkidle')
             page.click('[data-tab=home]'); page.click('#v-home [data-wipe]'); page.click('#wipeYes')
-            page.wait_for_timeout(2500)
+            page.wait_for_selector('#toast:has-text("پاک شد")', timeout=60000) # erasing takes a few seconds on the real server
             ok(page.evaluate("localStorage.getItem('binesh-cases')") is None, 'wipe clears the phone')
         except Exception as e:
             ok(False, 'wipe failed: ' + str(e)[:200])
