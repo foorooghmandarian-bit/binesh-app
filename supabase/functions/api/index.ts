@@ -93,7 +93,7 @@ async function countAI(dev: string, ip: string, n: number) {
   for (let i = 0; i < n; i++) {
     if ((await bump("ai:" + dev)) > LIM_AI) throw new Fail("limit", 429);
     if (ip && (await bump("ai:" + ip)) > LIM_AI_IP) throw new Fail("limit", 429);
-    if ((await bump("ai:all")) > LIM_AI_ALL) throw new Fail("busy", 429);
+    if ((await bump("ai:all")) > LIM_AI_ALL) throw new Fail("full", 429);
   }
 }
 function sameKey(a: string, b: string) {
@@ -243,7 +243,7 @@ async function claude(a: Ask) {
 const FLAGS = ["self_harm", "harm_others", "violence", "child_risk", "minor", "trauma", "psychosis_mania", "substance", "eating", "medical"];
 const TITLE_RULE = 'a short phrase of 4 to 9 words naming the pattern of the problem as they live it, written to read naturally after «برنامه‌ی تو برای», for example «دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن»';
 
-const SYS_UNDERSTAND = `You are the clinical reasoning step of «بینش» (Binesh), a Persian self-help service run by the psychologist Arian Foorooghmand («فروغمند»). People describe a problem in their own words: typed, in voice notes, or both. Voice notes reach you as an automatic transcript that may contain mistakes; read it for meaning. In this step you never talk to the person. You produce a private formulation that later steps turn into an analysis, a plan, or a map of options.
+const SYS_UNDERSTAND = `You are the clinical reasoning step of «از نو» (AZNO), a Persian self-help service run by the psychologist Arian Foorooghmand («فروغمند»). People describe a problem in their own words: typed, in voice notes, or both. Voice notes reach you as an automatic transcript that may contain mistakes; read it for meaning. In this step you never talk to the person. You produce a private formulation that later steps turn into an analysis, a plan, or a map of options.
 
 How to formulate (the Binesh model)
 1. Facts first. What happened, with whom, since when, how often, what they did, what they want. Use only what they said. What you don't know goes in "unknown"; never fill gaps with guesses.
@@ -268,7 +268,7 @@ Language: "title", "topic", "gist", "cycle", "under", "strengths", "want", "deci
 
 Output: one JSON object and nothing else; no markdown.`;
 
-const SYS_WRITE = `You write for «بینش» (Binesh), a Persian self-help service by the psychologist Arian Foorooghmand («فروغمند»). A real person told the service about a problem: typed, by voice, or both. Voice reaches you as an automatic transcript that may contain mistakes; read it for meaning, never quote it word for word, and never mention transcripts, recordings or text. A private formulation has already been made. You turn it into something the person reads, and you write directly to them.
+const SYS_WRITE = `You write for «از نو» (AZNO), a Persian self-help service by the psychologist Arian Foorooghmand («فروغمند»). A real person told the service about a problem: typed, by voice, or both. Voice reaches you as an automatic transcript that may contain mistakes; read it for meaning, never quote it word for word, and never mention transcripts, recordings or text. A private formulation has already been made. You turn it into something the person reads, and you write directly to them.
 
 Voice
 - Natural spoken Tehrani Persian (محاوره‌ای), second person «تو» (for a couple: «شما» / «هر دوتون»), like the app itself: «مشکلت چیه؟»، «تمرینای من»، «می‌خوای».
@@ -682,6 +682,16 @@ const actions: Record<string, (dev: string, b: Body, ip: string) => Promise<Resp
     return out({ case: strip(await patch(dev, c.id, { logs })) });
   },
 
+  // the person's own recordings, to listen to again in the archive; nobody else's can be asked for, and a link lasts an hour
+  async voiceUrls(dev, b) {
+    const urls: Record<string, string> = {};
+    for (const p of uniq(ownVoices(dev, b.paths, 12))) {
+      const { data } = await SB.storage.from("voices").createSignedUrl(p, 60 * 60);
+      if (data?.signedUrl) urls[p] = data.signedUrl;
+    }
+    return out({ urls });
+  },
+
   async voiceDel(dev, b) {
     const p = str(b.path, 200);
     if (p.startsWith(dev + "/")) await SB.storage.from("voices").remove([p]);
@@ -817,7 +827,7 @@ async function voice(req: Request) {
   const ip = await ipOf(req);
   if ((await bump("voice:" + dev)) > LIM_VOICE) throw new Fail("limit", 429);
   if (ip && (await bump("voice:" + ip)) > LIM_VOICE_IP) throw new Fail("limit", 429);
-  if ((await bump("voice:all")) > LIM_VOICE_ALL) throw new Fail("busy", 429);
+  if ((await bump("voice:all")) > LIM_VOICE_ALL) throw new Fail("full", 429);
   const type = (file.type || "audio/webm").split(";")[0];
   if (!type.startsWith("audio/") && type !== "video/mp4" && type !== "video/webm") throw new Fail("file");
   const ext = /mp4|m4a|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : /mpeg|mp3/.test(type) ? "mp3" : /wav/.test(type) ? "wav" : "webm";

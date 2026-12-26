@@ -151,6 +151,8 @@ ok('[if_then]' in tc and '[track]' not in tc and '[soft_startup]' in tc, 'a flag
 hook('?flags=')
 
 # 5. therapy form linked to a case; what the admin sees
+u = call('voiceUrls', A, paths=[path, 'someone/else.webm']); u2 = call('voiceUrls', tok(), paths=[path])
+ok(list(u['urls']) == [path] and u['urls'][path].startswith('data:audio/webm') and u2['urls'] == {}, 'a person can hear their own recordings again, and nobody else can')
 rq = call('request', A, form={'type': 'درمان', 'name': 'تست', 'contact': '@t', 'problem': '', 'times': 'عصر', 'voices': [], 'caseId': cid})
 ad = call('adminList', None, key='test-admin')['requests']
 ok(rq.get('ok') and len(ad) == 1 and len(ad[0]['audio']) == 1 and ad[0]['level'] == 'guided' and 'دیر اومدن' in ad[0]['context'] and HEARD in ad[0]['heard'] and ad[0]['risk'] == 'none', 'admin sees the case gist, level, the voice and its text')
