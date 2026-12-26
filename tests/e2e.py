@@ -88,8 +88,8 @@ with sync_playwright() as p:
     ex = A.inner_text('#v-exercise')
     ok('Levenson & Gottman, 1985 — Physiological flooding' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'وقفه‌ی بیست‌دقیقه‌ای' in ex and 'Fight Right — Julie Schwartz Gottman, John Gottman' in ex, 'exercise page: research source, book, if-then and caution')
     ok('چقدر جواب میده؟' in ex and '۶۷٪' in ex and '۷۲٪' in ex and '۵۰٪' in ex and 'از هر ۱۰۰ زوجی که' in ex and 'Shadish & Baldwin, 2005' in ex and A.get_attribute('#v-exercise .osrc a >> nth=0', 'href') == 'https://doi.org/10.1037/a0012584', 'exercise page: with, with a therapist, without; a plain sentence; both studies linked')
-    lit = A.get_attribute('#v-exercise .oring path[opacity="1"]', 'd')
-    ok(lit.count('M') == 67 and sum(p.get_attribute('d').count('M') for p in A.locator('#v-exercise .oring path[opacity]').all()) == 100, 'the ring has one fibre for each of a hundred people, 67 of them lit')
+    lit = A.get_attribute('#v-exercise .oring path[stroke="var(--deep)"]', 'd')
+    ok(lit.count('M') == 67 and sum(p.get_attribute('d').count('M') for p in A.locator('#v-exercise .oring path:not([stroke-width])').all()) == 100, 'the ring has one dot for each of a hundred people, 67 of them full')
     shot(A, 'M3-exercise', True)
     A.go_back(); A.wait_for_selector('#v-plan:not([hidden])'); A.go_back(); A.wait_for_selector('#v-analysis:not([hidden])')
 
