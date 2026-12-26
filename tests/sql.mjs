@@ -14,7 +14,7 @@ create view vault.decrypted_secrets as select id, name, secret as decrypted_secr
 create function vault.create_secret(s text, n text, d text) returns int language sql as $$ insert into vault.secrets(name, secret, description) values (n, s, d) returning id $$;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;`);
-for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
+for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql', '004_want.sql', '004_want.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
 const q = async (s, p) => (await db.query(s, p)).rows, one = async (s, p) => Object.values((await q(s, p))[0])[0];
 ok(await one('select count(*)::int from vault.secrets') === 1, 'running it twice makes one key only');
 const a = await one('select mail_print($1)', ['x@example.com']);

@@ -748,12 +748,12 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     }
     if (junk.length) await SB.from("cases").delete().eq("device", dev).in("id", junk);
     // the forms they sent; where the words could put someone in danger, only that there was one
-    const { data: sent, error: e2 } = await SB.from("requests").select("id,name,contact,problem,times,voices,case_id,risk,hush,created_at").eq("device", dev).order("created_at", { ascending: false }).limit(60);
+    const { data: sent, error: e2 } = await SB.from("requests").select("id,name,contact,problem,times,want,voices,case_id,risk,hush,created_at").eq("device", dev).order("created_at", { ascending: false }).limit(60);
     if (e2) throw e2;
     const quiet = new Set(keep.filter((c) => c.quiet).map((c) => c.id));
     const forms = (sent || []).map((r: Any) => {
       const f = { id: r.id, at: Date.parse(r.created_at) || 0, caseId: r.case_id || "" };
-      return r.hush || (r.risk && r.risk !== "none") || quiet.has(r.case_id) ? { ...f, hush: true } : { ...f, name: r.name, contact: r.contact, problem: r.problem, times: r.times, voices: arr(r.voices) };
+      return r.hush || (r.risk && r.risk !== "none") || quiet.has(r.case_id) ? { ...f, hush: true } : { ...f, name: r.name, contact: r.contact, problem: r.problem, times: r.times, want: r.want || "", voices: arr(r.voices) };
     });
     return out({ cases: keep, forms, ...(await mailState(dev, raw)) });
   },
@@ -899,7 +899,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     if (c) voices = uniq([...voices, ...ownVoices(dev, c.voices)]).slice(0, 12);
     const id = crypto.randomUUID();
     const { error } = await SB.from("requests").insert({
-      id, hush: !!f.hush || !!(c && strip(c).quiet), device: dev, type: f.type === "مشاوره" ? "مشاوره" : "درمان", name, contact, problem, times: str(f.times, 200), voices,
+      id, hush: !!f.hush || !!(c && strip(c).quiet), device: dev, type: f.type === "مشاوره" ? "مشاوره" : "درمان", name, contact, problem, times: str(f.times, 200), want: str(f.want, 80), voices,
       case_id: c ? cid : null, risk: maxRisk(RISKS.includes(f.risk) ? f.risk : "none", c?.risk || "none"),
     });
     if (error) throw error;
@@ -994,7 +994,7 @@ const admin: Record<string, (b: Body) => Promise<Response>> = {
       }
       const c = r.case_id ? cases.get(r.device + "/" + r.case_id) : null;
       list.push({
-        id: r.id, type: r.type, name: r.name, contact: r.contact, problem: r.problem, times: r.times, status: r.status, therapist: r.therapist, at: r.created_at, audio,
+        id: r.id, type: r.type, name: r.name, contact: r.contact, problem: r.problem, times: r.times, want: r.want || "", status: r.status, therapist: r.therapist, at: r.created_at, audio,
         risk: maxRisk(r.risk || "none", c?.risk || "none"), level: c?.fx?.level || "", flags: c?.fx?.flags || [],
         context: c ? [c.title, c.fx?.gist || c.analysis?.summary].filter(Boolean).join(" — ").slice(0, 1200) : "",
         heard: c ? str(c.heard, 3000) : "",

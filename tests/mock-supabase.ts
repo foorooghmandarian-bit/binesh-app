@@ -6,7 +6,7 @@ let clock = Date.now();
 const now = () => new Date(++clock).toISOString();
 const KEYS: Record<string, string> = { cases: "id", requests: "id", pairs: "code", usage: "k", accounts: "mail", logins: "device", codes: "" }; // codes: mail and device together
 function defaults(t: string, r: Row): Row {
-  if (t === "requests") return { id: crypto.randomUUID(), status: "new", therapist: "", context: "", risk: "none", problem: "", times: "", voices: [], case_id: null, hush: false, created_at: now(), ...r };
+  if (t === "requests") return { id: crypto.randomUUID(), status: "new", therapist: "", context: "", risk: "none", problem: "", times: "", want: "", voices: [], case_id: null, hush: false, created_at: now(), ...r };
   if (t === "pairs") return { b_device: null, b_side: null, result: null, created_at: now(), ...r };
   if (t === "cases") return { created_at: now(), updated_at: now(), ...r };
   return { ...r };

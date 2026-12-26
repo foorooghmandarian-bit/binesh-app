@@ -153,12 +153,12 @@ hook('?flags=')
 # 5. therapy form linked to a case; what the admin sees
 u = call('voiceUrls', A, paths=[path, 'someone/else.webm']); u2 = call('voiceUrls', tok(), paths=[path])
 ok(list(u['urls']) == [path] and u['urls'][path].startswith('data:audio/webm') and u2['urls'] == {}, 'a person can hear their own recordings again, and nobody else can')
-rq = call('request', A, form={'type': 'درمان', 'name': 'تست', 'contact': '@t', 'problem': '', 'times': 'عصر', 'voices': [], 'caseId': cid})
+rq = call('request', A, form={'type': 'درمان', 'name': 'تست', 'contact': '@t', 'problem': '', 'times': 'عصر', 'want': 'آرین فروغمند' + 'x' * 100, 'voices': [], 'caseId': cid})
 ad = call('adminList', None, key='test-admin')['requests']
-ok(rq.get('ok') and len(ad) == 1 and len(ad[0]['audio']) == 1 and ad[0]['level'] == 'guided' and 'دیر اومدن' in ad[0]['context'] and HEARD in ad[0]['heard'] and ad[0]['risk'] == 'none', 'admin sees the case gist, level, the voice and its text')
+ok(rq.get('ok') and len(ad) == 1 and len(ad[0]['audio']) == 1 and ad[0]['level'] == 'guided' and 'دیر اومدن' in ad[0]['context'] and HEARD in ad[0]['heard'] and ad[0]['risk'] == 'none' and ad[0]['want'].startswith('آرین فروغمند') and len(ad[0]['want']) == 80 and ad[0]['therapist'] == '', 'admin sees the case gist, level, the voice and its text, and whom they chose')
 call('request', B, form={'type': 'درمان', 'name': 'ب', 'contact': '@b', 'problem': STORY, 'caseId': cid4})
 ad = call('adminList', None, key='test-admin')['requests']
-ok(ad[0]['risk'] == 'high' and ad[0]['flags'] == ['self_harm'], 'urgent forms are flagged for the admin')
+ok(ad[0]['risk'] == 'high' and ad[0]['flags'] == ['self_harm'] and ad[0]['want'] == '', 'urgent forms are flagged for the admin; nobody has to choose a therapist')
 ok(call('adminList', None, key='nope').get('error') == 'admin', 'admin needs the key')
 
 # 6. couple
@@ -214,7 +214,7 @@ odd = ['', 'ali', 'ali@home', 'a b@example.com', 'ali@example..com', 'علی@exa
 ok([call('mailCode', tok(), mail=m).get('error') for m in odd] == ['mail'] * len(odd) and not hook()['MAILS'] and not rows(hook(), 'usage'), 'e-mail: what is no address is refused, and nothing is sent')
 v1, v2 = upload(P1), upload(P1); m1 = new_id()
 call('start', P1, case={'id': m1, 'createdAt': 10, 'story': STORY, 'voices': [v1]}, parts=['analysis']); wait(P1, m1)
-f1 = call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'می‌خوام با درمانگر حرف بزنم.', 'times': 'عصرها', 'voices': [v2], 'caseId': m1, 'risk': 'none'})
+f1 = call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'می‌خوام با درمانگر حرف بزنم.', 'times': 'عصرها', 'want': 'آرین فروغمند', 'voices': [v2], 'caseId': m1, 'risk': 'none'})
 pc3 = call('pairCreate', P1, caseId=m1)['case']['pair']['code']; raw1 = v1.split('/')[0]
 cd = ask(P1, ' \u200fAli۱۲۳@Example.COM '); M = hook()['MAILS'][-1]; msg = email.message_from_string(M['raw'], policy=email.policy.default)
 kinds = {p.get_content_type(): p.get_content() for p in msg.walk() if not p.is_multipart()}
@@ -234,7 +234,7 @@ ok('ali123' not in json.dumps(st['DB']) and 'example' not in json.dumps(st['DB']
 g = call('cases', P1); c1 = g['cases'][0]
 ok(g['on'] and c1['id'] == m1 and c1['voices'] == [own + '/' + v1.split('/')[1]] and len(call('voiceUrls', P1, paths=c1['voices'])['urls']) == 1 and len(call('voiceUrls', P1, paths=[v1])['urls']) == 1 and call('voiceUrls', P2, paths=c1['voices'] + [v1])['urls'] == {}, 'e-mail: everything is still there, recordings play, also by their old path, and only here')
 F1 = g['forms']
-ok(len(F1) == 1 and F1[0]['id'] == f1['id'] and F1[0]['name'] == 'سارا' and F1[0]['caseId'] == m1 and len(F1[0]['voices']) == 2 and F1[0]['at'] > 1e12, 'the forms a person sent come back with the archive')
+ok(len(F1) == 1 and F1[0]['id'] == f1['id'] and F1[0]['name'] == 'سارا' and F1[0]['want'] == 'آرین فروغمند' and F1[0]['caseId'] == m1 and len(F1[0]['voices']) == 2 and F1[0]['at'] > 1e12, 'the forms a person sent come back with the archive')
 call('start', P1, case={'id': m1}, parts=['plan']); c1 = wait(P1, m1); v3 = upload(P1)
 ok(c1.get('plan') and call('logAdd', P1, caseId=m1, exId='e0', text='انجام شد')['case']['logs']['e0'] and v3.startswith(own + '/'), 'e-mail: work goes on in the archive')
 # a second phone that already has something of its own, and a recording that was not sent yet
@@ -271,7 +271,7 @@ ok(call('me', P2)['on'] is False and call('cases', P2)['cases'] == [], 'e-mail: 
 hook('?codeage=60000'); r = call('mailOpen', P2, mail='ali123@example.com', code=ask(P2, 'ali123@example.com')); ok(r == {'ok': True, 'fresh': True} and call('cases', P2)['cases'] == [], 'e-mail: the old address opens nothing of it any more'); call('wipe', P2)
 r = call('mailOpen', P1, mail='new@example.com', code=ask(P1, 'new@example.com')); own = hook()['DB']['accounts'][0]['owner']; ok(r == {'ok': True, 'fresh': True} and [c['id'] for c in call('cases', P1)['cases']] == before, 'e-mail: it can be tied to another address')
 # words that could put someone in danger do not come back to a phone
-call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'ازش می‌ترسم.', 'hush': True}); hook('?flags=violence&risk=watch'); m4 = new_id()
+call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'ازش می‌ترسم.', 'want': 'آرین فروغمند', 'hush': True}); hook('?flags=violence&risk=watch'); m4 = new_id()
 call('start', P1, case={'id': m4, 'createdAt': 40, 'story': STORY}, parts=['analysis']); wait(P1, m4); call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'همین ماجرا', 'caseId': m4}); hook('?flags=&risk=none')
 F = call('cases', P1)['forms']; ok([set(f) for f in F[:2]] == [{'id', 'at', 'caseId', 'hush'}] * 2 and F[0]['caseId'] == m4 and 'name' in F[2] and hook()['DB']['requests'][-1]['hush'] is True, 'a form that speaks of fear at home comes back without its words')
 # erasing, on every phone
