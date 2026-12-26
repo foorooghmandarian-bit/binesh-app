@@ -49,10 +49,10 @@ with sync_playwright() as p:
     A.wait_for_timeout(900)
     ok(around(A, '#v-home .eye'), 'the lines are drawn and sit exactly around the pupil')
     ok(A.locator('#v-home .intro li').count() == 3 and 'فضای روان‌شناسی' in A.inner_text('#v-home .intro p') and A.locator('#v-home [data-mic], #v-home textarea, #v-home [data-pick]').count() == 0, 'the first page says what this is and how it goes; nothing to tell or to choose there yet')
-    ok(names(A.locator('.tab:visible')) == ['خانه', 'روایتِ من', 'مسیرِ من', 'انتخابِ درمانگر', 'ارتباط با ما'], 'the five pages at the bottom of the screen, in his order')
-    for tab, view, title in (('tell', 'tell', 'روایتِ من'), ('archive', 'archive', 'مسیرِ من'), ('team', 'team', 'همراه مناسب خودت را پیدا کن'), ('contact', 'contact', 'ارتباط با ما')):
+    ok(names(A.locator('.tab:visible')) == ['خانه', 'روایتِ من', 'مسیرِ من', 'ارتباط با ما'], 'the four pages at the bottom of the screen, in his order')
+    for tab, view, title in (('tell', 'tell', 'روایتِ من'), ('archive', 'archive', 'مسیرِ من'), ('contact', 'contact', 'ارتباط با ما')):
         A.click(f'.tab[data-tab={tab}]'); ok(A.is_visible(f'#v-{view}') and title in A.inner_text(f'#v-{view} h1') and A.locator('.tab.on').count() == 1 and A.get_attribute('.tab.on', 'data-tab') == tab and A.is_hidden('#backBtn'), f'bottom of the screen: {tab} opens its page')
-    ok('تخصص، رویکرد و تجربه' in A.inner_text('#v-team .lead'), 'therapists page: his words')
+    A.click('.tab[data-tab=home]'); A.click('#v-home [data-go=team]'); ok(A.is_visible('#v-team') and 'همراه مناسب خودت را پیدا کن' in A.inner_text('#v-team h1') and 'تخصص، رویکرد و تجربه' in A.inner_text('#v-team .lead') and A.is_visible('#backBtn'), 'therapists page: opens from the first page, with his words'); A.click('#backBtn'); A.wait_for_selector('#v-home:not([hidden])')
     ok('آرشیو' not in A.evaluate("fetch('index.html').then(r => r.text())"), 'the archive is called «مسیرِ من» everywhere')
     A.click('.tab[data-tab=home]'); A.click('#toTell'); A.wait_for_selector('#v-tell:not([hidden])'); A.wait_for_timeout(1300)
     ok(A.is_visible('#v-tell #bigMic') and A.is_visible('#v-tell #story') and 'میشه از نو شروع کرد' in A.inner_text('#v-tell .lead') and A.inner_text('#v-tell h1') == 'روایتِ من', '«روایتِ من»: speak or write, right there')
@@ -217,7 +217,7 @@ with sync_playwright() as p:
         F.set_viewport_size({'width': w, 'height': h}); F.click('.tab[data-tab=home]'); F.wait_for_timeout(250)
         ok(F.evaluate("document.querySelector('#toTell').getBoundingClientRect().bottom < " + TOP + " && [...document.querySelectorAll('.intro li')].every(e => e.clientHeight < 48) && document.documentElement.scrollWidth <= innerWidth"), f'{w}x{h}: the whole introduction and the way to «روایتِ من» are on the first screen')
         tell(F); F.wait_for_timeout(250)
-        ok(F.evaluate("document.querySelector('#story').getBoundingClientRect().bottom < " + TOP + " && document.querySelector('#v-tell .lead').getBoundingClientRect().bottom < document.querySelector('#bigMic').getBoundingClientRect().top && [...document.querySelectorAll('.tab span')].every(e => e.getBoundingClientRect().height < 40 && e.scrollWidth <= e.parentNode.clientWidth)"), f'{w}x{h}: title, sentence, microphone and the line to write on fit one screen; so do the five names')
+        ok(F.evaluate("document.querySelector('#story').getBoundingClientRect().bottom < " + TOP + " && document.querySelector('#v-tell .lead').getBoundingClientRect().bottom < document.querySelector('#bigMic').getBoundingClientRect().top && (r => r.left >= 8 && r.right <= innerWidth - 8 && r.height < 56)(document.querySelector('.capn').getBoundingClientRect())"), f'{w}x{h}: title, sentence, microphone and the line to write on fit one screen; the four names stand on one line')
     F.set_viewport_size({'width': 390, 'height': 844})
     F.fill('#story', 'حالم بده'); F.click('#s1next')
     ok('بیشتر بگو' in F.inner_text('#s1Msg') and F.is_visible('#v-tell'), 'too short to go on: says so right there')
@@ -235,9 +235,9 @@ with sync_playwright() as p:
     ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['fx', 'plan'], 'only the chosen part is made')
     F.evaluate("localStorage.setItem('binesh-state', JSON.stringify({ ver: 2, view: 'method', draft: { story: '', voices: [], picks: [] } }))"); F.goto('about:blank'); F.goto(BASE); F.wait_for_load_state('networkidle')
     ok(F.is_visible('#v-home') and F.locator('[data-tab=method], [data-go=method], #v-method').count() == 0, 'the method page is gone; a visit saved there opens on the first page')
-    F.click('[data-tab=home]'); F.click('#v-home [data-go="contact"]'); F.wait_for_selector('#v-contact:not([hidden]) .pod')
+    F.click('[data-tab=home]'); F.click('#v-home [data-go="contact"]'); F.wait_for_selector('#v-contact:not([hidden]) .lrow')
     hrefs = F.evaluate("[...document.querySelectorAll('#v-contact a')].map(a => [a.href, a.target, a.rel])")
-    ok(F.locator('#v-contact .pod').count() == F.evaluate('AZNO.podcasts.length') and all(re.match(r'(https://|tel:|mailto:)', h[0]) and h[1] == '_blank' and 'noopener' in h[2] for h in hrefs) and any('instagram.com/foorooghmand/' in h[0] for h in hrefs), 'contact page: every page and podcast in info.js, as links')
+    ok([h[0] for h in hrefs] == ['https://www.instagram.com/foorooghmand/', 'https://wa.me/989023507918'] and all(h[1] == '_blank' and 'noopener' in h[2] for h in hrefs) and '0902 350 7918' in F.inner_text('#v-contact') and F.locator('#v-contact .page button').count() == 0, 'contact page: his Instagram and WhatsApp, and nothing else')
     shot(F, 'M13-contact', True)
 
     # ---- E: failures speak plainly; urgent material is handled as urgent

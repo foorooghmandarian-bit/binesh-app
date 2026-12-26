@@ -13,23 +13,9 @@ window.AZNO = {
     }
   ],
 
-  // { name: 'واتساپ', at: '+49 …', url: 'https://wa.me/49…' } or { name: 'تلفن', at: '…', url: 'tel:+49…' } or { name: 'ایمیل', at: '…', url: 'mailto:…' }
-  phones: [],
-
-  pages: [
-    { name: 'اینستاگرام', note: 'پیجِ اصلی', at: '@foorooghmand', url: 'https://www.instagram.com/foorooghmand/' },
-    { name: 'یوتیوب', note: 'ویدیوها', at: '@foorooghmand', url: 'https://www.youtube.com/@foorooghmand' },
-    { name: 'تلگرام', note: 'خلاصه‌ی صوتیِ کتاب‌ها', at: '@notbooklmpidcast', url: 'https://t.me/notbooklmpidcast' }
-  ],
-
-  // listen: the show on Acast; insta: the podcast's own page, if it has one
-  podcasts: [
-    { name: 'قوانین رابطه', listen: 'https://shows.acast.com/ravangardoonn', insta: 'https://www.instagram.com/ghavanine_rabete/' },
-    { name: 'قوانین پارتنریابی', listen: 'https://shows.acast.com/partneryabi', insta: 'https://www.instagram.com/foorooghmand_/' },
-    { name: 'قوانین سکس', listen: 'https://shows.acast.com/sexradio', insta: 'https://www.instagram.com/ghavanine_sex_/' },
-    { name: 'نشانه‌های اختلالات روانی', listen: 'https://shows.acast.com/neshaneekhtelalat', insta: 'https://www.instagram.com/ekhtelalat.podcast/' },
-    { name: 'مسیر شفا', listen: 'https://shows.acast.com/nooradeyafash', insta: 'https://www.instagram.com/masire.shafa/' },
-    { name: 'تکه‌ها', listen: 'https://shows.acast.com/teke', insta: 'https://www.instagram.com/tekeha_podcast/' },
-    { name: 'کمک‌های اولیه‌ی روانی', listen: 'https://shows.acast.com/komakravan' }
+  // «ارتباط با ما»: only these two, his wish (27 Dec 2026). The number opens a chat in WhatsApp, so people can leave a message.
+  contact: [
+    { name: 'اینستاگرام', note: 'فروغمند', at: '@foorooghmand', url: 'https://www.instagram.com/foorooghmand/' },
+    { name: 'واتساپ', note: 'پیام بذار', at: '0902 350 7918', url: 'https://wa.me/989023507918' }
   ]
 };

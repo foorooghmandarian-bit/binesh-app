@@ -35,7 +35,7 @@ with sync_playwright() as p:
     try:
         ok(page.evaluate("document.fonts.ready.then(() => document.fonts.check('16px Estedad', 'از نو'))"), 'font is loaded')
         ok(page.evaluate("fetch('manifest.webmanifest').then(r => r.json()).then(m => m.icons.length)") == 3, 'app manifest is served')
-        ok(page.locator('#v-home .intro li').count() == 3 and page.locator('.tab:visible').count() == 5, 'the first page: what this is and how it goes; the five pages below')
+        ok(page.locator('#v-home .intro li').count() == 3 and page.locator('.tab:visible').count() == 4, 'the first page: what this is and how it goes; the four pages below')
         shot(page, 'L1-home')
         page.click('#toTell'); page.wait_for_selector('#v-tell:not([hidden])'); ok(page.is_visible('#bigMic') and page.is_visible('#story'), '«روایتِ من»: speak or write'); shot(page, 'L1-tell')
 
