@@ -35,7 +35,7 @@
 @font-face{font-family:Manrope;src:url(fonts/Manrope-latin.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0020-007E,U+00A0-017F,U+2013-2014,U+2018-201D,U+2022,U+2026,U+20AC,U+2212}
 
 /* ---------- colour: ocean blue, lemon, ivory, muted blue, sage, blue charcoal ---------- */
-:root{color-scheme:light;--paper:#F7F5F0;--deep:#244B63;--lemon:#F5D95B;--main:#6F9EAA;--sage:#A4B9AC;--text:#293A46;
+:root{color-scheme:light;--paper:#F7F5F0;--deep:#244B63;--lemon:#F5D95B;--main:#6F9EAA;--sage:#A4B9AC;--text:#293A46;--sea:#0E7280; /* his muted blue, deep enough to write with */
   --fh:Estedad,Manrope,Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;--f:Vazirmatn,Manrope,Tahoma,"Segoe UI",system-ui,sans-serif;--fe:Manrope,Vazirmatn,"Segoe UI",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.7,.14,1);--gut:max(24px,env(safe-area-inset-left));--lvl:0;
   --ink:var(--deep);--soft:rgba(41,58,70,.97);--mute:rgba(41,58,70,.90);--faint:rgba(41,58,70,.84);--hair:rgba(36,75,99,.17);--hair2:rgba(36,75,99,.36);--fill:rgba(111,158,170,.18);--calm:rgba(164,185,172,.36);--btn:var(--lemon);--btnink:var(--deep);--lit:var(--main);--near:var(--lemon)}
@@ -93,7 +93,7 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 .st{font:700 min(11.4vw,46px)/1.4 var(--fh);color:var(--ink)}
 .atitle{font:700 min(8vw,32px)/1.6 var(--fh);color:var(--ink);text-wrap:balance}
 .eyebrow{font:400 14px/1.7 var(--f);color:var(--mute);margin-bottom:8px}
-.atitle.kind{font-size:min(9.8vw,38px);line-height:1.5}
+.atitle.kind{font-size:min(7.4vw,29px);line-height:1.6}
 .lead{font-size:16px;line-height:2.05;color:var(--soft)}
 .hint{font-size:13.5px;line-height:2;color:var(--faint)}
 .cap{font:600 21px/1.6 var(--fh);color:var(--ink)}
@@ -181,7 +181,10 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .svcs.picks{grid-template-columns:1fr;gap:12px}.picks .svc{min-height:0;padding:14px 20px 17px 64px}.picks .svc b{font-size:22px}.picks .svc span{font-size:14.5px;line-height:1.8;text-wrap:pretty}.picks .svc .goal{margin-top:2px}.goal i{font-style:normal;font-weight:500}.picks .svc .ck{top:18px;bottom:auto;left:18px}
 :is(.picks .svc,.svc.bar)::after{left:-108px;bottom:-112px;opacity:.34}.svc[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
 .svc[data-tone=night][aria-checked=true]{box-shadow:inset 0 0 0 3px var(--lemon)}.svc[data-tone=night][aria-checked=true] .ck{background:var(--lemon)}.svc[data-tone=night] .ck::after{background:var(--deep)}
-.svc.bar{width:100%;min-height:0;padding:18px 20px 20px}.svc.bar b{font-size:22px}
+.svc.bar{--ln:var(--deep);--pf:var(--paper);--sn:var(--lemon);--dim:.55;width:100%;min-height:0;padding:22px 22px 26px;border-radius:30px;background:var(--deep);color:var(--lemon)}.svc.bar::after{display:none}
+.svc.bar b{font:700 34px/1.5 var(--fh)}.svc.bar>span{color:rgba(247,245,240,.94);font-size:16px;line-height:1.85}.svc.bar>svg.i{position:absolute;left:22px;top:36px;width:24px;height:24px;color:var(--paper)}
+.svc.bar>.way{position:relative;display:flex;justify-content:space-between;gap:7px;align-self:stretch;margin-top:20px}.way::before{content:"";position:absolute;right:26px;left:26px;top:50%;height:1.5px;background:repeating-linear-gradient(to left,rgba(247,245,240,.65) 0 5px,transparent 5px 11px)}
+.way i{position:relative;flex:1 1 0;max-width:62px;aspect-ratio:1;border-radius:50%;background:var(--paper);display:grid;place-items:center}.way i.on{box-shadow:0 0 0 3px var(--lemon)}.way .mo{width:84%;height:auto;stroke-width:3.2}
 
 .rows{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .lrow{text-decoration:none;display:grid;grid-template-columns:1fr 20px;align-items:center;gap:18px;width:100%;padding:18px 0;border:0;background:none;text-align:right;color:var(--ink)}
@@ -222,7 +225,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
 .cover>.in{position:relative;padding-top:calc(106px + env(safe-area-inset-top));padding-bottom:138px}
-.first>.in{padding-top:calc(88px + env(safe-area-inset-top))}.tell>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cover .lead{margin-top:12px}.kind~.lead{font-size:15px;line-height:1.95;margin-top:10px;max-width:27em}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
+.first>.in{padding-top:calc(88px + env(safe-area-inset-top))}.tell>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cover .lead{margin-top:12px}.kind~.lead{font-size:17px;line-height:2;margin-top:8px;max-width:26em;text-wrap:pretty}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
 .cover .atitle{max-width:15em}.atitle br{display:none}.cover.dark{color:var(--ink)}
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
 /* the people: on five pages a line drawing stands in the place of the pupil (art/*.svg). --w = how wide it is, --h = its height for a width of 1 */
@@ -268,7 +271,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 #logIn{min-height:72px}#exBody .page{padding-bottom:0;min-height:0}#logBox{padding-top:56px}.hist div{border-top:1px solid var(--hair);padding:14px 0;color:var(--soft);font-size:15px;line-height:2}.hist time{display:block;color:var(--faint);font:400 13.5px/1.8 var(--f)}
 .kv{margin-top:16px;display:grid}.kv>div{border-top:1px solid var(--hair);padding:14px 0}.kv>div:last-child{padding-bottom:0}
 .kv small{display:block;font:400 13.5px/1.8 var(--f);color:var(--faint)}.kv p{font-size:15.5px;line-height:2;color:var(--soft)}
-.optc+.optc{margin-top:54px}.optc h3{font:600 22px/1.7 var(--fh);color:var(--ink)}.optc>p{color:var(--soft)}.sec h2.cap{font:400 14px/1.8 var(--f);color:var(--faint);margin-bottom:0}
+.optc+.optc{margin-top:58px}.optc h3{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;margin-bottom:8px;font:700 23px/1.55 var(--fh);color:var(--sea)}.optc h3 i{width:46px;height:46px;border-radius:50%;background:var(--lemon);color:var(--deep);display:grid;place-items:center;box-sizing:border-box;padding-bottom:3px;font:700 23px/1 var(--fh)}.optc>p{color:var(--soft)}.sec h2.cap{font:400 14px/1.8 var(--f);color:var(--faint);margin-bottom:0}
 .asks{margin:0;padding:0;list-style:none;border-top:1px solid var(--hair)}.asks li{padding:15px 0;border-bottom:1px solid var(--hair);font:400 16.5px/2 var(--f);color:var(--ink)}
 
 /* ---------- archive: what was told, and what came back ---------- */
@@ -354,7 +357,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   :root{--gut:44px}
   .dlg{align-items:center;padding:24px}.dlg>div{border-radius:30px;padding:44px}
   .btn{width:auto;min-width:240px}.btn.sm{min-width:0}.acts2 .btn{width:100%}
-  .atitle{font-size:44px;line-height:1.5}.atitle br{display:inline}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
+  .atitle{font-size:44px;line-height:1.5}.atitle.kind{font-size:36px}.kind~.lead{font-size:18.5px}.atitle br{display:inline}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
   .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 30px)}
   .page{padding-top:70px}.chips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.chip:last-child:nth-child(odd){grid-column:auto}.xs{grid-template-columns:1fr 1fr;gap:18px}.xc{padding:28px 28px 0}.xc>b{font-size:27px}.cover.pic>.in{padding-bottom:120px;min-height:420px}.cover.pic .mo{width:290px;height:236px}.cover.pic :is(.eyebrow,.atitle,.lead){max-width:calc(100% - 330px)}
   .cap{font-size:25px}.small{width:64px;height:64px;top:132px}
@@ -376,7 +379,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.tell .st{font-size:min(5.4vw,12svh)}.tell .lead{font-size:19px;margin-top:12px}
   .tell :is(.hd,.write,.dock){grid-column:1}.tell .write{margin-top:34px;max-width:520px}.tell :is(#pairNote,#tellExtra){max-width:520px}body[data-view=tell] .recbar{right:50%}.tell .dock{margin-top:26px}.tell .dock .btn{box-shadow:none}
   .tell .talk,.tell .full .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
-  .svcs{gap:18px;margin-top:26px}.svcs.picks{grid-template-columns:1fr 1fr;gap:18px}.picks .svc{padding:24px 28px 28px 74px}.picks .svc b{font-size:27px}.svc{padding:26px 28px;border-radius:32px}.svc span{font-size:15.5px}.svc.bar{padding:22px 28px 24px}
+  .svcs{gap:18px;margin-top:26px}.svcs.picks{grid-template-columns:1fr 1fr;gap:18px}.picks .svc{padding:24px 28px 28px 74px}.picks .svc b{font-size:27px}.svc{padding:26px 28px;border-radius:32px}.svc span{font-size:15.5px}.svc.bar{padding:28px 32px 32px}.svc.bar>svg.i{left:32px;top:44px}
   .dock{position:static;background:none;padding:34px 0 0;margin:0}.step{padding-top:118px;padding-bottom:60px}.st{font-size:56px}
   .small{left:calc(50% - 330px + 20px);top:150px}
 }
@@ -1648,7 +1651,7 @@ async function mailOthers(b) {
 // under a result, for someone who has not tied their archive to an address: where this answer is kept, and how to keep it for good
 // Not offered where someone at home is to be feared: whoever holds the phone could tie the archive to an address of their own
 const offer = () => AC.mail && !AC.on && !cases.some(c => c.quiet);
-const keepLine = () => offer() ? '<p class="hint" style="margin-top:10px">این جواب، فعلاً فقط روی همین گوشی می‌مونه. <button class="linkish tiny" type="button" data-go="mail">به ایمیلت وصلش کن</button></p>' : '';
+const keepLine = () => offer() ? '<p class="hint" style="margin-top:36px">این جواب، فعلاً فقط روی همین گوشی می‌مونه. <button class="linkish tiny" type="button" data-go="mail">به ایمیلت وصلش کن</button></p>' : '';
 
 // ---------- navigation ----------
 function pushNav() { try { history.pushState({ binesh: 1 }, ''); navDepth++; } catch (e) {} }
@@ -1782,7 +1785,6 @@ function howWell(first) {
   const who = e.kind !== 'more' && WHOSE[e.lab], got = GOT[e.tag] || GOT[e.lab] || (e.kind === 'u3' ? 'نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن' : 'نتیجه گرفتن');
   return '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p class="pct"><b' + (e.kind === 'more' ? ' class="w"' : '') + '>' + esc(e.big) + '</b>' + (who ? 'از کسایی که ' + who + '، طبقِ پژوهش‌ها، ' + got + '.' : 'طبقِ پژوهش‌ها، ' + esc(e.line)) + '</p></div>';
 }
-const madeBy = what => '<p class="hint" style="margin-top:40px">' + what + ' رو هوش مصنوعی، از روی حرفای خودت و پژوهش‌های منتشرشده، نوشته. ممکنه اشتباه کنه، و جای درمانگر رو نمی‌گیره.</p>' + keepLine();
 // The small drawings (art/small.js, written by tools/small.py). Two exercises of one plan never show the same one; the page of an exercise shows the drawing of its card.
 const ART = window.AZNO_ART || { art: {}, of: {} };
 function drawingOf(c, x) {
@@ -1810,7 +1812,7 @@ function renderPlan() {
   const top = { title: c.couple ? 'برنامه‌ی دونفره‌تون' : 'برنامه‌ی تو', kind: 1, lead: aim(c, 'plan') };
   h += headNote(c) + '<div class="tip"><i aria-hidden="true"></i><p><b>روی هر تمرین بزن؛</b> قدم‌به‌قدم توضیح داده شده که چی کار کنی.</p></div>';
   h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exCard(x, c) })));
-  h += madeBy('این برنامه') + moreOptions(c, 'plan') + pairInvite(c);
+  h += keepLine() + moreOptions(c, 'plan') + pairInvite(c);
   const others = cases.filter(x => x.plan && x.id !== c.id);
   if (others.length) h += '<div class="past"><h3>برنامه‌های دیگه‌ت</h3><div class="rows">' + others.slice(0, 12).map(x => lrow('data-case="' + esc(x.id) + '" data-to="plan"', esc(rowTitle(x)), esc(day(x.createdAt)), mark(x.id))).join('') + '</div></div>';
   $('#planBody').innerHTML = spread(Object.assign(top, { body: h }));
@@ -1839,7 +1841,8 @@ function renderArchive() {
   const list = mine.map(c => ({ t: c.createdAt || 0, h: arCase(c) })).concat(alone.map(f => ({ t: f.at || 0, h: '<div class="ar plain">' + lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', esc(day(f.at)) + '؛ فرستاده شد', mark(f.id)) + '</div>' }))).sort((a, b) => b.t - a.t);
   const top = readyRows() + waitRow(), pl = mine.find(c => c.plan);
   let h = top && '<div class="rows">' + top + '</div>';
-  if (pl) { const n = pl.plan.exercises.length, k = Object.values(pl.logs || {}).reduce((a, l) => a + l.length, 0); h += '<button class="svc bar" type="button" data-case="' + esc(pl.id) + '" data-to="plan"' + (top ? ' style="margin-top:24px"' : '') + '><b>تمرینام</b><span>' + fa(n) + ' تا تمرینِ مخصوصِ خودت' + (k ? '؛ تا حالا ' + fa(k) + ' بار انجامشون دادی' : '') + '</span></button>'; }
+  if (pl) { const n = pl.plan.exercises.length, k = Object.values(pl.logs || {}).reduce((a, l) => a + l.length, 0); h += '<button class="svc bar" type="button" data-case="' + esc(pl.id) + '" data-to="plan"' + (top ? ' style="margin-top:24px"' : '') + '><b>تمرینام</b><span>' + fa(n) + ' تا تمرینِ مخصوصِ خودت' + (k ? '؛ تا حالا ' + fa(k) + ' بار انجامشون دادی' : '') + '</span>' + CHEV
+    + '<span class="way" aria-hidden="true">' + pl.plan.exercises.map(x => '<i' + (((pl.logs || {})[x.id] || []).length ? ' class="on"' : '') + '>' + drawingOf(pl, x) + '</i>').join('') + '</span></button>'; }
   h += list.length ? '<div class="ars">' + list.map(x => x.h).join('') + '</div>' : top ? '' : '<p class="pull">هنوز چیزی اینجا نیست.</p><button class="btn" style="margin-top:26px" type="button" data-tab="tell">از اینجا شروع کن</button>';
   h += arFoot(list.length > 0);
   $('#arBody').innerHTML = spread({ title: 'مسیرِ من', lead: 'هرچی گفتی و هر جوابی که گرفتی، اینجا برات می‌مونه.', art: '<canvas class="folk" data-art="way" width="780" height="350" aria-hidden="true"></canvas>', body: h });
@@ -1912,7 +1915,7 @@ function renderAnalysis() {
     if (a.summary) h += '<p class="pull"' + (h ? ' style="margin-top:34px"' : '') + '>' + esc(a.summary) + '</p>';
     h += (a.sections || []).map(x => '<div class="sec"><h2>' + esc(quest(c.couple && BOTH[String(x.h || '').replace(/؟$/, '')] || x.h)) + '</h2>' + paras(x.body) + '</div>').join('') + howWell(a.first);
     if (a.seek) h += '<div class="box"><h2>کِی بهتره با درمانگر حرف ' + (c.couple ? 'بزنین' : 'بزنی') + '؟</h2><p>' + esc(a.seek) + '</p></div>';
-    h += madeBy('این تحلیل');
+    h += keepLine();
   }
   h += moreOptions(c, 'analysis') + pairInvite(c);
   $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ دونفره‌تون' : 'تحلیلِ روایتِ تو', kind: 1, lead: aim(c, 'analysis'), body: h });
@@ -1925,11 +1928,11 @@ function renderConsult() {
   const k = c.consult;
   let h = headNote(c);
   if (k.question) h += '<p class="pull"' + (h ? ' style="margin-top:34px"' : '') + '>' + esc(k.question) + '</p>';
-  h += '<div class="sec"><h2 class="cap">راه‌هایی که پیشِ ' + (c.couple ? 'روتونه' : 'روته') + '</h2>' + (k.options || []).map(o => '<div class="optc"><h3>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">'
+  h += '<div class="sec"><h2 class="cap">راه‌هایی که پیشِ ' + (c.couple ? 'روتونه' : 'روته') + '</h2>' + (k.options || []).map((o, i) => '<div class="optc"><h3><i>' + fa(i + 1) + '</i>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">'
     + [['احتمالاً چی پیش میاد؟', o.likely], [c.couple ? 'چی به دست میارین؟' : 'چی به دست میاری؟', o.gain], [c.couple ? 'چی می‌پردازین؟' : 'چی می‌پردازی؟', o.cost], [c.couple ? 'کِی به دردتون می‌خوره؟' : 'کِی به دردت می‌خوره؟', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p></div>').join('') + '</div></div>').join('') + '</div>';
   if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از ' + (c.couple ? 'خودتون بپرسین' : 'خودت بپرس') + ':</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
   if (k.step) h += '<div class="note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>' + howWell(k.first);
-  h += madeBy('این صفحه') + moreOptions(c, 'consult', k.counselor) + pairInvite(c);
+  h += keepLine() + moreOptions(c, 'consult', k.counselor) + pairInvite(c);
   $('#coBody').innerHTML = spread({ title: c.couple ? 'احتمالات و راه‌های پیشِ روتون' : 'احتمالات و راه‌های پیشِ روت', kind: 1, lead: aim(c, 'consult'), body: h });
 }
 function curEx() {

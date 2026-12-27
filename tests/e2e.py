@@ -85,7 +85,7 @@ with sync_playwright() as p:
     A.click('#bigMic'); A.wait_for_selector('#consent:not([hidden])')
     consent = A.inner_text('#consent')
     ok('۱۸ سال' in consent, 'consent names the 18+ rule')
-    ok('هوش مصنوعی' in consent and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that AI processes what they say, without naming the services')
+    ok('سرویس‌های هوش مصنوعی پردازش میشه' in consent and 'جای درمانگر رو نمی‌گیره' in consent and A.locator('#consent li').count() == 7 and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that AI processes what they say, without naming the services')
     A.click('#consentYes')
     A.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000); A.wait_for_timeout(2200)
     ok(A.evaluate("document.querySelector('#bigMic').getBoundingClientRect().bottom + 40 < document.querySelector('#recBar > div').getBoundingClientRect().top"), 'while someone speaks, the whole pupil is to be seen'); shot(A, 'M0-speaking'); A.click('#recDone')
@@ -115,7 +115,7 @@ with sync_playwright() as p:
     ok('این قدم چقدر جواب میده؟' in txt and txt.count('٪') == 1 and '۶۷٪' in txt and 'از کسایی که برنامه‌ی کاملش رو رفتن، طبقِ پژوهش‌ها، نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن.' in txt, 'analysis: the first step has one number and one line that says whose it is (his wish)')
     ok(all(x not in txt for x in ('پژوهش‌هایی که پشتشه', 'Carrère', 'Hawkins', 'بدونش', 'این نباید دیده بشه')) and A.locator('#v-analysis .sec h2').count() >= 5, 'analysis: no list of studies, no comparison, no names')
     ok('حرف زدن بدونِ دعوا' not in txt and 'دیر اومدن و خبر' not in txt, 'a result does not repeat the name of the story, and does not say what is wrong')
-    ok('هوش مصنوعی' in txt and 'ممکنه اشتباه کنه' in txt, 'result says that AI wrote it, and that it can be wrong')
+    ok('هوش مصنوعی' not in txt, 'no line about AI under a result (his wish); the consent sheet says it before anyone speaks')
     rq = hook()['DB']['requests'][0]
     ok(rq['case_id'] and len(rq['voices']) == 1 and rq['type'] == 'درمان' and rq['want'] == 'آرین فروغمند', 'therapy form went out linked to the case, with the therapist they chose')
     ok('فرمِت رسیده' in A.inner_text('#v-analysis [data-open="therapy"]') and 'آماده‌ست' in A.inner_text('#v-analysis [data-open="plan"]'), 'other choices: plan ready, therapy sent')
@@ -153,7 +153,7 @@ with sync_playwright() as p:
     # archive: what was told and everything that came back
     A.click('[data-tab=archive]'); A.wait_for_selector('#v-archive .ar')
     ok(A.locator('#v-archive .ar').count() == 1 and A.locator('#v-archive .chip').all_inner_texts() == ['تحلیل', 'احتمالات', 'راه‌حل و تمرین', 'فرمِ درمانگر'], 'archive: the story with every result and the form')
-    ok('۴ تا تمرینِ مخصوصِ خودت' in A.inner_text('#v-archive .svc.bar') and 'همین گوشی و همین مرورگر' in A.inner_text('#v-archive'), 'archive: the exercises on top, and where it can be opened')
+    ok(A.locator('#v-archive .svc.bar .way i svg').count() == 4 and A.locator('#v-archive .svc.bar .way i.on').count() == 0, '«تمرینام»: one stop with its drawing for each exercise'); ok('۴ تا تمرینِ مخصوصِ خودت' in A.inner_text('#v-archive .svc.bar') and 'همین گوشی و همین مرورگر' in A.inner_text('#v-archive'), 'archive: the exercises on top, and where it can be opened')
     shot(A, 'M10-archive', True)
     A.click('#v-archive .lrow[data-story]'); A.wait_for_selector('#v-story:not([hidden]) [data-kept] .cplay', timeout=8000)
     ok(HEARD not in A.inner_text('#v-story') and 'حرف زدن بدونِ دعوا' not in A.inner_text('#v-story') and A.locator('#v-story [data-kept] .clip').count() == 1, 'story page: the voice, not its text')
@@ -167,7 +167,7 @@ with sync_playwright() as p:
     A.reload(); A.wait_for_load_state('networkidle'); A.wait_for_selector('#v-archive .ar'); ok(A.locator('#v-archive .chip').count() == 4, 'the archive is still there after a reload')
     A.click('#v-archive .svc.bar'); A.wait_for_selector('#v-plan:not([hidden]) .xc'); A.click('#v-plan .xc >> nth=0'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     A.fill('#logIn', 'امشب امتحانش کردم.'); A.click('#logSave'); A.wait_for_selector('#logHist:has-text("امشب امتحانش کردم")'); A.click('[data-tab=archive]')
-    ok('۱ بار انجامشون دادی' in A.inner_text('#v-archive .svc.bar'), 'archive counts the exercises that were done')
+    ok('۱ بار انجامشون دادی' in A.inner_text('#v-archive .svc.bar') and A.locator('#v-archive .svc.bar .way i.on').count() == 1, 'archive counts the exercises that were done, and their stop is lit')
 
     # the partner's link: made under a result, sent as a message
     A.click('#v-archive .chip[data-to="analysis"]'); A.wait_for_selector('#v-analysis:not([hidden]) [data-pair]')
@@ -221,7 +221,7 @@ with sync_playwright() as p:
     ok('داره باز میشه' in say, 'the joint result says that it is opening')
     ok(sum(1 for x in hook()['DB']['cases'] if x['data'].get('couple') and (x['data'].get('pair') or {}).get('role') == 'a') == 1, 'three taps bring one joint result')
     ok('دونفره' in A.inner_text('#v-analysis h1') and 'آماده‌ست' in A.inner_text('#v-analysis [data-open="consult"]'), 'first partner opens the joint result')
-    A.click('#v-analysis [data-open="consult"]'); A.wait_for_selector('#v-consult:not([hidden]) .optc'); jc = A.inner_text('#v-consult'); ok('پیشِ روتون' in jc and 'چی به دست میارین؟' in jc and 'از خودتون بپرسین' in jc and 'میاری؟' not in jc, 'joint possibilities speak to both')
+    A.click('#v-analysis [data-open="consult"]'); A.wait_for_selector('#v-consult:not([hidden]) .optc'); jc = A.inner_text('#v-consult'); ok(A.locator('#v-consult .optc h3 i').all_inner_texts()[:2] == ['۱', '۲'] and A.locator('#v-plan .xc > b i').count() == 0, 'the possibilities are numbered, the exercises are not'); ok('پیشِ روتون' in jc and 'چی به دست میارین؟' in jc and 'از خودتون بپرسین' in jc and 'میاری؟' not in jc, 'joint possibilities speak to both')
     A.click('[data-tab=archive]'); A.wait_for_timeout(300); ok(A.locator('#v-archive .ar:has-text("نتیجه‌ی دونفره")').count() == 1 and A.locator('#v-archive .chip:has-text("تحلیلِ دونفره")').count() == 1, 'the archive shows the joint result once, and says what it is'); shot(A, 'M21-joint-archive', True)
 
     # ---- C: reload in the middle of a job; it resumes and finishes

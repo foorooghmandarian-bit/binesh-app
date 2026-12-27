@@ -65,7 +65,7 @@ with sync_playwright() as p:
             msg = page.inner_text('#genMsg').strip()
         if page.is_visible('#v-analysis'):
             text = page.inner_text('#v-analysis')
-            ok(page.locator('#v-analysis .sec').count() >= 4 and 'پژوهش' in text, 'a real analysis came back')
+            ok(page.locator('#v-analysis .sec').count() >= 4 and len(text) > 1200, 'a real analysis came back')
             shot(page, 'L3-analysis', True)
             print('ANALYSIS:\n' + text[:3000])
         else:
