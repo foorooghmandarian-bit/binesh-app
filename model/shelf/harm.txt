@@ -1,0 +1,44 @@
+# کنترل، ترس، تحقیر، سوءاستفاده. فقط این گروه (و «کمک گرفتن») وقتی ترس یا خشونت تو کاره به مدل داده میشه
+
+@ whydoeshe | harm | b | Why Does He Do That? | Lundy Bancroft
+? controlling or frightening partner; good phases and bad phases; "it's because of his childhood"; walking on eggshells
+- explains the outbursts with stress, alcohol or a hard childhood | Someone who loses control only at home, and stops when others come in, is choosing. At the root are entitlement and control more than anger. | Look at what the outburst achieves, not at what started it. | quiet_safety, ask_support | entitle
+- keeps trying to behave right so that it will not happen again | Nothing one does causes another's abuse, and nothing one does perfectly will stop it. | Keep your own record of facts in a safe place and speak with someone outside. | quiet_safety, ask_support | eggshells
+- after an apology and flowers everything starts again | A real change shows in months of respect, in accepting a no and in taking full responsibility, not in tears. | Judge by behaviour when they do not get their way. | quiet_safety | apolog
+- hopes that couple counselling will fix it | Where one is afraid of the other, talking openly side by side can make things more dangerous; safety and support for the frightened one come first. | Speak alone with a counsellor or helpline before anything else. | quiet_safety | couples counseling
+
+@ abusive | harm | a | The Abusive Personality | Donald G. Dutton
+? cycles of tension, outburst and remorse; jealousy that becomes surveillance; fear of being left that turns to rage
+- dark mood grows, then an explosion, then tenderness | The pattern runs in rounds: tension, outburst, remorse. The tender phase keeps hope alive and is part of the round. | Do not make plans in the tender phase that leave you without help in the next one. | quiet_safety, ask_support | cycle of violence
+- "he can't live without me and scares me" | Some people meet the fear of being left with rage and control. Their dependency is real, and it does not make the danger smaller. | Safety first; their fear is not yours to heal. | quiet_safety | attachment rage
+
+@ blackmail | harm | b | Emotional Blackmail | Susan Forward, Donna Frazier
+? "if you loved me you would…"; guilt after every no; a parent or partner who suffers loudly
+- gives in and feels smaller each time | Pressure works through fear, duty and guilt; every time one gives in, the other learns that pressure works. | Stop, take time, look at what is really asked, then answer in one calm sentence. | fog_pause, pause_yes | obligation
+- the other threatens to fall ill, fall apart or go away | Punishing, suffering, self-harm threats and promises are different tones of the same demand. | Take a threat of self-harm seriously by calling help, not by giving in. | fog_pause, ask_support | punisher
+- answers every accusation with explanations | Defending oneself gives the pressure more to hold on to. | "I hear that you're disappointed. My answer stays the same." | fog_pause, i_position | nondefensive
+
+@ splitting | harm | b | Splitting | Bill Eddy, Randi Kreger
+? separation from someone who blames, twists facts or fights over the children
+- provoking messages in a separation | Some people see others as all good or all bad and look for allies. Every heated answer becomes material. | Answer in writing: short, factual, friendly, firm. Otherwise not at all. | direct_talk, boundary | BIFF
+- unprepared for lies and sudden steps | Calm preparation protects more than being right: documents, a trusted person, legal advice early on. | Collect dates and papers in a safe place; get a lawyer who knows such cases. | ask_support, quiet_safety | assertive approach
+
+@ narcissistknow | harm | b | The Narcissist You Know | Joseph Burgo
+? someone who must always win, humiliates or charms; feeling small around them
+- every contact ends with feeling stupid or guilty | Some people keep their own shame away by handing it to others: contempt, blame, triumph. What one feels afterwards may be theirs. | Do not fight for their recognition; short contact, few private facts. | calm_observer, five_good | shame
+- tries to win the argument | Attacking such a person's self-image brings revenge, not insight. | Aim for peace in this contact, not for justice. | calm_observer, boundary | narcissis
+
+@ toxicparents | harm | b | Toxic Parents | Susan Forward, Craig Buck
+? grown-up child still ruled by a parent's insults, control, drinking or threats
+- still a small child when the parent calls | Parents who hurt leave behind inner rules ("don't upset him", "you are guilty") that go on ruling when one is grown up. | Write down whose rule this is before obeying it. | bottom_line, guilt_check | beliefs
+- "but they are my parents, I must forgive" | The one who was hurt as a child is not responsible for what was done; one may be responsible for oneself now without excusing it. | Put the responsibility back where it belongs, in writing, for yourself only. | deed_not_self | responsib
+- contact always ends badly | Answering without defending oneself takes the wind out of attacks. | "I see that you see it that way." Then end the call. | calm_observer, i_position | nondefensive
+- the parents steer by money, illness or silence, never openly | Control can come as help: gifts with strings, sighs, "after all I did for you". | Say no to the string or no to the gift. | fog_pause, boundary | control
+
+@ hardtolove | harm | b | Hard to Love | Joseph Nowinski
+? a partner or oneself with sudden rage, fear of being left, black-and-white moods
+- small distance sets off panic or fury | Where people grew up with loss, rejection or abuse, later closeness can feel like constant danger; anxiety without an object looks for one nearby. | Limits stay in place while the feeling is taken seriously; this needs treatment, not a stronger partner. | time_out, boundary | rejection
+
+@ hateyou | harm | b | I Hate You—Don't Leave Me | Jerold J. Kreisman, Hal Straus
+? "come here, go away"; idealised today, worthless tomorrow; exhausted by someone's storms
+- whatever one says is wrong | In a storm, people need three things in this order: that you care, that you see how bad it feels, and what is true and possible now. | One sentence of support, one of understanding, one of fact. | makes_sense, boundary | SET

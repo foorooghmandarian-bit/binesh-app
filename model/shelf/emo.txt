@@ -1,0 +1,80 @@
+# هیجان‌ها: خشم، شرم، گناه، حساسیت، زیرِ احساس‌ها
+
+@ agility | emo | a | Emotional Agility | Susan David
+? "I shouldn't feel this"; pushes feelings down or turns them over for hours; forced positivity
+- swallows feelings or drowns in them | Pushing down and brooding look opposite, and both keep people stuck to the feeling. | Name it exactly, look at it with some distance, then act by what matters to you. | name_it, defusion, values | bottling
+- a thought is taken for a fact: "I'm a failure" | One gets hooked when a thought and the self melt together; a small gap brings back choice. | "I notice the thought that…". | defusion | hooked
+- big plans, no change | Tiny changes in line with one's values last longer than resolutions. | Change one small thing in something you do daily anyway. | values, small_wins | tweak
+
+@ notalways | emo | a | It's Not Always Depression | Hilary Jacobs Hendel
+? numb, anxious or ashamed instead of sad or angry; "I don't know what I feel"
+- anxiety, shame or guilt covers everything | These three often stand in front of a core feeling (sadness, anger, fear, joy, disgust, excitement, sexual excitement) that once was not welcome. | Slow down, find it in the body, name it; one only has to feel it, not act on it. | name_it, need_under | core emotion
+- jokes, busyness or fog whenever it gets close | Defences were clever solutions of a child; today they cost closeness and energy. | Notice the turning-away without scolding. | triangle_notice | defens
+- small hurts that were never "bad enough" to count | Being left alone with strong feelings again and again is an injury of its own. | Give the younger self one sentence that was missing then. | friend_letter | t trauma
+
+@ firstaid | emo | a | Emotional First Aid | Guy Winch
+? after rejection, failure or guilt; lonely; keeps scratching the wound
+- criticises oneself after a rejection | Rejection hurts like a bodily pain; adding self-criticism is cutting deeper. | List what you have to offer in exactly this area. | five_good | rejection
+- replays the event for the hundredth time | Turning it over feels like working on it and only renews the pain. | Look at it from outside, and do something for two minutes that takes the whole mind. | third_person, rumination_switch | ruminat
+- a guilt that never ends | Guilt stays when the apology did not show understanding of what it was like for the other. | Repair it completely, or forgive yourself on purpose. | say_sorry, forgive_self | guilt
+- withdraws the lonelier they get | Loneliness makes people expect rejection and then behave in a way that brings it. | Assume good will once and make the first step. | reach_out | lonel
+
+@ danceanger | emo | b | The Dance of Anger | Harriet Lerner
+? always explains, complains or explodes, and nothing changes; gives too much; good girl or shrew
+- fights and nothing changes | Anger is a signal that something is not right for oneself: a need, a limit, too much given. Fighting about the other keeps the old pattern alive. | Find out what you want to do differently, whatever the other does. | i_position, step_back | signal
+- each new step is followed by "how can you, you've become selfish" | When one person changes the step, the others push back to the old dance. That is to be expected and no sign of being wrong. | Hold the position calmly, without arguing, for some weeks. | i_position, boundary | countermove
+- one does ever more, the other ever less | Doing too much and doing too little feed each other. | Do less for the other and tell more of yourself. | step_back | underfunction
+- complains to a third person | Tension between two is often parked on a third; it calms and prevents a solution. | Take it back to the person it concerns. | direct_talk | triangle
+
+@ whydoi | emo | b | Why Do I Do That? | Joseph Burgo
+? surprised by own reactions; "I don't need anyone"; blames others; control
+- always strong, needs nobody | Not needing can be a protection against the pain of needing someone who did not come. | Ask for one small thing and watch what happens inside. | ask_support, triangle_notice | need
+- is furious at a trait in others | What cannot be borne in oneself is easily seen in others. | Ask: do I know this from myself, at least a little? | triangle_notice | projection
+- controls everything and everyone | Control keeps helplessness away. | Leave one small thing uncontrolled today. | uncertainty | control
+
+@ emorevealed | emo | a | Emotions Revealed | Paul Ekman
+? flares up before thinking; regrets later; does not see it coming
+- "I only see red then" | For a while after the trigger the mind lets in only what fits the feeling. | Learn your first bodily sign and wait until the window opens. | cool_down | refractory
+- the same trigger again and again | Triggers carry old scenes into new situations. | Write down for two weeks what set it off; look for the common theme. | track, triangle_notice | trigger
+
+@ emoaware | emo | b | Emotional Awareness | Dalai Lama, Paul Ekman
+? wants to be less ruled by anger; resentment that stays
+- acts before noticing | The skill is to widen the moment between spark and flame, and between flame and deed. | Practise noticing small irritations, not only the big ones. | mindful, cool_down | impulse
+- holds resentment for years | One can reject the act and still wish the person well; hatred harms the one who carries it. | Separate person and deed in one sentence. | - | hatred
+
+@ unshame | emo | b | Unlearning Shame | Devon Price
+? deep shame, "it's all my fault", hides; ashamed of being different
+- tries to improve by despising oneself | Shame makes people hide, and hiding makes change harder. | Tell one safe person one thing you hide. | ask_support, deed_not_self | shame
+- sees a personal failing where circumstances weigh heavily | Much that is called weakness is a sensible reaction to pressure, poverty or exclusion. | Ask what in the surroundings makes it hard. | blame_pie | systemic shame
+
+@ guiltfree | emo | b | Guilt Free | Jennifer Reid
+? a woman who feels guilty towards everybody; "I should manage it all"
+- guilt without having done anything wrong | Such guilt grows from expectations nobody could meet: always caring, always answering for everything, perfect, everything at once. | Write the expectation as a sentence and ask who set it. | guilt_check, bottom_line | unreasonable expectation
+- rest feels forbidden | Guilt is sometimes only the noise of doing something new for oneself. | Rest although it is there; note after an hour whether something bad happened. | guilt_check, experiment | excessive guilt
+
+@ toosensitive | emo | b | Too Sensitive | Sasha Hamdani
+? a short message or a look ruins the day; fear of rejection; ADHD
+- one unanswered message feels like an end | Some nervous systems read exclusion early and strongly, above all after many experiences of it. The feeling is real; the story may not be. | Name up to three feelings, then ask: which story am I telling myself? | check_story, name_it | rejection
+- looks after everybody's mood | Caretaking protects against rejection and exhausts. | Notice the moment you slip into it, and leave one mood to its owner. | pause_yes, step_back | caretaker
+
+@ finelytuned | emo | b | Finely Tuned | Barrie Davenport
+? overwhelmed by noise, crowds, other people's moods; "you're too sensitive"
+- exhausted after ordinary days | A finely tuned system takes in more and needs more breaks; it is a trait, no defect. | Plan recovery before the tiring thing, not after the collapse. | pacing, detach_ritual | highly sensitive
+
+@ opposite | emo | a | The Opposite of Happiness | George Loewenstein
+? boredom, loneliness, envy, helplessness; "I shouldn't feel bad"
+- feels bad about feeling bad | A large part of misery is the belief that one should feel otherwise. Bad feelings are signals that once helped people act. | Ask what this feeling wants to point to before getting rid of it. | name_it, reappraise | should feel
+- runs from boredom into the phone | Avoiding it makes one ever less able to bear it. | Ten minutes of nothing, on purpose. | mindful, phone_fence | boredom
+
+@ toxicpos | emo | b | Toxic Positivity | Whitney Goodman
+? "think positive", "others have it worse"; feels alone after being comforted
+- is told to look on the bright side | Cheering up too early makes the pain lonely; it says that it is not wanted. | Tell people what helps: "please just listen". | ask_support | positivity
+- complains without relief | Complaining helps when it is clear what it is about, to whom, and whether one wants comfort or change. | Say the wish that goes with it. | dear_man | complain
+
+@ defenses | deep | b | 101 Defenses | Jerome S. Blackman
+? contradictions in the story: laughs while telling something sad, explains everything, forgets what matters
+- a great deal of explanation and no feeling | Thinking about it, joking, being busy or being angry can each keep a more painful feeling out of sight; every person has favourite ways. | Point gently at the way, never at the person: "it's easier to explain than to feel". | triangle_notice | defens
+
+@ atlas | emo | b | Atlas of the Heart (workbook) | on Brené Brown
+? only knows "stressed", "bad" and "angry"
+- one word for everything | Whoever has more words for feelings can tell what is needed: disappointment, regret, envy and shame ask for different things. | Choose between three close words. | name_it | disappoint

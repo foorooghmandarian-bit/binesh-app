@@ -1,0 +1,108 @@
+# خانواده: پدر و مادر، بچه، نوجوون، خواهر و برادر
+
+@ immature | fam | b | Adult Children of Emotionally Immature Parents | Lindsay C. Gibson
+? a mother or father who turns everything to themselves; lonely in one's own family; plays a role at home
+- talks with the parent leave one empty | Some parents fear feelings, so they distract, get angry or play the victim. The child learns loneliness while not being alone. | Expect from them only what they can give; look for depth elsewhere. | calm_observer | emotional loneliness
+- keeps hoping: "if I explain it well, they will finally understand" | An old wish that one day they will change keeps people trying and getting hurt. | Name the wish kindly, grieve it a little, set a small goal for the next visit. | calm_observer | healing fantasy
+- takes all the blame and all the work | Some children look for the cause in themselves and work harder; they grow into adults who carry everybody. | Ask: whose task is this really? | step_back, deed_not_self | internalizer
+- plays the good daughter, the clown, the strong one | A role secured a place in the family and hides the person. | Let one true wish be seen in front of someone safe. | pause_yes, values | role-self
+- the parent is always busy, perfect and interfering, or passive and looks away | There are different ways of being emotionally absent: storms, drivenness, looking the other way, rejecting. The child mostly concludes that something is wrong with itself. | Name the way it was; that takes it off your shoulders. | deed_not_self, calm_observer | passive parent
+
+@ happened | trauma | b | What Happened to You? | Bruce D. Perry, Oprah Winfrey
+? "what's wrong with me?"; overreacts to small things; early neglect
+- "why do I react like this, nothing happened" | A stress system that learned early that the world is unsafe sounds the alarm quickly. The better question is what happened, not what is wrong. | First calm the body with rhythm (walk, breathe, music), then connect, then think. | slow_breath, grounding, move | regulate
+- remembers rejection more than violence | What was missing hurts as well: not being answered, not being held. | Many small doses of good contact heal more than one big talk. | reach_out, people_map | relational
+
+@ raiseddog | trauma | b | The Boy Who Was Raised as a Dog | Bruce D. Perry, Maia Szalavitz
+? a child with extreme behaviour; adults who want quick results
+- a child who hits, freezes or cannot be reached | A frightened child acts from the part of the brain that is ready for danger; explanations do not get there. | Predictable days, calm adults, repeated small kindness; professional help. | emotion_coach | patterned repetitive
+
+@ eqchild | fam | a | Raising an Emotionally Intelligent Child | John Gottman, Joan DeClaire
+? tantrums; "stop crying"; a father who does not know what to say
+- comforts by "it's nothing" or by distraction | A feeling waved away teaches the child that it is wrong or alone with it. | See the feeling, name it, then set the limit for the behaviour. | emotion_coach | emotion coaching
+- strict about feelings, soft about behaviour, or the reverse | All feelings are allowed, not all actions. | "You're angry, and we don't hit. What else could you do?" | emotion_coach | limits
+- quarrels in front of the children | Conflict harms children mainly when it is hostile, about them, or never ends; seeing a repair helps. | Make up where they can see it. | repair_child, repair | marital conflict
+
+@ teenagers | fam | a | The Emotional Lives of Teenagers | Lisa Damour
+? a teenager who snaps, withdraws, cries at night; parents who want to fix it
+- "is this still normal?" | Strong feelings are part of growing up. What matters is whether they fit the situation and are managed in ways that do no harm. | Worry less about the size of the feeling and more about how it is handled. | emotion_coach | mental health
+- every advice ends in a slammed door | Teenagers mostly want to be heard; often telling it is already the relief. | "That sounds hard. Do you want help or just an ear?" | makes_sense | listen
+- rolls eyes, criticises the parents | Moving away from parents is the task of these years; the target is the bond, not the person. | Keep the rule about tone, do not take the content personally. | boundary, i_position | separat
+
+@ explosive | fam | a | The Explosive Child | Ross W. Greene
+? a child who explodes over trifles; punishments do not help
+- rewards and punishments make it worse | Children do well when they can. Outbursts show a demand the child cannot meet yet. | Find the demand, not the trigger of the day. | solve_with_child | lagging skill
+- solves everything in the middle of the storm | In the heat nobody learns. Problems that come back daily can be foreseen. | Talk at a calm hour: first the child's concern, then yours, then a plan that works for both. | solve_with_child | proactive
+
+@ goodinside | fam | b | Good Inside | Becky Kennedy
+? "I'm a bad mother"; shouts and regrets; a child who is rude or clings
+- judges the child or oneself by the worst moment | A good child having a hard time, a good parent having a hard time: this view keeps the door open. | Ask: what is my kindest explanation for this behaviour? | benefit_doubt, sc_break | generous interpretation
+- lost control yesterday | What shapes a child is not the outburst but whether someone comes back. | "I shouted. That wasn't your fault. I'm working on it." | repair_child | repair
+- wavers between giving in and punishing | A limit is something the adult does; it asks nothing of the child. Two things may be true: you may be angry, and the answer is no. | Say both halves in one sentence. | boundary, emotion_coach | two things are true
+- a child who feels everything ten times stronger and pushes comfort away | Some children fear their own big feelings and the parent's reaction to them. | Stay near without talking: "I'm here, you're not too much for me." | emotion_coach | deeply feeling
+
+@ nodrama | fam | a | No-Drama Discipline | Daniel J. Siegel, Tina Payne Bryson
+? daily fights over behaviour; time-outs; the parent's own alarm
+- lectures an upset child | An upset child cannot think. Connecting first calms the brain that is supposed to learn. | Get down, touch, few words; the lesson comes later. | emotion_coach | connect
+- reacts louder than the event deserves | Sometimes old music plays in the parent's head and makes harmless scenes sound dangerous. | Ask: is this about today or about earlier? | triangle_notice, cool_down | shark music
+
+@ wholebrain | fam | a | The Whole-Brain Child | Daniel J. Siegel, Tina Payne Bryson
+? fears, tantrums, a child who will not talk about something bad
+- the child is flooded and logic does not help | Feelings have to be met by feelings first, then words can put things in order. | Tell the story together: what happened, then what, how did it end? | emotion_coach | name it to tame it
+- two kinds of tantrum look the same | One is chosen and needs a limit; in the other the child has lost the steering and needs calming. | Look: could the child stop if it got what it wants? | emotion_coach | upstairs
+
+@ insideout | fam | a | Parenting from the Inside Out | Daniel J. Siegel, Mary Hartzell
+? "I sound like my mother"; fear of passing on what one suffered
+- repeats with the child what was done to oneself | What decides is not what happened in one's childhood but whether one has made sense of it. | Put your own story into words, with someone safe. | triangle_notice, repair_child | make sense
+- shuts down or explodes with the child | Under pressure one drops to a low road where thinking is offline. | Leave the scene for a minute, move, come back and repair. | cool_down, repair_child | low road
+
+@ showingup | fam | a | The Power of Showing Up | Daniel J. Siegel, Tina Payne Bryson
+? fears not being a perfect parent
+- wants to do everything right | Children need to feel safe, seen, soothed and secure, often enough, not always. | Choose the one of the four that has been short this week. | emotion_coach, good_enough | seen
+
+@ siblings | fam | b | Siblings Without Rivalry | Adele Faber, Elaine Mazlish
+? children who fight and compare; "she was always the favourite"; grown-up siblings still in their roles
+- compares: "look at your sister" | Comparison, even a kind one, makes rivals. Children do not want to be loved equally but for themselves. | Describe what you see in this child without mentioning the other. | - | compar
+- settles every quarrel as a judge | A judge creates a winner and a guilty one. | Say what each wants, trust them to find a way, step in only for safety. | solve_with_child | bully
+- still "the clever one" and "the difficult one" at forty | Roles given in childhood go on ruling families. | Do one thing that does not fit the role. | experiment, bottom_line | roles
+
+@ gardener | fam | b | The Gardener and the Carpenter | Alison Gopnik
+? tries to shape the child into a certain adult; pressure about school and success
+- measures parenting by results | Children are not a product. A parent can tend the soil, not build the plant. | Ask today: what does this child need to be safe and curious? | step_back | gardener
+
+@ blessings | fam | b | Everyday Blessings | Myla Kabat-Zinn, Jon Kabat-Zinn
+? always in a hurry with the children; wants to be present
+- sees only what has to be done | A child notices whether someone is there. Presence and respect for its own nature matter more than technique. | Once a day look at the child as if for the first time. | mindful | sovereignty
+
+@ montessori | fam | b | The Montessori Toddler | Simone Davies
+? a two-year-old who says no to everything; power struggles about shoes and food
+- fights over little things all day | A toddler is not giving a hard time but having one; wanting to do it alone is growing. | Two choices, time, a low hook for the coat. | emotion_coach | hard time
+
+@ raiseadult | fam | b | How to Raise an Adult | Julie Lythcott-Haims
+? does everything for a grown child; a child who cannot decide
+- clears every difficulty out of the way | Too much help tells the child "you can't"; ability grows through tasks and small failures. | Give back one task that fits the age, and bear the result. | step_back | overparent
+
+@ anxiousgen | fam | b | The Anxious Generation | Jonathan Haidt
+? endless fights over phone and games; an anxious, sleepless, lonely teenager
+- phone battles every evening | Phones push out sleep, friends and play; a single family fights alone against what all the others have. | Agree with two other families; phones sleep outside the bedroom; more freedom outdoors. | phone_fence | phone-based
+
+@ counselchildren | fam | a | Counselling Children | Kathryn Geldard, David Geldard, Rebecca Yin Foo
+? a child after divorce, death or illness in the family; "he says nothing"
+- the child does not talk about what happened | Children tell through play, drawing and behaviour; questioning closes them. | Be near while it plays or draws, say what you see, ask little. | emotion_coach | play
+
+@ childdev | fam | a | Normal Child and Adolescent Development | Karen J. Gilmore, Pamela Meersand
+? a phase or a problem?; a grown child who still has not left; early twenties without direction
+- "at this age he should already…" | Development goes in jumps and steps back; around the start of independence old dependence often comes up again. | Compare with last year, not with other children. | - | phase
+- twenty-something, still searching | The years after school are a stage of their own, in which trying out is the work. | One real trial instead of the big decision. | small_trial, values | emerging adulthood
+
+@ lifespan | fam | b | Life Span Development (course texts) | IGNOU
+? midlife doubts; ageing parents; "is this all?"
+- a crisis at a turning point of life | Every stage asks its own question: closeness in early adulthood, passing something on in midlife, making peace in old age. | Ask which question this age is asking you. | values | stage
+
+@ adolescence | deep | c | Adolescence | Donald Meltzer, Martha Harris
+? a teenager who belongs only to the group; sudden changes of self
+- the group seems more important than the family | The group carries the different parts of a young person until they can hold them alone. | Know the friends, do not fight the group. | - | group
+
+@ psychodrama | fam | b | Group Therapy with Children | Alfons Aichinger, Walter Holl
+? a child's wild or cruel play
+- worries about aggressive play | In play a child can be strong, weak and evil without harm, and so tries out ways to cope. | Play along in the part the child gives you. | - | play

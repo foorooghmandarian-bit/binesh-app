@@ -1,0 +1,87 @@
+# عادت، وسوسه، عقب انداختن، شروع کردن
+
+@ atomic | change | b | Atomic Habits | James Clear
+? starts strongly and stops; "I have no discipline"
+- relies on motivation | Surroundings and tiny size decide more than will. | Make the good thing visible and shrink it to two minutes; make the bad thing one step harder. | five_min, phone_fence | two-minute
+- wants a result and stays the same person inside | Each small act is a vote for the kind of person one wants to be. | Ask what someone would do today who already is that. | values, small_wins | identity
+- one missed day ends it all | Missing once is an accident, missing twice is the beginning of a new habit. | Only the next day counts. | track, slip_plan | never miss twice
+
+@ powerhabit | change | b | The Power of Habit | Charles Duhigg
+? the same bad habit at the same hour
+- fights the act and forgets what it gives | A habit is cue, routine and reward. The craving for the reward keeps it going; the routine in the middle can be exchanged. | Find what it really gives (break, company, taste) and get it another way. | if_then, slip_plan | reward
+
+@ willpower | change | a | The Willpower Instinct | Kelly McGonigal
+? gives in under stress; "now it doesn't matter any more"
+- one slip and then everything | Shame after a slip leads to the next one; forgiving oneself protects better than scolding. | "It happened, others know this too, what now?" | forgive_self, slip_plan | what-the-hell
+- good behaviour becomes a permit for bad | "I've been so good today" opens the door. | Think of the aim, not of credits. | values | license
+- fights an urge by forbidding the thought | What is forbidden gets louder; an urge that is watched rises and passes. | Ten minutes, breathe, watch it, then decide. | defusion, slow_breath | urge
+
+@ howtochange | change | a | How to Change | Katy Milkman
+? puts off, forgets, gives up; wants a new start
+- the useful thing gives no pleasure today | People choose what is good now; so the good must become pleasant now. | Allow yourself the favourite podcast only while doing it. | pair_up | temptation bundling
+- wants to begin "some day" | New beginnings (a birthday, a Saturday, a move) loosen the old picture of oneself. | Choose the next one and prepare it. | fresh_start | fresh start
+
+@ rethinking | change | a | Rethinking Positive Thinking | Gabriele Oettingen
+? dreams a lot, begins little
+- imagines success and feels done | Dreaming alone calms the body and takes away the energy to act. | After the wish, look honestly at the inner obstacle and make a plan for it. | woop | obstacle
+
+@ dopamine | change | b | Dopamine Nation | Anna Lembke
+? phone, series, shopping, games, porn; more and more, less and less joy
+- needs it only to feel normal | Pleasure and pain sit on one scale; whoever keeps pressing on the pleasure side ends up on the pain side. | Pause for some weeks if it is safe; expect the first days to be the worst. (Never with alcohol or medicines without a doctor.) | phone_fence, slip_plan | balance
+- lies about it to those around | Hiding feeds it; telling one person plainly weakens it. | Tell one person today exactly how much. | ask_support | honest
+
+@ scarcity | change | b | Scarcity Brain | Michael Easter
+? slot-machine habits: feeds, bets, shopping, checking
+- "just once more" for hours | A loop hooks people: a chance of something good, an uncertain reward, and an immediate next round. | Take away one of the three: stop the quick repeat, for example. | phone_fence | scarcity loop
+
+@ molecule | change | b | Taming the Molecule of More | Michael E. Long
+? new things thrill, owned things bore; chasing
+- wanting is great, having is flat | The wanting system promises more than having can give. | Practise enjoying what is here: eat, walk, touch without a goal. | mindful, thanks | desire
+
+@ warofart | change | c | The War of Art | Steven Pressfield
+? a creative project never begun; excuses
+- resistance grows the more it matters | The inner push away from work is strongest where something is important. | Sit down at the same time each day, regardless of mood. | five_min, if_then | resistance
+
+@ frog | change | c | Eat That Frog! | Brian Tracy
+? puts off the unpleasant thing all day
+- does ten small things to avoid the big one | The unpleasant task weighs on the day until it is done. | It comes first, for twenty minutes. | five_min | frog
+
+@ selfdisc | change | c | 365 Days with Self-Discipline | Martin Meadows
+? looks for daily encouragement; impatient
+- expects quick results | Whoever cannot bear small discomfort will be ruled by it. | One small voluntary discomfort a day. | small_wins | discomfort
+
+@ makebed | change | c | Make Your Bed | William H. McRaven
+? days without shape after a loss or in low mood
+- the day never begins | One finished small task early gives the day a floor. | One thing right after getting up. | activation, small_wins | first task
+
+@ slightedge | change | c | The Slight Edge | Jeff Olson
+? "it makes no difference anyway"
+- sees no effect after a week and stops | Easy to do is also easy not to do; the effect comes late and in sum. | Count days, not results. | track | easy
+
+@ canthurt | change | c | Can't Hurt Me | David Goggins
+? hides behind excuses; wants hardness
+- lies to oneself | An honest look in the mirror comes before any change. As a style it is not for exhausted or injured people. | One honest sentence and one task from it. | five_min | mirror
+
+@ figureout | change | c | Everything Is Figureoutable | Marie Forleo
+? "that's impossible"; waits until ready
+- waits to feel ready | Clearness comes from doing, not from thinking. | Take the step you can take today. | experiment | clarity
+
+@ adhd | change | b | How to ADHD | Jessica McCabe
+? forgets, late, starts everything; ashamed for being "chaotic" for years
+- tries harder and fails again | A brain that is moved by interest and urgency needs other supports, not more reproach. | Someone beside you while you do it, visible reminders, short deadlines. (Suspecting ADHD: have it assessed.) | pair_up, five_min | executive
+
+@ willink | change | c | Discipline Equals Freedom | Jocko Willink
+? negotiates with oneself every morning
+- discusses each resolution anew | A decision made once saves a hundred small fights. | Decide the evening before. | if_then | decide
+
+@ high5 | change | c | The High 5 Habit | Mel Robbins
+? looks at oneself with contempt in the mirror
+- starts the day against oneself | How one greets oneself sets the tone. | One friendly gesture to yourself in the morning. | sc_break | mirror
+
+@ awaken | change | c | Awaken the Giant Within | Tony Robbins
+? always asks "why me?"
+- the same torturing question every day | The question one asks steers what one finds. | Ask: "what can I use from this?" | reappraise | questions
+
+@ bulletproof | anx | c | Becoming Bulletproof | Evy Poumpouras
+? freezes in frightening situations
+- does not know how one reacts in an emergency | Fear wants to do something: fight, flight or freeze; prepared people shorten the freeze. | Go through one situation in your head beforehand. | if_then, slow_breath | freeze

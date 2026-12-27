@@ -1,0 +1,76 @@
+# خواب، بدن، زخم‌های قدیمی، سوگ
+
+@ bodyscore | trauma | a | The Body Keeps the Score | Bessel van der Kolk
+? startles, numb, flashbacks, always on guard; "it's long ago, why does my body still do this?"
+- the body reacts as if it were happening now | After overwhelming experiences the alarm keeps ringing though the danger is past; explaining does not reach it, calming the body does. | Rhythm, breath, movement, safe people first; the story only with a trained therapist. | grounding, slow_breath, move | alarm
+- feels nothing any more | Shutting down protected once; it takes away pain and joy together. | Small bodily sensations in safe moments: warm water, a blanket, feet. | grounding, mindful | numb
+- blames oneself for not having fought | Freezing is a reaction of the nervous system and no decision. | "My body did what it could." | friend_letter, grounding | freez
+
+@ cptsd | trauma | b | Complex PTSD: From Surviving to Thriving | Pete Walker
+? sudden fall into shame, smallness, panic; harsh inner voice after a hard childhood
+- falls from one minute to the next into feeling small and hopeless | This can be an old feeling without a picture: the emotional state of the child then. | Say: "this is an old feeling, I'm grown up now, it will pass", feel the feet, no big decisions. | grounding, sc_break | flashback
+- a merciless inner voice | The critic took over the tone of those who frightened the child. | Answer it briefly with anger for yourself, not with arguments. | sc_break, defusion | critic
+- overwork, clinging, hiding or pleasing under stress | Fight, flight, freeze and fawn become habits of character when there was no safety. | Recognise your usual way and practise a little of the opposite one. | triangle_notice, pause_yes | fawn
+
+@ devtrauma | trauma | b | Healing Developmental Trauma | Laurence Heller, Aline LaPierre
+? difficulty in feeling, wanting, trusting, saying no or loving; "I've always been like this"
+- a lifelong way of holding back | What a child gave up in order to keep the bond (needs, trust, a no, liveliness) later looks like one's nature. | Ask in the present: what works today that did not work then? | needs3, grounding | survival style
+
+@ dissoc | trauma | a | Coping with Trauma-Related Dissociation | Suzette Boon, Kathy Steele, Onno van der Hart
+? loses time, feels unreal or beside oneself; parts that contradict each other
+- drifts away, everything unreal | Leaving inwardly was once the only way out. Now the first task is to come back to here and today. | Name date, place, five things; plan calm days; this needs a specialised therapist. | grounding, ask_support | present
+
+@ courtois | trauma | a | Treatment of Complex Trauma | Christine A. Courtois, Julian D. Ford
+? wants to go into the memories at once; many crises
+- wants to dig up everything to get rid of it | The order matters: safety and stability first, memories only later and with help, then building life. | Ask what would make the next two weeks safer and more regular. | quiet_safety, grounding, ask_support | safety
+
+@ steele | trauma | a | Treating Trauma-Related Dissociation | Kathy Steele, Suzette Boon, Onno van der Hart
+? feels very close and then runs away from helpers and partners
+- swings between clinging and flight | For someone hurt by those who should have protected, closeness and danger are tied together. | Keep contact small, regular and predictable. | attach_signal, reach_out | attachment
+
+@ fosha | emo | b | The Healing Power of Emotion | Diana Fosha, Daniel J. Siegel, Marion Solomon
+? afraid of falling apart if one feels it; alone with feelings
+- "if I start crying I'll never stop" | A feeling that is felt fully beside someone calm rises, falls and leaves relief. What makes it unbearable is being alone with it. | Cry with someone, not in the bathroom. | ask_support, name_it | alone
+
+@ lifeworth | care | b | Building a Life Worth Living | Marsha M. Linehan
+? years of crises; hopeless; "nobody understands how bad it is"
+- accepting feels like giving up | Change begins with accepting how it is now; both belong together. | "It is like this right now", then the smallest next step. | ask_support, opposite | acceptance
+
+@ dbt | emo | a | DBT Skills Training Handouts | Marsha M. Linehan
+? feelings from 0 to 100; does things under pressure that make it worse; all or nothing
+- a crisis urge that wants to act at once | A wave of urge peaks and falls. The aim for the moment is only not to make it worse. | Cold water, fast movement, slow breathing out; then distraction for ten minutes. | cool_down, slow_breath, grounding | distress tolerance
+- the feeling does not fit the facts, or fits and is too strong | First check the facts; if they do not support it, do the opposite of the urge, all the way. | "What do I know, what am I guessing?" | reappraise, opposite | check the facts
+- wants something from someone and loses either the goal, the person or the self-respect | A request has three aims, and one must know which comes first this time. | Decide the order before the talk. | dear_man | interpersonal effectiveness
+- head and gut contradict each other | Wisdom lies where feeling and reason both have a say. | Breathe, ask the question, wait for the quiet answer. | friend_view | wise mind
+- fights for months with something that cannot be undone | Pain is there; refusing it turns it into suffering. Accepting means seeing that it is so, not finding it good. | Turn towards it in small steps: "it has happened, and I'm here". | coping_fit, name_it | radical acceptance
+
+@ whysleep | sleep | a | Why We Sleep | Matthew Walker
+? sleeps little, lies awake, tired and irritable; coffee and screens
+- sleeps badly and quarrels more | A tired brain is more alarmed and less able to brake; many feelings look different after sleep. | No big talks and no decisions after ten at night. | stimulus, wind_down | emotion
+- lies awake and fights for sleep | Trying makes awake. | Out of bed after a while, something dull in dim light, the same time to get up every day. | stimulus | awake
+- coffee in the afternoon, wine to fall asleep | Caffeine stays for many hours and alcohol breaks up the second half of the night. | Coffee only before noon for a week, as an experiment. | experiment, wind_down | caffeine
+
+@ dreams | sleep | a | When Brains Dream | Antonio Zadra, Robert Stickgold
+? nightmares; dreams that stay all day; "what does it mean?"
+- the same nightmare again | In dreams the brain tries out links to feelings that occupy it; a dream is no message and no prophecy. | Rewrite the ending while awake and picture it for some minutes a day. | wind_down | nightmare
+- wakes in fear and dreads the next night | A nightmare that keeps returning can be changed in waking: a new ending, pictured calmly for a few minutes a day. | With nightmares after a terrible event, a trauma therapist. | wind_down, ask_support | nightmares
+
+@ hidden | sleep | a | Hidden From View | Allan Abbass, Howard Schubiner
+? headaches, stomach, back, dizziness, without a sufficient medical finding; doctors say "it's nothing"
+- symptoms come after conflicts or swallowed anger | The body can carry a feeling that did not find a way: tension, bowel, dizziness. The symptom is real, not imagined. | Have it checked by a doctor first; then note what happened in the hours before. | track, triangle_notice | somatic
+
+@ chronicpain | sleep | b | Chronic Pain (course) | Italian course materials
+? pain that stays; good days overdone, bad days in bed
+- does everything on good days and pays for it | The swing between too much and nothing keeps pain in charge. | The same moderate amount every day. | pacing | pain
+
+@ mindfulbody | sleep | a | The Mindful Body | Ellen J. Langer
+? feels old, ill or fixed; "that's how it is with my condition"
+- treats a diagnosis as if nothing ever varied | Symptoms change during the day; noticing when they are weaker gives back some influence. | Ask twice a day: a little better or worse, and why? (Not instead of a doctor.) | track, mindful | variab
+
+@ agecode | sleep | a | Breaking the Age Code | Becca Levy
+? "I'm too old for this"; ashamed of ageing
+- puts everything down to age | Beliefs about old age shape how people age: memory, walking, courage. | Name three older people you admire, and why. | bottom_line, experiment | age beliefs
+
+@ wholebrainliv | emo | c | Whole Brain Living | Jill Bolte Taylor
+? swings between control, panic, play and calm
+- one mood rules everything | A feeling runs through the body quickly; after that we feed it with thoughts. | Wait for ninety seconds, then choose. | cool_down, mindful | seconds

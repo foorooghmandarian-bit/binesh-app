@@ -37,11 +37,12 @@ They need no access to anything: the repo is public. They copy it (Fork), work i
 
 When the owner tells a story and wants the site's analysis, no code is needed:
 
-1. Read `SYS_UNDERSTAND`, `SYS_WRITE` and `TASK` in `src/api.ts`, and `model/library.mjs`.
-2. Make the formulation first, the way `SYS_UNDERSTAND` describes it: the loop that keeps the problem going, what may lie underneath, strengths, level of care, risk and flags, and 2 to 4 research cards whose "when" matches details of this story. The owner may see the formulation; a visitor of the site never does.
-3. Write what was asked for (analysis, solution, possibilities) by `SYS_WRITE` and `TASK`, using only the chosen cards and their exercises. Names and years of research come from the cards, never from memory.
-4. Say how well the first step works the way the site does it: the number and one honest sentence on whose number it is, from `exercises[].ev` in `model/library.json`. The comparison, the study and how well it fits are there too, if he asks. No number there means you say there is none; never estimate one. With high risk or violence at home, leave the numbers out.
-5. The safety rules and `BLOCK` apply here too.
+1. Read `SYS_BOOKS`, `SYS_UNDERSTAND`, `SYS_WRITE` and `TASK` in `src/api.ts`, and `model/library.mjs`.
+2. **Go through the books, every time anew:** read all of `model/shelf/*.txt` with this story in hand (about 40,000 tokens) and take along the 10 to 14 notes whose "when" matches something concrete in it, the way `SYS_BOOKS` says.
+3. Make the formulation on these notes, the way `SYS_UNDERSTAND` describes it: the 3 to 6 notes it stands on, the loop that keeps the problem going, what may lie underneath, strengths, level of care, risk and flags, and 2 to 4 research cards whose "when" matches details of this story. The owner may see the formulation and hear which books it came from; a visitor of the site never does.
+4. Write what was asked for (analysis, solution, possibilities) by `SYS_WRITE` and `TASK`, from the chosen notes, the chosen cards and their exercises. Names and years of research come from the cards, never from memory.
+5. Say how well the first step works the way the site does it: the number and one honest sentence on whose number it is, from `exercises[].ev` in `model/library.json`. The comparison, the study and how well it fits are there too, if he asks. No number there means you say there is none; never estimate one. With high risk or violence at home, leave the numbers out.
+6. The safety rules, `BLOCK` and `notesFor` (which notes may speak when there is danger) apply here too.
 
 Stories of real people stay out of this repo: not in commits, tests or examples.
 
@@ -49,22 +50,25 @@ Stories of real people stay out of this repo: not in commits, tests or examples.
 
 | To change | Edit |
 |---|---|
-| what it knows: research, exercises, books | `model/library.mjs` |
+| what the books say; every story goes through all of it | `model/shelf/*.txt` |
+| what else it knows: research and exercises | `model/library.mjs` |
 | how well each exercise works: success rates and their studies | `model/evidence.mjs` |
+| how it chooses from the books | `SYS_BOOKS` in `src/api.ts` |
 | how it understands a story | `SYS_UNDERSTAND` in `src/api.ts` |
 | how it writes: tone, structure | `SYS_WRITE` and `TASK` in `src/api.ts` |
-| what it must never offer | `BLOCK`, `SAFE_HOME`, `SETTLE` and `cardsFor` in `src/api.ts` |
+| what it must never offer | `BLOCK`, `SAFE_HOME`, `SETTLE` and `cardsFor`; for the books `HOME_NOTES`, `HIGH_NOTES`, `ONLY_SHELVES`, `NOT_SHELVES` and `NOT_BOOKS` in `src/api.ts` |
 | AI model, effort, daily limits | optional secrets, listed at the end of MODEL.md |
 
 `supabase/functions/api/index.ts` and `model/library.json` are built. Never edit them by hand.
 
 - **A research card** is `R(id, group, who, year, term, fa, when, [exercises], title)`. Read the abstract first; the Persian finding must not say more than the paper does. Then run the citation check.
+- **A book** is a line `@ id | shelf | trust | title | author`, a line `?` (what kind of stories it is for) and a line `-` for every thought: when it fits, the idea, what helps, the exercises it leads to, a word that stands in the book. The form is explained on top of `tools/shelf.mjs`, which also checks it. In your own words, never the book's text; no numbers. "When" is a detail somebody would tell, not a topic. Trust `c` is an author's view and is offered as one. A note about danger at home or about suicide has to be added to `HOME_NOTES` or `HIGH_NOTES` as well, or it is never used there.
 - **An exercise** is `T(id, fa, src, how, caution, [books])`, named in at least one research card. From a book take the method, in your own words, and credit it in `BOOKS`. Never its text.
 - **A success rate** goes into `model/evidence.mjs`. Read the abstract, then copy the effect size or rate, the number of studies and people, and the DOI; put the figures as they stand there into `proof`. Link it to the exercise with an honest `fit`. No usable study: put the exercise into `NONE`. Every exercise must be in exactly one of `LINK` and `NONE`, or the build stops. Percentages are worked out in `tools/odds.mjs` and nowhere else.
 - When counts or rules change, update MODEL.md too.
 
 ```
-node tools/build.mjs                        # after every change in src/ or model/*.mjs
+node tools/build.mjs                        # after every change in src/ or model/
 node tools/verify-citations.mjs <card id>   # checks a card against Crossref
 node tools/verify-evidence.mjs <study id>   # finds a success rate again in the paper's abstract
 npm install -g deno                         # once, if missing; e2e.py also needs playwright for Python
@@ -126,6 +130,8 @@ He said yes to this on 26 Dec 2026, when asked whether people should be able to 
 ## Settled with the owner
 
 Change these only if he asks:
+
+- **The analysis stands on the books** (his wish, 27 Dec 2026: «تمامِ مدلِ تحلیلیت بر اساسِ اونا باشه، و هر کسی ویس داد، خودت کتاب‌ها رو مرور کن باز»). The notes in `model/shelf/` come from the psychology books of his own library; novels, business, history and the like are left out. For every story, typed or spoken, the server reads all the notes again before it analyses (`openBooks`), builds the formulation on the ones that fit and writes from them. Research stays beside them for what a book cannot say: whether something works, and how well. No page names a book. When he adds books, their notes have to be written first.
 
 - **Nothing may be misread** (his wish, 27 Dec 2026: in some places, above all in the answers, a sentence was read wrongly because a mark was missing). In everything on the site: «،» after an opening phrase, after a long subject and wherever two words could be taken for one; «؛», «:» and «؟» where they belong, in headings too; what someone says in «»; the ezafe mark on words that are joined. One spelling for one meaning: «توی» is in and «روی» is on, so that «تو» is only you and «رو» only the object marker; the loop is «چرخه», not «دور»; «فرمِت» is your form. The short spoken verbs are joined: میشه، میده، میدیم (his wish, 27 Dec). For the answers the same rules are «Marks» in `SYS_WRITE`; `marks`, `line` and `text` in `src/api.ts` repair what slips. The model copies the Persian sentences of the research cards almost word for word, so they need the same care.
 - No "urgent help" section. Crisis numbers appear only on results that need them.

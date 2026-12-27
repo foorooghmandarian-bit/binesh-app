@@ -1,0 +1,24 @@
+# حرف زدن، گوش دادن، قانع کردن
+
+@ supercomm | talk | a | Supercommunicators | Charles Duhigg
+? they talk past each other; one wants comfort, the other solves; hard talks
+- one tells a feeling, the other brings a plan | Three kinds of talk run at once: what to do, how I feel, who we are to each other. It works only when both are in the same one. | Ask: "do you want help, a hug, or just to be heard?" | makes_sense, follow_up | practical
+- a talk remains on the surface | Questions about what something means to a person open more than questions about facts. | "What was that like for you?" | follow_up | deep question
+- nobody feels heard in a quarrel | Say back what was understood and ask if it is right; then both dare to go on. | "Did I get that right?" | speaker_listener | looping
+
+@ howminds | talk | a | How Minds Change | David McRaney
+? wants to convince a parent, partner or friend; arguments do not help
+- brings facts and gets stubbornness | People do not change through being beaten in argument, but when someone listens without judging and asks how they came to their view. | "How sure are you, from 1 to 10? What makes it not lower?" | makes_sense, follow_up | street epistemology
+
+@ crosscult | talk | a | Cross-Cultural Psychology | Eric B. Shiraev, David A. Levy
+? migration; two cultures in one family or couple; "in our culture…"
+- between two cultures one belongs nowhere | Adapting is not either/or; those who may keep the old and take part in the new usually fare best. | Name what you want to keep and what you want to try. | two_homes | acculturat
+- reads a habit of the other culture as lack of love | Rules about closeness, honour and directness are learned. | Ask what this gesture means at their home. | benefit_doubt, dream_behind | collectiv
+
+@ socialcog | talk | b | Social Cognition (course notes) | course notes
+? judges people quickly; "he did it on purpose"
+- explains others by character and oneself by circumstances | We see the person and overlook the situation. | List two circumstances that could explain it. | benefit_doubt | attribution
+
+@ socialanimal | talk | c | The Social Animal | David Brooks
+? decides everything rationally and does not understand oneself
+- "I can explain everything, but it does not change" | Most of what moves us happens below awareness and is formed by relationships. | Change with whom and where you spend time. | people_map | unconscious

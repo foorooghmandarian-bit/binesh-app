@@ -1,0 +1,59 @@
+# حالِ پایین، بی‌انگیزگی، تنهایی، امید
+
+@ levers | mood | a | The 12 Levers | Spencer Greenberg, Jeremy Stevenson
+? does not know where to begin; several problems at once
+- pulls on one thing only | Mood can be moved from several sides: causes, values, body, thoughts, avoided things, activities, contact, attention. | Pick the lever that is easiest to reach this week. | activation, values, move | lever
+- does only what must be done | Things one is glad about afterwards lift the mood even when one did not feel like it before. | One glad-you-did-it thing a day. | activation | glad-you-did-it
+- walks around the monster | What is avoided grows; approached in steps it shrinks. | Make the first step boringly small. | ladder | monster
+
+@ cbttoolbox | mood | a | The CBT Toolbox | Jeff Riggenbach
+? mood crashes, anger, relapse into old habits
+- one thought drags the day down | Thoughts, feelings and acts form a chain; it can be cut at several places. | Write situation, thought, feeling, act; choose one link. | thought_record | downward
+- falls back after good weeks | A slip is a piece of information about a situation, not the end. | Plan the first ten minutes after a slip in advance. | slip_plan | relapse
+
+@ realmen | mood | b | I Don't Want to Talk About It | Terrence Real
+? a man who works, drinks, rages or goes silent; "he's fine, he's just tired"
+- irritable, always working, drinking, never sad | Depression in men often hides behind work, anger, drink or withdrawal, because sadness was forbidden early on. | Look for the pain under the behaviour, without excusing the behaviour. | name_it, ask_support | covert depression
+- cannot say what he feels | Boys often pay for being strong by losing the language for feelings and closeness. | One sentence a day about the inside, to one person. | name_it | relational
+
+@ cynics | mood | a | Hope for Cynics | Jamil Zaki
+? "people are all the same, you can't trust anyone"; bitter after disappointment
+- trusts nobody any more | Cynicism feels clever and protects, but it stops one from finding out that many are better than expected. | Give one small, safe advance of trust and note what came back. | experiment, reach_out | cynic
+- the news has poisoned the picture of people | Bad deeds are reported, ordinary kindness is not. | Collect three observed kindnesses a day. | - | negativity
+
+@ goodlife | mood | a | The Good Life | Robert Waldinger, Marc Schulz
+? lonely, too busy for friends; friendships faded; "is it too late?"
+- has many contacts and nobody to call at night | Good relationships are the strongest thread through long, healthy lives, and they need care like fitness. | Draw your people: who gives, who drains, who is missing? Write to one. | people_map, reach_out | social fitness
+- thinks it is too late for closeness | Lives turned at sixty and seventy. | Renew one old bond with a short, simple message. | reach_out | too late
+
+@ brainsfriends | mood | a | Why Brains Need Friends | Ben Rein
+? withdrew, works from home, says no to every invitation
+- expects meetings to be tiring or awkward and cancels | People underestimate how much good a short contact will do them; isolation is a stress for the body. | Say yes to one small, planned meeting; a voice is better than text. | reach_out | isolation
+- expects to be rejected and does not even begin | Our forecasts about contact are regularly too dark: people expect refusal and dull talks, and most are answered kindly. | Write down the forecast, make the contact, compare. | experiment, reach_out | we expect rejection
+
+@ mattering | mood | b | Mattering | Jennifer Breheny Wallace
+? "nobody would notice if I weren't there"; after retirement, moving, children leaving
+- feels useless or invisible | People need both: to feel valued and to add something for others. After a change of life one of the two often breaks off. | Ask which half is missing, and do one thing this week that someone relies on. | reach_out, needs3 | mattering
+- is needed by everybody and seen by nobody | Being needed is not the same as being valued. | Let someone do something for you. | ask_support | relied
+
+@ solitude | mood | a | The Joy of Solitude | Robert J. Coplan
+? alone and ashamed of it; or never alone and irritable
+- irritable in the middle of the family | One can have too little time alone, just as too much. | Plan an hour that belongs to nobody. | detach_ritual, boundary | aloneliness
+- is alone out of fear, and calls it preference | Chosen solitude feeds, avoided company empties. | Ask: am I going toward something or away from someone? | ladder, reach_out | choice
+
+@ awe | mood | a | AWE | Dacher Keltner
+? life has become small and grey; circles around oneself
+- circles around own problems all day | Moments of wonder (nature, music, other people's courage) make the self quieter and calm the body. | A walk once a week looking for something that makes you stop. | move, mindful | small self
+
+@ flourish | mood | a | Born to Flourish | Richard J. Davidson, Cortland Dahl
+? wants to feel well again, not only less bad
+- thinks one is simply made that way | Well-being consists of skills that can be trained in small doses: noticing, warm connection, insight into oneself, purpose. | One minute, several times a day, on something you do anyway. | mindful, thanks, values | skill
+
+@ rewire | self | b | Rewire | Richard O'Connor
+? harms oneself with procrastination, overspending, bad choices; knows better
+- does again what one swore never to do | Two minds are at work: a fast one with old rules, a slow one with good intentions. The fast one is trained by practice, not by insight. | Practise the new act in calm moments; do not scold after a slip. | if_then, slip_plan | automatic self
+- success makes one uneasy and one spoils it | Self-defeating acts often protect an old view of oneself. | Ask what would have to be true about you if it went well. | bottom_line | self-destructive
+
+@ frankl | meaning | b | Man's Search for Meaning | Viktor E. Frankl
+? suffering that cannot be changed; "what for?"
+- cannot change the situation | Where nothing can be changed, a person can still choose the attitude, and meaning is found in a task, in love or in how one bears something. | Ask not what you expect of life, but what this day expects of you. | values | meaning

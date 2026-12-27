@@ -1,0 +1,79 @@
+# بقیه: چند کتاب که تو گروه‌های دیگه جا نشدن
+
+@ porcupines | rel | b | Schopenhauer's Porcupines | Deborah Anna Luepnitz
+? close hurts, far is cold; wants closeness and pushes it away
+- too near they prick each other, too far they freeze | Like hedgehogs in winter, people look for the distance at which they give warmth without wounding; it changes and has to be found anew. | Agree on closeness and on time apart, instead of taking it as love or no love. | attach_signal | porcupine
+
+@ incurable | loss | b | The Incurable Romantic | Frank Tallis
+? obsessive love, unfounded jealousy, being sure that the other loves in secret
+- jealousy that needs proof every day | Jealousy can become a compulsion: each check calms for a moment and calls for the next. | One check less today; if it rules the day, a therapist. | uncertainty, check_story | jealous
+- love that lives only from hope | Longing for someone unreachable can feel more intense than any real love, because nothing disturbs the picture. | Write ten real sentences about the person instead of the picture. | no_contact, who_am_i | love
+
+@ neversplit | talk | b | Never Split the Difference | Chris Voss
+? a difficult talk about money, separation, a boss; the other blocks
+- the other closes up | Naming the other's worst thought about you takes its sting: "it probably sounds as if I …". | Begin with it. | dear_man, makes_sense | label
+- pushes for a yes | A no gives people safety; after it they can listen. | Ask so that a no is possible: "would it be a bad idea to …?" | dear_man | calibrated
+
+@ subtle | meaning | c | The Subtle Art of Not Giving a F*ck (summary) | on Mark Manson
+? cares about everything and is worn out
+- everything is equally important | Whoever cares about everything has nothing left for what counts. | Choose three things that may cost you trouble; let the rest be. | values, good_enough_choice | values
+
+@ charisma | anx | c | The Charisma Myth (summary) | on Olivia Fox Cabane
+? feels boring in company
+- thinks charm is inborn | What draws people is attention: being really there, with warmth. | One talk today without looking at the phone or planning your answer. | outward, follow_up | presence
+
+@ unglued | emo | c | Unglued | Lysa TerKeurst
+? believer; explodes at home or swallows it
+- explodes at the nearest or stuffs it down | Both ways hide the actual hurt. | Stop, breathe, say one true and kind sentence. | cool_down, soft_startup | stuff
+
+@ ideobrain | talk | a | The Ideological Brain | Leor Zmigrod
+? a parent, partner or child with rigid political or religious views
+- talks about beliefs end in war | Rigid thinking is stronger under stress and threat, and it is not limited to one side. | Lower the pressure first; ask for exceptions instead of arguing. | makes_sense, boundary | rigid
+
+@ character | meaning | c | The Road to Character | David Brooks
+? success without inner peace
+- lives for the CV | There are virtues for the CV and virtues that people will speak of when we are gone. | Write what you would like to be remembered for, and do one bit of it. | values | eulogy virtues
+
+@ ichigo | meaning | c | The Book of Ichigo Ichie | Héctor García, Francesc Miralles
+? takes the people around for granted; hurry
+- there will always be another time | Each meeting happens only once in this form. | Say goodbye today as if it mattered. | mindful, thanks | moment
+
+@ breathair | meaning | b | When Breath Becomes Air | Paul Kalanithi
+? a serious illness; time has become short
+- "what's still worth doing?" | When the time ahead is unknown, one can still ask what matters most, and answer it anew each week. | What matters this week? Do that first. | values | meaning
+
+@ brainchange | self | a | The Brain That Changes Itself | Norman Doidge
+? "I can't change any more"; after an illness or many years of a habit
+- believes that the brain is finished | The brain goes on changing with what one does with attention, again and again. | Small, daily, slightly difficult. | small_wins | plastic
+
+@ ratpark | change | b | Opening Skinner's Box | Lauren Slater
+? an addiction or habit that flares up in loneliness and boredom
+- thinks only will is lacking | Craving grows in an empty cage. In a life with people, space and tasks, the drug pulls less. | Ask what is missing around you, and add one thing. | reach_out, activation | rat park
+
+@ achievement | change | c | The Achievement Habit | Bernard Roth
+? always has good reasons why it did not work
+- "I couldn't because…" | Reasons are often decoration; one does what is important enough. | Say "it wasn't important enough today" and see if it is true. | if_then | reasons
+
+@ artofwork | work | c | The Art of Work | Jeff Goins
+? looks for a calling
+- waits for a calling to appear | Vocation shows itself in looking back at what one kept returning to, also in hard times. | Draw your life line and mark where you were alive. | values | calling
+
+@ thinkstraight | change | c | Think Straight | Darius Foroux
+? head never quiet; useless thinking
+- thinks about things one cannot use | Many thoughts are no use; one may leave them lying. | Ask: is this thought useful today? | defusion | useful
+
+@ highperf | work | c | High Performance Habits | Brendon Burchard
+? rushes from task to task and is empty in the evening
+- takes the mood of one meeting into the next | Between two things one needs a small pause to put down the old one. | One minute with eyes closed at every change. | detach_ritual | transition
+
+@ hardfirst | change | c | Do the Hard Things First | Scott Allan
+? puts off, excuses, guilt
+- avoids and feels worse each day | Putting off is mostly fear, not laziness. | Name the fear, then fifteen minutes. | five_min | procrastinat
+
+@ zoemckey | change | c | Discipline Your Mind | Zoe McKey
+? jumps to conclusions about oneself
+- thinks a feeling proves something | A feeling is information and no evidence. | Ask for a second explanation. | reappraise | thinking
+
+@ fiveam | change | c | The 5 AM Club | Robin Sharma
+? never has time for oneself
+- everybody else gets the best hour | A quiet time at the start belongs to oneself. | Twenty minutes before the others wake up, only if you sleep enough. | if_then | morning

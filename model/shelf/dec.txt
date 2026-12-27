@@ -1,0 +1,75 @@
+# تصمیم، دوراهی، پول، حس ششم
+
+@ quit | dec | b | Quit | Annie Duke
+? stays in a job, study or relationship because so much has been put in; "am I giving up too early?"
+- cannot tell perseverance from being stuck | When leaving feels like a toss-up it is usually already late; people see quitting as failure and overlook what staying costs. | Set now: by which date must what have changed, otherwise I go. | regret_lens, premortem | kill criteria
+- keeps working on the easy parts | The hardest question decides; polishing the rest is comfort. | Test the hardest part first. | small_trial | monkey
+
+@ fastslow | dec | a | Thinking, Fast and Slow | Daniel Kahneman
+? "I have a feeling it will go wrong"; one story decides; fear of loss
+- decides from what comes to mind first | The quick mind makes a finished story from what it sees and never says what is missing. | Ask: what do I not know? How did it go for others? | outside_view | what you see
+- a possible loss weighs more than a greater gain | Losing hurts about twice as much as winning pleases, so people keep what they have. | Imagine you already had the other option: would you change back? | regret_lens | loss aversion
+- underestimates how long and hard it will be | Plans are made from the best case. | Take the time others needed. | outside_view, premortem | planning fallacy
+
+@ regret | dec | a | The Power of Regret | Daniel H. Pink
+? "if only I had…"; fear of regretting; an unlived love, a broken contact
+- tortures oneself with a missed chance | In the long run people regret more what they did not do. Regret shows what one values. | Write: what does this regret say matters to me? One step in that direction. | regret_use | boldness
+- a contact that has gone cold for years | Most hold back because it feels awkward, and most of those who are contacted are glad. | Write three lines without an explanation of the years. | reach_out | connection
+
+@ risksavvy | dec | a | Risk Savvy | Gerd Gigerenzer
+? percentages that frighten; doctors, investments; wants certainty
+- wants certainty where there is none | Good decisions under uncertainty need few, simple rules and honest numbers: out of how many? | Ask for the number in people, not in percent. | good_enough_choice | rule of thumb
+
+@ alreadyknow | dec | b | You Already Know | Laura Huang
+? "my gut says no"; mistrusts oneself
+- cannot tell fear from intuition | A gut feeling is stored experience meeting a new situation; it is clearer the more one knows one's own sore spots. | Ask: do I know this from similar situations, or is it only new? | experiment, beside_them | gut feel
+
+@ whatvalue | dec | a | What We Value | Emily Falk
+? does what others expect; knows what matters and does something else
+- chooses the immediate again and again | The brain weighs what is near, about me, and about my people; distant aims need to be brought near. | Tie the aim to someone you like and to today. | values, pair_up | self-relevance
+- defends oneself at every feedback | Remembering what one stands for makes it easier to hear criticism. | Before the talk, write one sentence about what matters to you. | values | defensive
+
+@ thinking101 | dec | a | Thinking 101 | Woo-kyoung Ahn
+? sure about something without having checked; "I knew it"
+- looks only for what confirms | People collect evidence for what they believe; one counter-question would be enough. | Ask what you would see if the opposite were true. | benefit_doubt, experiment | confirmation bias
+
+@ thinkclearly | dec | b | The Art of Thinking Clearly | Rolf Dobelli
+? caught by comparisons, sunk costs, others' opinions
+- does it because everybody does | Company makes an error feel right. | Would I do it if nobody knew? | regret_lens | social proof
+
+@ notsosmart | dec | b | You Are Not So Smart | David McRaney
+? invents reasons afterwards; learned helplessness
+- "nothing I do changes anything" | After several failures without influence people stop trying, even where they have influence now. | Find one small thing today that reacts to you. | small_wins, activation | learned helplessness
+
+@ blindspots | dec | b | The Blindspots Between Us | Gleb Tsipursky
+? misreads people; expects others to think alike
+- "but I told him clearly" | People overestimate how well others understand them. | Ask the other to say in their own words what was agreed. | speaker_listener | transparency
+
+@ psymoney | dec | b | The Psychology of Money | Morgan Housel
+? money quarrels, envy, never enough, shame about money
+- never has enough, whatever comes in | Without knowing one's "enough", every rise moves the line. | Write what "enough" would be for you, in one sentence. | values, good_enough_choice | enough
+- finds the other's handling of money crazy | Everybody learned money in another world; from inside, their way makes sense. | Tell each other your first memory of money. | dream_behind | no one's crazy
+
+@ moneybrain | dec | b | Your Money and Your Brain | Jason Zweig
+? decides about money in fear or excitement
+- buys or sells in a fever | The hope of a gain excites more than the gain. | A waiting time of a day for each larger sum. | if_then | anticipat
+
+@ explorer | dec | a | The Explorer's Gene | Alex Hutchinson
+? stay with the known or try something new?
+- stays with the known out of tiredness | Trying pays most when much time lies ahead; keeping pays when little is left. | Ask how long you will be able to use what you learn. | small_trial | explore
+
+@ nobodysfool | dec | b | Nobody's Fool | Daniel Simons, Christopher Chabris
+? was deceived; ashamed for having believed
+- "how could I be so stupid?" | Deceivers use what usually serves us well: trust, habits, what we hope for. | "What did I want to be true?" as a question for next time. | friend_letter, regret_use | truth bias
+
+@ trickmind | dec | a | A Trick of the Mind | Daniel Yon
+? sees rejection or danger everywhere; two people remember differently
+- finds everywhere the same proof | The brain guesses first and then looks; what one expects colours what one sees. | Test one expectation on purpose. | experiment, check_story | prediction
+
+@ remember | dec | a | Why We Remember | Charan Ranganath
+? "that's not what happened!"; two versions of a quarrel
+- fight about who remembers correctly | Memory is rebuilt each time and coloured by today's feeling; two honest people can have two versions. | Leave the video open: "that's how it stayed with me, and with you?" | after_fight, fair_witness | reconstruct
+
+@ humankind | meaning | b | Humankind | Rutger Bregman
+? has lost faith in people
+- assumes bad intentions | People become more like what is expected of them. | Assume the friendlier intention in the next doubtful case. | benefit_doubt | placebo

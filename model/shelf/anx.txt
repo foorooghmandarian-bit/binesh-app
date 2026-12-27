@@ -1,0 +1,57 @@
+# اضطراب، نگرانی، فکرهای چسبنده، جمع و خجالت
+
+@ beyourself | anx | a | How to Be Yourself | Ellen Hendriksen
+? afraid of being seen, blushing, saying something stupid; avoids calls, parties, meetings
+- "they'll notice that I'm …" | Social fear says that a hidden flaw will be found out. The flaw is mostly untrue, or matters less than thought. | Finish the sentence "they will see that I am …" and check it in one small step. | experiment, ladder | the reveal
+- rehearses, looks away, holds the phone | What protects in the moment sends a cold message to others and keeps the fear alive. | Drop one of these protections for ten minutes. | drop_safety, outward | safety behavior
+- waits to feel confident first | Confidence comes after doing, not before. | Do it with fear; begin with something that lasts two minutes. | ladder | confidence
+- perfect behaviour as entrance fee | Warmth counts more than polish; people like those who like them. | Be curious instead of perfect. | outward, follow_up | perfection
+
+@ addictedanx | anx | b | Addicted to Anxiety | Owen O'Kane
+? anxiety as constant companion; checks, controls, asks for reassurance; "if I don't worry something will happen"
+- worrying has become a habit that feels like protection | The anxious habits (checking, asking, planning, avoiding) promise safety and bring short relief, so one comes back for more. | Find your strongest habit and let one round pass. | uncertainty, drop_safety | safety behaviours
+- fights the anxiety | Fighting with the anxious part keeps it loud; it wants to be calmed like a scared child. | "I see you. You may come along, but you don't drive." | defusion, sc_break | anxious self
+- controls everyone around | Control calms for minutes and costs relationships. | Leave one decision to someone else today. | uncertainty | control
+
+@ pureo | anx | a | Pure O OCD: Letting Go of Obsessive Thoughts with ACT | Chad LeJeune
+? frightening or shameful thoughts that will not go away; "what if I am such a person?"
+- a horrible thought appears and is taken as a sign | Everybody has odd thoughts; they stick when one treats them as important, argues with them or tries not to have them. | Let it be there like a noise in the street, and go on with what you were doing. | defusion | sticky
+- checks inside whether the thought is true | Inner checking and arguing are rituals too; each one tells the mind that there is danger. | No answer to the thought. If this takes hours a day, a therapist for compulsions. | defusion, uncertainty | ritual
+
+@ nobodytold | mood | a | Why Has Nobody Told Me This Before? | Julie Smith
+? low mood, no motivation, self-doubt, fear, grief; wants tools
+- waits for motivation | Motivation is a feeling that comes and goes; it often follows action. | Make the first step so small that mood does not matter. | activation, five_min | motivation
+- mood drops and everything looks hopeless | Low mood narrows what one sees and does, and that lowers it further. The state is not only made by thoughts; sleep, food, contact and movement have a share. | Change the easiest link of the chain today. | activation, reach_out | low mood
+- avoids what frightens | Avoiding gives immediate relief and makes the fear grow. | Small, repeated, bearable steps. | ladder | avoid
+
+@ calm | anx | c | Calm the F*ck Down | Sarah Knight
+? everything goes wrong at once; what-ifs; no overview
+- whirls between ten what-ifs | Only what is likely and can be influenced deserves energy now. | For each: can I do something about it? If not, put it down for today. | coping_fit, worry_time | control
+- freaks out and spends time, money and good will | Every panic is paid for with something needed for the solution. | Facts first, then the best outcome that is still realistic, then the first step. | solve | realistic ideal outcome
+
+@ overthink | anx | c | Don't Overthink It | Anne Bogel
+? small decisions take hours; the head never stops
+- weighs trifles endlessly | Thinking longer does not help where more or less any answer is good enough. | Decide by your values once and make it a rule. | good_enough_choice | decision
+
+@ magicalover | anx | c | The Age of Magical Overthinking | Amanda Montell
+? sees signs everywhere; compares life with others online; "I manifested it"
+- looks for one big cause for a big event | Minds prefer a great cause for a great pain; often there were many small ones. | Write five small causes. | blame_pie | proportionality bias
+- stays because of all the years already given | What has been invested is gone in either case. | Ask: would I choose this again today? | regret_lens | sunk cost
+- news and feeds make everything urgent | What is new feels more important than it is. | Sleep one night on every alarm. | phone_fence | recency
+
+@ headspace | anx | a | The Headspace Guide to Meditation and Mindfulness | Andy Puddicombe
+? restless mind; has tried meditation and "failed"
+- thinks meditation means having no thoughts | The sky stays blue behind the clouds; one learns to watch the weather, not to change it. | Ten minutes, the same time, no goal. | mindful | blue sky
+
+@ tenmin | anx | b | 10-Minute Mindfulness | S. J. Scott, Barrie Davenport
+? lives on autopilot, always at the next thing
+- the day has gone and one was not there | Attention can be tied to things that happen anyway: water, door, first sip. | Choose one daily moment and be there completely. | mindful, if_then | unconscious
+
+@ strangers | care | b | Strangers to Ourselves | Rachel Aviv
+? identifies with a diagnosis; "who am I without my illness?"
+- a label explains everything | The story one is given about one's suffering can help and can also become a cage. | Ask what the word opens for you, and what it closes. | - | stories
+
+@ psychobabble | care | b | Psychobabble | Joe Nucci
+? throws diagnoses around (narcissist, trauma, ADHD); videos about mental health; analyses everybody
+- explains the partner with a diagnosis from the internet | Clinical words used as weapons end the talk; describing the behaviour keeps it open. | Say what the person does and what it does to you, without the label. | soft_startup, benefit_doubt | diagnos
+- analyses for years why | Insight alone changes little; from some point more analysis becomes avoidance. | Ask "how do I do it?" and change one step. | experiment, rumination_switch | analyz

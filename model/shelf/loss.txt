@@ -1,0 +1,73 @@
+# سوگ، جدایی، از دست دادن، معنا
+
+@ grievingbrain | loss | a | The Grieving Brain | Mary-Frances O'Connor
+? someone has died; "I still hear the door"; cannot believe it; "how long is this normal?"
+- knows they are dead and still waits for them | The brain has learned that this person is always somewhere; it needs many days to learn the new map. | Let both be true, and give the learning time. | oscillate | gone
+- only grief or only functioning | Healing swings between the loss and life; both rooms are needed. | A time for remembering and a time for living, every day. | oscillate | dual process
+- the head circles around "if only I had …" | The what-ifs keep the person near for a moment and hold one back from the loss. | Notice the circle and turn to one person or thing that is here now. | rumination_switch, reach_out | would have
+- after many months nothing has moved | If longing remains as strong and life stays closed for very long, special grief therapy helps. | Look for a therapist for grief. | ask_support | prolonged
+
+@ yalomlove | loss | b | Love's Executioner | Irvin D. Yalom
+? obsessed with a past love; fear of death, freedom, loneliness behind other problems
+- cannot let go of someone after years | The obsession often guards something else: youth, aliveness, being seen, the fear of being alone or of dying. | Ask what you were able to be with this person. | who_am_i, no_contact | obsession
+- "I have no choice" | Behind many complaints stands the fear of being the author of one's own life. | Say once "I choose to…" instead of "I have to…". | values | responsib
+
+@ yalomday | loss | b | Creatures of a Day | Irvin D. Yalom
+? regret about a missed life; wants a better past
+- hopes that the past will turn out differently | At some point one has to give up the hope for a better past. | Write what you could not know then, and close with one thing you do now. | regret_use | better past
+
+@ yalommomma | loss | b | Momma and the Meaning of Life | Irvin D. Yalom
+? grief that turns to anger; still seeks the applause of a dead or distant parent
+- successful, and still asking inwardly "did you see me, mother?" | People perform for an audience that has long left the theatre. | Name whose applause you want, and give yourself a sentence of it. | values, friend_letter | approval
+
+@ maybetalk | care | b | Maybe You Should Talk to Someone | Lori Gottlieb
+? shocked by a break-up; unsure whether therapy is something for them; "everybody else is the problem"
+- grieves for the future, not only for the person | A break-up also ends the future one had imagined, and that is what hurts so much in the present. | Write what future was lost; put one small new thing beside it. | who_am_i, oscillate | future
+- friends always agree with them | Kindness that never contradicts can keep one stuck; a wiser kindness holds up a mirror. | Ask a friend: "what's my part in this?" | friend_view, ask_support | compassion
+- describes the problem as something others do | The first complaint is rarely the real one. | Ask what this protects you from having to feel. | triangle_notice | presenting problem
+
+@ goodmorning | care | b | Good Morning, Monster | Catherine Gildiner
+? a hard childhood told without feeling; "others had it worse"
+- tells terrible things with a smile | What was normal at home gets its true name late; survivors are often the last to call it brave. | Say what you did to survive, as if you told of another child. | third_person | normal
+
+@ convlove | loss | b | Conversations on Love | Natasha Lunn
+? being single, waiting for love, loss of a future with a child or partner
+- waits for the one love and overlooks the others | Love has many forms: friends, siblings, work, places; whoever sees only one feels poor. | Write a line to a friend who has stayed. | people_map, reach_out | amici
+
+@ forgiving | loss | c | Forgiving What You Can't Forget | Lysa TerKeurst
+? a religious person who cannot forgive; bitterness; "if I forgive, it didn't matter"
+- wants to forgive and feels anger again | To forgive is a decision and afterwards a long way; new anger does not cancel it. | Say what happened and what it did to you; forgiving does not mean letting them near again. | boundary, name_it | process
+
+@ uninvited | loss | c | Uninvited | Lysa TerKeurst
+? left out, rejected; believer
+- one rejection confirms "I'm not wanted" | An old sentence makes each new rejection heavier than it is. | Separate today's fact from the old sentence. | bottom_line, five_good | rejection
+
+@ sense | meaning | a | Start Making Sense | Steven J. Heine
+? "nothing makes sense any more"; after a shock; empty though everything is in order
+- the story of one's life broke in two | Meaning is made of links: to people, places, tasks, a story. A blow tears links, not the whole net. | Strengthen one link that has held. Good memories help too. | values, reach_out | connections
+- grips one belief more firmly out of fear | When one source of meaning trembles, people cling to another. | Notice what you are holding on to since then. | - | meaning framework
+
+@ threedim | meaning | a | Life in Three Dimensions | Shigehiro Oishi
+? comfortable and bored; "is this it?"; safe life with regret
+- has everything and feels nothing new | Besides a pleasant and a meaningful life there is a rich one: new, complex, sometimes uncomfortable experiences that change one's view. | Do one thing this month that gives you a story. | new_together, small_trial | psychologically rich
+
+@ lookagain | meaning | a | Look Again | Tali Sharot, Cass R. Sunstein
+? no longer notices the good; got used to something bad
+- the good has become invisible | People get used to everything that stays the same. Breaks bring back the shine. | Do without it for a few days, or imagine it gone. | thanks, new_together | habituat
+- puts up with more and more | Small steps for the worse are not noticed. | Ask: would I have accepted this three years ago? | friend_view | small
+
+@ ikigai | meaning | c | Ikigai | Héctor García, Francesc Miralles
+? no reason to get up; after retirement
+- waits for a great calling | A reason to get up is often small: a garden, a craft, a grandchild, people who expect you. | Note for a week when you forget the time. | activation, values | purpose
+
+@ jungwork | meaning | c | Inner Work | Robert A. Johnson
+? a dream or an inner figure that occupies someone; likes symbols
+- a dream does not let go | One can take a dream picture as a picture of an inner side, not as a prediction. | Ask what you associate with each picture and where this happens in your life now. | - | association
+
+@ jungdream | meaning | c | Jungian Dream Interpretation | James A. Hall
+? asks for the meaning of a dream
+- wants a fixed meaning for a symbol | The same picture means something else to each person; the dreamer's own associations come first. | "What does this mean to you?" | - | associations
+
+@ gracepower | meaning | c | The Power of Grace | David Richo
+? wants to control what can only be received
+- believes everything depends on effort | Some good things come unearned; effort prepares the ground. | Notice one gift of the day. | thanks | effort

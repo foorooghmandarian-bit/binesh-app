@@ -1,0 +1,204 @@
+# رابطه: دعوا، فاصله، آشتی، تقسیمِ کار، موندن کنارِ هم
+
+@ attached | rel | a | Attached | Amir Levine, Rachel Heller
+? one chases and the other needs space; waiting for a message; calm only after reassurance; hot-and-cold partner
+- one partner keeps checking for signs of distance and settles only after contact | The closeness alarm goes off when a bond feels uncertain. Calling again and again, going cold to be noticed or threatening to leave are protest: attempts to get the bond back that push the other away. | Say the need plainly and early instead of protesting, and watch whether a plain need gets an answer. | need_under, attach_signal | protest behavior
+- the partner pulls away after good moments, stresses independence or lists small faults | Finding flaws, missing an idealised ex, or staying vague can be ways to turn down closeness when it starts to feel like losing oneself. | Notice the timing: does the doubt come right after closeness? | attach_signal | deactivating strateg
+- each calms down by the very thing that alarms the other | In the anxious-avoidant pair, one's need for closeness wakes the other's need for distance, so both feel right and neither feels safe; the daily small issues are rarely the real topic. | Name the trap together before solving any single topic. | cycle_map | anxious-avoidant trap
+- ashamed of needing a partner, "I shouldn't be so dependent" | Being able to lean on someone reliable makes people braver and more independent, not weaker. | Treat the need as legitimate; look for a partner whose presence settles, not one who keeps you guessing. | - | dependency paradox
+- mistakes the anxious highs and lows for passion | An activated alarm followed by relief feels like love; calm availability can feel boring at first to someone used to the swing. | Ask: is this chemistry, or relief after worry? | beside_them | activated attachment
+
+@ holdme | rel | a | Hold Me Tight | Sue Johnson
+? the same fight again and again; one protests, the other shuts down; "are you there for me?"; an old hurt never healed
+- both prove who started it and who is worse | Each defends by accusing, which keeps both safe for a minute and alone afterwards. The enemy is the pattern, not the partner. | Describe the dance in one sentence: "the more I…, the more you…". | cycle_map | find the bad guy
+- one demands, criticises or cries, the other goes quiet or leaves the room | The protest says "where are you?"; the silence says "I can't get it right with you". Each hears the other as rejection. | Answer the question underneath, not the tone. | need_under, cycle_map | protest polka
+- nobody fights any more, both are polite and far | When the one who protested gives up, the silence looks like peace, but it is grief and self-protection on both sides. | One small risk: say what is missed, not what is wrong. | need_under | freeze and flee
+- a tiny remark sets off a huge reaction | Some spots are sore from earlier times when a need was ignored or a bond was lost; the partner touches them without knowing. | Tell the partner where it is sore and what it is about, at a calm time. | need_under | raw spot
+- "you left me alone when I needed you most" keeps coming back | A moment of abandonment at a time of need becomes a wound that blocks closeness until it is told and really heard. | One old hurt at a time: what happened, what it was like, what is needed now. | heal_injury | forgiving injuries
+
+@ lovesense | rel | a | Love Sense | Sue Johnson
+? love that fades without big fights; coldness after a baby or in retirement; affairs born from loneliness
+- no big quarrels, yet the relationship is dying | Bonds erode less through conflict than through not being answered: small turns for contact that meet nothing. | Look for the last weeks' unanswered bids and answer one of them late. | five_one | slow erosion
+- sex, porn or an affair stands where closeness is missing | Sex without emotional safety turns into proof, relief or performance; loneliness inside the relationship often comes before looking outside. | Work on being reachable first; the body follows safety. | responsive | synchrony sex
+- a calm moment of closeness turns into quarrel within seconds | What separates steady couples is quick repair of ordinary misses, not the absence of misses. | Go back to the second where it turned and say: "that's where I lost you". | repair | repair
+
+@ securelove | rel | a | Secure Love | Julie Menanno
+? the talk about dishes becomes a talk about respect; feeling invalidated; both know the theory and still spiral
+- every topic turns into the same spiral | Under the topic lies an unanswered need (to be valued, understood, to get it right). Once the need is touched, both protect themselves and the topic is lost. | Stop at the first sign of the spiral and name it before returning to the topic. | cycle_map, time_out | negative cycle
+- "I only explained the facts" and the other got angrier | Correcting facts before acknowledging the feeling is heard as "your feeling is wrong". | First show that the feeling makes sense, then the facts. | makes_sense | invalidat
+- they only try to talk in the middle of a fight | The climate between fights decides how fights go: comfort, thanks and small honesty make later repair possible. | Build one small habit for calm days. | five_one, thanks | attachment-friendly
+- after a fight both act as if nothing happened | Unrepaired fights add up to "it isn't safe to bring things up". Repair means telling one's own part and what it was like inside, without a counter-charge. | Come back within a day with one's own share. | after_fight | repair
+- depression, trauma or addiction of one of them stands between them | An illness sits in the relationship like a third person; its signs (withdrawal, irritability) are read as lack of love. | Speak of it as "it", and let it be treated by those who can. | cycle_map, ask_support | intruder
+
+@ fightright | rel | a | Fight Right | Julie Schwartz Gottman, John Gottman
+? one wants to talk now, the other avoids; a gentle topic explodes; the same disagreement for years
+- the first sentence is already an accusation | How the first minutes begin predicts how the talk ends; a hard opening calls for defence, even when the complaint is fair. | Feeling, situation, wish, in that order. | soft_startup | start-up
+- one avoids, one argues loudly, and both think the other's way is wrong | People differ in how much conflict feels normal. The mismatch in style hurts more than the topic. | Say how fights were at home, and agree on a middle way for time and volume. | cycle_map | conflict style
+- heart pounding, cannot listen any more | When the body is flooded nobody hears; going on only teaches both that talking is dangerous. | Pause with a stated time of return, and really calm the body in between. | time_out | flood
+- a standoff in which neither gives way | Behind a fixed position there is usually a wish or a piece of life history. Once it is known, a partial compromise becomes thinkable. | Ask what this position protects before looking for solutions. | dream_behind, two_circles | gridlock
+- an old regrettable fight still colours everything | Unprocessed fights replay. Two views of the same event can both be true. | Go through it only when calm: feelings, both views, what set it off, own part, one change. | after_fight | regrettable incident
+
+@ afterfight | rel | b | After the Fight | Daniel B. Wile
+? "we never get to say what we really mean"; self-blame that turns into attack; good evenings that suddenly tip
+- a good talk tips into a quarrel out of nowhere | Something true was felt and not said, often because one felt not allowed to feel it. What cannot be confided comes out as an accusation. | Ask: what was I just feeling before I got sharp? Say that sentence. | need_under | leading-edge
+- attacks the partner right after feeling guilty | Blaming is often a way out of self-blame: when one's own guilt gets unbearable, the case against the other begins. | Admit the small true part; it ends the trial faster than winning it. | after_fight, say_sorry | self-blame
+- both are in "me against you" and cannot get back | Couples move between three states: against each other, away from each other and on the same side. The skill is noticing the state, not avoiding it. | A sentence from above: "look at us, we're doing it again". | cycle_map | adversarial
+- thinks the feeling itself is childish or wrong | Feeling not entitled to a feeling is what turns it into a symptom, a mood or an attack. | Give the feeling one sentence of permission before deciding what to do. | name_it | unentitled
+
+@ ffym | rel | a | Fighting for Your Marriage | Howard J. Markman, Scott M. Stanley, Susan L. Blumberg
+? small things explode; every word is taken the wrong way; they stopped having fun
+- a trivial trigger, an enormous reaction | Small events set off hidden issues: do I matter, who decides, am I accepted, are you committed? Solving the event does not touch them. | Name the hidden issue once, without the event. | dream_behind | hidden issue
+- each hears an insult that was not meant | Expectations and moods filter what is heard; the mind then collects proof for the bad reading. | Say back what was heard before answering. | speaker_listener, benefit_doubt | negative interpretation
+- problem talks have eaten all the good time | Fun and friendship need protection from problem talk, or partners start to avoid each other to avoid the topics. | One time for problems, and one time where problems are off limits. | new_together | friendship
+- complaints come as character judgments | A complaint tied to one act and one situation can be answered; a verdict on character cannot. | "When you do X in situation Y, I feel Z." | soft_startup | XYZ
+- together only because of the flat, the child, the family's opinion | There are two kinds of tie: wanting to be together, and not being able to leave. A relationship held only by the second feels like a prison. | Ask what you would do for the first kind this week. | stay_go, five_one | constraint
+
+@ seven | rel | a | The Seven Principles for Making Marriage Work | John Gottman, Nan Silver
+? living side by side; contempt, sarcasm, silence; the same argument for ten years; "we don't know each other any more"
+- they manage the household but hardly know what occupies the other | Knowing the partner's current worries, hopes and people is the ground on which conflict can be survived. | Ask one open question a day about the partner's inner world. | five_one | love map
+- sarcasm, eye-rolling, disgust | Contempt grows from long-held grievances and does more harm than anger. It says "I am above you". | Say the grievance as a wish, and look on purpose for one thing worth respect. | repair, thanks | contempt
+- the same topic returns every year | Most disagreements of couples are never solved, because they rest on differences of character or life. The aim is to talk about them without injury. | Separate what can be solved this month from what can only be lived with. | two_circles, dream_behind | perpetual
+- one partner's opinion never changes anything at home | Letting oneself be influenced protects a relationship; a partner who always wins loses the other. | In the next small matter, find the part that is reasonable and give way there. | - | accept influence
+- one goes silent like a wall, looks away, leaves | The wall is mostly overload, not indifference: the body is in alarm and shuts the doors. | Agree on a sign that means "I need twenty minutes, and I'm coming back". | time_out | stonewall
+
+@ lovelast | rel | a | What Makes Love Last? | John Gottman, Nan Silver
+? trust slowly breaking; comparing the partner with others; after a betrayal
+- trust got lost without one big event | Trust is built or lost in small moments where one could turn toward the other's need or look away. | Notice one such moment a day and turn toward it. | five_one | sliding door
+- begins to compare the partner unfavourably with others and keeps it secret | Betrayal usually starts long before an affair: with negative comparison, secrets and putting energy elsewhere. | Say the dissatisfaction at home before telling it to someone outside. | need_under | negative comparison
+- after an affair the hurt one asks the same questions again and again | Rebuilding goes through atonement, then attunement, then closeness; asking again is the mind testing whether it is safe. | Answer patiently, open the phone and the calendar for a time, no contact with the third person. | affair_stages, rebuild_trust | atone
+- one tells a worry and gets a solution or a joke | Attunement: noticing the feeling, turning to it, trying to understand before defending. | "Tell me more; what was the worst part?" | makes_sense | attune
+
+@ tenlessons | rel | a | Ten Lessons to Transform Your Marriage | John Gottman, Julie Schwartz Gottman, Joan DeClaire
+? overload that eats the couple; "you never talk to me"; an old affair; both feel criticised
+- work and children leave the couple only logistics | Couples do not lose love first, they lose the small daily contact in which love is kept. | A fixed quarter of an hour a day for the two of them, no organising. | five_one | friendship
+- "you don't care about my dreams" | Behind many quarrels stands a dream that was given up quietly. The partner fights the behaviour and never hears of the dream. | Ask for the story behind the wish before discussing whether it is possible. | dream_behind | dream
+- one feels like a failure whenever the other complains | A person who hears "you failed" in every complaint defends instead of listening. | Start with what is appreciated, then one wish. | soft_startup, thanks | criticism
+
+@ eightdates | rel | a | Eight Dates | John Gottman, Julie Schwartz Gottman
+? never talk about the big things (trust, money, sex, family, faith, dreams); routine; drifting apart
+- money fights that never end | Money stands for safety, freedom, status or love, and it means something else to each. | Before the budget: "what did money mean in your family?" | dream_behind | money means
+- the evenings together are silent or about the children | Curiosity keeps love alive; questions that cannot be answered with yes or no bring back the person behind the role. | One evening, one theme, open questions, no solving. | new_together, follow_up | open-ended question
+- different ideas of fun, faith or family life | Differences need not disappear; what binds is a shared story and small rituals both chose. | Pick one ritual of leaving, coming home or going to bed. | - | rituals of connection
+
+@ loveprescription | rel | a | The Love Prescription | John Gottman, Julie Schwartz Gottman
+? wants something small to begin with; tired couple, little time
+- "we have no time for our relationship" | Small daily gestures carry more than rare big ones: a real greeting, a question, a thank-you, a touch. | One tiny thing a day for a week, without announcing it as therapy. | five_one, thanks | small things
+- criticism has become the usual tone | People see what they look for; someone who hunts for faults misses about half of the good that happens. | For one day look only for what the partner does right and say it. | thanks | thank you
+- waits for the partner to guess | Asking for what is needed, as a wish and not as a reproach, gives the other a chance to succeed. | One wish, positive and doable this week. | soft_startup | ask for what you need
+
+@ newrules | rel | b | The New Rules of Marriage | Terrence Real
+? always right and always alone; explodes "to be honest"; complains but never asks; gives in and takes revenge
+- proving a point has become more important than the relationship | Five moves look reasonable and always lose: being right, controlling, unloading everything, paying back, and pulling away. | Find your favourite losing move and name it out loud when it starts. | repair | losing strateg
+- complains for years without ever saying what would help | A complaint without a request leaves the other helpless. | Turn it into a request: "what I'd like instead is…", and then help the other to give it. | dear_man, soft_startup | request
+- keeps giving in, then explodes | Going along with what is not all right is not kindness; it saves up resentment. Standing up can be loving in tone and firm in content. | Say the firm thing in a warm voice, once. | i_position, boundary | cherish
+
+@ us | rel | b | Us | Terrence Real
+? "you or me" thinking; reactions that belong to childhood; winning the fight and losing the evening
+- in the fight someone much younger seems to take over | Under stress the survival part that once protected the child takes the wheel: fight, flight or fixing. The wiser adult has to come back first. | Pause and ask: how old do I feel right now? | time_out, triangle_notice | adaptive child
+- "either you win or I do" | A couple is one system: whoever pollutes the other's side breathes it in too. | Replace "who is right" with "how do we want to solve this for us?" | fair_witness | wise adult
+- repeats with the partner what a parent did, or the opposite | People marry their unfinished business and react to the partner with the old answer. | Tell the partner the old story at a quiet hour, as information and not as an excuse. | need_under | relational trauma
+
+@ passionate | rel | b | Passionate Marriage | David Schnarch
+? melts into the partner or runs; needs approval to feel all right; desire gone in a very close couple
+- needs the partner's agreement to feel all right | When one's sense of worth is borrowed from the partner, every difference becomes a threat. Holding on to oneself while staying close is what grows people. | Say what is true for you without waiting for agreement, and stay in contact. | i_position | differentiation
+- tells everything in order to be soothed | Opening up only when the other will approve keeps both small; the braver kind is telling and carrying one's own discomfort. | One honest sentence without asking "do you still love me?" | - | validated intimacy
+- the relationship is stuck and both wait for the other to change | Gridlock in a long relationship is often the point where both have to grow, not proof of the wrong partner. | Ask what this deadlock demands from you, not from the other. | step_back | gridlock
+
+@ getlove | rel | b | Getting the Love You Want | Harville Hendrix, Helen LaKelly Hunt
+? the partner has exactly the trait that hurt in childhood; talks that never arrive; hiding in work or phone
+- "why do I always end up with the same kind of person?" | People are drawn to partners who resemble those who raised them, faults included, with the hope that this time the old need will be met. | Compare what hurts now with what hurt then; ask for the old need openly. | need_under | imago
+- they talk at the same time and nobody is understood | Being understood comes before being agreed with: repeat, find the sense in it, guess the feeling. | One speaks; the other says back, "it makes sense because…", "you may feel…". | speaker_listener, makes_sense | mirror
+- always something else to do: work, phone, children, sport | Activities can be exits through which energy leaves the relationship when anger or fear is not spoken. | Each names one exit and closes it a little for a week. | detach_ritual, phone_fence | exits
+- complaints pile up, nothing changes | Inside most complaints there is a wish. Small, exact, time-limited requests heal more than general demands. | "For the next two weeks, when you come home, give me one minute before the phone." | soft_startup | behavior change
+
+@ lovingbravely | rel | a | Loving Bravely | Alexandra H. Solomon
+? sees the relationship through old stories; looks for the right person instead of becoming one; blame
+- tells the fight as "you did this to me" | A straight story has a culprit and a victim. A round story shows how each move called up the next, and leaves room for both. | Tell the same fight once more so that both could sign it. | cycle_map, fair_witness | linear conflict
+- reacts to the partner as if to someone from before | An old story about oneself colours the present until it is noticed. | Name what comes up, stay with it kindly, then choose what to do. | triangle_notice, name_it | name-connect-choose
+- "could I be happier with someone else?" | Endless comparison keeps the question open and the relationship thin. | Ask what you bring in, before asking what you get. | values | soulmate
+
+@ reconcilable | rel | a | Reconcilable Differences | Andrew Christensen, Brian D. Doss, Neil S. Jacobson
+? trying to change each other for years; opposites who once were charmed by the difference
+- what once attracted now irritates | Many conflicts grow out of a natural difference, sore spots on both sides, stress from outside and the pattern of reacting to each other. Pressure to change makes the difference harder. | Draw these four parts as "it", not as "you". | deep_map | DEEP
+- pushing for change has made the partner more stubborn | People change more easily when they feel accepted; demands produce defence. | Tell the hurt under the demand instead of the demand. | need_under, deep_map | acceptance
+
+@ allornothing | rel | a | The All-or-Nothing Marriage | Eli J. Finkel
+? expects everything from one person; not enough time for such big hopes; disappointed though nothing terrible happened
+- the partner has to be lover, best friend, coach and home | Today's marriages are asked to help people become themselves, but often without the time and attention such a task needs. | Either invest more in one hope, or ask less in one area and get it from friends or work. | people_map | oxygen
+- a chronic disappointment without a big reason | Lowering demands for a while is no failure; it can protect a relationship through a hard season. | Decide together what this season's relationship is for. | fair_witness | recalibrat
+
+@ fairplay | rel | b | Fair Play | Eve Rodsky
+? one carries the whole household in their head; "just tell me what to do"; exhausted and resentful
+- "you should have asked me to help" | Helping on request leaves the noticing and planning with one person. A task is only shared when someone owns it from noticing to doing. | Hand over one whole task, including thinking about it. | whole_task | mental load
+- one's time counts as money, the other's as endless | Fairness starts with treating both people's hours as equally valuable. | Count hours of rest, not only hours of work. | whole_task | time is
+- since the children came there is nothing of one's own left | Interests of one's own are no luxury; they are what keeps a person alive beside the roles. | Two fixed hours a week that belong to one thing you love, protected by both. | whole_task, values | unicorn space
+
+@ nothate | rel | b | How Not to Hate Your Husband After Kids | Jancee Dunn
+? fights since the baby; rage about chores; weekends that make everyone angrier
+- the anger started with the child | A baby multiplies work and shrinks time; old habits of who does what become unbearable. It is a system problem more often than a character fault. | Divide by whole tasks and by time off, not by goodwill. | whole_task | chores
+- screams first, regrets later | Anger that spills over scares the child and loses the point. A short label for the other's feeling and one's own wish calms faster than arguments. | Say back the other's point, name the feeling, then one clear request. | soft_startup, time_out | Noesner
+- hopes the partner will notice by himself | Hinting and sighing are not requests; many partners react to a plain sentence. | Ask directly, once, with a time. | dear_man | tell Tom what I wanted
+
+@ forbetter | rel | a | For Better: The Science of a Good Marriage | Tara Parker-Pope
+? "is our marriage normal?"; housework wars; children and money as triggers
+- worries that arguing means the marriage is failing | Conflict as such says little; how it begins, whether there is respect, and how a couple tells its own story says more. | Tell how you met. Does warmth come up, or only disappointment? | - | how-we-met
+- "I" and "you" everywhere, "we" nowhere | Couples who speak of "we" when they face a problem tend to solve it better. | Say the next problem as "our problem with…". | cycle_map | pronoun
+- fights over dishes and laundry | Housework stands for fairness and respect; a division that both find fair matters more than an equal one. | Ask what each finds unfair, not who does more. | whole_task | housework
+
+@ intimaterel | rel | a | Intimate Relationships | Thomas N. Bradbury, Benjamin R. Karney
+? stress from outside entering the couple; staying because leaving costs too much; good people, bad season
+- fights got worse with money trouble, a move, illness or exams | Outside stress drains the very energy couples need to be kind; the partner becomes the nearest target. | Put the stress on the other side of the table: "it" against us. | demands_resources, cycle_map | stress
+- stays though unhappy | People weigh what they get against what they expect and what else seems possible; high costs of leaving can keep a joyless relationship going. | Separate "I want this" from "I can't leave". | stay_go | alternatives
+- one partner's mood decides the evening | Partners' thoughts and emotions couple: how one explains the other's behaviour decides whether kindness is noticed. | Look for the situation before the character. | benefit_doubt | attribution
+- lives apart because of study, work or visa | Distance is a strain: fewer ordinary moments together, more effort for every contact, room for idealising and for jealousy. Still, such couples are on average as content as others. | One fixed small contact a day by voice, and say worries before they turn into tests. | speaker_listener, five_one | long-distance
+
+@ mindfulrel | rel | b | Mindful Relationship Habits | S. J. Scott, Barrie Davenport
+? living on autopilot next to each other; wants a daily habit
+- the partner gets the leftovers of the day | Relationships run on habits like everything else; absent-minded ones cool it down without anyone deciding so. | Tie one small sign of attention to something that happens daily anyway. | five_one, if_then | habit
+- reacts before listening | A breath between trigger and answer changes the tone of the whole talk. | Put the phone away, look, let the other finish. | speaker_listener, phone_fence | listening
+
+@ simple100 | rel | c | The 100 Simple Secrets of Great Relationships | David Niven
+? wants plain, small advice; expects the wrong things from love
+- measures love against films and other couples | Satisfaction depends more on realistic expectations and daily friendship than on how exciting a relationship looks. | Write down which expectation was agreed and which was only assumed. | - | expect
+
+@ lessons30 | rel | b | 30 Lessons for Loving | Karl Pillemer
+? choosing a partner for life; what matters in the long run; in-laws; grudges
+- in love, but something in the partner's behaviour worries | Older people looking back name warnings nobody should talk away: any violence, explosive anger out of proportion, and dishonesty, also in small things. | Take the sign as seriously as you would for your sister. | friend_view, beside_them | warning sign
+- big talk at the worst moment | Tired, hungry or in a hurry is the wrong time; many long-married people eat first and talk later. | Postpone with a time, not with silence. | time_out | something to eat
+- the partner's family keeps interfering | One marries a family. What holds is each partner standing by the other first, and keeping a workable peace without giving oneself up. | Each speaks with their own parents. | direct_talk, boundary | in-law
+- keeps old accounts open | Looking back over a long life, people regret the time spent on grudges. | Ask: will this matter at eighty? | heal_injury | grudge
+
+@ apologize | rel | b | Why Won't You Apologize? | Harriet Lerner
+? an apology that made it worse; the other never says sorry; "sorry, but…"
+- "I'm sorry you feel that way" | An excuse, a "but" or a hurry for forgiveness turns an apology into another injury. | Name the act and its effect, then stop talking. | say_sorry | but
+- the other cannot admit anything | People who feel deep shame often cannot look at what they did; the harder they are pressed, the more they defend. | Say it once, short and clear, without expecting an answer now. | i_position, boundary | defensive
+- pressed to forgive | Letting go can happen without forgiving; nobody owes forgiveness to someone who has not listened. | Decide what you need to put it down, apart from the other's reaction. | - | forgive
+
+@ validation | talk | a | Validation | Caroline Fleck
+? "you don't understand me"; gives solutions and gets anger; wants to calm someone upset
+- advice makes the other angrier | Being taken seriously lowers distress; solutions before understanding feel like dismissal. Understanding is not agreeing. | Attend, say back, find what makes sense in it; help only when asked. | makes_sense | validation
+- argues own feelings away: "I'm overreacting" | Being told that a feeling makes no sense makes it louder, also when one says it to oneself. | "Of course I feel this, because…", then decide. | sc_break, name_it | validat
+- thinks that acknowledging a feeling means giving in | One can take the feeling as real and still say no to the behaviour. | "It makes sense that you're angry, and I still won't be shouted at." | makes_sense, boundary | agree
+
+@ whyclick | talk | a | Why We Click | Kate Murphy
+? strangely tired after some people; no chemistry any more; moods jump over
+- comes home tense after time with a certain person | Bodies fall into step: breathing, pace, mood. Other people's states move into ours without asking. | Notice the body after each contact and choose the doses. | beside_them, people_map | synchron
+- the couple has lost its rhythm | Doing something in time together (walking, cooking, music) often brings back what talking does not. | One thing a week in the same rhythm, without phones. | new_together | in sync
+
+@ affairs | rel | b | The State of Affairs | Esther Perel
+? an affair came out; "why, if we were happy?"; wants to understand without excusing; the third person
+- "how could they, we had a good marriage" | People in good relationships stray too; sometimes they look less for another person than for another self, a lost aliveness. This explains and does not excuse. | Separate two questions: what did it do to me, and what did it mean to you? | affair_stages | happy people
+- wants every detail again and again | Some questions only cut deeper; others open meaning. | Swap "where, how often?" for "what were you looking for, and what is different since?" | affair_stages, rebuild_trust | investigative
+- the one who strayed hides behind guilt | Too much guilt turns around oneself again. What helps the hurt partner is remorse: attention to their pain and guarding the relationship. | The one who strayed carries the memory and brings it up first. | rebuild_trust, say_sorry | remorse
+- asks whether the relationship is dead | After such a break some couples end, some survive as before, some begin a second relationship with the same person. | Do not decide in the first storm. | affair_stages, stay_go | new marriage
+- is the third person, waiting for a married partner to decide | A hidden love lives on promises and leaves weekends alone; the secrecy that makes it intense also makes one invisible. | Ask what this love would be in daylight, and by when. | stay_go, regret_lens | the lover's dilemma
+
+@ toogood | rel | b | Too Good to Leave, Too Bad to Stay | Mira Kirshenbaum
+? half in, half out for years; endless pros and cons
+- keeps weighing good days against bad days | A balance of pros and cons keeps ambivalence alive for years; one clear question at a time ends it. | Ask first: when it was at its best, was it really good? | stay_go | when things were at their best
+- every topic gets blocked by the other | When a partner makes it impossible to even raise what matters, nothing can be solved. | Test it once with one small matter and a calm voice. | stay_go, i_position | off-the-table
+- stays from guilt or fear of being alone | Not deciding is also a decision, and it is paid for by both. | Set a time by which you will know more. | stay_go, regret_lens | ambivalence
+
+@ normalbar | rel | b | The Normal Bar | Chrisanna Northrup, Pepper Schwartz, James Witte
+? "is this normal?"; little affection, no kissing, no going out
+- affection has disappeared from daily life | What many happy couples share is plain: they kiss, hold hands, say kind words and go out, long after the beginning. | Bring back one gesture without waiting for the mood. | five_one, thanks | affection

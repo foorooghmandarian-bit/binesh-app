@@ -1,0 +1,59 @@
+# کار، فرسودگی، تمرکز، عادت و تغییر
+
+@ fourk | work | b | Four Thousand Weeks | Oliver Burkeman
+? always behind; "when I've finished everything I'll begin to live"; guilty in free time
+- tries to get on top of everything | More efficiency only brings more to do. Life is short and one will never have done it all; seeing this relieves. | Choose what may stay undone, on purpose. | good_enough_choice, good_enough | efficien
+- lives for later | "When this is over" moves on with every goal. | Do for ten minutes today the thing that is waiting for "later". | five_min, values | when
+- runs from an important task into the phone | What matters makes one feel one's limits, and that is uncomfortable; distraction is a flight from it. | Expect the unease and stay two minutes longer. | five_min, phone_fence | distract
+
+@ burnoutcourse | work | a | Burnout and Work-Related Stress (course) | Italian course materials
+? works evenings and weekends; cynical; cannot say no to the boss
+- cannot switch off after work | Without a border between work and life no recovery takes place, however long the evening is. | A fixed end, a small ritual, one channel closed. | detach_ritual | boundary
+- says yes to every request | Yes out of fear leads to exhaustion and poor work. | "I can do this by Thursday, or that by tomorrow. Which is more important?" | boundary, dear_man | assertive
+
+@ deepwork | work | b | Deep Work | Cal Newport
+? busy all day and nothing done; scattered
+- the day falls into small pieces | Concentration needs protected time; it does not come in the gaps. | One block without phone and mail, the same time each day. | phone_fence, if_then | distraction
+- takes work to bed | An evening ritual that writes down what is open lets the head let go. | Write tomorrow's first step, close, say "done". | detach_ritual | shutdown
+
+@ attentionspan | work | a | Attention Span | Gloria Mark
+? cannot concentrate; thinks it is a lack of discipline
+- scolds oneself for being distracted | Attention has a rhythm and a tank; nobody can focus all day. Many interruptions come from oneself. | Ask before opening something: am I bored, tired or stuck? | mindful, detach_ritual | cognitive resources
+
+@ hyperfocus | work | b | Hyperfocus | Chris Bailey
+? jumps between tasks; no ideas any more
+- does several things at once | One thing with intention takes less time than three at once. | Say aloud what the next half hour is for. | if_then | intention
+
+@ gtd | work | b | Getting Things Done | David Allen
+? head full of open things; wakes at night with to-dos
+- keeps everything in the head | The head is good at having ideas, not at holding them; open loops nag until they have a next step. | Write everything down once; behind each, the next visible action. | wind_down, solve | next action
+
+@ resilience | work | a | The Resilience Factor | Karen Reivich, Andrew Shatté
+? small setbacks throw one off; always the worst scenario; "always me, everything"
+- jumps to the worst ending | Between event and reaction runs a sentence; it often exaggerates "me, always, everything". | Write the worst, the best and the most likely, then one step for the most likely. | most_likely, thought_record | thinking traps
+- the reaction is far stronger than the occasion | Deep rules under the surface ("I must be respected by all") blow up small things. | Ask: what does this mean about me, that it hits so hard? | bottom_line | iceberg
+
+@ hardthings | work | a | Do Hard Things | Steve Magness
+? "pull yourself together"; overrides body and feelings until collapse
+- treats every weakness with pressure | Real strength is not gritting one's teeth but seeing honestly what is there and choosing an answer. | Say the difficulty as it is, then ask what is possible with it. | name_it, reappraise | toughness
+
+@ hiddenpotential | work | a | Hidden Potential | Adam Grant
+? "I have no talent"; a late start; perfectionist who does not begin
+- measures oneself by today's level | What counts is the distance covered and the willingness to feel clumsy. | Ask someone for advice for next time, not for a verdict on last time. | small_wins, experiment | discomfort
+
+@ youturn | work | b | You Turn | Ashley Stahl
+? wrong job, but which one is right? changes jobs and is unhappy again
+- wants to throw away the entire career | Often it is not the field that is wrong but the skill one uses in it, or the boss. | Write when at work time flies and what you were doing then. | values, small_trial | core skill
+- "do what you love" makes things worse | Loving something is not the same as being good at doing it as work. | Try a real day of it before deciding. | small_trial, outside_view | what you are
+
+@ secondmountain | meaning | c | The Second Mountain | David Brooks
+? successful and empty; after a fall
+- reached the top and asks "is that all?" | After the first climb for oneself often comes a second for something larger. | Ask to whom or what you would like to be bound. | values | commitment
+
+@ courses | mood | a | Depression and Anxiety (course) | Italian course materials
+? exam stress, low weeks, constant worry
+- waits until the mood allows something | Small planned activities come first, the mood follows. | One pleasant and one useful thing a day, on paper. | activation, worry_time | activit
+
+@ lifestyle | change | a | Lifestyle Difficulties (course) | Italian course materials
+? wants to live healthier and drops it after two weeks
+- too many resolutions at once | One small change, noted daily, lasts longer than a new life. | Only one thing for two weeks. | small_wins, track | goal

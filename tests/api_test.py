@@ -78,17 +78,27 @@ ok(co['options'][2]['ev']['w'] == 70 and co['options'][2]['ev']['who'] == 'Lebow
 ok(co['options'][0]['src']['name'] == 'Rusbult' and co['options'][1]['src'] is None and co['research'][0]['name'] == 'Samuelson & Zeckhauser', 'possibilities cite the library; made-up id becomes no citation')
 L = hook()['LOG']
 kinds = [p['kind'] for p in L['prompts']]
-ok(len(L['stt']) == 1 and kinds.count('fx') == 1 and sorted(kinds[1:]) == ['analysis', 'consult', 'plan'], 'voice heard once, understood once, then three writes')
-fxp = L['prompts'][0]
+ok(len(L['stt']) == 1 and kinds[:2] == ['books', 'fx'] and sorted(kinds[2:]) == ['analysis', 'consult', 'plan'], 'voice heard once, then the books, understood once, then three writes')
+bkp, fxp = L['prompts'][0], L['prompts'][1]
+ok(bkp['model'] == 'claude-haiku-5-5' and bkp['effort'] == 'medium' and HEARD in bkp['user'] and len(LIBRARY['books']) >= 380 and all(b['title'] in bkp['system'] for b in LIBRARY['books']) and bkp['system'].count('\n') > LIBRARY['notes'] + len(LIBRARY['books']), 'the books step has the story and every note of every book in front of it')
+ok(len(re.findall(r'^[a-z][a-z0-9]*\.\d+ \| [^|]+ \| [^|]+ \| [^|]+$', bkp['system'], re.M)) == LIBRARY['notes'], 'every note is there with when, idea and what helps')
+desk = fxp['user'].split('<books>')[1].split('</books>')[0]
+ok(re.findall(r'^\[([a-z0-9.]+)\]', desk, re.M) == ['attached.3', 'fightright.1', 'holdme.2', 'danceanger.1'] and '(a) Attached. Fits when: ' in desk and 'What helps: ' in desk, 'the formulation gets the chosen notes in full; ids that do not exist are dropped')
 ok(fxp['model'] == 'claude-sonnet-5-6' and fxp['effort'] == 'medium' and fxp['version'] == '2026-10-21' and 'clinical reasoning step' in fxp['system'], 'understand step: model, effort and version as designed')
-ok('<library_index>' in fxp['user'] and 'startup | Harsh start-up (Carrère & Gottman, 1999) | fits when:' in fxp['user'] and '\nask |' not in fxp['user'] and HEARD in fxp['user'], 'understand step sees the voice text and the library index')
-wp = {p['kind']: p for p in L['prompts'][1:]}
+ok('<research_index>' in fxp['user'] and 'startup | Harsh start-up (Carrère & Gottman, 1999) | fits when:' in fxp['user'] and '\nask |' not in fxp['user'] and HEARD in fxp['user'], 'understand step sees the voice text and the research index')
+wp = {p['kind']: p for p in L['prompts'][2:]}
 ok(all(p['effort'] == 'low' and 'You write for' in p['system'] for p in wp.values()), 'write steps use the writing rules')
 ok(all(x in wp['plan']['user'] for x in ['<formulation>', '[startup] Harsh start-up', '[flooding]', '[demand]', '[soft_startup] «سه دقیقه‌ی اولِ بحث»', '[time_out]', '[cycle_map]', '[if_then]', '[track]', 'Fits here because: opens with complaints']) and '[bogus]' not in wp['plan']['user'], 'plan prompt: formulation + chosen research + their techniques')
 tcards = ''.join(p['user'].split('<technique_cards>')[1].split('</technique_cards>')[0] for p in wp.values())
 ok('evidence: tested itself' in tcards and 'evidence: tested as part of a programme' in tcards and 'evidence: no outcome figure yet' in tcards and not any(x in tcards for x in ['٪', 'Hawkins', 'doi', '19,951', '۵۰']), 'the model learns how strong the evidence is, never the number')
 ok('[forecast]' in wp['consult']['user'] and '[regret_lens]' in wp['consult']['user'] and '[statusquo]' in wp['consult']['user'], 'possibilities prompt adds the decision research')
-ok('"at"' not in wp['analysis']['user'].split('<formulation>')[1].split('</formulation>')[0] and '"cycle"' in wp['analysis']['user'], 'formulation passed on without internals')
+bn = [p['user'].split('<book_notes>')[1].split('</book_notes>')[0] for p in wp.values()]
+ok(all(re.findall(r'^\[([a-z0-9.]+)\]', x, re.M) == ['attached.3', 'fightright.1', 'danceanger.1'] and "Here: her need wakes his distance" in x and 'What helps: Name the trap together' in x for x in bn), 'the writers get the notes the formulation stands on; one that was not on the desk is dropped')
+ok(not any(b['title'] in p['user'].split('<book_notes>')[1] for p in wp.values() for b in LIBRARY['books'] if len(b['title']) > 14) and not re.search(r'Levine|Lerner|Gottman, J', ''.join(bn)), 'the writers do not get the title or the author of a book')
+heads = [l for l in wp['plan']['user'].split('<technique_cards>')[1].split('\n') if l.startswith('[')]
+ok([l.split(']')[0][1:] for l in heads][:4] == ['cycle_map', 'soft_startup', 'i_position', 'step_back'] and all(('the book notes lead here' in l) == (i < 4) for i, l in enumerate(heads)), 'the exercises the books lead to stand first and are marked')
+ok(not re.search(r'attached|fightright|danceanger|"notes"|distance', json.dumps(call('cases', A), ensure_ascii=False)), 'the phone never hears which notes it was')
+ok(not any(x in wp['analysis']['user'].split('<formulation>')[1].split('</formulation>')[0] for x in ('"at"', '"desk"', '"notes"', '"mech"')) and '"cycle"' in wp['analysis']['user'], 'formulation passed on without internals')
 
 # 2. asking again costs nothing; a later part reuses the formulation
 n = len(L['prompts'])
@@ -135,6 +145,7 @@ pp = hook()['LOG']['prompts'][-1]['user']
 tc = pp.split('<technique_cards>')[1].split('</technique_cards>')[0]
 ok(c4['risk'] == 'high' and c4['level'] == 'therapy' and '[slow_breath]' in tc and '[grounding]' in tc and '[ask_support]' in tc and '[soft_startup]' not in tc and '[if_then]' not in tc, 'high risk: therapy level, only settling techniques offered')
 ok(c4['dest'] == '', 'high risk: no destination is named')
+ok('<book_notes>' not in pp, 'high risk: notes that are not about support stay out')
 ok([e['title'] for e in c4['plan']['exercises']] == ['یه نفسِ بلند و آروم', 'برگرد به همین‌جا', '«میشه فقط گوش بدی؟»'], 'high risk: exercises that were not offered are dropped even if the model writes them')
 
 ok(all('ev' not in e for e in c4['plan']['exercises']), 'high risk: settling steps are not rated')
@@ -147,6 +158,7 @@ tc = P['plan'].split('<technique_cards>')[1]; rc = P['plan'].split('<research_ca
 ok('[quiet_safety]' in tc and not any(x in tc for x in ['[soft_startup]', '[cycle_map]', '[after_fight]', '[if_then]', '[time_out]']), 'violence: only safety and settling techniques are offered')
 ok('[safety]' in rc and '[startup]' not in rc and '[demand]' not in rc and '[levitt]' not in P['consult'].split('<research_cards>')[1], 'violence: not explained as a dance between two people, no push to decide')
 ok([e['title'] for e in c['plan']['exercises']][0] == 'نقشه‌ی امنیتِ بی‌سروصدا' and all(e['title'] not in ('نباید دیده بشه', 'ساخته‌ی خودش') for e in c['plan']['exercises']), 'violence: anything else is dropped from the plan')
+ok(all('<book_notes>' not in p for p in (P['plan'], P['analysis'], P['consult'])), 'violence: notes about couples do not get to the writers')
 ok('"ev"' not in json.dumps(c) and 'first' not in c['analysis'] and 'first' not in c['consult'], 'violence: nothing is rated')
 ok(c.get('quiet') is True and c['level'] == 'therapy' and 'fx' not in c and 'flags' not in json.dumps(c), 'violence: the phone is told to be quiet, not why')
 ok(call('pairCreate', V, caseId=cv).get('error') == 'case', 'violence: no code for the partner')
@@ -155,6 +167,28 @@ call('start', W, case={'id': cw, 'story': STORY}, parts=['plan']); wait(W, cw)
 tc = hook()['LOG']['prompts'][-1]['user'].split('<technique_cards>')[1]
 ok('[if_then]' in tc and '[track]' not in tc and '[soft_startup]' in tc, 'a flag removes the techniques that could harm (no daily tracking with eating problems)')
 hook('?flags=')
+
+# 4c. the books and safety: which notes may speak is a rule of the server
+def notes_of(flags, risk, stands, parts=('analysis',)):
+    hook('?risk=%s&flags=%s&picks=%s&stands=%s' % (risk, flags, stands, stands)); X = tok(); cx = new_id()
+    call('start', X, case={'id': cx, 'story': STORY}, parts=list(parts)); wait(X, cx); u = hook()['LOG']['prompts'][-1]['user']; hook('?risk=none&flags=&picks=&stands=')
+    return u.split('<book_notes>')[1].split('</book_notes>')[0] if '<book_notes>' in u else ''
+got = lambda x: re.findall(r'^\[([a-z0-9.]+)\]', x, re.M)
+x = notes_of('violence', 'watch', 'whydoeshe.2,holdme.1,blackmail.1,supportive.1'); ok(got(x) == ['whydoeshe.2', 'supportive.1'] and 'What helps' not in x, 'violence: only notes about control and support speak, and what to do is left to the safety cards')
+x = notes_of('self_harm', 'high', 'darkest.1,cocreating.2,supportive.1,whydoeshe.1'); ok(got(x) == ['darkest.1', 'supportive.1'] and 'What helps' not in x, 'high risk: only notes about support')
+ok(got(notes_of('trauma', 'none', 'bodyscore.1,cocreating.1,dbt.1')) == ['bodyscore.1', 'dbt.1'], 'trauma: nothing that digs')
+ok(got(notes_of('minor', 'none', 'attached.1,teenagers.1,nagoski.1,lovelife.1')) == ['teenagers.1'], 'under 18: nothing about partners or sex')
+ok(got(notes_of('medical', 'none', 'chronicpain.1,hidden.1,mscburnout.1')) == ['mscburnout.1'] and got(notes_of('substance', 'none', 'dopamine.1,dbt.1')) == ['dbt.1'], 'a doctor first: nothing that explains the body away; no self-treatment of an addiction')
+ok(got(notes_of('psychosis_mania', 'none', 'supportive.1,dbt.1,whysleep.1')) == ['supportive.1', 'whysleep.1'], 'loss of contact with reality: only support, sleep and family')
+
+# 4d. going through the books fails: the formulation gets the list of all notes and chooses itself. Older stories: the books are opened before something new is written
+hook('?books=fail&stands=seven.1,dbt.1'); Y = tok(); cy = new_id(); n = len(hook()['LOG']['prompts'])
+call('start', Y, case={'id': cy, 'story': STORY}, parts=['analysis']); c = wait(Y, cy, 40); pr = hook()['LOG']['prompts'][n:]
+fx = [p for p in pr if p['kind'] == 'fx'][0]['user'].split('<books>')[1].split('</books>')[0]
+ok(c.get('analysis') and len(re.findall(r'^[a-z][a-z0-9]*\.\d+ \| ', fx, re.M)) == LIBRARY['notes'] and got(pr[-1]['user'].split('<book_notes>')[1]) [:2] == ['seven.1', 'dbt.1'], 'the books step fails: the formulation sees all notes in short and chooses; the answer still stands on books')
+hook('?books=ok&stands=&nobooks=1'); n = len(hook()['LOG']['prompts']); call('start', Y, case={'id': cy}, parts=['plan']); c = wait(Y, cy); pr = hook()['LOG']['prompts'][n:]
+ok(c.get('plan') and [p['kind'] for p in pr] == ['books', 'plan'] and got(pr[-1]['user'].split('<book_notes>')[1])[:4] == ['attached.3', 'fightright.1', 'holdme.2', 'danceanger.1'], 'a story from before: the books are opened, and the saved formulation stays')
+n = len(hook()['LOG']['prompts']); call('start', Y, case={'id': cy}, parts=['consult']); wait(Y, cy); ok([p['kind'] for p in hook()['LOG']['prompts'][n:]] == ['consult'], 'and only once')
 
 # 5. therapy form linked to a case; what the admin sees
 u = call('voiceUrls', A, paths=[path, 'someone/else.webm']); u2 = call('voiceUrls', tok(), paths=[path])
@@ -173,7 +207,7 @@ C = tok(); cid5 = new_id()
 ok(call('pairJoin', C, code=pc.lower().replace('-', ' '))['code'] == pc, 'partner code accepted when typed loosely')
 call('start', C, case={'id': cid5, 'story': 'سرِ کار جلسه طول کشید و گوشیم شارژ نداشت. وقتی رسیدم داد زد.'}, parts=['analysis', 'consult'], pairCode=pc); c5 = wait(C, cid5)
 L = hook()['LOG']; cp = [p for p in L['prompts'] if 'This is a couple' in p['user']]
-ok(c5['couple'] and c5.get('analysis') and c5.get('consult') and len(cp) == 3 and all('گوشیم شارژ نداشت' in p['user'] and 'با گله شروع می‌کنم' in p['user'] for p in cp), "joint formulation and writes read both partners' words")
+ok(c5['couple'] and c5.get('analysis') and c5.get('consult') and len(cp) == 4 and all('گوشیم شارژ نداشت' in p['user'] and 'با گله شروع می‌کنم' in p['user'] for p in cp), "joint formulation and writes read both partners' words")
 ready = call('pairCheck', A)['ready']
 imp = call('pairImport', A, caseId=cid2)
 ok(ready == [cid2] and imp['case']['couple'] and imp['case'].get('analysis') and imp['case'].get('consult') and 'fx' not in imp['case'] and imp['base']['pair']['done'], 'first partner receives the joint result')
@@ -306,7 +340,7 @@ hook('?reset=1&slow=500')
 # 8c. how much one can tell: 1500 words, 15 minutes. What the page promises has to arrive whole
 L = tok(); long = ' '.join(['ماجراش'] * 1499 + ['تهِ‌نوشته‌ام']); cl = new_id()
 call('start', L, case={'id': cl, 'story': long}, parts=['analysis']); cw = wait(L, cl); pr = [x['user'] for x in hook()['LOG']['prompts']]
-ok(len(long.split()) == 1500 and cw['story'] == long and all('تهِ‌نوشته‌ام' in x for x in pr[-2:]), '1500 words arrive whole, to the last one')
+ok(len(long.split()) == 1500 and cw['story'] == long and len(pr) == 3 and all('تهِ‌نوشته‌ام' in x for x in pr), '1500 words arrive whole, to the last one')
 hook('?talk=2400'); vl = upload(L, 6 * 1024 * 1024); cl = new_id(); n = len(hook()['LOG']['prompts']); seen = []
 call('start', L, case={'id': cl, 'story': '', 'voices': [vl]}, parts=['analysis']); end = time.time() + 20
 while time.time() < end:
@@ -314,7 +348,7 @@ while time.time() < end:
     if c['job']['state'] != 'run': break
     time.sleep(.1)
 pr = [x['user'] for x in hook()['LOG']['prompts']][n:]; hook('?talk=')
-ok(c.get('analysis') and len(pr) == 2 and all('و این آخرِ حرفمه' in x for x in pr) and hook()['LOG']['stt'][-1]['size'] > 6e6, 'a quarter of an hour of speech is heard to its end')
+ok(c.get('analysis') and len(pr) == 3 and all('و این آخرِ حرفمه' in x for x in pr) and hook()['LOG']['stt'][-1]['size'] > 6e6, 'a quarter of an hour of speech is heard to its end')
 if mode == 'bg': ok(seen[-3:] == ['hear', 'think', 'write'], f'hearing, understanding and writing follow each other, each in a run of its own {seen}')
 ok('path' in uploaded(L, 16 * 1024 * 1024) and uploaded(L, 21 * 1024 * 1024).get('error') == 'too_big', 'a recording may have 20 MB, enough for 15 minutes in any browser')
 ok(call('_think', L, dev='x', id=cl, k='wrong').get('http') == 403 and call('_write', L, dev='x', id=cl, k='wrong').get('http') == 403, 'nobody but the server itself can move a job on')

@@ -1,7 +1,7 @@
 // Test entry: fakes Claude, ElevenLabs and a mail server (:8465), exposes test hooks on :8001, then runs the real Binesh API on :8000.
 // BG=1 gives the function a fake EdgeRuntime.waitUntil so the background-job path is exercised.
 import { BREAK, DB, FILES } from "./mock-supabase.ts";
-export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "" };
+export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "", books: "ok", picks: "", stands: "" };
 export const LOG: { prompts: { kind: string; system: string; user: string; model: string; effort: string; version: string }[]; stt: { model: string; lang: string; size: number; type: string }[] } = { prompts: [], stt: [] };
 if (Deno.env.get("BG") === "1") (globalThis as any).EdgeRuntime = { waitUntil(_p: Promise<unknown>) {} };
 const realFetch = globalThis.fetch;
@@ -9,6 +9,7 @@ const HEARD = "دیشب دوباره سرِ دیر اومدن دعوامون ش�
 const FX = () => ({ enough: !FLAGS.thin, risk: FLAGS.risk, flags: FLAGS.flags ? FLAGS.flags.split(",") : FLAGS.risk === "high" ? ["self_harm"] : [], level: "guided", area: "rel", topic: "دعوا تو رابطه", title: "دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن", dest: "حرف زدن بدونِ دعوا",
   gist: "دیر اومدن و خبر ندادن بینتون تبدیل شده به جرقه‌ی دعوا. تو نگران و دلخور میشی و بحث زود بالا می‌گیره.", cycle: ["اون دیر میاد و خبر نمیده", "تو نگران میشی و فکر می‌کنی برات مهم نیست", "با گله شروع می‌کنی", "اون گارد می‌گیره و ساکت میشه"],
   under: "شاید زیرِ عصبانیت، ترس از مهم نبودن باشه.", strengths: "هنوز برات مهمه که درستش کنی.", want: "می‌خوای دعواها کمتر بشه.", decision: "بمونم و روش کار کنم یا فاصله بگیرم؟",
+  notes: FLAGS.stands ? FLAGS.stands.split(",").map((id) => ({ id, why: "why " + id })) : [{ id: "attached.3", why: "her need wakes his distance" }, { id: "nagoski.1", why: "was not on the desk" }, { id: "fightright.1", why: "opens with a complaint" }, { id: "attached.3", why: "twice" }, { id: "danceanger.1", why: "anger as a signal" }],
   mech: [{ id: "startup", why: "opens with complaints" }, { id: "flooding", why: "escalates fast" }, { id: "demand", why: "she pursues, he withdraws" }, { id: "bogus", why: "x" }], unknown: ["نگفتی اون چی میگه"] });
 const AN = { risk: "none", summary: "دیر اومدن براتون فقط دیر اومدن نیست. هر بار حسِ مهم نبودن رو بیدار می‌کنه.", sections: [{ h: "چی داره اتفاق می‌افته", body: "یکی دیر میاد , و خبر نمیده .\n\n\nاون یکی نگران میشه و با گله شروع می‌کنه" }, { h: "چرا این‌جوری میشه", body: "شروعِ تند معمولاً جوابِ دفاعی می‌گیره." }, { h: "چیزی که شاید نمی‌بینی", body: "شاید زیرِ عصبانیت، ترس از اهمیت نداشتن باشه." }, { h: "از کجا شروع کنی", body: "این هفته یه شروعِ نرم رو امتحان کن." }],
   research: [{ id: "startup", idea: "اینکه بحث رو چطور شروع می‌کنی، آخرش رو تعیین می‌کنه." }, { id: "nope", idea: "این نباید دیده بشه." }, { id: "demand", idea: "هرچی بیشتر پیگیر میشی، اون بیشتر عقب می‌کشه." }], seek: "اگه دعواها به تهدید یا تحقیر رسید، با درمانگر حرف بزن.", first: "soft_startup" };
@@ -78,9 +79,10 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     if (FLAGS.effort400 && body.output_config) return err(400, "invalid_request_error", "output_config.effort: Extra inputs are not permitted");
     if (FLAGS.claude === "fail") return err(529, "overloaded_error", "Overloaded");
     const user = body.messages[0].content as string;
-    const kind = user.includes("Task: formulate.") ? "fx" : user.includes("Task: write the analysis") ? "analysis" : user.includes("Task: build their plan") ? "plan" : user.includes("Task: lay out the possibilities") ? "consult" : user.includes("Task: name the way") ? "dest" : "?";
+    const kind = user.includes("Task: choose the notes") ? "books" : user.includes("Task: formulate.") ? "fx" : user.includes("Task: write the analysis") ? "analysis" : user.includes("Task: build their plan") ? "plan" : user.includes("Task: lay out the possibilities") ? "consult" : user.includes("Task: name the way") ? "dest" : "?";
     LOG.prompts.push({ kind, system: body.system, user, model: body.model, effort: body.output_config?.effort || "", version: h["anthropic-version"] });
-    const r = kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? plan(user) : kind === "consult" ? CO : kind === "dest" ? { dest: "«شب‌های آروم‌تر»" } : null;
+    if (kind === "books" && FLAGS.books === "fail") return err(529, "overloaded_error", "Overloaded");
+    const r = kind === "books" ? { notes: FLAGS.picks ? FLAGS.picks.split(",") : ["attached.3", "fightright.1 | the first sentence", { id: "holdme.2" }, "danceanger.1", "bogus.9", "attached.99", "attached.3"] } : kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? plan(user) : kind === "consult" ? CO : kind === "dest" ? { dest: "«شب‌های آروم‌تر»" } : null;
     await sleep(+FLAGS.slow + (kind === "plan" ? 250 : 0));
     return new Response(JSON.stringify({ stop_reason: "end_turn", content: [{ type: "thinking", thinking: "", signature: "sig" }, { type: "text", text: "```json\n" + JSON.stringify(r) + "\n```" }] }), { headers: { "content-type": "application/json" } });
   }
@@ -106,6 +108,7 @@ Deno.serve({ port: 8001 }, (req) => {
   if (u.searchParams.has("maillogin")) Deno.env.set("MAIL_LOGIN", u.searchParams.get("maillogin")!); // "" = the site has no mailbox yet
   if (u.searchParams.has("mailodd")) { const [k, v] = [u.searchParams.get("mailodd")!, u.searchParams.get("value") || ""]; if (v) Deno.env.set(k, v); else Deno.env.delete(k); }
   if (u.searchParams.get("nodest")) for (const c of DB.cases) if (c.data.fx) delete c.data.fx.dest; // stories from the time when they had none
+  if (u.searchParams.get("nobooks")) for (const c of DB.cases) if (c.data.fx) delete c.data.fx.notes; // stories understood before the books were asked
   if (u.searchParams.get("oldname")) for (const c of DB.cases) for (const x of c.data.plan?.exercises || []) x.title = "اسمِ قدیمی"; // a plan from the time when the exercises had other names
   if (u.searchParams.get("newday")) DB.usage.length = 0; // the day's counts start again
   if (u.searchParams.get("codeage")) for (const c of DB.codes) c.expires -= +u.searchParams.get("codeage")!; // time goes by for the codes

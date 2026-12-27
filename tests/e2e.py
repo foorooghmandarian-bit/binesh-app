@@ -335,7 +335,7 @@ with sync_playwright() as p:
     F.evaluate("localStorage.setItem('binesh-state', JSON.stringify({ view: 'home', draft: { story: '" + STORY_C + "', voices: [], picks: ['plan'] } }))"); F.goto('about:blank'); F.goto(BASE); F.wait_for_load_state('networkidle')
     ok(F.is_visible('#v-tell') and F.input_value('#story') == STORY_C, 'told on the first page, before telling had a page of its own: the words are not lost'); F.click('#s1next')
     n = len(hook()['LOG']['prompts']); F.click('#s2next'); F.wait_for_selector('#v-plan:not([hidden]) .xc', timeout=30000)
-    ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['fx', 'plan'], 'only the chosen part is made')
+    ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['books', 'fx', 'plan'], 'only the chosen part is made')
     F.evaluate("localStorage.setItem('binesh-state', JSON.stringify({ ver: 2, view: 'method', draft: { story: '', voices: [], picks: [] } }))"); F.goto('about:blank'); F.goto(BASE); F.wait_for_load_state('networkidle')
     ok(F.is_visible('#v-home') and F.locator('[data-tab=method], [data-go=method], #v-method').count() == 0, 'the method page is gone; a visit saved there opens on the first page')
     F.click('[data-tab=home]'); F.click('[data-tab=contact]'); F.wait_for_selector('#v-contact:not([hidden]) .lrow')
