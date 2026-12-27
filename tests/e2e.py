@@ -114,7 +114,7 @@ with sync_playwright() as p:
     txt = A.inner_text('#v-analysis')
     ok('این قدم چقدر جواب میده؟' in txt and txt.count('٪') == 1 and '۶۷٪' in txt and 'از کسایی که برنامه‌ی کاملش رو رفتن، طبقِ پژوهش‌ها، نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن.' in txt, 'analysis: the first step has one number and one line that says whose it is (his wish)')
     ok(all(x not in txt for x in ('پژوهش‌هایی که پشتشه', 'Carrère', 'Hawkins', 'بدونش', 'این نباید دیده بشه')) and A.locator('#v-analysis .sec h2').count() >= 5, 'analysis: no list of studies, no comparison, no names')
-    ok(A.inner_text('#v-analysis .about') == 'حرف زدن بدونِ دعوا' and 'دیر اومدن و خبر' not in txt, 'the top of a result says where they want to get to, not what is wrong')
+    ok('حرف زدن بدونِ دعوا' not in txt and 'دیر اومدن و خبر' not in txt, 'a result does not repeat the name of the story, and does not say what is wrong')
     ok('هوش مصنوعی' in txt and 'ممکنه اشتباه کنه' in txt, 'result says that AI wrote it, and that it can be wrong')
     rq = hook()['DB']['requests'][0]
     ok(rq['case_id'] and len(rq['voices']) == 1 and rq['type'] == 'درمان' and rq['want'] == 'آرین فروغمند', 'therapy form went out linked to the case, with the therapist they chose')
@@ -127,7 +127,7 @@ with sync_playwright() as p:
 
     A.click('#v-analysis [data-open="plan"]'); A.wait_for_selector('#v-plan:not([hidden]) .xc')
     rows = [r.inner_text() for r in A.locator('#v-plan .xc').all()]
-    ok(len(rows) == 4 and all('تمرینِ من‌درآوردی' not in r for r in rows) and 'اسمِ این حس چیه؟' in rows[2] and all(x not in A.inner_text('#v-plan') for x in ('٪', 'درصد', 'بی‌اثر')), 'plan list: the exercises, without numbers (his wish)')
+    ok(len(rows) == 4 and all('تمرینِ من‌درآوردی' not in r for r in rows) and 'اسمِ این حس چیه؟' in rows[2] and all(x not in A.inner_text('#v-plan') for x in ('٪', 'درصد', 'بی‌اثر', 'حرف زدن بدونِ دعوا')), 'plan list: the exercises, without numbers (his wish)')
     shot(A, 'M3a-plan', True)
     A.click('#v-plan .xc >> nth=1'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     ex = A.inner_text('#v-exercise')
@@ -142,7 +142,7 @@ with sync_playwright() as p:
     A.wait_for_selector('#busySteps li[data-s="write"].on', timeout=8000)
     ok(A.is_hidden('#busySteps li[data-s="hear"]'), 'later part skips hearing and understanding')
     A.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=30000)
-    co = A.inner_text('#v-consult')
+    co = A.inner_text('#v-consult'); ok('حرف زدن بدونِ دعوا' not in co, 'possibilities: the name of the story is not repeated')
     ok('احتمالاً چی پیش میاد' in co and 'یه قدمِ کوچیک برای این هفته' in co and all(x not in co for x in ('چقدر جواب داده', 'پژوهش ·', 'پشتشه', 'Rusbult', 'Lebow', 'Samuelson', 'Dippel', 'کتابخونه‌مون')) and co.count('٪') == 1 and '۶۲٪' in co and 'از کسایی که این تمرین رو انجام دادن، طبقِ پژوهش‌ها، نتیجه‌ی بهتری' in co, 'possibilities: the paths without numbers and studies; the small step with its one number (his wish)')
     ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['consult'], 'only the new part was written')
     shot(A, 'M4-possibilities', True)
@@ -156,7 +156,7 @@ with sync_playwright() as p:
     ok('۴ تا تمرینِ مخصوصِ خودت' in A.inner_text('#v-archive .svc.bar') and 'همین گوشی و همین مرورگر' in A.inner_text('#v-archive'), 'archive: the exercises on top, and where it can be opened')
     shot(A, 'M10-archive', True)
     A.click('#v-archive .lrow[data-story]'); A.wait_for_selector('#v-story:not([hidden]) [data-kept] .cplay', timeout=8000)
-    ok(HEARD not in A.inner_text('#v-story') and A.locator('#v-story [data-kept] .clip').count() == 1, 'story page: the voice, not its text')
+    ok(HEARD not in A.inner_text('#v-story') and 'حرف زدن بدونِ دعوا' not in A.inner_text('#v-story') and A.locator('#v-story [data-kept] .clip').count() == 1, 'story page: the voice, not its text')
     A.click('#v-story [data-kept] .cplay'); A.wait_for_selector('#v-story [data-kept] .cplay.playing', timeout=5000); ok(True, 'the voice can be heard again')
     A.click('#v-story [data-kept] .cplay')
     ok(A.locator('#v-story .rows >> nth=0').locator('.lrow').count() == 4 and A.locator('#v-story .sec h2').all_inner_texts() == ['چیزایی که گرفتی'], 'story page: all that was given, nothing left to offer')

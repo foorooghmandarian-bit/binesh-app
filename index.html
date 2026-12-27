@@ -93,7 +93,7 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 .st{font:700 min(11.4vw,46px)/1.4 var(--fh);color:var(--ink)}
 .atitle{font:700 min(8vw,32px)/1.6 var(--fh);color:var(--ink);text-wrap:balance}
 .eyebrow{font:400 14px/1.7 var(--f);color:var(--mute);margin-bottom:8px}
-.atitle.kind{font-size:min(9.8vw,38px);line-height:1.5}.about{font:400 17px/1.95 var(--f);color:var(--soft);max-width:23em;margin-top:6px;text-wrap:balance}.about::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lemon);margin-inline-end:9px}
+.atitle.kind{font-size:min(9.8vw,38px);line-height:1.5}
 .lead{font-size:16px;line-height:2.05;color:var(--soft)}
 .hint{font-size:13.5px;line-height:2;color:var(--faint)}
 .cap{font:600 21px/1.6 var(--fh);color:var(--ink)}
@@ -665,6 +665,7 @@ const PLAY = '<svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/
 const WAVE = '<svg class="i" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>';
 const XSVG = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 // What stands in the place of a title is where they want to get to, never what is wrong (his wish). The server makes it (`dest`); where it has none, the page only says that this is their story
+// the name of a story, only where several stand together; no page of its own repeats it (his wish)
 const rowTitle = c => c.quiet ? 'یه ماجرای قبلی' : c.dest || 'روایتِ تو';
 const PARTS = ['analysis', 'plan', 'consult'];
 const SHOWN = ['analysis', 'consult', 'plan']; // the order in which they are offered and listed
@@ -1710,7 +1711,7 @@ function render() {
 const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.caseId) : cases.find(c => c.plan) || null;
 const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '') + '" type="button" ' + attrs + '>' + (mk || '') + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>';
 // a page: its title on lapis, its text on paper
-const spread = o => '<div class="cover' + (o.art ? ' drawn' : o.pic ? ' pic' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.kind ? ' kind' : '') + '">' + o.title + '</h1>' + (o.about ? '<p class="about">' + o.about + '</p>' : '') + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || o.pic || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
+const spread = o => '<div class="cover' + (o.art ? ' drawn' : o.pic ? ' pic' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.kind ? ' kind' : '') + '">' + o.title + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || o.pic || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
 const lost = t => spread({ title: t, body: '<button class="btn" type="button" data-tab="home">صفحه‌ی اول</button>' });
 function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
@@ -1802,7 +1803,7 @@ function renderPlan() {
   const s = JSON.stringify([c, cases.map(x => x.id + (x.plan ? 'p' : '') + (x.analysis ? 'a' : '') + (x.consult ? 'c' : '')), [...pairReady], requested.size]);
   if (sig.plan === s) return; sig.plan = s;
   let h = readyRows() ? '<div class="rows" style="margin-bottom:44px">' + readyRows() + '</div>' : '';
-  const top = { title: c.couple ? 'برنامه‌ی دونفره‌تون' : 'برنامه‌ی تو', kind: 1, about: c.dest ? 'برای ' + esc(c.dest) : '', lead: aim(c, 'plan') };
+  const top = { title: c.couple ? 'برنامه‌ی دونفره‌تون' : 'برنامه‌ی تو', kind: 1, lead: aim(c, 'plan') };
   h += headNote(c) + '<div class="tip"><i aria-hidden="true"></i><p><b>روی هر تمرین بزن؛</b> قدم‌به‌قدم توضیح داده شده که چی کار کنی.</p></div>';
   h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exCard(x, c) })));
   h += madeBy('این برنامه') + moreOptions(c, 'plan') + pairInvite(c);
@@ -1857,7 +1858,7 @@ function renderStory() {
   const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ برای هماهنگی، بهت پیام میدیم') : therapyRow(c);
   const rows = got.map(p => partRow(c, p)), more = rest.map(p => partRow(c, p));
   if (sent) rows.push(ther); else if (urgent(c)) more.unshift(ther); else more.push(ther);
-  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: 'روایتِ تو', kind: 1, about: c.quiet ? '' : esc(c.dest || ''), body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
+  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: 'روایتِ تو', kind: 1, body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
     + (words ? '<div class="sec"' + (c.risk === 'high' ? ' style="margin-top:34px"' : '') + '>' + words + '</div>' : '')
     + '<div class="sec"><h2>چیزایی که گرفتی</h2><div class="rows">' + rows.join('') + '</div></div>'
     + (more.length ? '<div class="sec"><h2>چیزای دیگه‌ای که می‌تونی بگیری</h2><div class="rows">' + more.join('') + '</div></div>' : '') });
@@ -1903,7 +1904,7 @@ function renderAnalysis() {
     h += madeBy('این تحلیل');
   }
   h += moreOptions(c, 'analysis') + pairInvite(c);
-  $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', kind: 1, about: esc(c.dest || ''), lead: aim(c, 'analysis'), body: h });
+  $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', kind: 1, lead: aim(c, 'analysis'), body: h });
 }
 function renderConsult() {
   const c = getCase(S.caseId);
@@ -1918,7 +1919,7 @@ function renderConsult() {
   if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس:</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
   if (k.step) h += '<div class="note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>' + howWell(k.first);
   h += madeBy('این صفحه') + moreOptions(c, 'consult', k.counselor) + pairInvite(c);
-  $('#coBody').innerHTML = spread({ title: 'احتمالات و راه‌های پیشِ روت', kind: 1, about: esc(c.dest || ''), lead: aim(c, 'consult'), body: h });
+  $('#coBody').innerHTML = spread({ title: 'احتمالات و راه‌های پیشِ روت', kind: 1, lead: aim(c, 'consult'), body: h });
 }
 function curEx() {
   const c = getCase(S.caseId), x = c && c.plan ? c.plan.exercises.find(e => e.id === S.exId) : null;
