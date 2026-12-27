@@ -109,6 +109,7 @@ Deno.serve({ port: 8001 }, (req) => {
   if (u.searchParams.has("mailodd")) { const [k, v] = [u.searchParams.get("mailodd")!, u.searchParams.get("value") || ""]; if (v) Deno.env.set(k, v); else Deno.env.delete(k); }
   if (u.searchParams.get("nodest")) for (const c of DB.cases) if (c.data.fx) delete c.data.fx.dest; // stories from the time when they had none
   if (u.searchParams.get("nobooks")) for (const c of DB.cases) if (c.data.fx) delete c.data.fx.notes; // stories understood before the books were asked
+  if (u.searchParams.get("twin")) for (const c of DB.cases.filter((c) => c.data.couple && c.data.pair?.role === "a")) { const id = "twin" + c.id; DB.cases.push({ ...c, id, created_at: new Date(Date.parse(c.created_at || new Date().toISOString()) + 1000).toISOString(), data: { ...structuredClone(c.data), id, createdAt: c.data.createdAt + 1000 } }); } // a second copy, from the time when a second tap made one
   if (u.searchParams.get("oldname")) for (const c of DB.cases) for (const x of c.data.plan?.exercises || []) x.title = "اسمِ قدیمی"; // a plan from the time when the exercises had other names
   if (u.searchParams.get("newday")) DB.usage.length = 0; // the day's counts start again
   if (u.searchParams.get("codeage")) for (const c of DB.codes) c.expires -= +u.searchParams.get("codeage")!; // time goes by for the codes

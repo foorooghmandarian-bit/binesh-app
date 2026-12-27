@@ -1489,9 +1489,12 @@ async function checkPairs() {
     if ([...n].join() !== [...pairReady].join()) { pairReady = n; sig = {}; render(); }
   } catch (e) {}
 }
+let fetching = ''; // the joint result that is just being opened
 async function importPair(cid) {
-  try { const j = await call('pairImport', { caseId: cid }); upsert(j.base); upsert(j.case); pairReady.delete(cid); sig = {}; S.caseId = j.case.id; go(firstView(j.case)); }
-  catch (e) { toast(errText(e)); }
+  if (fetching) return;
+  fetching = cid; sig = {}; render();
+  try { const j = await call('pairImport', { caseId: cid }); upsert(j.base); upsert(j.case); pairReady.delete(cid); fetching = ''; sig = {}; S.caseId = j.case.id; go(firstView(j.case)); }
+  catch (e) { fetching = ''; sig = {}; render(); toast(errText(e)); }
 }
 
 // ---------- therapist form (from the home page or a result) ----------
@@ -1714,7 +1717,7 @@ const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '')
 const spread = o => '<div class="cover' + (o.art ? ' drawn' : o.pic ? ' pic' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.kind ? ' kind' : '') + '">' + o.title + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || o.pic || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
 const lost = t => spread({ title: t, body: '<button class="btn" type="button" data-tab="home">صفحه‌ی اول</button>' });
 function readyRows() {
-  return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
+  return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', fetching === id ? 'داره باز میشه…' : 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
 }
 const waitRow = () => S.pending ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(S.pending.id)) : '';
 function renderHome() {
@@ -1760,7 +1763,8 @@ const ABOUT = {
   plan: c => 'چند تا تمرین برای همین ماجرا، که از ساده‌ترینش شروع میشه. هدف اینه که از همین هفته، یه چیزی عوض بشه.',
 };
 const aim = (c, p) => c.risk === 'high' || c.quiet ? '' : ABOUT[p](c);
-const partRow = (c, p) => lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', PART_NAME[p], c[p] ? PART_READY[p] : PART_WHAT[p]);
+const partName = (c, p) => c.couple && p === 'analysis' ? 'تحلیلِ دونفره' : PART_NAME[p];
+const partRow = (c, p) => lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', partName(c, p), c[p] ? PART_READY[p] : PART_WHAT[p]);
 const therapyRow = (c, note) => lrow('data-open="therapy" data-case="' + esc(c.id) + '"', PART_NAME.therapy, requested.has(c.id) ? 'فرمِت رسیده؛ برای هماهنگی، بهت پیام میدیم'
   : urgent(c) ? 'برای این موضوع، قدمِ بعدیِ درست، حرف زدن با درمانگره' : esc(note || 'جلسه با درمانگرِ مناسبِ تو'));
 function moreOptions(c, curPart, therapyNote) {
@@ -1824,9 +1828,9 @@ function pairInvite(c) {
 const chip = (attrs, tone, label) => '<button class="chip" type="button" data-tone="' + tone + '" ' + attrs + '><i aria-hidden="true"></i>' + label + '</button>';
 function arCase(c) {
   const id = esc(c.id), f = formOf(c.id);
-  const chips = SHOWN.filter(p => c[p]).map(p => chip('data-case="' + id + '" data-to="' + p + '"', p, PART_NAME[p])).join('')
+  const chips = SHOWN.filter(p => c[p]).map(p => chip('data-case="' + id + '" data-to="' + p + '"', p, partName(c, p))).join('')
     + (f ? chip('data-form="' + esc(f.id) + '"', 'therapy', 'فرمِ درمانگر') : requested.has(c.id) ? chip('data-story="' + id + '"', 'therapy', 'فرمِ درمانگر') : '');
-  return '<div class="ar">' + lrow('data-story="' + id + '"', esc(rowTitle(c)), esc(day(c.createdAt)) + (c.couple ? '، دونفره' : ''), mark(c.id)) + '<div class="chips">' + chips + '</div></div>';
+  return '<div class="ar">' + lrow('data-story="' + id + '"', esc(rowTitle(c)), esc(day(c.createdAt)) + (c.couple ? '، نتیجه‌ی دونفره' : ''), mark(c.id)) + '<div class="chips">' + chips + '</div></div>';
 }
 function renderArchive() {
   const p = S.pending, mine = cases.filter(hasAny), alone = forms.filter(f => !hasAny(getCase(f.caseId)));
@@ -1858,7 +1862,7 @@ function renderStory() {
   const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ برای هماهنگی، بهت پیام میدیم') : therapyRow(c);
   const rows = got.map(p => partRow(c, p)), more = rest.map(p => partRow(c, p));
   if (sent) rows.push(ther); else if (urgent(c)) more.unshift(ther); else more.push(ther);
-  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: 'روایتِ تو', kind: 1, body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
+  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: c.couple ? 'نتیجه‌ی دونفره‌تون' : 'روایتِ تو', kind: 1, body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
     + (words ? '<div class="sec"' + (c.risk === 'high' ? ' style="margin-top:34px"' : '') + '>' + words + '</div>' : '')
     + '<div class="sec"><h2>چیزایی که گرفتی</h2><div class="rows">' + rows.join('') + '</div></div>'
     + (more.length ? '<div class="sec"><h2>چیزای دیگه‌ای که می‌تونی بگیری</h2><div class="rows">' + more.join('') + '</div></div>' : '') });
@@ -1893,6 +1897,8 @@ function renderContact() {
   if (sig.contact) return; sig.contact = 1;
   $('#contactBody').innerHTML = '<div class="rows">' + (INFO.contact || []).map(x => out(x.url, (ICON[x.icon] || '') + '<span class="lt"><span class="ltr">' + esc(x.at) + '</span><small>' + esc(x.name) + '</small></span>' + CHEV, 'lrow m')).join('') + '</div>' + (HELP.mail ? '<p class="help">' + esc(HELP.text) + ' <a class="ltr" href="mailto:' + esc(HELP.mail) + '">' + esc(HELP.mail) + '</a></p>' : '');
 }
+// joint results from before 27 Dec 2026 have the headings of an analysis for one person
+const BOTH = { 'چی داره اتفاق می‌افته': 'بینتون چی داره اتفاق می‌افته؟', 'چیزی که شاید نمی‌بینی': 'چیزی که شاید نمی‌بینین', 'از کجا شروع کنی': 'از کجا با هم شروع کنین؟' };
 function renderAnalysis() {
   const c = getCase(S.caseId);
   const s = JSON.stringify([c, requested.has(S.caseId)]);
@@ -1904,12 +1910,12 @@ function renderAnalysis() {
     h += '<p class="pull">برای این ماجرا، هنوز تحلیل نگرفتی.</p><button class="btn" style="margin-top:26px" type="button" data-open="analysis" data-case="' + esc(c.id) + '">تحلیلش رو بگیر</button>';
   } else {
     if (a.summary) h += '<p class="pull"' + (h ? ' style="margin-top:34px"' : '') + '>' + esc(a.summary) + '</p>';
-    h += (a.sections || []).map(x => '<div class="sec"><h2>' + esc(quest(x.h)) + '</h2>' + paras(x.body) + '</div>').join('') + howWell(a.first);
-    if (a.seek) h += '<div class="box"><h2>کِی بهتره با درمانگر حرف بزنی؟</h2><p>' + esc(a.seek) + '</p></div>';
+    h += (a.sections || []).map(x => '<div class="sec"><h2>' + esc(quest(c.couple && BOTH[String(x.h || '').replace(/؟$/, '')] || x.h)) + '</h2>' + paras(x.body) + '</div>').join('') + howWell(a.first);
+    if (a.seek) h += '<div class="box"><h2>کِی بهتره با درمانگر حرف ' + (c.couple ? 'بزنین' : 'بزنی') + '؟</h2><p>' + esc(a.seek) + '</p></div>';
     h += madeBy('این تحلیل');
   }
   h += moreOptions(c, 'analysis') + pairInvite(c);
-  $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', kind: 1, lead: aim(c, 'analysis'), body: h });
+  $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ دونفره‌تون' : 'تحلیلِ روایتِ تو', kind: 1, lead: aim(c, 'analysis'), body: h });
 }
 function renderConsult() {
   const c = getCase(S.caseId);
@@ -1919,12 +1925,12 @@ function renderConsult() {
   const k = c.consult;
   let h = headNote(c);
   if (k.question) h += '<p class="pull"' + (h ? ' style="margin-top:34px"' : '') + '>' + esc(k.question) + '</p>';
-  h += '<div class="sec"><h2 class="cap">راه‌هایی که پیشِ روته</h2>' + (k.options || []).map(o => '<div class="optc"><h3>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">'
-    + [['احتمالاً چی پیش میاد؟', o.likely], ['چی به دست میاری؟', o.gain], ['چی می‌پردازی؟', o.cost], ['کِی به دردت می‌خوره؟', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p></div>').join('') + '</div></div>').join('') + '</div>';
-  if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس:</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
+  h += '<div class="sec"><h2 class="cap">راه‌هایی که پیشِ ' + (c.couple ? 'روتونه' : 'روته') + '</h2>' + (k.options || []).map(o => '<div class="optc"><h3>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">'
+    + [['احتمالاً چی پیش میاد؟', o.likely], [c.couple ? 'چی به دست میارین؟' : 'چی به دست میاری؟', o.gain], [c.couple ? 'چی می‌پردازین؟' : 'چی می‌پردازی؟', o.cost], [c.couple ? 'کِی به دردتون می‌خوره؟' : 'کِی به دردت می‌خوره؟', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p></div>').join('') + '</div></div>').join('') + '</div>';
+  if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از ' + (c.couple ? 'خودتون بپرسین' : 'خودت بپرس') + ':</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
   if (k.step) h += '<div class="note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>' + howWell(k.first);
   h += madeBy('این صفحه') + moreOptions(c, 'consult', k.counselor) + pairInvite(c);
-  $('#coBody').innerHTML = spread({ title: 'احتمالات و راه‌های پیشِ روت', kind: 1, lead: aim(c, 'consult'), body: h });
+  $('#coBody').innerHTML = spread({ title: c.couple ? 'احتمالات و راه‌های پیشِ روتون' : 'احتمالات و راه‌های پیشِ روت', kind: 1, lead: aim(c, 'consult'), body: h });
 }
 function curEx() {
   const c = getCase(S.caseId), x = c && c.plan ? c.plan.exercises.find(e => e.id === S.exId) : null;
@@ -1938,9 +1944,9 @@ function renderExercise() {
     sig.ex = s; $('#logBox').hidden = !x;
     if (!x) { $('#exBody').innerHTML = lost('این تمرین پیدا نشد.'); return; }
     $('#exBody').innerHTML = spread({ eye: esc([x.group, x.freq].filter(Boolean).join('، ')), title: esc(x.title), lead: x.short ? esc(x.short) : '', pic: drawingOf(c, x), body:
-      (x.why ? '<div class="sec"><h2>چرا به دردت می‌خوره؟</h2>' + paras(x.why) + '</div>' : '')
+      (x.why ? '<div class="sec"><h2>چرا به ' + (c.couple ? 'دردتون' : 'دردت') + ' می‌خوره؟</h2>' + paras(x.why) + '</div>' : '')
       + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
-      + (x.ifthen ? '<div class="pact"><b>قرارت با خودت</b>' + esc(x.ifthen) + '</div>' : '')
+      + (x.ifthen ? '<div class="pact"><b>' + (x.group === 'برای دوتاتون' ? 'قرارتون با هم' : 'قرارت با خودت') + '</b>' + esc(x.ifthen) + '</div>' : '')
       + (x.watch ? '<div class="note" style="margin-top:14px">' + esc(x.watch) + '</div>' : '')
       + (x.caution ? '<p class="hint" style="margin-top:18px">حواست باشه: ' + esc(x.caution) + '</p>' : '')
       + (c.quiet ? QUIET_NOTE : '') });

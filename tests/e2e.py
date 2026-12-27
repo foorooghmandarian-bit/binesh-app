@@ -204,19 +204,25 @@ with sync_playwright() as p:
     ok('داره آماده میشه' in B.inner_text('#homeExtra'), 'not waiting: home says it is being prepared'); tell(B); ok('داره آماده میشه' in B.inner_text('#tellExtra'), 'not waiting: and so does the page where it was told')
     B.click('[data-tab=archive]'); ok('داره آماده میشه' in B.inner_text('#v-archive'), 'not waiting: so does the archive')
     B.wait_for_selector('#toast:has-text("آماده شد؛ از «مسیرِ من»")', timeout=30000)
-    ok(B.locator('#v-archive .chip').all_inner_texts() == ['تحلیل', 'احتمالات'] and 'دونفره' in B.inner_text('#v-archive .ar') and 'داره آماده میشه' not in B.inner_text('#v-archive'), 'told when ready; the result is in the archive')
+    ok(B.locator('#v-archive .chip').all_inner_texts() == ['تحلیلِ دونفره', 'احتمالات'] and 'نتیجه‌ی دونفره' in B.inner_text('#v-archive .ar') and 'داره آماده میشه' not in B.inner_text('#v-archive'), 'told when ready; the result is in the archive')
     B.click('#v-archive .chip[data-to="analysis"]'); B.wait_for_selector('#v-analysis:not([hidden]) .sec')
-    ok('شما' in B.inner_text('#v-analysis h1'), 'joint analysis opens')
+    ok('دونفره' in B.inner_text('#v-analysis h1') and 'بینتون چی داره اتفاق می‌افته؟' in B.inner_text('#v-analysis') and 'هر دوتون' in B.inner_text('#v-analysis .lead'), 'joint analysis opens, and says that it is for both')
     B.click('[data-tab=home]'); B.wait_for_selector('#v-home:not([hidden])')
     tell(B); ok(B.input_value('#story') == '' and B.is_hidden('#pairNote .note'), 'draft cleared after the result arrived')
-    B.goto('about:blank'); B.goto(link); B.wait_for_selector('#v-analysis:not([hidden]) .sec'); ok('شما' in B.inner_text('#v-analysis h1'), 'the link opened again later leads to the joint result')
+    B.goto('about:blank'); B.goto(link); B.wait_for_selector('#v-analysis:not([hidden]) .sec'); ok('دونفره' in B.inner_text('#v-analysis h1'), 'the link opened again later leads to the joint result')
     ctxG, G = new_page(browser, 'G'); G.goto(link); G.wait_for_selector('#pairNote :text("قبلاً نتیجه‌ی دونفره")'); ok(G.evaluate("!JSON.parse(localStorage.getItem('binesh-state')).draft.pair"), 'a third phone gets nothing from a used link'); ctxG.close()
 
     # ---- A imports the joint result
     A.click('[data-tab=home]'); A.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
-    A.wait_for_selector('#homeExtra [data-import]', timeout=8000); A.click('#homeExtra [data-import]')
-    A.wait_for_selector('#v-analysis:not([hidden]) .sec')
-    ok('شما' in A.inner_text('#v-analysis h1') and 'آماده‌ست' in A.inner_text('#v-analysis [data-open="consult"]'), 'first partner opens the joint result')
+    A.wait_for_selector('#homeExtra [data-import]', timeout=8000)
+    # someone impatient: two taps at once and a third one while it opens
+    A.evaluate("(() => { const b = document.querySelector('#homeExtra [data-import]'); b.click(); b.click(); })()"); say = A.inner_text('#homeExtra'); A.evaluate("document.querySelector('#homeExtra [data-import]')?.click()")
+    A.wait_for_selector('#v-analysis:not([hidden]) .sec'); A.wait_for_timeout(900)
+    ok('داره باز میشه' in say, 'the joint result says that it is opening')
+    ok(sum(1 for x in hook()['DB']['cases'] if x['data'].get('couple') and (x['data'].get('pair') or {}).get('role') == 'a') == 1, 'three taps bring one joint result')
+    ok('دونفره' in A.inner_text('#v-analysis h1') and 'آماده‌ست' in A.inner_text('#v-analysis [data-open="consult"]'), 'first partner opens the joint result')
+    A.click('#v-analysis [data-open="consult"]'); A.wait_for_selector('#v-consult:not([hidden]) .optc'); jc = A.inner_text('#v-consult'); ok('پیشِ روتون' in jc and 'چی به دست میارین؟' in jc and 'از خودتون بپرسین' in jc and 'میاری؟' not in jc, 'joint possibilities speak to both')
+    A.click('[data-tab=archive]'); A.wait_for_timeout(300); ok(A.locator('#v-archive .ar:has-text("نتیجه‌ی دونفره")').count() == 1 and A.locator('#v-archive .chip:has-text("تحلیلِ دونفره")').count() == 1, 'the archive shows the joint result once, and says what it is'); shot(A, 'M21-joint-archive', True)
 
     # ---- C: reload in the middle of a job; it resumes and finishes
     hook('?slow=2500')

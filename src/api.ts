@@ -497,14 +497,20 @@ function fxText(fx: Any) {
 
 const NO_NUMBERS = "Never write a percentage, a number of studies or a promise of success, and never point to a figure or a source as if it stood on the page.";
 const TASK: Record<Part, (couple: boolean) => string> = {
-  analysis: () => `Task: write the analysis they will read.
+  analysis: (couple) => `Task: write the analysis they will read.
 - "summary": two sentences with the heart of it, in plain words they would recognise as their own situation.
-- "sections": exactly four, in this order; each "body" is one or two short paragraphs separated by a blank line:
+` + (couple ? `  They read this together, so it has to be plain from the first line on that both were heard: what both of them want, and what keeps getting in between.
+- "sections": exactly four, in this order; each "body" is one or two short paragraphs separated by a blank line. «شما» throughout, never «تو»; as much about the one as about the other:
+  1. "h": «بینتون چی داره اتفاق می‌افته؟» — the loop between the two, step by step: what the one does, what that sets off in the other, what the other does then, and how it comes round again. Take in something concrete from each side, but only what the other one saw or knows as well.
+  2. "h": «چرا این‌جوری میشه؟» — the mechanism between them, explained simply: what the book notes understand about it, backed by the research cards; this is where they do their work.
+  3. "h": «هر کدومتون شاید چی حس می‌کنین؟» — two paragraphs, one for each of them, told apart by what they do («اونی که …»): the softer feeling or need that may lie underneath, and how it may look to the other; as careful possibilities. End with one strength the two of them show.
+  4. "h": «از کجا با هم شروع کنین؟» — one concrete first step for this week that needs both, small enough to do tomorrow: what the one does, what the other does, and what to watch for. Take it from what the book notes say helps; if a technique card does the same thing, build it on that card.
+` : `- "sections": exactly four, in this order; each "body" is one or two short paragraphs separated by a blank line:
   1. "h": «چی داره اتفاق می‌افته؟» — the loop, step by step, with their own details (the formulation's cycle).
   2. "h": «چرا این‌جوری میشه؟» — the mechanism underneath, explained simply: what the book notes understand about it, backed by the research cards; this is where they do their work.
   3. "h": «چیزی که شاید نمی‌بینی» — the softer feeling or need underneath, or what the other side may be living through, as a careful possibility (the book note on what lies underneath belongs here); name one strength they already show.
   4. "h": «از کجا شروع کنی؟» — one concrete first step for this week, small enough to do tomorrow, and what to watch for. Take it from what the book notes say helps; if a technique card does the same thing, build it on that card.
-- "research": 1 to 3 cards you actually used: {"id": the card id, "idea": one Persian sentence on what this finding means for THEIR situation, not the general finding}.
+`) + `- "research": 1 to 3 cards you actually used: {"id": the card id, "idea": one Persian sentence on what this finding means for THEIR situation, not the general finding}.
 - "seek": one sentence on when talking to a therapist about this would be wise, following the level of care (for "therapy": now). "" only at level "self" with nothing to add.
 - "first": the id of the technique card the first step in section 4 is built on, or "" if it is not built on one. ${NO_NUMBERS}
 
@@ -529,8 +535,9 @@ For each exercise:
 
 Reply with only this JSON:
 {"risk":"none","exercises":[{"tech":"...","src":"...","group":"...","short":"...","freq":"...","why":"...","steps":["..."],"ifthen":"...","watch":"...","caution":""}]}`,
-  consult: () => `Task: lay out the possibilities in front of them the way a good counselor would: not deciding for them, but showing the real paths and what each tends to lead to.
-- "question": the core decision or question they face, in one sentence, the way they would put it (the formulation's "decision"; if there is no real decision, the question is how to respond to the situation).
+  consult: (couple) => `Task: lay out the possibilities in front of them the way a good counselor would: not deciding for them, but showing the real paths and what each tends to lead to.
+` + (couple ? `- They read this together: «شما» throughout, never «تو». The question is the one both of them stand before, and gain and cost say what a path means for the one and for the other where that differs, without siding. "ask" are questions the two can ask themselves and each other; "step" is something they do together.
+` : "") + `- "question": the core decision or question they face, in one sentence, the way they would put it (the formulation's "decision"; if there is no real decision, the question is how to respond to the situation).
 - "options": 2 to 4 realistic paths, including leaving things as they are when that is a real option. For each:
   "name" (2 to 5 words); "what" (what taking this path concretely means for them);
   "likely" (what tends to happen on this path, as a likelihood, never a certainty or a number; rest it on a research card or a book note where one fits, otherwise on what they told you);
@@ -868,6 +875,9 @@ async function runB(dev: string, id: string, k: string) {
 
 // ---------- actions ----------
 const hasPart = (c: Any) => PARTS.some((p) => c?.[p]);
+// the code of a joint result that has come to the first partner
+const jointOf = (c: Any): string => c?.couple && c.pair?.role === "a" ? String(c.pair.code || "") : "";
+const usedBy = (c: Any) => Object.values(c.logs || {}).reduce((n: number, l) => n + arr(l).length, 0) * 10 + PARTS.filter((p) => c[p]).length;
 const running = (c: Any) => c?.job?.state === "run" && Date.now() - (c.job.t || c.job.at || 0) < STALE;
 // Stories from before 27 Dec 2026 have no «dest». It is made once, from the formulation that is there already, after the phone has got its answer.
 const destless = (c: Any) => !!c.fx && hasPart(c) && !running(c) && !c.fx.dest && !c.dest && !(c.destTry >= 3) && c.risk !== "high" && !unsafe(c.fx);
@@ -884,9 +894,12 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
   async cases(dev, _b, _ip, raw) {
     const { data, error } = await SB.from("cases").select("data").eq("device", dev).order("created_at", { ascending: false }).limit(100);
     if (error) throw error;
-    const keep: Any[] = [], junk: string[] = [];
+    const keep: Any[] = [], junk: string[] = [], joint = new Map<string, Any>();
+    // copies from before 27 Dec 2026: of two that hold the same joint result only the one that was used more is shown, or else the older one
+    for (const r of data || []) { const k = jointOf(r.data), t = joint.get(k); if (k && (!t || usedBy(r.data) >= usedBy(t))) joint.set(k, r.data); }
     for (const r of data || []) {
-      const c = r.data;
+      const c = r.data, k = jointOf(c);
+      if (k && joint.get(k) !== c) continue;
       if (hasPart(c) || running(c)) keep.push(strip(c));
       else if (Date.now() - (Number(c.createdAt) || 0) > 3_600_000) junk.push(c.id);
     }
@@ -1094,12 +1107,17 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     const p = await getPair(base.pair.code);
     if (!p || !p.result) throw new Fail("pair");
     const r = p.result;
-    const n = {
-      id: newId(), createdAt: Date.now(), story: base.story, heard: base.heard || "", fx: r.fx || null, topic: r.topic || base.topic, area: "rel",
+    // it comes once, however often it is asked for: an impatient second tap used to make a second copy (27 Dec 2026). The id follows from the code,
+    // so that two calls at the same moment write the same row
+    const { data: mine, error } = await SB.from("cases").select("data").eq("device", dev).order("created_at", { ascending: true }).limit(300);
+    if (error) throw error;
+    const had = (mine || []).map((x: Any) => x.data).find((x: Any) => jointOf(x) === p.code);
+    const n = had || {
+      id: "j" + (await sha("binesh-joint:" + p.code)).slice(0, 22), createdAt: Date.now(), story: base.story, heard: base.heard || "", fx: r.fx || null, topic: r.topic || base.topic, area: "rel",
       title: r.title || base.title, risk: r.risk || "none", level: r.level || "", voices: [], analysis: r.analysis || null, plan: r.plan || null, consult: r.consult || null,
       logs: {}, couple: true, pair: { code: p.code, role: "a", done: true }, job: null,
     };
-    await putCase(dev, n);
+    if (!had) await putCase(dev, n);
     const done = await patch(dev, base.id, { pair: { ...base.pair, done: true } });
     return out({ base: strip(done), case: strip(n) });
   },

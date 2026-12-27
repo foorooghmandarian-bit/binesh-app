@@ -212,6 +212,9 @@ ok(c5['couple'] and c5.get('analysis') and c5.get('consult') and len(cp) == 4 an
 ready = call('pairCheck', A)['ready']
 imp = call('pairImport', A, caseId=cid2)
 ok(ready == [cid2] and imp['case']['couple'] and imp['case'].get('analysis') and imp['case'].get('consult') and 'fx' not in imp['case'] and imp['base']['pair']['done'], 'first partner receives the joint result')
+again = call('pairImport', A, caseId=cid2); ok(again['case']['id'] == imp['case']['id'] and sum(1 for x in hook()['DB']['cases'] if x['data'].get('couple') and (x['data'].get('pair') or {}).get('role') == 'a') == 1, 'asked for a second time, the joint result is the same one and not a copy')
+hook('?twin=1'); both = [x for x in call('cases', A)['cases'] if x['couple']]; ok(len([x for x in hook()['DB']['cases'] if x['data'].get('couple') and x['data']['pair']['role'] == 'a']) == 2 and [x['id'] for x in both] == [imp['case']['id']], 'of two copies from before only one is shown')
+jp = [p for p in cp if p['kind'] in ('analysis', 'consult')]; ok(len(jp) == 2 and all('never «تو»' in p['user'] for p in jp) and 'هر کدومتون شاید چی حس می‌کنین؟' in [p for p in jp if p['kind'] == 'analysis'][0]['user'] and 'چیزی که شاید نمی‌بینی' not in [p for p in jp if p['kind'] == 'analysis'][0]['user'], 'a joint analysis is asked for both: what lies between them, and what each of the two may feel')
 jid = imp['case']['id']; n = len(L['prompts'])
 call('start', A, case={'id': jid}, parts=['plan']); cj = wait(A, jid)
 last = hook()['LOG']['prompts'][n:]
@@ -225,6 +228,13 @@ hook('?flags=violence&risk=watch'); E2 = tok(); ce = new_id()
 call('start', E2, case={'id': ce, 'story': 'هر بار دیر میام خونه بهم گیر میده و من هم داد می‌زنم.'}, parts=['analysis'], pairCode=pc2); c = wait(E2, ce)
 ok(c['job']['state'] == 'fail' and c['job']['code'] == 'solo' and not c.get('analysis') and c['risk'] == 'none' and not c.get('quiet') and call('pairCheck', D)['ready'] == [], 'couple: no joint result and no hint when there may be violence')
 hook('?flags=&risk=none')
+
+# 6c. two taps at the same moment
+from concurrent.futures import ThreadPoolExecutor
+D3 = tok(); cd3 = new_id(); call('start', D3, case={'id': cd3, 'story': STORY}, parts=['analysis']); wait(D3, cd3); pc3 = call('pairCreate', D3, caseId=cd3)['case']['pair']['code']
+E3 = tok(); ce3 = new_id(); call('start', E3, case={'id': ce3, 'story': 'هر بار دیر میام خونه بهم گیر میده.'}, parts=['analysis'], pairCode=pc3); wait(E3, ce3)
+with ThreadPoolExecutor(4) as ex_: two = list(ex_.map(lambda _: call('pairImport', D3, caseId=cd3)['case']['id'], range(4)))
+ok(len(set(two)) == 1 and len([x for x in call('cases', D3)['cases'] if x['couple']]) == 1, 'four taps at the same moment: one joint result'); call('wipe', E3); call('wipe', D3)
 
 # 7. wipe by the second partner removes their words everywhere
 call('wipe', C); st = hook()
