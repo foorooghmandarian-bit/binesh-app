@@ -124,11 +124,11 @@ with sync_playwright() as p:
     ok(list(shapes) == [rq['case_id']] and 2 < len(shapes[rq['case_id']]) <= 120 and '"lv"' not in json.dumps(hook()['DB']), "the shape of the voice is kept on the phone only")
     shot(A, 'M2-analysis', True)
 
-    A.click('#v-analysis [data-open="plan"]'); A.wait_for_selector('#v-plan:not([hidden]) .exrow')
-    rows = [r.inner_text() for r in A.locator('#v-plan .exrow').all()]
+    A.click('#v-analysis [data-open="plan"]'); A.wait_for_selector('#v-plan:not([hidden]) .xc')
+    rows = [r.inner_text() for r in A.locator('#v-plan .xc').all()]
     ok(len(rows) == 4 and all('تمرینِ من‌درآوردی' not in r for r in rows) and 'اسم گذاشتن روی احساس' in rows[2] and all(x not in A.inner_text('#v-plan') for x in ('٪', 'درصد', 'بی‌اثر')), 'plan list: the exercises, without numbers (his wish)')
     shot(A, 'M3a-plan', True)
-    A.click('#v-plan .exrow >> nth=1'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
+    A.click('#v-plan .xc >> nth=1'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     ex = A.inner_text('#v-exercise')
     ok('چرا به دردت می‌خوره' in ex and 'قدم‌به‌قدم' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'وقفه‌ی بیست‌دقیقه‌ای' in ex, 'exercise page: why, step by step, if-then and caution')
     ok(all(x not in ex for x in ('چقدر جواب میده', '٪', 'Levenson', 'Fight Right', 'Shadish', 'کتابِ')) and A.locator('#v-exercise a[href*="doi.org"]').count() == 0, 'exercise page: no numbers, no studies, no books (his wish)')
@@ -164,7 +164,7 @@ with sync_playwright() as p:
     ok('آرین تست' in fo and '@test_user' in fo and 'عصرها' in fo and 'درمانگری که انتخاب کردی' in fo and 'آرین فروغمند' in fo and A.locator('#v-form [data-kept] .cplay').count() == 1, 'the form that was sent can be read again, with its voice and the therapist')
     A.go_back(); A.wait_for_selector('#v-story:not([hidden])'); A.go_back(); A.wait_for_selector('#v-archive:not([hidden])'); A.wait_for_timeout(400)
     A.reload(); A.wait_for_load_state('networkidle'); A.wait_for_selector('#v-archive .ar'); ok(A.locator('#v-archive .chip').count() == 4, 'the archive is still there after a reload')
-    A.click('#v-archive .svc.bar'); A.wait_for_selector('#v-plan:not([hidden]) .exrow'); A.click('#v-plan .exrow >> nth=0'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
+    A.click('#v-archive .svc.bar'); A.wait_for_selector('#v-plan:not([hidden]) .xc'); A.click('#v-plan .xc >> nth=0'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     A.fill('#logIn', 'امشب امتحانش کردم.'); A.click('#logSave'); A.wait_for_selector('#logHist:has-text("امشب امتحانش کردم")'); A.click('[data-tab=archive]')
     ok('۱ بار انجامشون دادی' in A.inner_text('#v-archive .svc.bar'), 'archive counts the exercises that were done')
 
@@ -224,8 +224,8 @@ with sync_playwright() as p:
     C.click('[data-pick="plan"]'); C.click('#s2next'); C.wait_for_selector('#busy:not([hidden])')
     C.wait_for_timeout(600); C.reload(); C.wait_for_load_state('networkidle')
     ok(C.is_visible('#busy'), 'after a reload the waiting screen comes back')
-    C.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=40000)
-    n = C.locator('#v-plan .exrow').count(); tell(C); ok(n == 4 and C.input_value('#story') == '', 'job finished across the reload')
+    C.wait_for_selector('#v-plan:not([hidden]) .xc', timeout=40000)
+    n = C.locator('#v-plan .xc').count(); tell(C); ok(n == 4 and C.input_value('#story') == '', 'job finished across the reload')
     hook('?slow=900')
 
     # ---- D: therapists, and the form straight from there
@@ -333,7 +333,7 @@ with sync_playwright() as p:
     F.click('#backBtn'); ok(F.is_visible('#v-tell') and F.input_value('#story') == STORY_C, 'back from the choices after a reload: to what was told, not to the first page')
     F.evaluate("localStorage.setItem('binesh-state', JSON.stringify({ view: 'home', draft: { story: '" + STORY_C + "', voices: [], picks: ['plan'] } }))"); F.goto('about:blank'); F.goto(BASE); F.wait_for_load_state('networkidle')
     ok(F.is_visible('#v-tell') and F.input_value('#story') == STORY_C, 'told on the first page, before telling had a page of its own: the words are not lost'); F.click('#s1next')
-    n = len(hook()['LOG']['prompts']); F.click('#s2next'); F.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=30000)
+    n = len(hook()['LOG']['prompts']); F.click('#s2next'); F.wait_for_selector('#v-plan:not([hidden]) .xc', timeout=30000)
     ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['fx', 'plan'], 'only the chosen part is made')
     F.evaluate("localStorage.setItem('binesh-state', JSON.stringify({ ver: 2, view: 'method', draft: { story: '', voices: [], picks: [] } }))"); F.goto('about:blank'); F.goto(BASE); F.wait_for_load_state('networkidle')
     ok(F.is_visible('#v-home') and F.locator('[data-tab=method], [data-go=method], #v-method').count() == 0, 'the method page is gone; a visit saved there opens on the first page')
@@ -366,13 +366,13 @@ with sync_playwright() as p:
     hook('?flags=violence&risk=watch')
     ctxQ, Q = new_page(browser, 'Q')
     tell(Q); Q.fill('#story', 'از واکنشش می‌ترسم. گوشیم رو چک می‌کنه و نمی‌ذاره دوستام رو ببینم.'); Q.click('#s1next'); Q.wait_for_selector('#consent:not([hidden])'); Q.click('#consentYes')
-    Q.click('[data-pick="plan"]'); Q.click('[data-pick="therapy"]'); Q.fill('#pName', 'ن'); Q.fill('#pContact', '@n_test'); Q.click('#s2next'); Q.wait_for_selector('#v-plan:not([hidden]) .exrow', timeout=30000)
+    Q.click('[data-pick="plan"]'); Q.click('[data-pick="therapy"]'); Q.fill('#pName', 'ن'); Q.fill('#pContact', '@n_test'); Q.click('#s2next'); Q.wait_for_selector('#v-plan:not([hidden]) .xc', timeout=30000)
     ok(Q.evaluate("JSON.parse(localStorage.getItem('binesh-forms')).every(f => f.hush && !f.problem && !f.contact)"), 'fear at home: the form that went along keeps no words on the phone')
     qp = Q.inner_text('#v-plan')
     ok('٪' not in qp, 'fear at home: no success rates')
     ok('حواست به امنیتت باشه' in qp and '116 016' in qp and 'نقشه‌ی امنیتِ بی‌سروصدا' in qp and Q.locator('#v-plan [data-pair]').count() == 0, 'fear at home: safety note and quiet plan, no partner code')
     shot(Q, 'M9-quiet', True)
-    Q.click('#v-plan .exrow >> nth=0'); Q.wait_for_selector('#v-exercise:not([hidden]) .steps li')
+    Q.click('#v-plan .xc >> nth=0'); Q.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     ok('Lundy Bancroft' not in Q.inner_text('#v-exercise') and 'همین حالا پاکش کن' in Q.inner_text('#v-exercise'), 'quiet exercise shows the erase button')
     Q.click('[data-tab=archive]')
     ok('یه ماجرای قبلی' in Q.inner_text('#v-archive .ar') and 'دیر اومدن' not in Q.inner_text('#v-archive'), 'fear at home: the title is not shown in the archive')
@@ -401,7 +401,7 @@ with sync_playwright() as p:
     def sign_in(pg, mail):
         pg.click('[data-tab=archive]'); pg.click('#v-archive [data-go=mail]'); pg.wait_for_selector('#mailForm:not([hidden])'); pg.fill('#mailIn', mail); pg.click('#mailGo')
         pg.wait_for_selector('#codeMail:not([hidden])', timeout=8000); pg.locator('#codeNum').press_sequentially(code()); pg.wait_for_selector('#v-archive:not([hidden])', timeout=8000)
-    Q.click('#v-story [data-open="plan"]'); Q.wait_for_selector('#v-plan:not([hidden]) .exrow')
+    Q.click('#v-story [data-open="plan"]'); Q.wait_for_selector('#v-plan:not([hidden]) .xc')
     qm = Q.evaluate("JSON.parse(localStorage.getItem('binesh-mail')).mail") and Q.locator('#v-plan [data-go=mail]').count() == 0; Q.click('[data-tab=archive]')
     ok(qm and Q.locator('#v-archive [data-go=mail]').count() == 0 and Q.locator('#v-archive [data-wipe]').count() == 1 and D.locator('#v-home [data-go=mail]').count() == 0, 'e-mail: not offered on the first page, nor to someone who has to fear a person at home')
     A.goto(BASE); A.wait_for_load_state('networkidle'); A.click('[data-tab=archive]'); n = A.locator('#v-archive .ar').count(); titles = A.locator('#v-archive .ar .lt').all_inner_texts()

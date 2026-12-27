@@ -26,6 +26,7 @@
 <link rel="preload" href="fonts/Vazirmatn-fa.woff2" as="font" type="font/woff2" crossorigin>
 <script src="config.js"></script>
 <script src="info.js"></script>
+<script src="art/small.js"></script>
 <style>
 /* ---------- type: Estedad for headings, Vazirmatn for text, buttons and forms, Manrope for English ---------- */
 @font-face{font-family:Estedad;src:url(fonts/Estedad-fa.woff2) format("woff2");font-weight:600 700;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F}
@@ -244,13 +245,27 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .nt{margin-inline-end:10px}
 .tip{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;font-size:15.5px;line-height:1.95;color:var(--soft)}.tip b{font-weight:500;color:var(--ink)}
 .tip i{position:relative;width:44px;height:44px}.tip i::before,.tip i::after{content:"";position:absolute;inset:0;margin:auto;border-radius:50%}.tip i::before{width:16px;height:16px;background:var(--lemon)}.tip i::after{width:38px;height:38px;border:1.5px solid var(--deep);animation:tap 3.2s var(--ease) infinite}@keyframes tap{0%{transform:scale(.42);opacity:0}18%{opacity:.9}62%,to{transform:none;opacity:0}}@media (prefers-reduced-motion:reduce){.tip i::after{animation:none;opacity:.35}}
-.exrow{display:block;width:100%;text-align:right;padding:24px 0 22px;border:0;background:none;color:var(--ink)}
-.exrow>b{display:block;font:600 19.5px/1.7 var(--fh)}.exrow p{font-size:15px;line-height:2;color:var(--soft);margin-top:2px}
-.exrow .meta{display:flex;justify-content:space-between;gap:10px;font:400 13.5px/1.8 var(--f);color:var(--faint);margin-top:10px}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--hair)}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--hair);color:var(--soft)}
-.steps li::before{content:counter(s,persian);width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--deep);display:grid;place-items:center;font:700 18px/1 var(--fh)}
-#exBody .page{padding-bottom:0;min-height:0}#logBox{padding-top:56px}.hist div{border-top:1px solid var(--hair);padding:14px 0;color:var(--soft);font-size:15px;line-height:2}.hist time{display:block;color:var(--faint);font:400 13.5px/1.8 var(--f)}
+/* a card for each exercise, with a small line drawing (art/small.js); three colours take turns */
+.xs{display:grid;gap:14px}
+.xc{--ln:var(--deep);--pf:var(--paper);--sn:var(--lemon);--dim:.55;position:relative;display:grid;grid-template-columns:1fr 156px;grid-template-rows:auto auto 1fr;width:100%;padding:24px 22px 0;border:0;border-radius:28px;background:#CCD7CE;color:var(--deep);text-align:right;overflow:hidden;transition:transform .35s var(--ease)}
+.xc:nth-child(3n+2){background:#C5D6DA}.xc:nth-child(3n){--ln:var(--paper);--pf:var(--deep);--dim:.9;background:var(--deep);color:var(--paper)}
+.xc:active{transform:scale(.985)}.xc>b,.xc>p{grid-column:1/-1}.xc>b{font:700 25px/1.5 var(--fh);text-wrap:balance}.xc>p{font-size:15.5px;line-height:1.95;margin-top:5px;opacity:.95}
+.xc .mt{align-self:end;padding:14px 0 24px;font:400 14px/1.8 var(--f)}.xc .mt small{display:block;font-size:14px;opacity:.92}
+.go{display:inline-flex;align-items:center;gap:9px;margin-top:10px;padding:7px 15px 8px;border:1.4px solid var(--ln);border-radius:99px;font:500 14px/1.6 var(--f)}.go svg{width:17px;height:17px;margin-inline-end:-2px}
+.mo{display:block;fill:none;stroke:var(--ln);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mo .sn{fill:var(--sn);stroke:none}
+.xc .mo{width:168px;height:137px;margin:0 0 -6px -18px;align-self:end;justify-self:end}
+.xc .mo .sn{animation:sunny 1.2s var(--ease) both .35s}@keyframes sunny{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+/* one exercise: its drawing stands at the foot of the coloured field, the steps are stops on a way */
+.cover.pic>.in{padding-bottom:196px}.cover.pic .mo{--ln:var(--deep);--pf:var(--paper);--sn:var(--lemon);--dim:.55;position:absolute;left:calc(var(--gut) - 14px);bottom:-1px;width:226px;height:184px}
+.steps{list-style:none;margin:10px 0 0;padding:0;counter-reset:s;display:grid}
+.steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;padding-bottom:30px;color:var(--soft)}.steps li:last-child{padding-bottom:4px}
+.steps li::before{content:counter(s,persian);position:relative;z-index:1;width:52px;height:52px;border-radius:50%;background:#CCD7CE;color:var(--deep);display:grid;place-items:center;box-sizing:border-box;padding-bottom:3px;font:700 25px/1 var(--fh)}
+.steps li:nth-child(3n+2)::before{background:#C5D6DA}.steps li:first-child::before{background:var(--lemon)}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:25.25px;top:52px;bottom:0;width:1.5px;background:repeating-linear-gradient(var(--hair2) 0 5px,transparent 5px 11px)}
+.steps span{align-self:center;padding:8px 0 0;line-height:2.05}
+.pact{margin-top:46px;padding:26px 24px 28px;border-radius:28px;background:var(--deep);color:var(--paper);font-size:17px;line-height:2.05}.pact b{display:block;font:600 20px/1.7 var(--fh);margin-bottom:4px}.pact b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--lemon);margin-inline-end:10px}
+.pact+.note{background:#C5D6DA}
+#logIn{min-height:72px}#exBody .page{padding-bottom:0;min-height:0}#logBox{padding-top:56px}.hist div{border-top:1px solid var(--hair);padding:14px 0;color:var(--soft);font-size:15px;line-height:2}.hist time{display:block;color:var(--faint);font:400 13.5px/1.8 var(--f)}
 .kv{margin-top:16px;display:grid}.kv>div{border-top:1px solid var(--hair);padding:14px 0}.kv>div:last-child{padding-bottom:0}
 .kv small{display:block;font:400 13.5px/1.8 var(--f);color:var(--faint)}.kv p{font-size:15.5px;line-height:2;color:var(--soft)}
 .optc+.optc{margin-top:54px}.optc h3{font:600 22px/1.7 var(--fh);color:var(--ink)}.optc>p{color:var(--soft)}.sec h2.cap{font:400 14px/1.8 var(--f);color:var(--faint);margin-bottom:0}
@@ -337,7 +352,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .btn{width:auto;min-width:240px}.btn.sm{min-width:0}.acts2 .btn{width:100%}
   .atitle{font-size:44px;line-height:1.5}.atitle br{display:inline}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
   .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 30px)}
-  .page{padding-top:70px}
+  .page{padding-top:70px}.xs{grid-template-columns:1fr 1fr;gap:18px}.xc{padding:28px 28px 0}.xc>b{font-size:27px}.cover.pic>.in{padding-bottom:120px;min-height:420px}.cover.pic .mo{width:290px;height:236px}.cover.pic :is(.eyebrow,.atitle,.lead){max-width:calc(100% - 330px)}
   .cap{font-size:25px}.small{width:64px;height:64px;top:132px}
 }
 @media (min-width:1000px){
@@ -361,7 +376,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .dock{position:static;background:none;padding:34px 0 0;margin:0}.step{padding-top:118px;padding-bottom:60px}.st{font-size:56px}
   .small{left:calc(50% - 330px + 20px);top:150px}
 }
-@media (hover:hover){.lrow:hover>svg.i{transform:translateX(-6px)}.btn:not(:disabled):hover{opacity:.92}.svc:hover b,.exrow:is(button):hover>b{text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:1px;text-underline-offset:.42em}.tab:hover{color:#fff}@media (min-width:1000px){.tab:hover{color:var(--ink)}}}
+@media (hover:hover){.xc:hover{transform:translateY(-3px)}.lrow:hover>svg.i{transform:translateX(-6px)}.btn:not(:disabled):hover{opacity:.92}.svc:hover b{text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:1px;text-underline-offset:.42em}.tab:hover{color:#fff}@media (min-width:1000px){.tab:hover{color:var(--ink)}}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.minimic.on,.rdot{transform:none!important}}
 </style>
 </head>
@@ -1690,7 +1705,7 @@ function render() {
 const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.caseId) : cases.find(c => c.plan) || null;
 const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '') + '" type="button" ' + attrs + '>' + (mk || '') + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>';
 // a page: its title on lapis, its text on paper
-const spread = o => '<div class="cover' + (o.art ? ' drawn' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.about ? ' kind' : '') + '">' + o.title + '</h1>' + (o.about ? '<p class="about">' + o.about + '</p>' : '') + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
+const spread = o => '<div class="cover' + (o.art ? ' drawn' : o.pic ? ' pic' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.about ? ' kind' : '') + '">' + o.title + '</h1>' + (o.about ? '<p class="about">' + o.about + '</p>' : '') + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || o.pic || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
 const lost = t => spread({ title: t, body: '<button class="btn" type="button" data-tab="home">صفحه‌ی اول</button>' });
 function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
@@ -1751,13 +1766,24 @@ function howWell(first) {
   return '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p class="pct"><b' + (e.kind === 'more' ? ' class="w"' : '') + '>' + esc(e.big) + '</b>' + (who ? 'از کسایی که ' + who + '، طبقِ پژوهش‌ها، ' + got + '.' : 'طبقِ پژوهش‌ها، ' + esc(e.line)) + '</p></div>';
 }
 const madeBy = what => '<p class="hint" style="margin-top:40px">' + what + ' رو هوش مصنوعی، از روی حرفای خودت و پژوهش‌های منتشرشده، نوشته. ممکنه اشتباه کنه، و جای درمانگر رو نمی‌گیره.</p>' + keepLine();
-function exRow(x, c) {
+// The small drawings (art/small.js, written by tools/small.py). Two exercises of one plan never show the same one; the page of an exercise shows the drawing of its card.
+const ART = window.AZNO_ART || { art: {}, of: {} };
+function drawingOf(c, x) {
+  const used = [];
+  for (const e of c.plan.exercises) {
+    const own = ART.of[e.tech] || 'leaves', d = used.includes(own) ? ['leaves', 'plant', 'window', 'cup', 'boat', 'wave'].find(n => !used.includes(n)) || own : own;
+    if (e.id === x.id) return ART.art[d] ? '<svg class="mo" viewBox="0 0 160 130" aria-hidden="true">' + ART.art[d] + '</svg>' : '';
+    used.push(d);
+  }
+  return '';
+}
+function exCard(x, c) {
   const n = c.logs && c.logs[x.id] ? c.logs[x.id].length : 0;
-  return '<button class="exrow" type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p><div class="meta"><span>' + esc(x.freq) + '</span>' + (n ? '<span>' + fa(n) + ' بار انجامش دادی</span>' : '') + '</div></button>';
+  return '<button class="xc" type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p><span class="mt"><small>' + esc(x.freq) + '</small>' + (n ? '<small>' + fa(n) + ' بار انجامش دادی</small>' : '') + '<span class="go">' + fa(x.steps.length) + ' قدم' + CHEV + '</span></span>' + drawingOf(c, x) + '</button>';
 }
 function groups(list) {
   const m = new Map(); for (const x of list) { const g = x.group || 'برای خودت'; if (!m.has(g)) m.set(g, []); m.get(g).push(x.html); }
-  return Array.from(m).map(([g, xs]) => '<h3 class="grp">' + esc(g) + '</h3><div class="rows">' + xs.join('') + '</div>').join('');
+  return Array.from(m).map(([g, xs]) => '<h3 class="grp">' + esc(g) + '</h3><div class="xs">' + xs.join('') + '</div>').join('');
 }
 function renderPlan() {
   const c = planCase(); if (!c) return;
@@ -1766,7 +1792,7 @@ function renderPlan() {
   let h = readyRows() ? '<div class="rows" style="margin-bottom:44px">' + readyRows() + '</div>' : '';
   const top = { title: c.couple ? 'برنامه‌ی دونفره‌تون' : 'برنامه‌ی تو', about: esc(titleOf(c)) };
   h += headNote(c) + '<div class="tip"><i aria-hidden="true"></i><p><b>روی هر تمرین بزن؛</b> قدم‌به‌قدم توضیح داده شده که چی کار کنی.</p></div>';
-  h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exRow(x, c) })));
+  h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exCard(x, c) })));
   h += madeBy('این برنامه') + moreOptions(c, 'plan') + pairInvite(c);
   const others = cases.filter(x => x.plan && x.id !== c.id);
   if (others.length) h += '<div class="past"><h3>برنامه‌های دیگه‌ت</h3><div class="rows">' + others.slice(0, 12).map(x => lrow('data-case="' + esc(x.id) + '" data-to="plan"', esc(rowTitle(x)), esc(day(x.createdAt)), mark(x.id))).join('') + '</div></div>';
@@ -1846,7 +1872,7 @@ function paintTeam() {
 }
 function renderContact() {
   if (sig.contact) return; sig.contact = 1;
-  $('#contactBody').innerHTML = '<div class="rows">' + (INFO.contact || []).map(x => out(x.url, '<span class="lt">' + esc(x.name) + '<small>' + (x.note ? '<span class="nt">' + esc(x.note) + '</span>' : '') + (x.at ? '<span class="ltr">' + esc(x.at) + '</span>' : '') + '</small></span>' + CHEV, 'lrow')).join('') + '</div>';
+  $('#contactBody').innerHTML = '<div class="rows">' + (INFO.contact || []).map(x => out(x.url, '<span class="lt">' + esc(x.name) + '<small>' + (x.note ? '<span class="nt">' + esc(x.note) + '</span> ' : '') + (x.at ? '<span class="ltr">' + esc(x.at) + '</span>' : '') + '</small></span>' + CHEV, 'lrow')).join('') + '</div>';
 }
 function renderAnalysis() {
   const c = getCase(S.caseId);
@@ -1892,10 +1918,10 @@ function renderExercise() {
   if (sig.ex !== s) {
     sig.ex = s; $('#logBox').hidden = !x;
     if (!x) { $('#exBody').innerHTML = lost('این تمرین پیدا نشد.'); return; }
-    $('#exBody').innerHTML = spread({ eye: esc([x.group, x.freq].filter(Boolean).join('، ')), title: esc(x.title), lead: x.short ? esc(x.short) : '', body:
+    $('#exBody').innerHTML = spread({ eye: esc([x.group, x.freq].filter(Boolean).join('، ')), title: esc(x.title), lead: x.short ? esc(x.short) : '', pic: drawingOf(c, x), body:
       (x.why ? '<div class="sec"><h2>چرا به دردت می‌خوره؟</h2>' + paras(x.why) + '</div>' : '')
       + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
-      + (x.ifthen ? '<div class="note"><b>قرارت با خودت:</b> ' + esc(x.ifthen) + '</div>' : '')
+      + (x.ifthen ? '<div class="pact"><b>قرارت با خودت</b>' + esc(x.ifthen) + '</div>' : '')
       + (x.watch ? '<div class="note" style="margin-top:14px">' + esc(x.watch) + '</div>' : '')
       + (x.caution ? '<p class="hint" style="margin-top:18px">حواست باشه: ' + esc(x.caution) + '</p>' : '')
       + (c.quiet ? QUIET_NOTE : '') });
