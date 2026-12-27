@@ -166,6 +166,7 @@ with sync_playwright() as p:
     A.go_back(); A.wait_for_selector('#v-story:not([hidden])'); A.go_back(); A.wait_for_selector('#v-archive:not([hidden])'); A.wait_for_timeout(400)
     A.reload(); A.wait_for_load_state('networkidle'); A.wait_for_selector('#v-archive .ar'); ok(A.locator('#v-archive .chip').count() == 4, 'the archive is still there after a reload')
     A.click('#v-archive .svc.bar'); A.wait_for_selector('#v-plan:not([hidden]) .xc'); A.click('#v-plan .xc >> nth=0'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
+    ok('هر بار که انجامش دادی' in A.inner_text('#logBox') and 'تا ببینی کم‌کم چی عوض شده' in A.inner_text('#logBox'), 'exercise: says when to write, what, and what it is good for (his wish)')
     A.fill('#logIn', 'امشب امتحانش کردم.'); A.click('#logSave'); A.wait_for_selector('#logHist:has-text("امشب امتحانش کردم")'); A.click('[data-tab=archive]')
     ok('۱ بار انجامشون دادی' in A.inner_text('#v-archive .svc.bar') and A.locator('#v-archive .svc.bar .way i.on').count() == 1, 'archive counts the exercises that were done, and their stop is lit')
 

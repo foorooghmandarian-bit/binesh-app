@@ -508,8 +508,9 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <section class="view" id="v-exercise" hidden>
   <div id="exBody"></div>
   <div class="page" id="logBox"><div class="in">
-    <div class="sec"><h2>بعد از انجام دادن، یه خط بنویس: چی شد؟</h2>
-    <textarea dir="rtl" class="field" id="logIn" aria-label="یادداشتِ بعد از تمرین"></textarea>
+    <div class="sec"><h2 id="logT"></h2>
+    <p id="logSay"></p>
+    <textarea dir="rtl" class="field" id="logIn" aria-label="یادداشتِ بعد از تمرین" aria-describedby="logSay"></textarea>
     <button class="btn" type="button" id="logSave" style="margin-top:22px" disabled>ثبت</button>
     <div class="hist" id="logHist" style="margin-top:26px"></div></div>
   </div></div>
@@ -1941,6 +1942,9 @@ function curEx() {
   const c = getCase(S.caseId), x = c && c.plan ? c.plan.exercises.find(e => e.id === S.exId) : null;
   return { c, x };
 }
+// over the line to write on after an exercise: when, what and why; for one person and for the two of a joint result
+const LOG = [['تمرینت چطور پیش رفت؟', 'هر بار که انجامش دادی، توی یکی دو جمله بنویس چی کار کردی و بعدش چه حسی داشتی. نوشته‌هات همین‌جا می‌مونه، تا ببینی کم‌کم چی عوض شده.'],
+  ['تمرینتون چطور پیش رفت؟', 'هر بار که انجامش دادین، توی یکی دو جمله بنویسین چی کار کردین و بعدش چه حسی داشتین. نوشته‌هاتون همین‌جا می‌مونه، تا ببینین کم‌کم چی عوض شده.']];
 function renderExercise() {
   const { c, x } = curEx();
   const logs = c && c.logs && c.logs[S.exId] ? c.logs[S.exId] : [];
@@ -1948,6 +1952,7 @@ function renderExercise() {
   if (sig.ex !== s) {
     sig.ex = s; $('#logBox').hidden = !x;
     if (!x) { $('#exBody').innerHTML = lost('این تمرین پیدا نشد.'); return; }
+    [$('#logT').textContent, $('#logSay').textContent] = LOG[c.couple ? 1 : 0];
     $('#exBody').innerHTML = spread({ eye: esc([x.group, x.freq].filter(Boolean).join('، ')), title: esc(x.title), lead: x.short ? esc(x.short) : '', pic: drawingOf(c, x), body:
       (x.why ? '<div class="sec"><h2>چرا به ' + (c.couple ? 'دردتون' : 'دردت') + ' می‌خوره؟</h2>' + paras(x.why) + '</div>' : '')
       + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
