@@ -1,4 +1,4 @@
-"""Small line drawings for the exercises: art/small.js, made from this file.
+"""Small line drawings for the exercises and the analysis: art/small.js, made from this file.
 
     python3 tools/small.py             # writes art/small.js again (needs nothing)
     python3 tools/small.py sheet.html  # and a page with all of them, on the three colours of the cards, to look at
@@ -78,6 +78,25 @@ M['lamp']=Y('M52 58L18 116H100L82 46Z')+B('M46 60C44 46 54 32 70 28L88 46C84 60 
 # two leaves that touch
 M['leaves']=S(80,34,18)+B('M78 104C52 100 34 80 34 50 60 52 78 72 78 104Z')+B('M82 104C108 100 126 80 126 50 100 52 82 72 82 104Z')+T('M39 56C52 68 66 84 77 102')+T('M121 56C108 68 94 84 83 102')+T('M47 65C48 72 48 74 47 80M57 75C58 82 58 84 57 90M113 65C112 72 112 74 113 80M103 75C102 82 102 84 103 90')+L('M80 100V118')+T('M58 118H104')
 
+# ---- for the parts of the analysis (`AN` in index.html), together with `thread` ----
+# what lies under the ground: a young tree and its roots
+M['roots']=S(112,31,19)+B('M80 58C79 48 81 40 79 30',1.7)+B('M80 45C70 46 58 41 54 29 67 27 78 34 80 45Z')+T('M58 31.5C66 35 73 40 79 44.500')+B('M80 37C80 26 89 17 102 17 101 29 92 37 80 37Z')+T('M98.500 20C92 25 86 31 81 36.500')\
+ +L('M8 59C30 56.500 54 60 80 59S132 56.500 152 59')\
+ +L('M80 59C80 72 77 84 80 97 81.500 104 80 111 78 119')+L('M80 66C70 76 54 72 42 82 35 88 31 95 22 97')+L('M80 71C92 80 106 75 118 85 125 91 130 97 139 98')+L('M79 86C70 92 62 94 57 104 55 109 51 113 46 115')+L('M79.500 92C89 97 97 98 103 107 106 112 110 115 115 116')\
+ +T('M55 75C50 82 50 87 44 93')+T('M103 78C108 85 107 90 113 96')+T('M64 94C64 102 66 106 64 113')+T('M97 99C97 106 94 110 95 117')
+# a shell that is open a little, and what it keeps
+M['shell']=B('M27 77C15 66 16 50 24 42 25 31 36 23 47 24 55 14 71 12 80 18 89 12 105 14 113 24 124 23 135 31 136 42 144 50 145 66 133 77 116 69 98 67 80 67S44 69 27 77Z')\
+ +T('M80 67V22')+T('M67 67.500C62 52 57 38 50 28')+T('M93 67.500C98 52 103 38 110 28')+T('M54 69C46 59 38 51 28 45')+T('M106 69C114 59 122 51 132 45')\
+ +P('M27 77C44 69 62 67 80 67S116 69 133 77C130 88 118 92 80 92S30 88 27 77Z')\
+ +B('M27 77C30 101 54 115 80 115S130 101 133 77C122 88 104 93 80 93S38 88 27 77Z')+T('M80 93V114')+T('M61 92C62 100 65 107 69 113')+T('M99 92C98 100 95 107 91 113')+T('M44 87.500C47 95 51 101 57 106.500')+T('M116 87.500C113 95 109 101 103 106.500')\
+ +S(80,80,11.5)+T('M73.500 78C74.500 74.500 77 72.500 80 72.300')+T('M46 122H114')
+# a way that begins here and goes to the light
+M['road']=Y('M81 47A21 21 0 0 1 123 47Z')+L('M6 48C24 43 44 49 62 47.500 74 46.500 88 47 102 47S138 45 154 48')+T('M14 47C24 38 38 36 50 47')\
+ +P('M98 48C90 55 60 58 58 69 56 80 104 80 104 93 104 106 60 108 38 122H108C126 114 144 106 142 91 140 78 88 78 88 68 88 60 102 56 106 48Z')\
+ +L('M98 48C90 55 60 58 58 69 56 80 104 80 104 93 104 106 60 108 38 122')+L('M106 48C102 56 88 60 88 68 88 78 140 78 142 91 144 106 126 114 108 122')\
+ +T('M97 54C93 58 82 60 77 64')+T('M73 69C74 74 84 77 92 79')+T('M103 81.500C112 84 122 87 123 92')+T('M122 97C119 104 107 109 96 114')\
+ +T('M24 78C24 72 22 69 20 66M24 78C25 73 28 70 31 68M24 78V70')+T('M128 66C128 61 126 58 124 56M128 66C129 62 131 59 134 58')
+
 OF = """
 cups: soft_startup after_fight speaker_listener sex_talk i_position follow_up
 cup: time_out fog_pause cool_down sc_break pair_up quiet_safety
@@ -112,7 +131,7 @@ if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__)); known = {x['id'] for x in json.load(open(os.path.join(here, '../model/library.json'), encoding='utf-8'))['exercises']}
     bad = [i for i in of if i not in known] + [k for k in set(of.values()) if k not in M]; assert not bad, bad
     art = {k: tidy(v) for k, v in M.items()}
-    s = '// Small drawings for the exercises, written by tools/small.py. Never edit this file by hand.\nwindow.AZNO_ART = ' + json.dumps({'art': art, 'of': of}, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    s = '// Small drawings for the exercises and the analysis, written by tools/small.py. Never edit this file by hand.\nwindow.AZNO_ART = ' + json.dumps({'art': art, 'of': of}, ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(os.path.join(here, '../art/small.js'), 'w', encoding='utf-8').write(s); print(f'art/small.js  {len(art)} drawings for {len(of)} of {len(known)} exercises, {len(s) / 1024:.1f} KB; without one: {sorted(known - set(of))}')
     if len(sys.argv) > 1:
         o = '<!doctype html><meta charset="utf-8"><style>.sn{fill:var(--sn);stroke:none}</style><body style="margin:0;background:#F7F5F0;font:12px sans-serif">'

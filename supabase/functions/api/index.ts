@@ -142,6 +142,7 @@ function strip(c: Any) {
   if (unsafe(fx)) rest.quiet = true; // someone they fear may look at this phone: the page offers to erase, hides the title and the partner code
   if (arr(c.voices).length && !str(c.heard, 10) && PARTS.some((p) => c[p])) rest.deaf = true; // written from the typed words alone: the page says so
   if (job) { const { k: _k, ...j } = job; rest.job = j; }
+  if (rest.analysis) rest.analysis = { ...rest.analysis, loop: tame(c.risk || fx?.risk, fx) ? arr(rest.analysis.loop).length ? rest.analysis.loop : c.couple ? [] : stops(fx?.cycle, 6) : [] }; // analyses from before 28 Dec 2026: the loop of their formulation
   if (rest.plan) rest.plan = { ...rest.plan, exercises: arr(rest.plan.exercises).map((x: Any) => LIB.tech[x?.tech] ? { ...x, title: LIB.tech[x.tech].fa } : x) }; // the names of today, in older plans too
   return rest;
 }
@@ -511,12 +512,13 @@ const TASK: Record<Part, (couple: boolean) => string> = {
   2. "h": «چرا این‌جوری میشه؟» — the mechanism underneath, explained simply: what the book notes understand about it, backed by the research cards; this is where they do their work.
   3. "h": «چیزی که شاید نمی‌بینی» — the softer feeling or need underneath, or what the other side may be living through, as a careful possibility (the book note on what lies underneath belongs here); name one strength they already show.
   4. "h": «از کجا شروع کنی؟» — one concrete first step for this week, small enough to do tomorrow, and what to watch for. Take it from what the book notes say helps; if a technique card does the same thing, build it on that card.
-`) + `- "research": 1 to 3 cards you actually used: {"id": the card id, "idea": one Persian sentence on what this finding means for THEIR situation, not the general finding}.
+`) + `- "loop": the loop of section 1 once more, for a drawing on the page: 3 to 5 stops in the order in which they happen, the last one leading back to the first. Each stop is one thing that happens, in 3 to 9 words with their own details, ${couple ? "said about both by what they do («یکی‌تون …»، «اون یکی …»), and only what both of them saw or know" : "said to them («اون میره توی اتاق و در رو می‌بنده»)"}; no mark at the end. [] if nothing really goes round, and always [] where there is danger.
+- "research": 1 to 3 cards you actually used: {"id": the card id, "idea": one Persian sentence on what this finding means for THEIR situation, not the general finding}.
 - "seek": one sentence on when talking to a therapist about this would be wise, following the level of care (for "therapy": now). "" only at level "self" with nothing to add.
 - "first": the id of the technique card the first step in section 4 is built on, or "" if it is not built on one. ${NO_NUMBERS}
 
 Reply with only this JSON:
-{"risk":"none","summary":"...","sections":[{"h":"...","body":"..."}],"research":[{"id":"...","idea":"..."}],"seek":"...","first":"..."}`,
+{"risk":"none","summary":"...","sections":[{"h":"...","body":"..."}],"loop":["..."],"research":[{"id":"...","idea":"..."}],"seek":"...","first":"..."}`,
   plan: (couple) => `Task: build their plan: 3 to 5 exercises (at risk "high": 2 or 3 settling steps only).
 - Build every exercise on one of the technique cards: keep the card's core steps, and adapt the wording and examples to this story. Nothing of your own invention: an exercise without a card is thrown away.
 - Fit to this story comes first, and a card the book notes lead to is as a rule the better fit; let what the notes say helps shape the steps, the examples and the sentences to say. When two cards fit equally well, take the one with the stronger evidence ("tested itself", then "tested as part of a programme or in a similar form", then "no outcome figure yet").
@@ -600,6 +602,13 @@ function cleanFx(r: Any, offered: string[] = []) {
     at: Date.now(),
   };
 }
+// The loop as a drawing (28 Dec 2026): 3 to 5 short stops. Not where there is danger: violence is no loop between two people, and nobody in a crisis
+// should look at a ring that says «and again from the start».
+const tame = (risk: unknown, fx: Any) => (risk || "none") === "none" && !arr(fx?.flags).some((f: string) => HIGH_FLAGS.includes(f));
+const stops = (v: unknown, most: number) => {
+  const s = arr(v).map((x) => label(str(x, 200).replace(/[.،؛:]+$/, ""), 200).replace(/می\u200c((?:[شگدر](?:ه|ی|م|ن|ین|یم)|اد|ای|ام|ان)(?![\u0621-\u06d3\u200c]))/g, "می$1")).filter(Boolean); // میشه، میگی: joined, as everywhere on the site
+  return s.length >= 3 && s.length <= most && s.every((x) => x.length <= 100) ? s : [];
+};
 const cite = (id: unknown) => {
   const c = LIB.research[String(id ?? "")];
   return c ? { id: String(id), name: c.who, year: c.year, term: c.term } : null;
@@ -626,7 +635,7 @@ const CLEAN: Record<Part, (r: Any, fx: Any) => Any> = {
   analysis(r, fx) {
     const sec = arr(r?.sections).slice(0, 6).map((s: Any) => ({ h: label(s?.h, 80), body: text(s?.body, 2500) })).filter((s) => s.body);
     if (!sec.length) throw new Fail("bad_answer", 502);
-    return { summary: line(r.summary, 700), sections: sec, research: citeList(r.research), seek: line(r.seek, 400), ...firstStep(r, fx), at: Date.now() };
+    return { summary: line(r.summary, 700), sections: sec, loop: tame(riskOf(r), fx) ? stops(r.loop, 5) : [], research: citeList(r.research), seek: line(r.seek, 400), ...firstStep(r, fx), at: Date.now() };
   },
   plan(r, fx) {
     const no = blocked(fx), only = unsafe(fx) || fx?.risk === "high" ? new Set(cardsFor("plan", fx).tech) : null, on = rated(r, fx);

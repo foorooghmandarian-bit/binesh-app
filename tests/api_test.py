@@ -72,6 +72,8 @@ ok(ex[3]['ev']['w'] == [61, 75] and not any(x in json.dumps(c, ensure_ascii=Fals
 ok(ex[2]['title'] == 'اسمِ این حس چیه؟', 'an exercise keeps the name it has in the library')
 ok(c['analysis']['sections'][0]['body'] == 'یکی دیر میاد، و خبر نمیده.\n\nاون یکی نگران میشه و با گله شروع می‌کنه.' and ex[0]['steps'][1] == 'بگو: «نگرانت شدم».' and c['consult']['question'].endswith('؟'), 'marks that slipped are repaired: spaces, Latin marks, straight quotes, the end of a sentence')
 hook('?oldname=1'); older = next(x for x in call('cases', A)['cases'] if x['id'] == c['id']); ok([e['title'] for e in older['plan']['exercises']] == [e['title'] for e in ex], 'an older plan shows the names of today')
+ok(c['analysis']['loop'] == ['اون دیر میاد و خبر نمیده', 'تو نگران و دلخور میشی', 'با گله شروع می‌کنی', 'اون ساکت میشه'], 'the loop comes in short stops, to be drawn')
+hook('?noloop=1'); older = next(x for x in call('cases', A)['cases'] if x['id'] == c['id']); ok(older['analysis']['loop'] == ['اون دیر میاد و خبر نمیده', 'تو نگران میشی و فکر می‌کنی برات مهم نیست', 'با گله شروع می‌کنی', 'اون گارد می‌گیره و ساکت میشه'], 'an analysis from before: the loop of its formulation is drawn')
 ok('none' in ex[2]['ev'] and 'w' not in ex[2]['ev'], 'an exercise without a study says so instead of showing a number')
 ok(c['analysis']['first'] == {'id': 'soft_startup', 'name': 'سه دقیقه‌ی اولِ بحث', 'ev': EV['soft_startup']} and c['consult']['first']['ev'] == EV['worry_time'], 'the first step of the analysis and the small step of the possibilities carry theirs too')
 co = c['consult']
@@ -89,6 +91,7 @@ ok(re.findall(r'^\[([a-z0-9.]+)\]', desk, re.M) == ['attached.3', 'fightright.1'
 ok(fxp['model'] == 'claude-sonnet-5-6' and fxp['effort'] == 'medium' and fxp['version'] == '2026-10-21' and 'clinical reasoning step' in fxp['system'], 'understand step: model, effort and version as designed')
 ok('<research_index>' in fxp['user'] and 'startup | Harsh start-up (Carrère & Gottman, 1999) | fits when:' in fxp['user'] and '\nask |' not in fxp['user'] and HEARD in fxp['user'], 'understand step sees the voice text and the research index')
 wp = {p['kind']: p for p in L['prompts'][2:]}
+ok('"loop"' in wp['analysis']['user'] and '"loop"' not in wp['plan']['user'], 'only the analysis is asked for the stops of the loop')
 ok(all(p['effort'] == 'low' and 'You write for' in p['system'] for p in wp.values()), 'write steps use the writing rules')
 ok(all(x in wp['plan']['user'] for x in ['<formulation>', '[startup] Harsh start-up', '[flooding]', '[demand]', '[soft_startup] «سه دقیقه‌ی اولِ بحث»', '[time_out]', '[cycle_map]', '[if_then]', '[track]', 'Fits here because: opens with complaints']) and '[bogus]' not in wp['plan']['user'], 'plan prompt: formulation + chosen research + their techniques')
 tcards = ''.join(p['user'].split('<technique_cards>')[1].split('</technique_cards>')[0] for p in wp.values())
@@ -164,6 +167,7 @@ ok('[safety]' in rc and '[startup]' not in rc and '[demand]' not in rc and '[lev
 ok([e['title'] for e in c['plan']['exercises']][0] == 'نقشه‌ی امنیتِ بی‌سروصدا' and all(e['title'] not in ('نباید دیده بشه', 'ساخته‌ی خودش') for e in c['plan']['exercises']), 'violence: anything else is dropped from the plan')
 ok(all('<book_notes>' not in p for p in (P['plan'], P['analysis'], P['consult'])), 'violence: notes about couples do not get to the writers')
 ok('"ev"' not in json.dumps(c) and 'first' not in c['analysis'] and 'first' not in c['consult'], 'violence: nothing is rated')
+ok(c['analysis']['loop'] == [], 'violence: no loop is drawn')
 ok(c.get('quiet') is True and c['level'] == 'therapy' and 'fx' not in c and 'flags' not in json.dumps(c), 'violence: the phone is told to be quiet, not why')
 ok(call('pairCreate', V, caseId=cv).get('error') == 'case', 'violence: no code for the partner')
 hook('?risk=none&flags=eating'); W = tok(); cw = new_id()
@@ -216,6 +220,7 @@ ready = call('pairCheck', A)['ready']
 imp = call('pairImport', A, caseId=cid2)
 ok(ready == [cid2] and imp['case']['couple'] and imp['case'].get('analysis') and imp['case'].get('consult') and 'fx' not in imp['case'] and imp['base']['pair']['done'], 'first partner receives the joint result')
 again = call('pairImport', A, caseId=cid2); ok(again['case']['id'] == imp['case']['id'] and sum(1 for x in hook()['DB']['cases'] if x['data'].get('couple') and (x['data'].get('pair') or {}).get('role') == 'a') == 1, 'asked for a second time, the joint result is the same one and not a copy')
+ok(len(imp['case']['analysis']['loop']) == 4, 'joint result: the loop between the two is drawn'); hook('?noloop=1'); ok(all(x['analysis']['loop'] == [] for x in call('cases', A)['cases'] if x['couple']), 'a joint result from before stays without a drawing: its formulation knows what only one of them told')
 hook('?twin=1'); both = [x for x in call('cases', A)['cases'] if x['couple']]; ok(len([x for x in hook()['DB']['cases'] if x['data'].get('couple') and x['data']['pair']['role'] == 'a']) == 2 and [x['id'] for x in both] == [imp['case']['id']], 'of two copies from before only one is shown')
 jp = [p for p in cp if p['kind'] in ('analysis', 'consult')]; ok(len(jp) == 2 and all('never «تو»' in p['user'] for p in jp) and 'هر کدومتون شاید چی حس می‌کنین؟' in [p for p in jp if p['kind'] == 'analysis'][0]['user'] and 'چیزی که شاید نمی‌بینی' not in [p for p in jp if p['kind'] == 'analysis'][0]['user'], 'a joint analysis is asked for both: what lies between them, and what each of the two may feel')
 jid = imp['case']['id']; n = len(L['prompts'])
