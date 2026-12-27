@@ -267,7 +267,6 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .steps li:not(:last-child)::after{content:"";position:absolute;right:25.25px;top:52px;bottom:0;width:1.5px;background:repeating-linear-gradient(var(--hair2) 0 5px,transparent 5px 11px)}
 .steps span{align-self:center;padding:8px 0 0;line-height:2.05}
 .pact{margin-top:46px;padding:26px 24px 28px;border-radius:28px;background:var(--deep);color:var(--paper);font-size:17px;line-height:2.05}.pact b{display:block;font:600 20px/1.7 var(--fh);margin-bottom:4px}.pact b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--lemon);margin-inline-end:10px}
-.pact+.note{background:#C5D6DA}
 #logIn{min-height:72px}#exBody .page{padding-bottom:0;min-height:0}#logBox{padding-top:56px}.hist div{border-top:1px solid var(--hair);padding:14px 0;color:var(--soft);font-size:15px;line-height:2}.hist time{display:block;color:var(--faint);font:400 13.5px/1.8 var(--f)}
 .kv{margin-top:16px;display:grid}.kv>div{border-top:1px solid var(--hair);padding:14px 0}.kv>div:last-child{padding-bottom:0}
 .kv small{display:block;font:400 13.5px/1.8 var(--f);color:var(--faint)}.kv p{font-size:15.5px;line-height:2;color:var(--soft)}
@@ -1963,7 +1962,6 @@ function renderExercise() {
       (x.why ? '<div class="sec"><h2>چرا به ' + (c.couple ? 'دردتون' : 'دردت') + ' می‌خوره؟</h2>' + paras(x.why) + '</div>' : '')
       + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
       + (x.ifthen ? '<div class="pact"><b>' + (x.group === 'برای دوتاتون' ? 'قرارتون با هم' : 'قرارت با خودت') + '</b>' + esc(x.ifthen) + '</div>' : '')
-      + (x.watch ? '<div class="note" style="margin-top:14px">' + esc(x.watch) + '</div>' : '')
       + (x.caution ? '<p class="hint" style="margin-top:18px">حواست باشه: ' + esc(x.caution) + '</p>' : '')
       + (c.quiet ? QUIET_NOTE : '') });
     $('#logHist').innerHTML = logs.length ? '<p class="hint" style="margin:6px 0 2px">دفعه‌های قبل</p>' + logs.slice().reverse().map(l => '<div><time>' + esc(day(l.t)) + '</time>' + esc(l.text) + '</div>').join('') : '';

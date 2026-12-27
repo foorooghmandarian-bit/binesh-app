@@ -132,6 +132,7 @@ with sync_playwright() as p:
     A.click('#v-plan .xc >> nth=1'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     ex = A.inner_text('#v-exercise')
     ok('چرا به دردت می‌خوره' in ex and 'قدم‌به‌قدم' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'بیست دقیقه آتش‌بس' in ex, 'exercise page: why, step by step, if-then and caution')
+    ok('یه خط بنویس' not in ex and A.locator('#v-exercise .pact + .note').count() == 0, 'exercise page: it asks once how it went, no tinted box before that (his wish)')
     ok(all(x not in ex for x in ('چقدر جواب میده', '٪', 'Levenson', 'Fight Right', 'Shadish', 'کتابِ')) and A.locator('#v-exercise a[href*="doi.org"]').count() == 0, 'exercise page: no numbers, no studies, no books (his wish)')
     shot(A, 'M3-exercise', True)
     A.go_back(); A.wait_for_selector('#v-plan:not([hidden])'); A.go_back(); A.wait_for_selector('#v-analysis:not([hidden])')

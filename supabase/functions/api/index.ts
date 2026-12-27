@@ -529,13 +529,12 @@ For each exercise:
 - "short": one sentence on what it is for, starting with the moment it is used, like «وقتی می‌خوای گله کنی، جوری شروع کنی که طرفت از همون اول گارد نگیره.»
 - "freq": when to do it, in a few words, like «یه بار، همین هفته»، «هر وقت لازم شد»، «هر شب، پنج دقیقه».
 - "why": 2 or 3 sentences tying it to specific things in their story.
-- "steps": 3 to 6 concrete steps, one sentence each, doable today; where it helps, a sentence they could actually say, in their own situation.
+- "steps": 3 to 6 concrete steps, one sentence each, doable today; where it helps, a sentence they could actually say, in their own situation. The page itself asks afterwards how it went: no step that tells them to write that down, unless writing is the exercise.
 - "ifthen": one sentence of the form «اگه (یه موقعیتِ مشخص)، اون‌وقت (یه کارِ مشخص)» that fixes when they will do it.
-- "watch": one sentence on what to notice afterwards and write down in one line.
 - "caution": the card's caution as one short Persian sentence if it applies to them, otherwise "".
 
 Reply with only this JSON:
-{"risk":"none","exercises":[{"tech":"...","src":"...","group":"...","short":"...","freq":"...","why":"...","steps":["..."],"ifthen":"...","watch":"...","caution":""}]}`,
+{"risk":"none","exercises":[{"tech":"...","src":"...","group":"...","short":"...","freq":"...","why":"...","steps":["..."],"ifthen":"...","caution":""}]}`,
   consult: (couple) => `Task: lay out the possibilities in front of them the way a good counselor would: not deciding for them, but showing the real paths and what each tends to lead to.
 ` + (couple ? `- They read this together: «شما» throughout, never «تو». The question is the one both of them stand before, and gain and cost say what a path means for the one and for the other where that differs, without siding. "ask" are questions the two can ask themselves and each other; "step" is something they do together.
 ` : "") + `- "question": the core decision or question they face, in one sentence, the way they would put it (the formulation's "decision"; if there is no real decision, the question is how to respond to the situation).
@@ -638,7 +637,7 @@ const CLEAN: Record<Part, (r: Any, fx: Any) => Any> = {
       return {
         id: "e" + i, tech, group: label(x?.group, 40) || "برای خودت", title: t.fa, short: line(x?.short, 300), freq: label(x?.freq, 60),
         why: text(x?.why, 900), steps: arr(x?.steps).map((s: unknown) => line(s, 400)).filter(Boolean).slice(0, 8),
-        ifthen: line(x?.ifthen, 300), watch: line(x?.watch, 300), caution: line(x?.caution, 300),
+        ifthen: line(x?.ifthen, 300), caution: line(x?.caution, 300),
         src: cite(x?.src) || cite(t.src), books: t.books || [], ...evOf(t, on),
       };
     }).filter((x) => x.title && x.steps.length);

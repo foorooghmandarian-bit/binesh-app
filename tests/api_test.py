@@ -63,6 +63,7 @@ rs = c['analysis']['research']
 ok([x['id'] for x in rs] == ['startup', 'demand'] and rs[0]['name'] == 'Carrère & Gottman' and rs[0]['year'] == '1999' and rs[0]['term'] == 'Harsh start-up' and rs[1]['name'] == 'Christensen & Heavey', 'analysis citations filled from the library; unknown id dropped')
 ex = c['plan']['exercises']
 ok(ex[0]['src'] == {'id': 'startup', 'name': 'Carrère & Gottman', 'year': '1999', 'term': 'Harsh start-up'} and ex[0]['ifthen'].startswith('اگه'), 'exercise carries its research source and an if-then line')
+ok(all('watch' not in e for e in ex), 'the sentence «write a line afterwards» is gone from the plan: the page itself asks (his wish)')
 ok(ex[1]['title'] == 'بیست دقیقه آتش‌بس' and ex[1]['src']['name'] == 'Levenson & Gottman' and ex[1]['caution'], 'missing title/source fall back to the technique card')
 ok([e['tech'] for e in ex] == ['soft_startup', 'time_out', 'name_it', 'if_then'], 'every exercise is one of the library: the one the model made up is thrown away')
 EV = {x['id']: x.get('ev') for x in LIBRARY['exercises']}
