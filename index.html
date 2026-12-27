@@ -144,7 +144,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .tell .dock{bottom:calc(80px + env(safe-area-inset-bottom));margin:22px 0 0;padding:0;background:none}.tell .dock .btn{box-shadow:0 14px 34px -16px rgba(24,48,64,.55)}
 
 /* ---------- tiles: the four choices, and the two sections of the first page ---------- */
-.svcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.svcs.two{margin-top:0}#v-home .page{min-height:0;padding-bottom:58px}
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .svc{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:164px;padding:17px 18px;border:0;border-radius:26px;background:#B9D1D7;text-align:right;color:var(--deep);transition:transform .2s var(--ease),box-shadow .25s var(--ease)}.svc:active{transform:scale(.98)}
 .svc b{font:600 min(6.9vw,28px)/1.6 var(--fh)}.svc span{font:400 14px/1.75 var(--f);color:var(--text);text-wrap:balance}
 .svc::after{content:"";position:absolute;z-index:-1;left:-74px;bottom:-84px;width:190px;height:190px;border-radius:50%;opacity:.42;background:repeating-radial-gradient(circle,transparent 0 7px,currentColor 7.6px 8.4px,transparent 9px);-webkit-mask-image:radial-gradient(circle,transparent 26%,#000 27%,transparent 71%);mask-image:radial-gradient(circle,transparent 26%,#000 27%,transparent 71%)}
@@ -152,7 +152,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .svc .ck{position:absolute;bottom:15px;left:15px;width:30px;height:30px;box-shadow:inset 0 0 0 1.5px rgba(36,75,99,.42)}.svc[data-tone=night] .ck{box-shadow:inset 0 0 0 1.5px rgba(247,245,240,.5)}
 .picks .svc::after{left:-65px;bottom:-65px}.svc[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
 .svc[data-tone=night][aria-checked=true]{box-shadow:inset 0 0 0 3px var(--lemon)}.svc[data-tone=night][aria-checked=true] .ck{background:var(--lemon)}.svc[data-tone=night] .ck::after{background:var(--deep)}
-.svc.bar{width:100%;min-height:0;padding:18px 20px 20px}.svc.bar b{font-size:22px}
+.svc.bar{width:100%;min-height:0;padding:18px 20px 20px}.svc.bar b{font-size:22px}#v-contact .svc{min-height:104px;justify-content:center;margin-top:36px}#v-contact .svc::after{left:-100px;bottom:-104px}
 
 .rows{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .lrow{text-decoration:none;display:grid;grid-template-columns:1fr 20px;align-items:center;gap:18px;width:100%;padding:18px 0;border:0;background:none;text-align:right;color:var(--ink)}
@@ -199,6 +199,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 /* the people: on five pages a line drawing stands in the place of the pupil (art/*.svg). --w = how wide it is, --h = its height for a width of 1 */
 #v-home{--h:.436}#v-archive{--h:.449}#v-team{--h:.405}#v-contact{--h:.423}
 .drawn{--w:min(100vw,560px)}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 18px)}
+.first{min-height:100vh;min-height:100svh}.first>.in{min-height:calc(100svh - 92px - env(safe-area-inset-bottom))} /* the first screen is all cover: the people sit just above the bar, the foot begins under it */
 .folk{position:absolute;left:0;bottom:0;width:var(--w);height:auto;pointer-events:none;-webkit-user-select:none;user-select:none}
 @media (min-width:561px){#v-archive .folk{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent)}}
 .pull{font:400 19px/2.1 var(--f);color:var(--text);text-wrap:pretty}
@@ -348,8 +349,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.tell .st{font-size:min(5.4vw,12svh)}.tell .lead{font-size:19px;margin-top:12px}
   .tell :is(.hd,.write,.dock){grid-column:1}.tell .write{margin-top:34px;max-width:520px}.tell #pairNote{max-width:520px}.tell .dock{margin-top:26px}.tell .dock .btn{box-shadow:none}
   .tell .talk,.tell .full .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
-  .wide{max-width:none}
-  .svcs{gap:18px;margin-top:26px}.svcs.two .svc{min-height:230px}.svc{padding:26px 28px;border-radius:32px}.svcs.two .svc b{font-size:min(2.9vw,42px)}.svc span{font-size:15.5px}.svcs.two .svc::after{width:270px;height:270px;left:-96px;bottom:-112px}.svc.bar{padding:22px 28px 24px}
+  .svcs{gap:18px;margin-top:26px}.svc{padding:26px 28px;border-radius:32px}.svc span{font-size:15.5px}.svc.bar{padding:22px 28px 24px}
   .dock{position:static;background:none;padding:34px 0 0;margin:0}.step{padding-top:118px;padding-bottom:60px}.st{font-size:56px}
   .small{left:calc(50% - 330px + 20px);top:150px}
 }
@@ -388,12 +388,6 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <img class="folk" src="art/home.svg" width="780" height="340" alt="" decoding="async">
     </div>
   </div>
-  <div class="page"><div class="in wide">
-    <div class="svcs two">
-      <button class="svc" type="button" data-go="team" data-tone="night"><b>انتخابِ درمانگر</b><span>با درمانگرهای «از نو» آشنا شو</span></button>
-      <button class="svc" type="button" data-go="contact"><b>ارتباط با ما</b><span>اینستاگرام و واتساپ</span></button>
-    </div>
-  </div></div>
   <footer class="end dark"><div class="in">
     <svg class="wm" viewBox="42 -689 1413 962" aria-hidden="true"><use href="#wm"/></svg>
     <p class="en">AZNO</p>
@@ -544,7 +538,10 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <p class="lead">هر جا راحت‌تری، همون‌جا برامون پیام بذار.</p>
     <img class="folk" src="art/hello.svg" width="780" height="330" alt="" decoding="async">
   </div></div>
-  <div class="page"><div class="in" id="contactBody"></div></div>
+  <div class="page"><div class="in">
+    <div id="contactBody"></div>
+    <button class="svc bar" type="button" data-go="team" data-tone="night"><b>با درمانگرهای «از نو» آشنا شو</b></button>
+  </div></div>
 </section>
 
 <section class="view" id="v-admin" hidden>
@@ -1439,7 +1436,7 @@ function render() {
   const came = document.body.dataset.view !== v;
   for (const s of $$('.view')) s.hidden = s.id !== 'v-' + v;
   document.body.dataset.view = v; document.body.classList.toggle('night', v === 'session' || v === 'team');
-  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', tell: 'tell', choose: 'tell', contact: 'contact' }[v] || 'home';
+  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', tell: 'tell', choose: 'tell', contact: 'contact', team: 'contact' }[v === 'session' ? S.hist[S.hist.length - 1] : v] || 'home'; // the form belongs to the page it was opened from
   for (const b of $$('.tab')) { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   $('#backBtn').hidden = !(['choose', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'team', 'admin'].includes(v) || (['plan', 'archive', 'contact'].includes(v) && S.hist.length));
   if (v !== 'tell') linkSays = '';

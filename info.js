@@ -14,6 +14,7 @@ window.AZNO = {
   ],
 
   // «ارتباط با ما»: only these two, his wish (27 Dec 2026). The number opens a chat in WhatsApp, so people can leave a message.
+  // The tile under them, «با درمانگرهای «از نو» آشنا شو», stands in index.html and leads to the therapists above.
   contact: [
     { name: 'اینستاگرام', note: 'فروغمند', at: '@foorooghmand', url: 'https://www.instagram.com/foorooghmand/' },
     { name: 'واتساپ', note: 'پیام بذار', at: '0902 350 7918', url: 'https://wa.me/989023507918' }

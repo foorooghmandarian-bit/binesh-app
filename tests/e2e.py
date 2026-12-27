@@ -58,7 +58,9 @@ with sync_playwright() as p:
     for tab, view, title in (('tell', 'tell', 'روایتِ من'), ('archive', 'archive', 'مسیرِ من'), ('contact', 'contact', 'ارتباط با ما')):
         A.click(f'.tab[data-tab={tab}]'); ok(A.is_visible(f'#v-{view}') and title in A.inner_text(f'#v-{view} h1') and A.locator('.tab.on').count() == 1 and A.get_attribute('.tab.on', 'data-tab') == tab and A.is_hidden('#backBtn'), f'bottom of the screen: {tab} opens its page')
         if tab != 'tell': ok(people(A, f'#v-{view}', {'archive': 'way', 'contact': 'hello'}[view]), f'{view}: its drawing of people is there')
-    A.click('.tab[data-tab=home]'); A.click('#v-home [data-go=team]'); ok(people(A, '#v-team', 'talk'), 'therapists page: two people talking'); ok(A.is_visible('#v-team') and 'همراه مناسب خودت را پیدا کن' in A.inner_text('#v-team h1') and 'تخصص، رویکرد و تجربه' in A.inner_text('#v-team .lead') and A.is_visible('#backBtn'), 'therapists page: opens from the first page, with his words'); A.click('#backBtn'); A.wait_for_selector('#v-home:not([hidden])')
+    A.click('.tab[data-tab=home]'); ok(A.locator('#v-home :is([data-go=team],[data-go=contact])').count() == 0 and A.evaluate("(() => { const c = document.querySelector('#v-home .cover').getBoundingClientRect(), f = document.querySelector('#v-home .folk').getBoundingClientRect(), b = document.querySelector('.capn').getBoundingClientRect(); return c.bottom >= innerHeight - 1 && f.bottom <= b.top; })()"), 'first page: no tiles; the first screen is all cover, the people sit above the bar')
+    A.click('.tab[data-tab=contact]'); A.click('#v-contact [data-go=team]'); ok(people(A, '#v-team', 'talk'), 'therapists page: two people talking'); ok(A.is_visible('#v-team') and 'همراه مناسب خودت را پیدا کن' in A.inner_text('#v-team h1') and 'تخصص، رویکرد و تجربه' in A.inner_text('#v-team .lead') and A.is_visible('#backBtn') and 'on' in A.get_attribute('.tab[data-tab=contact]', 'class').split(), 'therapists page: opens from «ارتباط با ما», with his words')
+    A.click('#v-team [data-go=session]'); A.wait_for_selector('#v-session:not([hidden])'); ok('on' in A.get_attribute('.tab[data-tab=contact]', 'class').split(), 'the form opened there still belongs to «ارتباط با ما»'); A.click('#backBtn'); A.click('#backBtn'); A.wait_for_selector('#v-contact:not([hidden])'); A.click('.tab[data-tab=home]')
     ok('آرشیو' not in A.evaluate("fetch('index.html').then(r => r.text())"), 'the archive is called «مسیرِ من» everywhere')
     A.click('.tab[data-tab=home]'); A.click('#toTell'); A.wait_for_selector('#v-tell:not([hidden])'); A.wait_for_timeout(1300)
     ok(A.is_visible('#v-tell #bigMic') and A.is_visible('#v-tell #story') and 'میشه از نو شروع کرد' in A.inner_text('#v-tell .lead') and A.inner_text('#v-tell h1') == 'روایتِ من', '«روایتِ من»: speak or write, right there')
@@ -217,7 +219,7 @@ with sync_playwright() as p:
 
     # ---- D: therapists, and the form straight from there
     ctxD, D = new_page(browser, 'D')
-    D.click('#v-home [data-go="team"]'); D.wait_for_selector('#v-team:not([hidden]) .tp'); te = D.inner_text('#v-team')
+    D.click('[data-tab=contact]'); D.click('#v-contact [data-go="team"]'); D.wait_for_selector('#v-team:not([hidden]) .tp'); te = D.inner_text('#v-team')
     ok('آرین فروغمند' in te and 'میلانو-بیکوکا' in te and D.locator('#v-team .tp').count() == D.evaluate('AZNO.therapists.length'), 'therapists page: one card for each therapist in info.js')
     shot(D, 'M12-team', True)
     D.click('#v-team [data-go="session"]'); D.wait_for_selector('#v-session:not([hidden])')
@@ -247,7 +249,7 @@ with sync_playwright() as p:
         ok(F.evaluate("document.querySelector('#story').getBoundingClientRect().bottom < " + TOP + " && document.querySelector('#v-tell .lead').getBoundingClientRect().bottom < document.querySelector('#bigMic').getBoundingClientRect().top && (r => r.left >= 8 && r.right <= innerWidth - 8 && r.height < 56)(document.querySelector('.capn').getBoundingClientRect())"), f'{w}x{h}: title, sentence, microphone and the line to write on fit one screen; the four names stand on one line')
     for w, h in ((320, 568), (820, 1180), (1000, 700), (1280, 800), (1680, 1000)): # a small phone, a tablet, a laptop, large screens: the people stand under the words or beside them, never on them
         F.set_viewport_size({'width': w, 'height': h}); bad = []
-        for view, way in (('home', '.tab[data-tab=home]'), ('team', '#v-home [data-go=team]'), ('archive', '.tab[data-tab=archive]'), ('contact', '.tab[data-tab=contact]')):
+        for view, way in (('home', '.tab[data-tab=home]'), ('archive', '.tab[data-tab=archive]'), ('contact', '.tab[data-tab=contact]'), ('team', '#v-contact [data-go=team]')):
             F.click(way); F.wait_for_timeout(250)
             if not F.evaluate("""v => { const f = document.querySelector('#v-' + v + ' .folk').getBoundingClientRect(), box = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
               return document.documentElement.scrollWidth <= innerWidth && f.width > 280 && f.left > -1 && [...document.querySelectorAll('#v-' + v + ' .cover :is(.eyebrow,h1,.lead,.intro,.btn)')].map(box).filter(b => b.width).every(b => b.left >= f.right - 1 || b.bottom <= f.top + 1); }""", view): bad.append(view)
@@ -269,9 +271,9 @@ with sync_playwright() as p:
     ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['fx', 'plan'], 'only the chosen part is made')
     F.evaluate("localStorage.setItem('binesh-state', JSON.stringify({ ver: 2, view: 'method', draft: { story: '', voices: [], picks: [] } }))"); F.goto('about:blank'); F.goto(BASE); F.wait_for_load_state('networkidle')
     ok(F.is_visible('#v-home') and F.locator('[data-tab=method], [data-go=method], #v-method').count() == 0, 'the method page is gone; a visit saved there opens on the first page')
-    F.click('[data-tab=home]'); F.click('#v-home [data-go="contact"]'); F.wait_for_selector('#v-contact:not([hidden]) .lrow')
+    F.click('[data-tab=home]'); F.click('[data-tab=contact]'); F.wait_for_selector('#v-contact:not([hidden]) .lrow')
     hrefs = F.evaluate("[...document.querySelectorAll('#v-contact a')].map(a => [a.href, a.target, a.rel])")
-    ok([h[0] for h in hrefs] == ['https://www.instagram.com/foorooghmand/', 'https://wa.me/989023507918'] and all(h[1] == '_blank' and 'noopener' in h[2] for h in hrefs) and '0902 350 7918' in F.inner_text('#v-contact') and F.locator('#v-contact .page button').count() == 0, 'contact page: his Instagram and WhatsApp, and nothing else')
+    ok([h[0] for h in hrefs] == ['https://www.instagram.com/foorooghmand/', 'https://wa.me/989023507918'] and all(h[1] == '_blank' and 'noopener' in h[2] for h in hrefs) and '0902 350 7918' in F.inner_text('#v-contact') and F.locator('#v-contact .page button').all_inner_texts() == ['با درمانگرهای «از نو» آشنا شو'], 'contact page: his Instagram, his WhatsApp and the way to the therapists, and nothing else')
     shot(F, 'M13-contact', True)
 
     # ---- E: failures speak plainly; urgent material is handled as urgent
