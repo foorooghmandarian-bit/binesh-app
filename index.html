@@ -1492,7 +1492,7 @@ async function checkPairs() {
 let fetching = ''; // the joint result that is just being opened
 async function importPair(cid) {
   if (fetching) return;
-  fetching = cid; sig = {}; render();
+  fetching = cid; sig = {}; $('#toast').hidden = true; render();
   try { const j = await call('pairImport', { caseId: cid }); upsert(j.base); upsert(j.case); pairReady.delete(cid); fetching = ''; sig = {}; S.caseId = j.case.id; go(firstView(j.case)); }
   catch (e) { fetching = ''; sig = {}; render(); toast(errText(e)); }
 }
