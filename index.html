@@ -511,7 +511,8 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <div class="sec"><h2 id="logT"></h2>
     <p id="logSay"></p>
     <textarea dir="rtl" class="field" id="logIn" aria-label="یادداشتِ بعد از تمرین" aria-describedby="logSay"></textarea>
-    <button class="btn" type="button" id="logSave" style="margin-top:22px" disabled>ثبت</button>
+    <button class="btn" type="button" id="logSave" style="margin-top:22px"></button>
+    <p class="hint" id="logHint" style="margin-top:12px;text-wrap:balance"></p>
     <div class="hist" id="logHist" style="margin-top:26px"></div></div>
   </div></div>
 </section>
@@ -1521,11 +1522,16 @@ async function submitSession(e) {
 }
 
 // ---------- exercise notes ----------
+let logBusy = false; // the button rests while it is being saved and for a moment afterwards: one tap counts once
 async function saveLog() {
-  const { c } = curEx(), txt = S.logDraft.trim(); if (!c || !txt) return;
-  $('#logSave').disabled = true;
-  try { const j = await call('logAdd', { caseId: c.id, exId: S.exId, text: txt }); upsert(j.case); S.logDraft = ''; $('#logIn').value = ''; toast('ثبت شد.'); render(); saveState(); }
-  catch (e) { toast(errText(e)); $('#logSave').disabled = false; }
+  const { c } = curEx(), txt = S.logDraft.trim(); if (!c || logBusy) return;
+  const rest = on => { logBusy = on; $('#logSave').disabled = on; };
+  rest(true);
+  try {
+    const j = await call('logAdd', { caseId: c.id, exId: S.exId, text: txt }); upsert(j.case);
+    if (S.logDraft.trim() === txt) { S.logDraft = ''; $('#logIn').value = ''; }
+    toast('ثبت شد.'); render(); saveState(); setTimeout(() => rest(false), 1600);
+  } catch (e) { toast(errText(e)); rest(false); }
 }
 
 // ---------- admin ----------
@@ -1942,9 +1948,9 @@ function curEx() {
   const c = getCase(S.caseId), x = c && c.plan ? c.plan.exercises.find(e => e.id === S.exId) : null;
   return { c, x };
 }
-// over the line to write on after an exercise: when, what and why; for one person and for the two of a joint result
-const LOG = [['تمرینت چطور پیش رفت؟', 'هر بار که انجامش دادی، توی یکی دو جمله بنویس چی کار کردی و بعدش چه حسی داشتی. نوشته‌هات همین‌جا می‌مونه، تا ببینی کم‌کم چی عوض شده.'],
-  ['تمرینتون چطور پیش رفت؟', 'هر بار که انجامش دادین، توی یکی دو جمله بنویسین چی کار کردین و بعدش چه حسی داشتین. نوشته‌هاتون همین‌جا می‌مونه، تا ببینین کم‌کم چی عوض شده.']];
+// after an exercise: one tap says that it was done, and whoever wants to writes a line as well; for one person and for the two of a joint result
+const LOG = [['تمرینت چطور پیش رفت؟', 'اگه خواستی، توی یکی دو جمله بنویس چی کار کردی و بعدش چه حسی داشتی. نوشته‌هات همین‌جا می‌مونه، تا ببینی کم‌کم چی عوض شده.', 'انجامش دادم', 'هر بار که انجامش دادی، بزنش؛ بدونِ نوشتن هم ثبت میشه.'],
+  ['تمرینتون چطور پیش رفت؟', 'اگه خواستین، توی یکی دو جمله بنویسین چی کار کردین و بعدش چه حسی داشتین. نوشته‌هاتون همین‌جا می‌مونه، تا ببینین کم‌کم چی عوض شده.', 'انجامش دادیم', 'هر بار که انجامش دادین، بزنینش؛ بدونِ نوشتن هم ثبت میشه.']];
 function renderExercise() {
   const { c, x } = curEx();
   const logs = c && c.logs && c.logs[S.exId] ? c.logs[S.exId] : [];
@@ -1952,7 +1958,7 @@ function renderExercise() {
   if (sig.ex !== s) {
     sig.ex = s; $('#logBox').hidden = !x;
     if (!x) { $('#exBody').innerHTML = lost('این تمرین پیدا نشد.'); return; }
-    [$('#logT').textContent, $('#logSay').textContent] = LOG[c.couple ? 1 : 0];
+    [$('#logT').textContent, $('#logSay').textContent, $('#logSave').textContent, $('#logHint').textContent] = LOG[c.couple ? 1 : 0];
     $('#exBody').innerHTML = spread({ eye: esc([x.group, x.freq].filter(Boolean).join('، ')), title: esc(x.title), lead: x.short ? esc(x.short) : '', pic: drawingOf(c, x), body:
       (x.why ? '<div class="sec"><h2>چرا به ' + (c.couple ? 'دردتون' : 'دردت') + ' می‌خوره؟</h2>' + paras(x.why) + '</div>' : '')
       + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
@@ -1963,7 +1969,7 @@ function renderExercise() {
     $('#logHist').innerHTML = logs.length ? '<p class="hint" style="margin:6px 0 2px">دفعه‌های قبل</p>' + logs.slice().reverse().map(l => '<div><time>' + esc(day(l.t)) + '</time>' + esc(l.text) + '</div>').join('') : '';
   }
   const ta = $('#logIn'); if (document.activeElement !== ta && ta.value !== S.logDraft) ta.value = S.logDraft;
-  $('#logSave').disabled = !S.logDraft.trim();
+  $('#logSave').disabled = logBusy;
 }
 function fillSession() { const f = S.form; $('#fName').value = f.name; $('#fContact').value = f.contact; $('#fProblem').value = f.problem; $('#fTimes').value = f.times; }
 let sawTeam = false; // they come from the therapists' page, so the form does not show the cards once more
@@ -2051,7 +2057,7 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.tagName === 'TEXTAREA') { if (e.isComposing) { flow(t); grow(t); } else tidy(t); }
   if (t.id === 'story') { S.draft.story = t.value; if (document.activeElement === t) inSight(); $('#s1Msg').textContent = ''; if (S.draft.pair && S.draft.pair.had && !begun()) renderTell(); paintRec(); IR.shape(draftShape()); }
-  else if (t.id === 'logIn') { S.logDraft = t.value; $('#logSave').disabled = !t.value.trim(); }
+  else if (t.id === 'logIn') S.logDraft = t.value;
   else if (t.id === 'fName' || t.id === 'pName') S.form.name = t.value;
   else if (t.id === 'fContact' || t.id === 'pContact') S.form.contact = t.value;
   else if (t.id === 'fProblem') { S.form.problem = t.value; $('#fRisk').innerHTML = riskNote(t.value); }

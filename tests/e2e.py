@@ -166,9 +166,11 @@ with sync_playwright() as p:
     A.go_back(); A.wait_for_selector('#v-story:not([hidden])'); A.go_back(); A.wait_for_selector('#v-archive:not([hidden])'); A.wait_for_timeout(400)
     A.reload(); A.wait_for_load_state('networkidle'); A.wait_for_selector('#v-archive .ar'); ok(A.locator('#v-archive .chip').count() == 4, 'the archive is still there after a reload')
     A.click('#v-archive .svc.bar'); A.wait_for_selector('#v-plan:not([hidden]) .xc'); A.click('#v-plan .xc >> nth=0'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
-    ok('هر بار که انجامش دادی' in A.inner_text('#logBox') and 'تا ببینی کم‌کم چی عوض شده' in A.inner_text('#logBox'), 'exercise: says when to write, what, and what it is good for (his wish)')
-    A.fill('#logIn', 'امشب امتحانش کردم.'); A.click('#logSave'); A.wait_for_selector('#logHist:has-text("امشب امتحانش کردم")'); A.click('[data-tab=archive]')
-    ok('۱ بار انجامشون دادی' in A.inner_text('#v-archive .svc.bar') and A.locator('#v-archive .svc.bar .way i.on').count() == 1, 'archive counts the exercises that were done, and their stop is lit')
+    box = A.inner_text('#logBox'); ok('اگه خواستی' in box and 'تا ببینی کم‌کم چی عوض شده' in box and A.inner_text('#logSave') == 'انجامش دادم' and A.is_enabled('#logSave'), 'exercise: one button says that it was done; writing is up to the person, and the page says what it is good for (his wishes)')
+    A.fill('#logIn', 'امشب امتحانش کردم.'); A.click('#logSave'); A.wait_for_selector('#logHist:has-text("امشب امتحانش کردم")'); ok(A.input_value('#logIn') == '' and A.is_disabled('#logSave'), 'what was written is saved with the tap, and the button rests for a moment')
+    A.click('#logSave'); A.wait_for_function("document.querySelectorAll('#logHist time').length === 2"); ok(A.locator('#logHist > div >> nth=0').inner_text().strip() == A.locator('#logHist time >> nth=0').inner_text().strip(), 'done once more without a word: only the day stands there')
+    A.click('[data-tab=archive]')
+    ok('۲ بار انجامشون دادی' in A.inner_text('#v-archive .svc.bar') and A.locator('#v-archive .svc.bar .way i.on').count() == 1, 'archive counts the exercises that were done, and their stop is lit')
 
     # the partner's link: made under a result, sent as a message
     A.click('#v-archive .chip[data-to="analysis"]'); A.wait_for_selector('#v-analysis:not([hidden]) [data-pair]')
