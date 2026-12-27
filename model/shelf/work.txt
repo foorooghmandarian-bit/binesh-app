@@ -6,7 +6,7 @@
 - lives for later | "When this is over" moves on with every goal. | Do for ten minutes today the thing that is waiting for "later". | five_min, values | when
 - runs from an important task into the phone | What matters makes one feel one's limits, and that is uncomfortable; distraction is a flight from it. | Expect the unease and stay two minutes longer. | five_min, phone_fence | distract
 
-@ burnoutcourse | work | a | Burnout and Work-Related Stress (course) | Italian course materials
+@ burnoutcourse | work | a | Burnout and Work-Related Stress (course texts) | university course
 ? works evenings and weekends; cynical; cannot say no to the boss
 - cannot switch off after work | Without a border between work and life no recovery takes place, however long the evening is. | A fixed end, a small ritual, one channel closed. | detach_ritual | boundary
 - says yes to every request | Yes out of fear leads to exhaustion and poor work. | "I can do this by Thursday, or that by tomorrow. Which is more important?" | boundary, dear_man | assertive
@@ -50,10 +50,10 @@
 ? successful and empty; after a fall
 - reached the top and asks "is that all?" | After the first climb for oneself often comes a second for something larger. | Ask to whom or what you would like to be bound. | values | commitment
 
-@ courses | mood | a | Depression and Anxiety (course) | Italian course materials
+@ courses | mood | a | Depression and Anxiety (course texts) | university course
 ? exam stress, low weeks, constant worry
 - waits until the mood allows something | Small planned activities come first, the mood follows. | One pleasant and one useful thing a day, on paper. | activation, worry_time | activit
 
-@ lifestyle | change | a | Lifestyle Difficulties (course) | Italian course materials
+@ lifestyle | change | a | Lifestyle Difficulties (course texts) | university course
 ? wants to live healthier and drops it after two weeks
 - too many resolutions at once | One small change, noted daily, lasts longer than a new life. | Only one thing for two weeks. | small_wins, track | goal

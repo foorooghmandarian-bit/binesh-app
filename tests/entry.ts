@@ -30,7 +30,7 @@ const plan = (user: string) => {
 };
 const CO = { risk: "none", question: "بمونم و روش کار کنم یا فاصله بگیرم؟", options: [
   { name: "موندن و حرف زدن", what: "یه گفت‌وگوی آروم.", likely: "احتمالاً اولش سخته.", src: "invest", tech: "soft_startup", gain: "نزدیکی", cost: "انرژی", fits: "اگه هنوز علاقه هست." },
-  { name: "فاصله گرفتن", what: "یه مدت فاصله.", likely: "ممکنه آروم‌تر بشی.", src: "zzz", tech: "beside_them", gain: "آرامش", cost: "دوری", fits: "اگه خسته‌ای.", ev: { big: "۹۸٪" } },
+  { name: "«نه»ی کوتاه و «فعلاً»", what: "یه مدت فاصله.", likely: "ممکنه آروم‌تر بشی.", src: "zzz", tech: "beside_them", gain: "آرامش", cost: "دوری", fits: "اگه خسته‌ای.", ev: { big: "۹۸٪" } },
   { name: "زوج‌درمانی", what: "با هم پیشِ یه زوج‌درمانگر.", likely: "بیشترِ زوج‌ها ازش نتیجه می‌گیرن.", src: "couplerx", gain: "کمکِ حرفه‌ای", cost: "وقت و پول", fits: "اگه هر دو می‌خواین بمونین." }],
   ask: ["چی واقعاً می‌خوام؟", "از چی می‌ترسم؟", "یه سال دیگه کجام؟"], step: "این هفته یه بار حرف بزن.", first: "worry_time", counselor: "درمانگر کمکت می‌کنه با جزئیات بسنجی.", research: [{ id: "statusquo", idea: "موندن هم یه انتخابه با هزینه‌ی خودش." }] };
 // a mail server of our own, spoken to over real TLS: it checks the login and keeps what it was given

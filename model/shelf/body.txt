@@ -38,7 +38,7 @@
 
 @ dbt | emo | a | DBT Skills Training Handouts | Marsha M. Linehan
 ? feelings from 0 to 100; does things under pressure that make it worse; all or nothing
-- a crisis urge that wants to act at once | A wave of urge peaks and falls. The aim for the moment is only not to make it worse. | Cold water, fast movement, slow breathing out; then distraction for ten minutes. | cool_down, slow_breath, grounding | distress tolerance
+- a crisis urge that wants to act at once | A wave of urge peaks and falls. The aim for the moment is only not to make it worse. | Breathe out slowly, move, go to another room; then something else for ten minutes. | cool_down, slow_breath, grounding | distress tolerance
 - the feeling does not fit the facts, or fits and is too strong | First check the facts; if they do not support it, do the opposite of the urge, all the way. | "What do I know, what am I guessing?" | reappraise, opposite | check the facts
 - wants something from someone and loses either the goal, the person or the self-respect | A request has three aims, and one must know which comes first this time. | Decide the order before the talk. | dear_man | interpersonal effectiveness
 - head and gut contradict each other | Wisdom lies where feeling and reason both have a say. | Breathe, ask the question, wait for the quiet answer. | friend_view | wise mind
@@ -59,7 +59,7 @@
 ? headaches, stomach, back, dizziness, without a sufficient medical finding; doctors say "it's nothing"
 - symptoms come after conflicts or swallowed anger | The body can carry a feeling that did not find a way: tension, bowel, dizziness. The symptom is real, not imagined. | Have it checked by a doctor first; then note what happened in the hours before. | track, triangle_notice | somatic
 
-@ chronicpain | sleep | b | Chronic Pain (course) | Italian course materials
+@ chronicpain | sleep | b | Chronic Pain (course texts) | university course
 ? pain that stays; good days overdone, bad days in bed
 - does everything on good days and pays for it | The swing between too much and nothing keeps pain in charge. | The same moderate amount every day. | pacing | pain
 

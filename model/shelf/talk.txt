@@ -15,7 +15,7 @@
 - between two cultures one belongs nowhere | Adapting is not either/or; those who may keep the old and take part in the new usually fare best. | Name what you want to keep and what you want to try. | two_homes | acculturat
 - reads a habit of the other culture as lack of love | Rules about closeness, honour and directness are learned. | Ask what this gesture means at their home. | benefit_doubt, dream_behind | collectiv
 
-@ socialcog | talk | b | Social Cognition (course notes) | course notes
+@ socialcog | talk | b | Social Cognition (course texts) | university course
 ? judges people quickly; "he did it on purpose"
 - explains others by character and oneself by circumstances | We see the person and overlook the situation. | List two circumstances that could explain it. | benefit_doubt | attribution
 

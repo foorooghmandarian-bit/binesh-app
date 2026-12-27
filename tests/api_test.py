@@ -76,6 +76,7 @@ ok(c['analysis']['first'] == {'id': 'soft_startup', 'name': 'سه دقیقه‌�
 co = c['consult']
 ok(co['options'][2]['ev']['w'] == 70 and co['options'][2]['ev']['who'] == 'Lebow et al.' and 'from' not in co['options'][2] and co['options'][0]['ev'] == EV['soft_startup'] and co['options'][0]['from'] == 'سه دقیقه‌ی اولِ بحث' and 'none' in co['options'][1]['ev'], 'a path is rated by its own research card, or by the exercise it consists of, or not at all')
 ok(co['options'][0]['src']['name'] == 'Rusbult' and co['options'][1]['src'] is None and co['research'][0]['name'] == 'Samuelson & Zeckhauser', 'possibilities cite the library; made-up id becomes no citation')
+ok(co['options'][1]['name'] == '«نه»ی کوتاه و «فعلاً»', 'a label keeps the quotation marks that belong to a word in it')
 L = hook()['LOG']
 kinds = [p['kind'] for p in L['prompts']]
 ok(len(L['stt']) == 1 and kinds[:2] == ['books', 'fx'] and sorted(kinds[2:]) == ['analysis', 'consult', 'plan'], 'voice heard once, then the books, understood once, then three writes')

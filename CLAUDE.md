@@ -171,7 +171,7 @@ Change these only if he asks:
 - **The archive without an e-mail address** still belongs to one browser: the key to it is a random code in the browser's storage. Someone who opens the site inside Instagram and later in Safari finds it empty, and Safari deletes a site's storage after seven days of use without a visit to it. That is what the line under every result is for.
 - **A lost mailbox and no phone left in the archive** means the archive is lost for its owner: there is no other way in, on purpose.
 
-Cost as worked out in December 2026: about 7 to 13 US cents for an analysis alone, 17 to 30 with solution and possibilities, about 1 cent for three minutes of voice, 5 for the full 15. A day that reaches the ceiling: about 17 to 40 dollars.
+Cost as worked out in December 2026: about 7 to 13 US cents for an analysis alone, 17 to 30 with solution and possibilities, going through all the books included (about half a cent a story, on the quick model), about 1 cent for three minutes of voice, 5 for the full 15. A day that reaches the ceiling: about 17 to 40 dollars.
 
 ## Never
 

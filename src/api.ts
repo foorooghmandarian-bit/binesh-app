@@ -74,8 +74,12 @@ const LIB: Lib = /*__LIBRARY__*/ { research: {}, tech: {}, always: { analysis: [
 const str = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
 const arr = (v: unknown): Any[] => (Array.isArray(v) ? v : []);
 const uniq = <T>(a: T[]) => [...new Set(a)];
-// a label without the quotation marks a model may copy around it
-const bare = (v: unknown, n: number) => str(v, n + 4).replace(/^[«"“'\s]+|[»"”'\s]+$/g, "").slice(0, n);
+// a label without the quotation marks a model may copy around it; marks that belong to a word inside stay («نه»ی کوتاه)
+const bare = (v: unknown, n: number) => {
+  let s = str(v, n + 4).replace(/^["“'\s]+|["”'\s]+$/g, "");
+  if (/^«[^«»]*»?$/.test(s) || /^[^«»]*»$/.test(s)) s = s.replace(/^«\s*|\s*»$/g, "");
+  return s.slice(0, n);
+};
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 async function sha(s: string) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
