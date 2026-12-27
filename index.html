@@ -846,7 +846,7 @@ const IR = (() => {
 
 // ---------- the people move a little ----------
 // Each drawing is the file art/<name>.svg, painted on a canvas. The lines stay as they are; soft fields shift the points on them a little (RIG),
-// so nothing tears and nobody changes: a breath, hair in the air, a head, a hand that talks. Units are those of the file, two are one pixel on a phone.
+// so nothing tears and nobody changes: a breath, hair in the air, a head, a hand that talks. On «مسیرِ من» she walks (WALK). Units are those of the file, two are one pixel on a phone.
 // For people who switched motion off, and until a file is there, the drawing stands still.
 const FOLK = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), TAU = Math.PI * 2;
@@ -866,20 +866,21 @@ const FOLK = (() => {
 
   const RIG = {
     // two people side by side: each breathes in their own time, they sway a little together, her hair moves; the sun comes up
-    home: { still: [0, 2], sun: { i: 1, x: 590, y: 318, r: 38, ground: [[0, 318], [780, 318]] }, f: [
+    home: { still: [0, 2], sun: { i: 1, x: 590, y: 318, r: 38, ground: 318 }, f: [
       [lift(312, 40, 4, 268, (x, y) => soft((374 - x) / 46)), t => breath(t, 5.6)],
       [lift(312, 84, 3.4, 404, (x, y) => soft((x - 328) / 46)), t => breath(t, 4.8, .45)],
       [turn(330, 312, .85, (x, y) => soft((300 - y) / 190)), t => slow(t, 9.4)],
       [only(29, 33, strand(92, 268, 9)), t => air(t, 5.4), (x, y) => (y - 92) / 176 * 1.3],
       [(x, y, i) => [18, 20, 23].includes(i) ? [3.2 * soft((436 - x) / 30), 0] : null, t => air(t - .55, 5.4)] ] },
-    // on her way: wind in the hair and in the skirt, the hand swings a little; the sun comes up behind the hill
-    way: { still: [0, 2], sun: { i: 1, x: 104, y: 250, r: 38, ground: [[-20, 238], [80, 246], [180, 280], [290, 308], [400, 312]] }, f: [
-      [lift(300, 30, 2.6, 330), t => breath(t, 4.6)],
+    // on her way: she walks (see WALK), the wind is in her hair and in her skirt; the sun comes up behind the hill
+    way: { still: [0, 2], walk: true, with: 'step', sun: { i: 1, x: 104, y: 250, r: 38 }, f: [
       [(x, y, i) => i >= 25 || i === 3 ? (k => [k * 2.6, k * 7.5])(Math.pow(clamp((x - 332) / 64), 1.35) * soft((128 - y) / 26)) : null, t => air(t, 2.7), (x, y) => (x - 332) / 64 * .75],
-      [(x, y, i) => i < 12 ? (k => [k * 4, -k * 6.5])(soft((y - 158) / 90) * soft((x - 330) / 100) * soft((290 - y) / 26)) : null, t => air(t, 3.1), (x, y) => (441 - x) / 110 * .8],
-      [(x, y, i) => i > 16 && i < 20 || i === 3 && x < 303 && y > 140 && y < 196 ? turn(310, 146, 3.4, (x, y) => soft((y - 144) / 16))(x, y) : null, t => slow(t, 3.1, 1)] ] },
+      [(x, y, i) => i < 12 ? (k => [k * 3, -k * 5])(soft((y - 158) / 90) * soft((x - 340) / 90)) : null, t => air(t, 3.1), (x, y) => (441 - x) / 110 * .8] ] },
+    step: { still: [0, 1, 3], f: [
+      [(x, y) => (k => [k * 2.6, k * 7.5])(Math.pow(clamp((x - 332) / 64), 1.35) * soft((128 - y) / 26)), t => air(t, 2.7), (x, y) => (x - 332) / 64 * .75],
+      [(x, y) => (k => [k * 3, -k * 5])(soft((y - 158) / 90) * soft((x - 340) / 90)), t => air(t, 3.1), (x, y) => (441 - x) / 110 * .8] ] },
     // he tells something and his hand helps him, then he is quiet; she listens and nods
-    talk: { still: [0, ...from(3, 12), ...from(47, 53)], sun: { i: 1, x: 386, y: 316, r: 34, ground: [[0, 316], [780, 316]] }, f: [
+    talk: { still: [0, ...from(3, 12), ...from(47, 53)], sun: { i: 1, x: 386, y: 316, r: 34, ground: 316 }, f: [
       [lift(200, 60, 2.8, 132, (x, y) => soft((236 - x) / 40)), t => breath(t, 5.2)],
       [lift(200, 60, 2.8, 668, (x, y) => soft((x - 560) / 40)), t => breath(t, 4.7, .3)],
       [turn(138, 96, 2.4, oval(140, 58, 52, 44)), t => .35 * slow(t, 8.7) + spell(t + 2, 8, 2.6) * Math.sin(TAU * t / 1.3)],
@@ -896,6 +897,61 @@ const FOLK = (() => {
       [turn(392, 104, 1.5, oval(392, 56, 58, 64)), t => slow(t, 9.1)],
       [(x, y, i) => i >= 34 || i === 2 ? strand(24, 184, 8)(x, y).map(v => i === 2 ? v * soft((x - 440) / 8) * Math.max(soft((165 - y) / 14), soft((x - 453.5) / 4)) * soft((204 - y) / 16) : v) : null, t => air(t, 5.6), (x, y) => (y - 24) / 160 * 1.2] ] },
   };
+
+  // Her walk. One leg is drawn (art/step.svg) and bent for both: the foot on the ground stays where it is while the path goes by, heel first, then the sole,
+  // then over the ball of the foot; the other one swings forward close to the ground. The knee follows from hip and ankle, the skirt from the knees.
+  const WALK = (() => {
+    const T = 2.3, S = 180, SPEED = S / T, OFF = .62, HIP = 344, BONE = 63, rad = Math.PI / 180; // a round is two steps: T seconds, S units
+    const A = [302.5, 288], B = [276.5, 299.5], H = [307, 304], UP = [.238, -.971]; // ankle, ball and heel of the drawn leg, and the way up its shin
+    const spin = (x, y, a) => { const c = Math.cos(a), s = Math.sin(a); return [x * c - y * s, x * s + y * c]; }, mix = (a, b, k) => a + (b - a) * k;
+    const less = (a, b, k) => { const h = clamp(.5 + .5 * (b - a) / k); return mix(b, a, h) - k * h * (1 - h); };
+    function line(P, x) { // a smooth line through points
+      let i = 0; while (i < P.length - 2 && x > P[i + 1][0]) i++; const [x0, y0] = P[i], [x1, y1] = P[i + 1], h = x1 - x0, u = (x - x0) / h, m = k => { const a = P[Math.max(0, k - 1)], b = P[Math.min(P.length - 1, k + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); };
+      return (1 + 2 * u) * (1 - u) * (1 - u) * y0 + u * (1 - u) * (1 - u) * h * m(i) + u * u * (3 - 2 * u) * y1 + u * u * (u - 1) * h * m(i + 1);
+    }
+    const HILL = [[-20, 238], [80, 246], [180, 280], [290, 308], [400, 312], [520, 296], [640, 292], [800, 320]];
+    const ground = (x, s) => { const u = x - s - HIP; return line(HILL, x) + 3 * Math.sin(u / 310 * TAU) - 1.5 * Math.sin(u / 173 * TAU); }; // the drawn path, with small rises that go by
+    function plant(p) { // the foot that carries her: [ankle x, ankle over the ground, pitch, bend of the toes]
+      const x = 303 + S * p;
+      if (p < .08) { const a = 11 * rad * (1 - soft(p / .08)), v = spin(A[0] - H[0], A[1] - H[1], a); return [x + v[0], v[1], a, 0]; }
+      if (p < .34) return [x + A[0] - H[0], A[1] - H[1], 0, 0];
+      const a = -46 * rad * Math.pow((p - .34) / (OFF - .34), 1.7), v = spin(A[0] - B[0], A[1] - B[1], a); return [x + B[0] - H[0] + v[0], B[1] - H[1] + v[1], a, -a * (1 - .4 * soft((p - .54) / .1))];
+    }
+    const e = .004, ends = [plant(OFF).map((v, k) => (v - plant(OFF - e)[k]) / e), plant(e).map((v, k) => (v - plant(0)[k]) / e)];
+    const AIR = [[OFF, plant(OFF)], [.7, [382, -37, -50 * rad, .24]], [.78, [353, -31, -33 * rad, 0]], [.86, [323, -21, -9 * rad, 0]], [.94, [300.5, -18.4, 9 * rad, 0]], [1, plant(0)]];
+    function foot(p) {
+      p = ((p % 1) + 1) % 1; if (p < OFF) return plant(p);
+      let i = 0; while (i < AIR.length - 2 && p > AIR[i + 1][0]) i++; const [p0, a] = AIR[i], [p1, b] = AIR[i + 1], h = p1 - p0, u = (p - p0) / h;
+      const m = (k, c) => k === 0 ? ends[0][c] : k === AIR.length - 1 ? ends[1][c] : (AIR[k + 1][1][c] - AIR[k - 1][1][c]) / (AIR[k + 1][0] - AIR[k - 1][0]);
+      return a.map((v, c) => (1 + 2 * u) * (1 - u) * (1 - u) * v + u * (1 - u) * (1 - u) * h * m(i, c) + u * u * (3 - 2 * u) * b[c] + u * u * (u - 1) * h * m(i + 1, c));
+    }
+    function leg(p, s, hipY) { // where this leg is now, and what that makes of a point of the drawn one
+      const [ax, h, pitch, bend] = foot(p), toes = ground(ax - 36, s), tilt = (ground(ax + 4, s) - toes) / 40, ay = toes + 36 * tilt - 2 + h; // the sole lies as the path does
+      const dx = HIP - ax, dy = hipY - ay, d = Math.hypot(dx, dy), long = d < 120 ? d : 126 - 6 * Math.exp((120 - d) / 6); // never quite straight, or the knee would snap
+      const out = Math.sqrt(BONE * BONE - long * long / 4) / d, kx = ax + dx / 2 + dy * out, ky = ay + dy / 2 - dx * out, turn = Math.atan2(ky - ay, kx - ax) - Math.atan2(UP[1], UP[0]);
+      const ball = spin(B[0] - A[0], B[1] - A[1], pitch), at = y => ax + (kx - ax) * (y - ay) / (ky - ay);
+      return { knee: [kx, ky], at, to: (x, y) => {
+        const up = soft(((x - A[0]) * UP[0] + (y - A[1]) * UP[1] + 3) / 15), toe = y > 285 ? soft((B[0] + 6 - x) / 12) : 0, f = spin(x - A[0], y - A[1], pitch), g = toe ? spin(x - B[0], y - B[1], pitch + bend) : f, z = up ? spin(x - A[0], y - A[1], turn) : f;
+        const X = mix(f[0], ball[0] + g[0], toe), Y = mix(f[1], ball[1] + g[1], toe) + X * tilt;
+        return [ax + mix(X, z[0], up), ay + mix(Y, z[1], up)]; } };
+    }
+    const FRONT = [[150, 313.9], [167, 314.3], [188, 310.2], [214, 305.3], [233, 304.1], [262, 300.6]], BACK = [[150, 355.8], [179, 371.3], [196, 391.7], [207, 416.6], [217, 433.7], [226, 441], [238, 438], [250, 428], [264, 418]];
+    const step = far => 4.4 * (.5 - .5 * Math.cos(2 * TAU * (far - .045))); // she is tallest when one leg passes the other
+    const grass = n => 336 + (3 * n + (n & 1)) * S / 2; // it stands where she does not step
+    return { ground, grass, pose(t) { // everything that has to be known about one moment
+      const go = t < 1.4 ? t * t / 2.8 : t - .7, s = go * SPEED, far = .05 + go / T, near = far + .5; // she sets off gently
+      const g = ground(HIP, s) - 2, rise = step(far), hair = 1.2 * (rise - step(far - .07)), hipY = g - 136 - rise, body = g - 304 - rise, L = [leg(far, s, hipY), leg(near, s, hipY)];
+      const hem = 258 + body * .8, knees = less(L[0].knee[0], L[1].knee[0], 8) - 9.5, shins = less(L[0].at(hem), L[1].at(hem), 8) - 8, back = -less(-L[0].at(hem), -L[1].at(hem), 10) + 7;
+      const k1 = less(316, knees, 7) - 304.2, k2 = less(317, shins, 7) - 301, b1 = Math.max(-34, Math.min(8, (back - 398) * .55)), swing = -(.5 - .5 * Math.cos(TAU * (near - .55))), late = -(.5 - .5 * Math.cos(TAU * (near - .61)));
+      const front = [[0, -2.6 * swing], [.42, k1 * .42], [.74, k1], [1.04, k2]];
+      return { s, go, L, body, at: (x, y, arm) => { // where a point of her body, her skirt or her arm goes
+        let dx = 0, dy = body;
+        if (arm) { const w = soft((y - 78) / 34); let q = spin(x - 339, y - 80, 7 * rad * swing * w); if (y > 143) { const a = 7 * rad * swing, el = spin(317 - 339, 146 - 80, a), z = spin(x - 317, y - 146, a + 7 * rad * late * soft((y - 143) / 12)); q = [el[0] + z[0], el[1] + z[1]]; } dx = q[0] + 339 - x; dy += q[1] + 80 - y; }
+        else if (y > 150) { const v = (y - 150) / 108, a = line(FRONT, y), q = clamp((x - a) / (line(BACK, y) - a)), w = Math.pow(v, 1.5); dx = mix(line(front, v), b1 * w, q); dy = body * (1 - .25 * v) - b1 * .24 * w * q; }
+        else if (x > 332) dy += hair * Math.pow(clamp((x - 332) / 64), 1.35) * soft((128 - y) / 26);
+        return [x + dx, y + dy]; } };
+    } };
+  })();
 
   const art = {}, asked = {};
   function read(name, text) { // the paths of the file as points, and for each point what every field does to it
@@ -917,19 +973,19 @@ const FOLK = (() => {
       }
       return it;
     });
-    return (art[name] = { w, h, items, rig });
+    return (art[name] = { w, h, items, rig, n: name });
   }
-  const load = name => asked[name] || (asked[name] = fetch('art/' + name + '.svg').then(r => r.ok ? r.text() : Promise.reject(r.status)).then(s => read(name, s)).catch(() => { asked[name] = null; }));
+  const file = name => fetch('art/' + name + '.svg').then(r => r.ok ? r.text() : Promise.reject(r.status)).then(s => read(name, s));
+  const load = name => asked[name] || (asked[name] = (RIG[name].with ? file(RIG[name].with).catch(() => {}) : Promise.resolve()).then(() => file(name)).catch(() => { asked[name] = null; }));
 
   function trace(g, it, q) {
     g.beginPath(); let k = 0;
     for (const n of it.op) { if (n === 0) g.moveTo(q[k], q[k + 1]); else if (n === 1) g.lineTo(q[k], q[k + 1]); else g.bezierCurveTo(q[k], q[k + 1], q[k + 2], q[k + 3], q[k + 4], q[k + 5]); k += (n || 1) * 2; }
     g.closePath();
   }
-  function disc(g, a, s, c, t, live) { // it comes up when the page opens; later it breathes as well
+  function disc(g, a, s, c, t, live, hill) { // it comes up when the page opens; later it breathes as well
     const up = live ? out((t - .15) / 2.1) : 1, y = s.y + (1 - up) * (s.r + 14) - (live ? 5 * soft((t - 2.2) / 3) * (.5 - .5 * Math.cos(TAU * t / 11)) : 0);
-    g.save(); g.beginPath(); g.moveTo(s.ground[0][0], -60); for (let i = 0; i < s.ground.length - 1; i++) { const [x0, y0] = s.ground[i], [x1, y1] = s.ground[i + 1], [px, py] = s.ground[i - 1] || s.ground[i], [nx, ny] = s.ground[i + 2] || s.ground[i + 1]; if (!i) g.lineTo(x0, y0); g.bezierCurveTo(x0 + (x1 - px) / 6, y0 + (y1 - py) / 6, x1 - (nx - x0) / 6, y1 - (ny - y0) / 6, x1, y1); }
-    g.lineTo(s.ground[s.ground.length - 1][0], -60); g.closePath(); g.clip();
+    g.save(); g.beginPath(); g.moveTo(s.x - 60, -60); for (let x = s.x - 60; x <= s.x + 60; x += 8) g.lineTo(x, hill(x)); g.lineTo(s.x + 60, -60); g.closePath(); g.clip();
     g.beginPath(); g.arc(s.x, y, s.r, 0, TAU); g.fillStyle = c; g.fill(); g.restore();
   }
   function steam(g, spots, t, k) { // two thin lines that rise and thin out
@@ -939,19 +995,30 @@ const FOLK = (() => {
         const a = k * soft(s / .2) * soft((1 - s) / .45) * soft(1 - Math.abs(s - (u * 1.7 - .35)) / .62) * .9; if (old && a > .01) { g.globalAlpha = a; g.beginPath(); g.moveTo(old[0], old[1]); g.lineTo(xx, yy); g.stroke(); } old = [xx, yy]; } });
     g.globalAlpha = 1;
   }
+  function bend(it, t, amp) { // the points of one stroke after breath, wind and the rest
+    if (!amp || !it.f.length) return it.p; const q = it.q; q.set(it.p);
+    for (const [v, when, l] of it.f) { const s = l ? 0 : when(t) * amp; for (let k = 0; k < q.length; k += 2) if (v[k] || v[k + 1]) { const m = l ? when(t - l[k / 2]) * amp : s; q[k] += v[k] * m; q[k + 1] += v[k + 1] * m; } }
+    return q;
+  }
+  const fill = (g, it, q) => { g.fillStyle = it.c; trace(g, it, q); g.fill(); };
+  function onTheWay(g, a, t, amp) { // the path goes by under her, so she stays where she is
+    const M = WALK.pose(t), it = a.items, own = art.step.items, hill = x => WALK.ground(x, M.s);
+    const put = (one, to) => { const p = one.p, q = one.q; if (bend(one, t, amp) === p) q.set(p); for (let k = 0; k < p.length; k += 2) { const v = to(p[k], p[k + 1]); q[k] += v[0] - p[k]; q[k + 1] += v[1] - p[k + 1]; } fill(g, one, q); };
+    fill(g, it[0], it[0].p); disc(g, a, a.rig.sun, it[1].c, t, true, hill);
+    g.strokeStyle = it[2].c; g.lineWidth = 1.84; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (let x = -12; x <= a.w + 12; x += 12) g.lineTo(x, hill(x)); g.stroke();
+    for (let n = Math.floor((-380 - M.s) / 270) - 1, x; (x = WALK.grass(n) + M.s) < a.w + 40; n++) { const y = hill(x) - .6, h = 8 + 2.5 * Math.sin(n * 3.7); g.lineWidth = 1.6; g.beginPath(); for (const [b, k] of [[-5, .75], [-.5, 1.1], [4.5, .8]]) { g.moveTo(x + b * .35, y); g.quadraticCurveTo(x + b * .5, y - h * k * .6, x + b + 1.5, y - h * k); } g.stroke(); }
+    for (const L of M.L) { put(own[0], L.to); put(own[1], L.to); }
+    put(own[2], (x, y) => M.at(x, y)); for (let i = 6; i < 14; i++) put(it[i], (x, y) => M.at(x, y));
+    put(own[3], (x, y) => M.at(x, y, true)); for (let i = 14; i < it.length; i++) put(it[i], (x, y) => M.at(x, y, i < 20));
+  }
   function paint(g, a, scale, t, live) { // t: seconds since the page opened
-    const amp = live ? soft(t / 1.6) : 0, b = a.rig.bubble; g.setTransform(scale, 0, 0, scale, 0, 0); g.clearRect(0, 0, a.w, a.h);
+    const amp = live ? soft(t / 1.6) : 0, b = a.rig.bubble, s = a.rig.sun; g.setTransform(scale, 0, 0, scale, 0, 0); g.clearRect(0, 0, a.w, a.h);
+    if (a.rig.walk && live && art[a.rig.with]) { onTheWay(g, a, t, amp); return; }
     a.items.forEach((it, i) => {
-      if (a.rig.sun && a.rig.sun.i === i) { disc(g, a, a.rig.sun, it.c, t, live); return; }
+      if (s && s.i === i) { if (it.p) fill(g, it, it.p); else disc(g, a, s, it.c, t, live, () => s.ground); return; }
       const held = b && i >= b.i; // the bubble pops up, then hangs in the air; its dots go up one after the other while someone writes
-      if (held) { const s = live ? .5 + .5 * out((t - .5) / .6) : 1, n = i - b.i - 1; g.save(); g.globalAlpha = live ? soft((t - .5) / .35) : 1; g.translate(b.x + 60, b.y + 38 + amp * 2.6 * slow(t, 5.6)); g.scale(s, s); g.translate(-b.x - 60, -b.y - 38); if (n >= 0) { const on = live ? spell(t, 6.4, 3.8) * Math.max(0, slow(t, 1.15, -n * .85)) : 0; g.translate(0, -4.6 * on); } }
-      g.fillStyle = it.c;
-      if (it.o) { g.beginPath(); g.arc(it.o[0], it.o[1], it.o[2], 0, TAU); g.fill(); }
-      else if (it.p) {
-        let q = it.p;
-        if (amp && it.f.length) { q = it.q; q.set(it.p); for (const [v, when, l] of it.f) { const s = l ? 0 : when(t) * amp; for (let k = 0; k < q.length; k += 2) if (v[k] || v[k + 1]) { const m = l ? when(t - l[k / 2]) * amp : s; q[k] += v[k] * m; q[k + 1] += v[k + 1] * m; } } }
-        trace(g, it, q); g.fill();
-      }
+      if (held) { const z = live ? .5 + .5 * out((t - .5) / .6) : 1, n = i - b.i - 1; g.save(); g.globalAlpha = live ? soft((t - .5) / .35) : 1; g.translate(b.x + 60, b.y + 38 + amp * 2.6 * slow(t, 5.6)); g.scale(z, z); g.translate(-b.x - 60, -b.y - 38); if (n >= 0) { const w = live ? spell(t, 6.4, 3.8) * Math.max(0, slow(t, 1.15, -n * .85)) : 0; g.translate(0, -4.6 * w); } }
+      if (it.o) { g.fillStyle = it.c; g.beginPath(); g.arc(it.o[0], it.o[1], it.o[2], 0, TAU); g.fill(); } else if (it.p) fill(g, it, bend(it, t, amp));
       if (held) g.restore();
     });
     if (a.rig.steam && live) steam(g, a.rig.steam, t, amp);

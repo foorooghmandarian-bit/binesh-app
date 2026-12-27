@@ -12,6 +12,8 @@ pixel on a phone, x runs to the right and y down:
                                                     length `run`, down to `thin` of the width; 0 = it meets another line
 A stroke is written as a filled shape, so that it can swell and run out like one made with a brush.
 The page lets them move a little and names the strokes by their number here, from 0 (`RIG` in index.html).
+`step` is no drawing of its own but what the woman of `way` needs to walk (`WALK` in index.html): one leg (paper, line), which is bent for
+both, the paper of her body without legs and arm, and the paper of the arm. Whoever changes `way` has to change these with it.
 """
 import json, os
 import numpy as np

@@ -45,6 +45,11 @@ def people(page, view, name): # a drawing of people stands on this page in the p
     return bool(one and two) and one[0] > .1 and one[1] != two[1] and page.evaluate("""([v, n]) => { const c = document.querySelector(v + ' .folk'), r = c.getBoundingClientRect(), words = [...document.querySelectorAll(v + ' :is(.lead,#toTell)')].map(e => e.getBoundingClientRect().bottom);
       return c.dataset.art === n && r.height > 90 && r.left > -1 && r.right < innerWidth + 1 && words.every(b => b <= r.top + 1) && getComputedStyle(document.querySelector('#irisBox')).opacity === '0'; }""", [view, name])
 
+WALKS = """async v => { const c = document.querySelector(v + ' .folk'), g = c.getContext('2d'), k = c.width / 780, at = () => [[240, 255, 220, 60], [500, 270, 260, 50]].map(b => g.getImageData(...b.map(x => x * k | 0)).data);
+  const a = at(); await new Promise(r => setTimeout(r, 500)); const b = at(); return a.map((d, j) => { let n = 0; for (let i = 3; i < d.length; i += 4) if (Math.abs(d[i] - b[j][i]) > 120 || Math.abs(d[i - 1] - b[j][i - 1]) > 60) n++; return n / d.length * 400; }); }"""
+def walks(page, view): # her feet move, and the path goes by (how much of the picture changes there in half a second, in percent)
+    feet, path = page.evaluate(WALKS, view); return feet > 10 and path > 2
+
 hook('?reset=1&slow=900&risk=none&thin=&stt=ok&claude=ok')
 with sync_playwright() as p:
     browser = p.chromium.launch(args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'])
@@ -59,6 +64,7 @@ with sync_playwright() as p:
     for tab, view, title in (('tell', 'tell', 'روایتِ من'), ('archive', 'archive', 'مسیرِ من'), ('contact', 'contact', 'ارتباط با ما')):
         A.click(f'.tab[data-tab={tab}]'); ok(A.is_visible(f'#v-{view}') and title in A.inner_text(f'#v-{view} h1') and A.locator('.tab.on').count() == 1 and A.get_attribute('.tab.on', 'data-tab') == tab and A.is_hidden('#backBtn'), f'bottom of the screen: {tab} opens its page')
         if tab != 'tell': ok(people(A, f'#v-{view}', {'archive': 'way', 'contact': 'hello'}[view]), f'{view}: its drawing of people is there')
+        if tab == 'archive': ok(walks(A, '#v-archive'), '«مسیرِ من»: she walks, and the path goes by under her')
     A.click('.tab[data-tab=home]'); ok(A.locator('#v-home :is([data-go=team],[data-go=contact])').count() == 0 and A.evaluate("(() => { const c = document.querySelector('#v-home .cover').getBoundingClientRect(), f = document.querySelector('#v-home .folk').getBoundingClientRect(), b = document.querySelector('.capn').getBoundingClientRect(); return c.bottom >= innerHeight - 1 && f.bottom <= b.top; })()"), 'first page: no tiles; the first screen is all cover, the people sit above the bar')
     A.click('.tab[data-tab=contact]'); A.click('#v-contact [data-go=team]'); ok(people(A, '#v-team', 'talk'), 'therapists page: two people talking'); ok(A.is_visible('#v-team') and 'همراه مناسب خودت را پیدا کن' in A.inner_text('#v-team h1') and 'تخصص، رویکرد و تجربه' in A.inner_text('#v-team .lead') and A.is_visible('#backBtn') and 'on' in A.get_attribute('.tab[data-tab=contact]', 'class').split(), 'therapists page: opens from «ارتباط با ما», with his words')
     A.click('#v-team [data-go=session]'); A.wait_for_selector('#v-session:not([hidden])'); ok('on' in A.get_attribute('.tab[data-tab=contact]', 'class').split(), 'the form opened there still belongs to «ارتباط با ما»'); A.click('#backBtn'); A.click('#backBtn'); A.wait_for_selector('#v-contact:not([hidden])'); A.click('.tab[data-tab=home]')
