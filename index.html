@@ -82,7 +82,7 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 .top .in{max-width:none;display:grid;grid-template-columns:1fr auto;align-items:center;height:calc(76px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
 .brand{grid-row:1;grid-column:1;justify-self:start;display:block;line-height:0;padding:0;border:0;background:none;color:var(--ink)}
 .brand svg{height:36px;width:auto;fill:currentColor;display:block}
-.by{grid-row:1;grid-column:2;font:400 13.5px/1 var(--f);color:var(--mute)}
+.by{grid-row:1;grid-column:2;font:600 13.5px/1 var(--fh);color:var(--mute)}
 .back{grid-row:1;grid-column:1;justify-self:start;display:flex;align-items:center;gap:6px;height:44px;margin-inline-start:-8px;padding:0 6px;border:0;background:none;font:500 14.5px/1 var(--f);color:var(--ink)}
 .back:not([hidden])~.brand{grid-column:2;justify-self:end}.back:not([hidden])~.by{display:none}
 
@@ -125,7 +125,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 /* ---------- first page: what this is, how it goes, and the way to «روایتِ من» ---------- */
 .first .display{white-space:nowrap}
 /* the introduction: one sentence, then three stops on a line */
-.intro{margin-top:min(2.7svh,20px)}.intro p{font-size:20px;line-height:1.7;color:var(--ink);text-wrap:pretty}.intro p b{font:600 1em/1.6 var(--fh)}
+.intro{margin-top:min(4.4svh,38px)}.intro p{font-size:20px;line-height:1.7;color:var(--ink);text-wrap:pretty}.intro p b{font:600 1em/1.6 var(--fh)}
 .intro ol{list-style:none;margin:min(1.9svh,14px) 0 0;padding:0 25px 0 0}.intro li{--y:15px;position:relative;display:flex;align-items:baseline;gap:12px;padding:6px 0;font:400 min(3.5vw,14.5px)/1.65 var(--f);color:var(--mute)}
 .intro li b{flex:0 0 5.75em;font:600 20px/1.5 var(--fh);color:var(--ink);white-space:nowrap}
 .intro li::before{content:"";position:absolute;right:-25px;top:var(--y);width:12px;height:12px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}.intro li:not(:last-child)::after{content:"";position:absolute;right:-19.5px;top:calc(var(--y) + 14px);height:calc(100% - 15px);width:1px;background:var(--main)}
@@ -317,7 +317,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .svcs.picks{margin-top:12px;gap:10px}.picks .svc{min-height:138px;padding:13px 16px}.picks .svc span{line-height:1.65}#v-choose .dock{padding-top:22px}
 }
 @media (max-width:374px){.intro p,.intro li b{font-size:18px}.intro li{--y:13.5px;font-size:13px;gap:9px}}
-@media (max-width:345px){.tab{padding:0 8px;font-size:13.5px}.recbar:not(.up) #recLabel{display:none}.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
+@media (max-width:345px){.intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar:not(.up) #recLabel{display:none}.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
 @media (max-height:600px) and (max-width:759px){
   .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
   .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:12.5px;line-height:1.45;max-width:62px}
