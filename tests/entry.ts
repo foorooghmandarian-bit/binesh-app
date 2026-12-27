@@ -6,7 +6,7 @@ export const LOG: { prompts: { kind: string; system: string; user: string; model
 if (Deno.env.get("BG") === "1") (globalThis as any).EdgeRuntime = { waitUntil(_p: Promise<unknown>) {} };
 const realFetch = globalThis.fetch;
 const HEARD = "دیشب دوباره سرِ دیر اومدن دعوامون شد و من خیلی ناراحت شدم.";
-const FX = () => ({ enough: !FLAGS.thin, risk: FLAGS.risk, flags: FLAGS.flags ? FLAGS.flags.split(",") : FLAGS.risk === "high" ? ["self_harm"] : [], level: "guided", area: "rel", topic: "دعوا تو رابطه", title: "دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن",
+const FX = () => ({ enough: !FLAGS.thin, risk: FLAGS.risk, flags: FLAGS.flags ? FLAGS.flags.split(",") : FLAGS.risk === "high" ? ["self_harm"] : [], level: "guided", area: "rel", topic: "دعوا تو رابطه", title: "دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن", dest: "حرف زدن بدونِ دعوا",
   gist: "دیر اومدن و خبر ندادن بینتون تبدیل شده به جرقه‌ی دعوا. تو نگران و دلخور میشی و بحث زود بالا می‌گیره.", cycle: ["اون دیر میاد و خبر نمیده", "تو نگران میشی و فکر می‌کنی برات مهم نیست", "با گله شروع می‌کنی", "اون گارد می‌گیره و ساکت میشه"],
   under: "شاید زیرِ عصبانیت، ترس از مهم نبودن باشه.", strengths: "هنوز برات مهمه که درستش کنی.", want: "می‌خوای دعواها کمتر بشه.", decision: "بمونم و روش کار کنم یا فاصله بگیرم؟",
   mech: [{ id: "startup", why: "opens with complaints" }, { id: "flooding", why: "escalates fast" }, { id: "demand", why: "she pursues, he withdraws" }, { id: "bogus", why: "x" }], unknown: ["نگفتی اون چی میگه"] });
@@ -78,9 +78,9 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     if (FLAGS.effort400 && body.output_config) return err(400, "invalid_request_error", "output_config.effort: Extra inputs are not permitted");
     if (FLAGS.claude === "fail") return err(529, "overloaded_error", "Overloaded");
     const user = body.messages[0].content as string;
-    const kind = user.includes("Task: formulate.") ? "fx" : user.includes("Task: write the analysis") ? "analysis" : user.includes("Task: build their plan") ? "plan" : user.includes("Task: lay out the possibilities") ? "consult" : "?";
+    const kind = user.includes("Task: formulate.") ? "fx" : user.includes("Task: write the analysis") ? "analysis" : user.includes("Task: build their plan") ? "plan" : user.includes("Task: lay out the possibilities") ? "consult" : user.includes("Task: name the way") ? "dest" : "?";
     LOG.prompts.push({ kind, system: body.system, user, model: body.model, effort: body.output_config?.effort || "", version: h["anthropic-version"] });
-    const r = kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? plan(user) : kind === "consult" ? CO : null;
+    const r = kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? plan(user) : kind === "consult" ? CO : kind === "dest" ? { dest: "«شب‌های آروم‌تر»" } : null;
     await sleep(+FLAGS.slow + (kind === "plan" ? 250 : 0));
     return new Response(JSON.stringify({ stop_reason: "end_turn", content: [{ type: "thinking", thinking: "", signature: "sig" }, { type: "text", text: "```json\n" + JSON.stringify(r) + "\n```" }] }), { headers: { "content-type": "application/json" } });
   }
@@ -105,6 +105,7 @@ Deno.serve({ port: 8001 }, (req) => {
   if (u.searchParams.has("breakmove")) BREAK.move = +u.searchParams.get("breakmove")!;
   if (u.searchParams.has("maillogin")) Deno.env.set("MAIL_LOGIN", u.searchParams.get("maillogin")!); // "" = the site has no mailbox yet
   if (u.searchParams.has("mailodd")) { const [k, v] = [u.searchParams.get("mailodd")!, u.searchParams.get("value") || ""]; if (v) Deno.env.set(k, v); else Deno.env.delete(k); }
+  if (u.searchParams.get("nodest")) for (const c of DB.cases) if (c.data.fx) delete c.data.fx.dest; // stories from the time when they had none
   if (u.searchParams.get("oldname")) for (const c of DB.cases) for (const x of c.data.plan?.exercises || []) x.title = "اسمِ قدیمی"; // a plan from the time when the exercises had other names
   if (u.searchParams.get("newday")) DB.usage.length = 0; // the day's counts start again
   if (u.searchParams.get("codeage")) for (const c of DB.codes) c.expires -= +u.searchParams.get("codeage")!; // time goes by for the codes

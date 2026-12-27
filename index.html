@@ -179,7 +179,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .svc[data-pick=plan],.svc.bar{background:var(--sage)}.svc[data-pick=consult]{background:var(--lemon)}.svc[data-tone=night]{background:var(--deep);color:var(--paper)}.svc[data-tone=night] span{color:rgba(247,245,240,.92)}.svc[data-pick=therapy] span{text-wrap:wrap}
 .svc .ck{position:absolute;bottom:15px;left:15px;width:30px;height:30px;box-shadow:inset 0 0 0 1.5px rgba(36,75,99,.42)}.svc[data-tone=night] .ck{box-shadow:inset 0 0 0 1.5px rgba(247,245,240,.5)}
 .svcs.picks{grid-template-columns:1fr;gap:12px}.picks .svc{min-height:0;padding:14px 20px 17px 64px}.picks .svc b{font-size:22px}.picks .svc span{font-size:14.5px;line-height:1.8;text-wrap:pretty}.picks .svc .goal{margin-top:2px}.goal i{font-style:normal;font-weight:500}.picks .svc .ck{top:18px;bottom:auto;left:18px}
-.picks .svc::after{left:-108px;bottom:-112px;opacity:.34}.svc[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
+:is(.picks .svc,.svc.bar)::after{left:-108px;bottom:-112px;opacity:.34}.svc[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
 .svc[data-tone=night][aria-checked=true]{box-shadow:inset 0 0 0 3px var(--lemon)}.svc[data-tone=night][aria-checked=true] .ck{background:var(--lemon)}.svc[data-tone=night] .ck::after{background:var(--deep)}
 .svc.bar{width:100%;min-height:0;padding:18px 20px 20px}.svc.bar b{font-size:22px}
 
@@ -222,7 +222,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
 .cover>.in{position:relative;padding-top:calc(106px + env(safe-area-inset-top));padding-bottom:138px}
-.first>.in{padding-top:calc(88px + env(safe-area-inset-top))}.tell>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cover .lead{margin-top:12px}.about+.lead{font-size:15px;line-height:1.95;margin-top:10px;max-width:27em}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
+.first>.in{padding-top:calc(88px + env(safe-area-inset-top))}.tell>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cover .lead{margin-top:12px}.kind~.lead{font-size:15px;line-height:1.95;margin-top:10px;max-width:27em}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
 .cover .atitle{max-width:15em}.atitle br{display:none}.cover.dark{color:var(--ink)}
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
 /* the people: on five pages a line drawing stands in the place of the pupil (art/*.svg). --w = how wide it is, --h = its height for a width of 1 */
@@ -273,10 +273,11 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .asks{margin:0;padding:0;list-style:none;border-top:1px solid var(--hair)}.asks li{padding:15px 0;border-bottom:1px solid var(--hair);font:400 16.5px/2 var(--f);color:var(--ink)}
 
 /* ---------- archive: what was told, and what came back ---------- */
-.ar{border-top:1px solid var(--hair);padding-bottom:20px}.ars{border-bottom:1px solid var(--hair)}.svc.bar+.ars{margin-top:34px}.rows+.ars{margin-top:34px;border-top:0}
-.ar.plain{padding-bottom:0}.chips{display:flex;flex-wrap:wrap;gap:8px 7px;padding-right:70px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 13px 6px 14px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--hair2);color:var(--ink);font:500 13.5px/1.5 var(--f)}
-.chip i{flex:none;width:11px;height:11px;border-radius:50%;background:#B9D1D7;box-shadow:0 0 0 1px var(--deep)}.chip[data-tone=plan] i{background:var(--sage)}.chip[data-tone=consult] i{background:var(--lemon)}.chip[data-tone=therapy] i{background:var(--deep)}
+.ar{border-top:1px solid var(--hair);padding-bottom:26px}.ars{border-bottom:1px solid var(--hair)}.svc.bar+.ars{margin-top:34px}.rows+.ars{margin-top:34px;border-top:0}
+.ar.plain{padding-bottom:0}/* what came back: tiles of one size, always a full block (his wish: they stood about in no order) */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:4px}.chip:last-child:nth-child(odd){grid-column:1/-1}
+.chip{display:flex;align-items:center;gap:11px;min-height:54px;padding:8px 17px;border:0;border-radius:18px;background:rgba(111,158,170,.15);color:var(--ink);font:500 15px/1.5 var(--f);text-align:right}
+.chip i{flex:none;width:12px;height:12px;border-radius:50%;background:#B9D1D7;box-shadow:0 0 0 1px var(--deep)}.chip[data-tone=plan] i{background:var(--sage)}.chip[data-tone=consult] i{background:var(--lemon)}.chip[data-tone=therapy] i{background:var(--deep)}
 .said>p{font-size:17px;line-height:2.15;color:var(--text)}.said+.clips{margin-top:22px}
 .links{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:8px}.linkish:disabled{color:var(--mute);text-decoration:none;cursor:default}
 .field.code{font:600 32px/1.5 var(--fe);letter-spacing:.34em;text-align:center;padding-left:.34em;font-feature-settings:"tnum"}
@@ -341,7 +342,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 }
 @media (max-width:374px){.intro p,.intro li b{font-size:18px}.intro li{--y:13.5px;font-size:13px;gap:9px}}
 @media (max-width:399px){.recbar:not(.up):not(.last) #recLabel{display:none}.recbar.last #recLabel{font-size:13px}}
-@media (max-width:345px){.intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.picks .svc .ck{width:24px;height:24px;left:14px;top:18px}}
+@media (max-width:345px){.chip{padding:8px 12px;gap:8px;font-size:13.5px}.intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.picks .svc .ck{width:24px;height:24px;left:14px;top:18px}}
 @media (max-height:600px) and (max-width:759px){
   .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
   .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:11.5px;line-height:1.45;max-width:84px}.tell .mic small{font-size:11px;margin-top:0}
@@ -353,7 +354,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .btn{width:auto;min-width:240px}.btn.sm{min-width:0}.acts2 .btn{width:100%}
   .atitle{font-size:44px;line-height:1.5}.atitle br{display:inline}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
   .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 30px)}
-  .page{padding-top:70px}.xs{grid-template-columns:1fr 1fr;gap:18px}.xc{padding:28px 28px 0}.xc>b{font-size:27px}.cover.pic>.in{padding-bottom:120px;min-height:420px}.cover.pic .mo{width:290px;height:236px}.cover.pic :is(.eyebrow,.atitle,.lead){max-width:calc(100% - 330px)}
+  .page{padding-top:70px}.chips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.chip:last-child:nth-child(odd){grid-column:auto}.xs{grid-template-columns:1fr 1fr;gap:18px}.xc{padding:28px 28px 0}.xc>b{font-size:27px}.cover.pic>.in{padding-bottom:120px;min-height:420px}.cover.pic .mo{width:290px;height:236px}.cover.pic :is(.eyebrow,.atitle,.lead){max-width:calc(100% - 330px)}
   .cap{font-size:25px}.small{width:64px;height:64px;top:132px}
 }
 @media (min-width:1000px){
@@ -527,7 +528,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
         <div id="fRisk"></div>
         <p class="hint" id="fHint" style="margin-top:12px" hidden>توی گوشی، میکروفونِ کیبورد رو بزن و حرف بزن.</p>
       </div>
-      <div class="attach" id="fAttach" hidden><span>همراهِ فرم: تحلیل و صدای ماجرای <b id="fAttachT"></b></span><button type="button" data-detach="1">برداشتن</button></div>
+      <div class="attach" id="fAttach" hidden><span>همراهِ فرم: تحلیل و صدای <b id="fAttachT"></b></span><button type="button" data-detach="1">برداشتن</button></div>
       <div><label for="fTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="fTimes" placeholder="مثلاً: شنبه‌ها عصر، به وقتِ ایران"></div>
       <div class="msg" id="sessMsg" role="status"></div>
       <button class="btn" type="submit" id="sessGo">فرستادن</button>
@@ -661,8 +662,8 @@ const CHEV = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19
 const PLAY = '<svg class="pl" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="pz" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
 const WAVE = '<svg class="i" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>';
 const XSVG = '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-const titleOf = c => c.title || c.topic || 'روایتِ من';
-const rowTitle = c => c.quiet ? 'یه ماجرای قبلی' : titleOf(c); // in lists others might see
+// What stands in the place of a title is where they want to get to, never what is wrong (his wish). The server makes it (`dest`); where it has none, the page only says that this is their story
+const rowTitle = c => c.quiet ? 'یه ماجرای قبلی' : c.dest || 'روایتِ تو';
 const PARTS = ['analysis', 'plan', 'consult'];
 const SHOWN = ['analysis', 'consult', 'plan']; // the order in which they are offered and listed
 const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل و تمرین', consult: 'احتمالات', therapy: 'کار با درمانگر' };
@@ -1358,7 +1359,7 @@ function finishJob(c, code) {
       if (p.more) go(firstView(c, p.parts)); else { S.hist = []; go(firstView(c, p.parts), true); }
       if (failed.length) toast('«' + failed.map(x => PART_NAME[x]).join('» و «') + '» این بار آماده نشد؛ از پایینِ صفحه، دوباره بزن.');
       else if (p.req) toast('فرمِت هم رسید؛ آقای فروغمند می‌خوندش و بعد، بهت پیام میدیم.');
-    } else { render(); toast(c.quiet ? 'نتیجه‌ت آماده شد؛ از «مسیرِ من» بازش کن.' : '«' + titleOf(c) + '» آماده شد؛ از «مسیرِ من» بازش کن.'); }
+    } else { render(); toast('نتیجه‌ت آماده شد؛ از «مسیرِ من» بازش کن.'); }
   } else {
     if (code === 'solo' && p.draft && S.draft.cid === p.id) S.draft.pair = null;
     const m = errText({ code: code || 'server' }) + (p.req ? ' فرمِت رسید.' : '');
@@ -1558,7 +1559,7 @@ function setAC(j) {
   return was && !AC.on; // put out by another phone, or erased there
 }
 // everything this person has, as the server knows it; an answer that was overtaken by a later question is dropped
-let asked = 0, synced = 0;
+let asked = 0, synced = 0, named = 0;
 async function sync() {
   const n = ++asked, j = await call('cases'); if (n !== asked) return;
   const before = AC.phones, gone = setAC(j); synced = Date.now();
@@ -1568,6 +1569,7 @@ async function sync() {
   if (gone) { toast('مسیرت دیگه روی این گوشی باز نیست؛ با ایمیلت، دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
   if (AC.on && before && AC.phones > before) toast('مسیرت روی یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ «مسیرِ من» بیرونش کن.');
   sig = {}; render();
+  if (named < 2 && cases.some(c => !c.dest && !c.quiet && c.risk !== 'high')) { named++; setTimeout(() => sync().catch(() => {}), 9000); } // older stories have no name for their way yet; the server is just finding one
 }
 let mailBusy = false, mailT = 0;
 const waitLeft = () => S.mail ? Math.ceil((S.mail.at + 60000 - Date.now()) / 1000) : 0;
@@ -1706,7 +1708,7 @@ function render() {
 const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.caseId) : cases.find(c => c.plan) || null;
 const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '') + '" type="button" ' + attrs + '>' + (mk || '') + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>';
 // a page: its title on lapis, its text on paper
-const spread = o => '<div class="cover' + (o.art ? ' drawn' : o.pic ? ' pic' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.about ? ' kind' : '') + '">' + o.title + '</h1>' + (o.about ? '<p class="about">' + o.about + '</p>' : '') + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || o.pic || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
+const spread = o => '<div class="cover' + (o.art ? ' drawn' : o.pic ? ' pic' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.kind ? ' kind' : '') + '">' + o.title + '</h1>' + (o.about ? '<p class="about">' + o.about + '</p>' : '') + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || o.pic || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
 const lost = t => spread({ title: t, body: '<button class="btn" type="button" data-tab="home">صفحه‌ی اول</button>' });
 function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
@@ -1798,7 +1800,7 @@ function renderPlan() {
   const s = JSON.stringify([c, cases.map(x => x.id + (x.plan ? 'p' : '') + (x.analysis ? 'a' : '') + (x.consult ? 'c' : '')), [...pairReady], requested.size]);
   if (sig.plan === s) return; sig.plan = s;
   let h = readyRows() ? '<div class="rows" style="margin-bottom:44px">' + readyRows() + '</div>' : '';
-  const top = { title: c.couple ? 'برنامه‌ی دونفره‌تون' : 'برنامه‌ی تو', about: esc(titleOf(c)), lead: aim(c, 'plan') };
+  const top = { title: c.couple ? 'برنامه‌ی دونفره‌تون' : 'برنامه‌ی تو', kind: 1, about: c.dest ? 'برای ' + esc(c.dest) : '', lead: aim(c, 'plan') };
   h += headNote(c) + '<div class="tip"><i aria-hidden="true"></i><p><b>روی هر تمرین بزن؛</b> قدم‌به‌قدم توضیح داده شده که چی کار کنی.</p></div>';
   h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exCard(x, c) })));
   h += madeBy('این برنامه') + moreOptions(c, 'plan') + pairInvite(c);
@@ -1853,7 +1855,7 @@ function renderStory() {
   const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ برای هماهنگی، بهت پیام میدیم') : therapyRow(c);
   const rows = got.map(p => partRow(c, p)), more = rest.map(p => partRow(c, p));
   if (sent) rows.push(ther); else if (urgent(c)) more.unshift(ther); else more.push(ther);
-  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: 'روایتِ تو', about: esc(rowTitle(c)), body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
+  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: 'روایتِ تو', kind: 1, about: c.quiet ? '' : esc(c.dest || ''), body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
     + (words ? '<div class="sec"' + (c.risk === 'high' ? ' style="margin-top:34px"' : '') + '>' + words + '</div>' : '')
     + '<div class="sec"><h2>چیزایی که گرفتی</h2><div class="rows">' + rows.join('') + '</div></div>'
     + (more.length ? '<div class="sec"><h2>چیزای دیگه‌ای که می‌تونی بگیری</h2><div class="rows">' + more.join('') + '</div></div>' : '') });
@@ -1898,7 +1900,7 @@ function renderAnalysis() {
     h += madeBy('این تحلیل');
   }
   h += moreOptions(c, 'analysis') + pairInvite(c);
-  $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', about: esc(titleOf(c)), lead: aim(c, 'analysis'), body: h });
+  $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', kind: 1, about: esc(c.dest || ''), lead: aim(c, 'analysis'), body: h });
 }
 function renderConsult() {
   const c = getCase(S.caseId);
@@ -1913,7 +1915,7 @@ function renderConsult() {
   if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس:</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
   if (k.step) h += '<div class="note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>' + howWell(k.first);
   h += madeBy('این صفحه') + moreOptions(c, 'consult', k.counselor) + pairInvite(c);
-  $('#coBody').innerHTML = spread({ title: 'احتمالات و راه‌های پیشِ روت', about: esc(titleOf(c)), lead: aim(c, 'consult'), body: h });
+  $('#coBody').innerHTML = spread({ title: 'احتمالات و راه‌های پیشِ روت', kind: 1, about: esc(c.dest || ''), lead: aim(c, 'consult'), body: h });
 }
 function curEx() {
   const c = getCase(S.caseId), x = c && c.plan ? c.plan.exercises.find(e => e.id === S.exId) : null;
@@ -1945,7 +1947,7 @@ function renderSession() {
   $('#fRisk').innerHTML = riskNote(S.form.problem); $('#doneRisk').innerHTML = S.sent ? riskNote(sentText) : '';
   $('#sessForm').hidden = S.sent; $('#sessDone').hidden = !S.sent;
   const c = S.form.caseId ? getCase(S.form.caseId) : null;
-  $('#fAttach').hidden = !c; if (c) $('#fAttachT').textContent = '«' + titleOf(c) + '»';
+  $('#fAttach').hidden = !c; if (c) $('#fAttachT').textContent = 'روایتِ ' + day(c.createdAt);
   $('#fMic').hidden = !canRecord();
   $('#fHint').hidden = canRecord(); if (!canRecord()) $('#fProblem').placeholder = 'لازم نیست مرتب باشه؛ هرچی توی دلته، بنویس.'; // no microphone here, so no word about it
 }

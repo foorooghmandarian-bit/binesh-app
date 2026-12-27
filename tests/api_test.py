@@ -58,6 +58,7 @@ else:
 ok(c['job']['state'] == 'done' and not c['job'].get('failed') and all(c.get(p) for p in ['analysis', 'plan', 'consult']), 'three parts written side by side, none lost')
 ok('k' not in c['job'] and 'heard' not in c and 'fx' not in c and HEARD not in json.dumps(c, ensure_ascii=False), 'phone never gets the voice text, the formulation or the job key')
 ok(c['title'].startswith('دعواهایی') and c['level'] == 'guided' and c['area'] == 'rel', 'title, level and area come from the one formulation')
+ok(c['dest'] == 'حرف زدن بدونِ دعوا', 'the phone gets where they want to get to, to show in the place of a title')
 rs = c['analysis']['research']
 ok([x['id'] for x in rs] == ['startup', 'demand'] and rs[0]['name'] == 'Carrère & Gottman' and rs[0]['year'] == '1999' and rs[0]['term'] == 'Harsh start-up' and rs[1]['name'] == 'Christensen & Heavey', 'analysis citations filled from the library; unknown id dropped')
 ex = c['plan']['exercises']
@@ -133,6 +134,7 @@ call('start', B, case={'id': cid4, 'story': STORY}, parts=['plan']); c4 = wait(B
 pp = hook()['LOG']['prompts'][-1]['user']
 tc = pp.split('<technique_cards>')[1].split('</technique_cards>')[0]
 ok(c4['risk'] == 'high' and c4['level'] == 'therapy' and '[slow_breath]' in tc and '[grounding]' in tc and '[ask_support]' in tc and '[soft_startup]' not in tc and '[if_then]' not in tc, 'high risk: therapy level, only settling techniques offered')
+ok(c4['dest'] == '', 'high risk: no destination is named')
 ok([e['title'] for e in c4['plan']['exercises']] == ['یه نفسِ بلند و آروم', 'برگرد به همین‌جا', '«میشه فقط گوش بدی؟»'], 'high risk: exercises that were not offered are dropped even if the model writes them')
 
 ok(all('ev' not in e for e in c4['plan']['exercises']), 'high risk: settling steps are not rated')
@@ -326,6 +328,11 @@ for i in range(7):
     res.append(call('start', E, case={'id': new_id(), 'story': STORY}, parts=['analysis', 'plan', 'consult']))
     time.sleep(0.05)
 ok([('error' in x) for x in res] == [False] * 6 + [True] and res[6]['error'] == 'limit', 'per-device daily limit holds (18 parts)')
+
+# 9b. where they want to get to: a story from before has no name for it yet
+time.sleep(3); N = tok(); cidn = new_id(); call('start', N, case={'id': cidn, 'story': STORY}, parts=['analysis']); wait(N, cidn); hook('?nodest=1'); n = len(hook()['LOG']['prompts'])
+first = call('cases', N)['cases'][0]['dest']; time.sleep(2.2); again = call('cases', N)['cases'][0]['dest']; time.sleep(1); more = [p['kind'] for p in hook()['LOG']['prompts'][n:]]
+ok((first, again, more) == (('', 'شب‌های آروم‌تر', ['dest']) if mode == 'bg' else ('', '', [])), 'a story from before gets it once, in the background, from the formulation; the phone does not wait for it')
 
 # 10. model and parameter fallbacks (last: they change what this server instance remembers)
 time.sleep(4); hook('?model404=1'); F = tok(); cid8 = new_id()

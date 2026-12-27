@@ -114,6 +114,7 @@ with sync_playwright() as p:
     txt = A.inner_text('#v-analysis')
     ok('این قدم چقدر جواب میده؟' in txt and txt.count('٪') == 1 and '۶۷٪' in txt and 'از کسایی که برنامه‌ی کاملش رو رفتن، طبقِ پژوهش‌ها، نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن.' in txt, 'analysis: the first step has one number and one line that says whose it is (his wish)')
     ok(all(x not in txt for x in ('پژوهش‌هایی که پشتشه', 'Carrère', 'Hawkins', 'بدونش', 'این نباید دیده بشه')) and A.locator('#v-analysis .sec h2').count() >= 5, 'analysis: no list of studies, no comparison, no names')
+    ok(A.inner_text('#v-analysis .about') == 'حرف زدن بدونِ دعوا' and 'دیر اومدن و خبر' not in txt, 'the top of a result says where they want to get to, not what is wrong')
     ok('هوش مصنوعی' in txt and 'ممکنه اشتباه کنه' in txt, 'result says that AI wrote it, and that it can be wrong')
     rq = hook()['DB']['requests'][0]
     ok(rq['case_id'] and len(rq['voices']) == 1 and rq['type'] == 'درمان' and rq['want'] == 'آرین فروغمند', 'therapy form went out linked to the case, with the therapist they chose')
@@ -404,7 +405,7 @@ with sync_playwright() as p:
     Q.click('#v-story [data-open="plan"]'); Q.wait_for_selector('#v-plan:not([hidden]) .xc')
     qm = Q.evaluate("JSON.parse(localStorage.getItem('binesh-mail')).mail") and Q.locator('#v-plan [data-go=mail]').count() == 0; Q.click('[data-tab=archive]')
     ok(qm and Q.locator('#v-archive [data-go=mail]').count() == 0 and Q.locator('#v-archive [data-wipe]').count() == 1 and D.locator('#v-home [data-go=mail]').count() == 0, 'e-mail: not offered on the first page, nor to someone who has to fear a person at home')
-    A.goto(BASE); A.wait_for_load_state('networkidle'); A.click('[data-tab=archive]'); n = A.locator('#v-archive .ar').count(); titles = A.locator('#v-archive .ar .lt').all_inner_texts()
+    A.goto(BASE); A.wait_for_load_state('networkidle'); A.click('[data-tab=archive]'); n = A.locator('#v-archive .ar').count(); titles = A.locator('#v-archive .ar .lt').all_inner_texts(); ok(any('حرف زدن بدونِ دعوا' in x for x in titles) and all('دیر اومدن' not in x for x in titles), 'archive: a story is called by where it wants to get to, not by the problem (his wish)')
     A.click('#v-archive .chip[data-to="analysis"] >> nth=0'); A.wait_for_selector('#v-analysis:not([hidden]) .sec'); ok(A.locator('#v-analysis .hint [data-go=mail]').count() == 1, 'e-mail: under a result, one line says how to keep it for good')
     tell(A); record(A, '#bigMic', 1200); A.wait_for_selector('[data-clips="story"] .cst:text("ذخیره شد")', timeout=15000); A.fill('#story', 'یه ماجرای تازه که هنوز نفرستادمش.')
     A.click('[data-tab=archive]'); A.click('#v-archive .box [data-go=mail]'); A.wait_for_selector('#v-mail:not([hidden])'); ok('هر کی به این ایمیل دسترسی داشته باشه' in A.inner_text('#v-mail') and A.is_visible('#backBtn') and A.is_hidden('#codeMail'), 'e-mail: it says who will be able to open the archive')
