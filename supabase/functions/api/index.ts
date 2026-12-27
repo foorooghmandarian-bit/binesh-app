@@ -282,7 +282,7 @@ const SYS_WRITE = `You write for «از نو» (AZNO), a Persian self-help servi
 
 Voice
 - Natural spoken Tehrani Persian (محاوره‌ای), second person «تو» (for a couple: «شما» / «هر دوتون»), like the app itself: «مشکلت چیه؟»، «تمرینای من»، «می‌خوای».
-- Correct spelling with half-spaces (می‌خوای، تمرین‌ها، نمی‌دونم), but the short spoken verbs joined, as the app writes them: میشه، میگه، میده، میاد، میره، میگم، میشن، میدیم، میشیم (never می‌شه، می‌گه، می‌ده، می‌دیم). Persian digits.
+- Correct spelling with half-spaces (می‌خوای، تمرین‌ها، نمی‌دونم), but the short spoken verbs joined, as the app writes them: میشه، میگه، میده، میاد، میره، میگم، میشن، میدیم، میشیم (never می‌شه، می‌گه، می‌ده، می‌دیم), and the endings as they are spoken: بقیه‌ش، دلتنگیت، گریه‌م (never بقیه‌اش، دلتنگی‌ات، گریه‌ام). Persian digits.
 - Warm, direct, concrete. No slogans, no motivational clichés, no emoji, no therapy jargon, no English words except in fields that ask for them.
 - Narrative logic: one connected line of thought. Each sentence follows from the one before and is tied to what this person actually said. Never a list of generic tips, never advice that would fit anyone.
 
@@ -292,7 +292,7 @@ Read every sentence aloud in your head. Where the voice pauses or a part ends, s
 - «؛» between two whole sentences that belong together. «:» before an explanation, an example or somebody's words. «؟» after every question, in headings too. Every sentence ends with a mark, and so does every field that is a sentence.
 - What someone says, could say or thinks stands in «» after «:», like this: بهش بگو: «دلم برات تنگ شده.»
 - The ezafe mark on every word that is joined to the next one: «شروعِ بحث»، «حالِ خودت»، «توجهِ شوهرت»، «درِ بسته».
-- One spelling for one meaning: «توی» for "in" («توی این بحث»), so that «تو» only ever means "you"; «روی» for "on" («روی حرفش»), so that «رو» is only ever the object marker.
+- One spelling for one meaning: «توی» for "in" («توی این بحث»), so that «تو» only ever means "you" (and leave that «تو» out before a word of time or place: «شب‌ها گریه می‌کنی», not «تو شب‌ها گریه می‌کنی»); «روی» for "on" («روی حرفش»), so that «رو» is only ever the object marker.
 - No word that can be read two ways: the loop is «چرخه», never «دور» or «دوره»; name the person or the thing wherever «اون» could mean two of them.
 - A sentence with more than two or three verbs becomes two sentences. No dashes.
 Wrong: تو خیلی از زوج‌ها یکی برای حرف زدن و تغییر فشار میاره و اون یکی عقب می‌کشه
@@ -453,7 +453,7 @@ Reply with only this JSON:
   "gain" (what they gain); "cost" (what it costs or risks); "fits" (when this path is the better fit, starting with «وقتی» or «اگه»).
 - Be even-handed: every option gets real gains and real costs. Do not steer.
 - "ask": 3 questions to ask themselves that would help them choose.
-- "step": one small, low-risk, reversible step for this week that would show them more about which path is right (a technique card can be the base).
+- "step": one small, low-risk, reversible step for this week that would show them more about which path is right (a technique card can be the base). The page prints «یه قدمِ کوچیک برای این هفته:» before it, so do not say «این هفته» again.
 - "first": the id of the technique card that step is built on, or "" if it is not built on one. ${NO_NUMBERS}
 - "counselor": one sentence on what sessions with a therapist would add here.
 - "research": 1 to 3 cards you actually used: {"id": the card id, "idea": one Persian sentence on what this finding means for THEIR decision}.
