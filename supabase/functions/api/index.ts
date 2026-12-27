@@ -392,7 +392,7 @@ function fxText(fx: Any) {
   return "<formulation>\n" + JSON.stringify(rest) + "\n</formulation>";
 }
 
-const NO_NUMBERS = "The service itself prints how well it worked in studies, with the source; never write a percentage, a number of studies or a promise of success yourself.";
+const NO_NUMBERS = "Never write a percentage, a number of studies or a promise of success, and never point to a figure or a source as if it stood on the page.";
 const TASK: Record<Part, (couple: boolean) => string> = {
   analysis: () => `Task: write the analysis they will read.
 - "summary": two sentences with the heart of it, in plain words they would recognise as their own situation.
@@ -431,7 +431,7 @@ Reply with only this JSON:
 - "options": 2 to 4 realistic paths, including leaving things as they are when that is a real option. For each:
   "name" (2 to 5 words); "what" (what taking this path concretely means for them);
   "likely" (what tends to happen on this path, as a likelihood, never a certainty or a number; rest it on a research card where one fits, otherwise on what they told you);
-  "src" (the id of the research card about this very path, or ""; the service prints that card's measured results next to the path, so never attach a card about something else);
+  "src" (the id of the research card about this very path, or ""; the service keeps that card's measured results with the path, so never attach a card about something else);
   "tech" (if this path mainly means doing one of the technique cards, that card's id, else "");
   "gain" (what they gain); "cost" (what it costs or risks); "fits" (when this path is the better fit).
 - Be even-handed: every option gets real gains and real costs. Do not steer.
