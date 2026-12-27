@@ -155,16 +155,34 @@ with sync_playwright() as p:
     A.fill('#logIn', 'امشب امتحانش کردم.'); A.click('#logSave'); A.wait_for_selector('#logHist:has-text("امشب امتحانش کردم")'); A.click('[data-tab=archive]')
     ok('۱ بار انجامشون دادی' in A.inner_text('#v-archive .svc.bar'), 'archive counts the exercises that were done')
 
-    # partner code
+    # the partner's link: made under a result, sent as a message
     A.click('#v-archive .chip[data-to="analysis"]'); A.wait_for_selector('#v-analysis:not([hidden]) [data-pair]')
-    A.click('#v-analysis [data-pair]'); A.wait_for_selector('#v-analysis .codebox')
-    ok('مشکلم' not in A.get_attribute('#v-analysis [data-copy]', 'data-copy') and 'صفحه‌ی اول' in A.get_attribute('#v-analysis [data-copy]', 'data-copy'), 'the message with the code says where to enter it')
-    code = A.inner_text('#v-analysis .codebox').strip()
+    A.click('#v-analysis [data-pair]'); A.wait_for_selector('#v-analysis [data-copy]')
+    msg = A.get_attribute('#v-analysis [data-copy]', 'data-copy'); link = msg.split('\n')[-1]; code = link.split('#')[-1]
+    ok(re.fullmatch(re.escape(BASE) + r'#BN-[2-9A-HJ-NP-Z]{6}', link) and msg.count('http') == 1 and 'مشکلم' not in msg and 'صفحه‌ی اول' not in msg and HEARD not in msg, 'the message to the partner carries a link with the code in it, and nothing of the story')
+    A.evaluate("void (navigator.clipboard.writeText = t => { window.copied = t; return Promise.resolve(); })"); A.click('#v-analysis [data-copy]'); A.wait_for_selector('#toast:has-text("کپی شد")')
+    ok(A.evaluate('window.copied') == msg and A.is_hidden('#v-analysis .plink'), 'one tap copies the message')
+    A.evaluate("void (navigator.clipboard.writeText = () => Promise.reject())"); A.click('#v-analysis [data-copy]'); A.wait_for_selector('#v-analysis .plink:not([hidden])')
+    ok(A.inner_text('#v-analysis .plink').strip() == link and A.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'where copying is not allowed, the link itself is shown')
+    A.click('.tab[data-tab=home]'); A.evaluate('l => { location.href = l; }', link); A.wait_for_selector('#v-analysis:not([hidden]) [data-copy]')
+    ok('باید تو گوشیِ خودش' in A.inner_text('#toast') and A.evaluate('location.hash') == '' and A.is_hidden('#pairNote .note'), 'their own link leads to their own result and says who it is for')
 
-    # ---- B: joins by code; leaves the waiting screen; gets told when ready
+    # ---- B: opens the link; leaves the waiting screen; gets told when ready
     ctxB, B = new_page(browser, 'B')
-    B.click('#pairToggle'); B.fill('#codeIn', 'bn ' + code[3:].lower()); B.click('#codeForm button[type=submit]')
-    B.wait_for_selector('#v-tell #pairNote .note'); B.fill('#story', STORY_B); B.click('#s1next')
+    ok('کد' not in B.inner_text('#v-home') and 'پارتنر' not in B.inner_text('#v-home') and B.locator('#v-home input').count() == 0, 'first page: no line about a code')
+    B.goto(BASE + '#BN-7'); B.wait_for_selector('#v-tell #pairNote .note'); ok('کامل نرسیده' in B.inner_text('#pairNote') and B.evaluate("!JSON.parse(localStorage.getItem('binesh-state')).draft.pair"), 'a link that was cut off says so')
+    B.goto(BASE + '#BN-222222'); B.wait_for_selector('#pairNote :text("دیگه کار نمی‌کنه")'); ok(B.evaluate("!JSON.parse(localStorage.getItem('binesh-state')).draft.pair"), 'a link that nobody made says so, and ties nothing')
+    B.click('.tab[data-tab=home]'); tell(B); ok(B.is_hidden('#pairNote .note') and B.is_visible('#v-tell .lead'), 'and it is gone the next time')
+    down = lambda route: route.fulfill(status=503, content_type='application/json', body='{"error":"busy"}') if '"pairJoin"' in (route.request.post_data or '') else route.fallback()
+    ctxB.route('**/*', down); B.goto('about:blank'); B.goto(link); B.wait_for_selector('#pairNote [data-rejoin]'); ok('هنوز به پارتنرت وصل نشدی' in B.inner_text('#pairNote'), 'no connection: the page says so and offers to try again')
+    ctxB.unroute('**/*', down); B.click('#pairNote [data-rejoin]'); B.wait_for_selector('#pairNote :text("به پارتنرت وصل شدی")')
+    B.click('#pairNote [data-unpair]'); ok(B.is_hidden('#pairNote .note') and B.is_visible('#v-tell .lead') and B.evaluate("!JSON.parse(localStorage.getItem('binesh-state')).draft.pair"), 'nobody is held: «برای خودم» leaves the link')
+    B.fill('#story', 'یه چیزِ دیگه که مالِ خودمه'); B.wait_for_timeout(400); B.goto('about:blank'); B.goto(link); B.wait_for_selector('#pairNote :text("به پارتنرت وصل شدی")'); ok('اول پاکش کن' in B.inner_text('#pairNote') and B.input_value('#story') != '', 'words from before stay, and the page points at them'); shot(B, 'M20-partner-before'); B.fill('#story', ''); ok('اول پاکش کن' not in B.inner_text('#pairNote'), 'once they are erased it no longer does')
+    B.click('#pairNote [data-unpair]'); B.goto('about:blank'); B.goto(link); B.wait_for_selector('#pairNote :text("به پارتنرت وصل شدی")'); B.wait_for_timeout(1300)
+    ok(B.evaluate('location.hash') == '' and around(B, '#bigMic') and B.evaluate("['#pairNote .note', '#bigMic', '#story'].every(s => { const b = document.querySelector(s).getBoundingClientRect(); return b.top >= 0 && b.bottom <= document.querySelector('.tabs').getBoundingClientRect().top; })"), 'the link opens «روایتِ من»: note, microphone and line to write on are on one screen, the code is out of the address')
+    shot(B, 'M20-partner')
+    B.reload(); B.wait_for_load_state('networkidle'); ok('به پارتنرت وصل شدی' in B.inner_text('#pairNote'), 'still tied to the partner after a reload')
+    B.fill('#story', STORY_B); B.click('#s1next')
     B.wait_for_selector('#consent:not([hidden])'); B.click('#consentYes')
     B.click('[data-pick="analysis"]'); B.click('[data-pick="consult"]'); B.click('#s2next')
     B.wait_for_selector('#busy:not([hidden])'); B.click('#busyStop')
@@ -176,7 +194,9 @@ with sync_playwright() as p:
     B.click('#v-archive .chip[data-to="analysis"]'); B.wait_for_selector('#v-analysis:not([hidden]) .sec')
     ok('شما' in B.inner_text('#v-analysis .eyebrow'), 'joint analysis opens')
     B.click('[data-tab=home]'); B.wait_for_selector('#v-home:not([hidden])')
-    seen = B.is_visible('#pairToggle'); tell(B); ok(seen and B.input_value('#story') == '' and B.is_hidden('#pairNote .note'), 'draft cleared after the result arrived')
+    tell(B); ok(B.input_value('#story') == '' and B.is_hidden('#pairNote .note'), 'draft cleared after the result arrived')
+    B.goto('about:blank'); B.goto(link); B.wait_for_selector('#v-analysis:not([hidden]) .sec'); ok('شما' in B.inner_text('#v-analysis .eyebrow'), 'the link opened again later leads to the joint result')
+    ctxG, G = new_page(browser, 'G'); G.goto(link); G.wait_for_selector('#pairNote :text("قبلاً نتیجه‌ی دونفره")'); ok(G.evaluate("!JSON.parse(localStorage.getItem('binesh-state')).draft.pair"), 'a third phone gets nothing from a used link'); ctxG.close()
 
     # ---- A imports the joint result
     A.click('[data-tab=home]'); A.evaluate("document.dispatchEvent(new Event('visibilitychange'))")

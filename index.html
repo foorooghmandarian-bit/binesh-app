@@ -134,8 +134,8 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 
 /* ---------- «روایتِ من»: tell it here, by voice or in writing. Title, sentence, microphone and the first line to write on fit one screen ---------- */
 .tell .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.tell .lead{max-width:22em;text-wrap:balance;margin-top:4px}.tell #pairNote .note{background:rgba(255,255,255,.62);margin-top:18px}.tell .full .lead{display:none}
-.tell .talk{flex:1;align-content:center;--d:max(84px,min(42vw,26svh - 52px));padding:min(7svh,60px) 0}.tell .full .talk{--d:max(84px,min(28vw,15.6svh))}
+.tell .lead{max-width:22em;text-wrap:balance;margin-top:4px}.tell #pairNote .note{background:rgba(255,255,255,.62);margin-top:14px;padding:14px 20px 8px;font-size:15px;line-height:1.9}#pairNote .links{margin-top:0}.tell .full .lead{display:none}
+.tell .talk{flex:1;align-content:center;--d:max(84px,min(42vw,26svh - 52px));padding:min(7svh,60px) 0}.tell .full .talk{--d:max(84px,min(28vw,15.6svh));padding:min(4svh,60px) 0}
 /* once something is told, the pupil draws back, so that the words, the recording and «ادامه» fit one screen */
 .tell .said .lead{display:none}.tell .said .talk{--d:max(52px,min(34vw,26svh - 96px));padding:min(4.4svh,34px) 0 min(4svh,30px)}
 .said .mic svg{width:clamp(26px,4.2svh,36px);height:clamp(26px,4.2svh,36px)}.said .mic .mtime{font-size:21px}.said .mic #micTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -171,7 +171,6 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .step{padding-top:calc(94px + env(safe-area-inset-top));padding-bottom:calc(136px + env(safe-area-inset-bottom));min-height:100svh}
 .sub{font-size:15.5px;line-height:2;color:var(--soft);margin-top:4px;max-width:24em}
 .or{font:400 14px/1.8 var(--f);color:var(--mute)}
-.pair{margin-top:34px;text-align:center}.pair form{text-align:right;margin-top:10px}
 .prow{display:flex;gap:14px;align-items:end;margin-top:10px}.prow .field{flex:1;width:auto}.prow .btn{flex:none}
 .past{margin-top:56px}.past h3{font:600 17px/1.7 var(--fh);color:var(--ink);margin-bottom:12px}
 .clips{display:grid;margin-top:14px}.clips:empty{display:none}
@@ -208,7 +207,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .note{margin-top:28px;padding:20px 22px;border-radius:20px;background:var(--fill);font-size:15.5px;line-height:2.05;color:var(--soft)}.note b{color:var(--ink)}
 .page .note:first-child{margin-top:0}.step .note{background:rgba(255,255,255,.62);margin-top:22px}
 .box{margin-top:52px;padding:26px 24px 28px;border-radius:24px;background:var(--fill)}.box h2{font-size:19px;margin-bottom:6px}.box p{color:var(--soft);font-size:15.5px;line-height:2.05}
-.codebox{font:600 32px/1.4 var(--fe);text-align:center;direction:ltr;padding:20px 0 14px;letter-spacing:.06em;font-feature-settings:"tnum";color:var(--ink)}
+.box .plink{direction:ltr;text-align:left;margin-top:14px;font:500 15px/1.7 var(--fe);color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .rlist{border-top:1px solid var(--hair)}.rcard{padding:18px 0;border-bottom:1px solid var(--hair)}
 .who{direction:ltr;text-align:left;font:600 14px/1.8 var(--fe);color:var(--ink)}.who i{font-style:normal;font-weight:400;color:var(--mute)}
 .rcard p{font-size:15px;line-height:2;margin-top:4px;color:var(--soft)}
@@ -347,7 +346,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .tell .said .lead{display:block}.tell .said .talk{--d:min(16.5vw,29svh);padding:0}.said .mic svg{width:44px;height:44px}.said .mic .mtime{font-size:30px}.said .mic #micTxt{position:static;width:auto;height:auto;clip-path:none}
   .intro p,.intro li b{font-size:22px}.intro li{--y:16.5px;font-size:15.5px;gap:16px}
   .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.tell .st{font-size:min(5.4vw,12svh)}.tell .lead{font-size:19px;margin-top:12px}
-  .tell :is(.hd,.write,.dock){grid-column:1}.tell .write{margin-top:34px;max-width:520px}.tell .dock{margin-top:26px}.tell .dock .btn{box-shadow:none}
+  .tell :is(.hd,.write,.dock){grid-column:1}.tell .write{margin-top:34px;max-width:520px}.tell #pairNote{max-width:520px}.tell .dock{margin-top:26px}.tell .dock .btn{box-shadow:none}
   .tell .talk,.tell .full .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
   .wide{max-width:none}
   .svcs{gap:18px;margin-top:26px}.svcs.two .svc{min-height:230px}.svc{padding:26px 28px;border-radius:32px}.svcs.two .svc b{font-size:min(2.9vw,42px)}.svc span{font-size:15.5px}.svcs.two .svc::after{width:270px;height:270px;left:-96px;bottom:-112px}.svc.bar{padding:22px 28px 24px}
@@ -394,14 +393,6 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <button class="svc" type="button" data-go="team" data-tone="night"><b>انتخابِ درمانگر</b><span>با درمانگرهای «از نو» آشنا شو</span></button>
       <button class="svc" type="button" data-go="contact"><b>ارتباط با ما</b><span>اینستاگرام و واتساپ</span></button>
     </div>
-    <div class="pair" id="pairBox">
-      <button class="linkish" type="button" id="pairToggle">پارتنرت برات کد فرستاده؟</button>
-      <form id="codeForm" hidden>
-        <p class="hint">کدش رو بزن تا روایتِ تو کنارِ روایتِ اون خونده بشه.</p>
-        <div class="prow"><input class="field ltr" id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BN-XXXXXX" aria-label="کدِ پارتنر"><button class="btn sm" type="submit">وصل شو</button></div>
-        <div class="msg" id="codeMsg" role="status"></div>
-      </form>
-    </div>
   </div></div>
   <footer class="end dark"><div class="in">
     <svg class="wm" viewBox="42 -689 1413 962" aria-hidden="true"><use href="#wm"/></svg>
@@ -417,7 +408,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
         <h1 class="st">روایتِ من</h1>
         <p class="lead">از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده تا قدمِ اول رو با هم برداریم.</p>
         <div id="tellExtra" hidden></div>
-        <div id="pairNote"></div>
+        <div id="pairNote" role="status"></div>
       </div>
       <div class="talk">
         <button class="mic" type="button" data-mic="story" data-iris id="bigMic" aria-label="بزن و حرف بزن"><svg class="mici" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg><span class="mtime" id="micTime"></span><span id="micTxt" aria-live="polite">بزن و حرف بزن</span></button>
@@ -890,8 +881,8 @@ function errText(e) {
     refused: 'این موضوع رو اینجا نمی‌تونم بررسی کنم. بهتره با یه درمانگر درباره‌ش حرف بزنی.',
     too_big: 'این صدا خیلی بزرگه؛ کوتاه‌ترش کن.',
     file: 'این صدا ضبط نشد. دوباره امتحان کن.',
-    pair: 'کدِ پارتنر دیگه معتبر نیست؛ بدونِ کد دوباره بزن.',
-    solo: 'نتیجه‌ی دونفره الان در دسترس نیست. کد رو برداشتم؛ دوباره بزن تا همین ماجرا رو برای خودت ادامه بدی.',
+    pair: 'لینکِ پارتنرت دیگه کار نمی‌کنه. دوباره بزن تا همین ماجرا رو برای خودت ادامه بدی.',
+    solo: 'نتیجه‌ی دونفره الان در دسترس نیست. دوباره بزن تا همین ماجرا رو برای خودت ادامه بدی.',
     form: 'فرم کامل نیست.',
     mail: 'این ایمیل درست به نظر نمیاد. یه بار دیگه نگاش کن.',
     mail_off: 'ورود با ایمیل الان کار نمی‌کنه. یه‌کم دیگه دوباره سر بزن.',
@@ -1204,7 +1195,9 @@ function openPart(c, part) {
   if (c[part]) { S.caseId = c.id; go(part); } else buildMore(c.id, part);
 }
 
-// ---------- partner codes ----------
+// ---------- the partner's link ----------
+// The message to a partner carries the address of the site with a code in it (…/#BN-ABC234). Whoever opens it tells the same story from their own side.
+// What stands behind the # stays on the phone, no web server gets to see it; here it leaves the address bar at once.
 const ALPHA = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 function normCode(raw) {
   let s = latin(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -1216,17 +1209,45 @@ async function makePairCode(cid) {
   catch (e) { toast(errText(e)); }
   sig = {}; render();
 }
-async function joinPair(raw) {
-  const msg = $('#codeMsg'), code = normCode(raw);
-  if (!code) { msg.textContent = 'کد رو کامل بزن؛ شش تا حرف و عدد بعد از BN.'; return; }
-  msg.textContent = 'دارم دنبالش می‌گردم…';
-  try {
-    const j = await call('pairJoin', { code });
-    S.draft.pair = { code: j.code, role: 'b', topic: j.topic || '' };
-    msg.textContent = ''; $('#codeIn').value = ''; $('#codeForm').hidden = true; go('tell'); saveState();
-  } catch (e) {
-    msg.textContent = ({ nocode: 'این کد پیدا نشد. یه بار دیگه نگاش کن.', used: 'با این کد قبلاً نتیجه‌ی دونفره ساخته شده.', self: 'این کدِ خودته؛ باید پارتنرت تو گوشیِ خودش بزنتش.', code: 'کد رو کامل بزن؛ شش تا حرف و عدد بعد از BN.' })[e && e.code] || errText(e);
+const linkTo = code => location.origin + location.pathname + '#' + code;
+const LINK_SAYS = {
+  code: 'این لینک کامل نرسیده. از پارتنرت بخواه یه بارِ دیگه بفرستش.',
+  nocode: 'این لینک دیگه کار نمی‌کنه. از پارتنرت بخواه یه بارِ دیگه بفرستش.',
+  used: 'با این لینک قبلاً نتیجه‌ی دونفره ساخته شده. اگه خودت بودی، نتیجه تو «مسیرِ من»ِ همون گوشی یا مرورگره.',
+  self: 'این لینک برای پارتنرته؛ باید تو گوشیِ خودش بازش کنه.',
+};
+let linkSays = ''; // why a link did not work; it stands on «روایتِ من» until the person leaves that page
+function linkIn() { // the code in the address; '' when it was cut off on the way, null when there is none
+  if (!/^#BN/i.test(location.hash)) return null;
+  const m = location.hash.match(/^#BN-?([0-9A-Z]{6})/i), code = m && normCode('BN-' + m[1]);
+  try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+  return code || '';
+}
+function openLink(code, replace) {
+  for (const s of ['#consent', '#wipeSheet', '#askSheet']) $(s).hidden = true;
+  if (S.pending) { S.pending.wait = false; hideBusy(); }
+  const c = code && (cases.find(x => x.couple && x.pair && x.pair.code === code) || cases.find(x => x.pair && x.pair.code === code));
+  if (c) { // their side is told already, or it is their own link: what belongs to it is on this phone
+    if (!c.couple && pairReady.has(c.id)) { importPair(c.id); return; }
+    S.caseId = c.id; go(hasAny(c) ? firstView(c) : 'story', replace);
+    if (!c.couple && !c.pair.done) toast(LINK_SAYS.self);
+    return;
   }
+  linkSays = code ? '' : LINK_SAYS.code;
+  if (code && !(S.draft.pair && S.draft.pair.code === code)) S.draft.pair = { code, role: 'b', topic: '', on: false, had: begun() }; // tied at once: nothing told from here on may go out without it
+  go('tell', replace);
+  if (code) joinPair();
+}
+async function joinPair() {
+  const p = S.draft.pair; if (!p) return;
+  try { const j = await call('pairJoin', { code: p.code }); p.on = true; p.off = ''; p.topic = j.topic || ''; }
+  catch (e) {
+    if (S.draft.pair !== p) return;
+    const no = LINK_SAYS[e && e.code];
+    if (no) { S.draft.pair = null; linkSays = no; } else p.off = errText(e);
+  }
+  if (S.view === 'tell') renderTell();
+  saveState();
 }
 async function checkPairs() {
   if (!API || document.hidden || !cases.some(c => c.pair && c.pair.role === 'a' && !c.pair.done)) return;
@@ -1421,6 +1442,7 @@ function render() {
   const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', tell: 'tell', choose: 'tell', contact: 'contact' }[v] || 'home';
   for (const b of $$('.tab')) { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   $('#backBtn').hidden = !(['choose', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'team', 'admin'].includes(v) || (['plan', 'archive', 'contact'].includes(v) && S.hist.length));
+  if (v !== 'tell') linkSays = '';
   if (v !== 'admin' && location.hash === '#admin') { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   if (v === 'home') renderHome();
   if (v === 'tell') renderTell();
@@ -1459,9 +1481,9 @@ function renderHome() {
     $('#homeExtra').innerHTML = h && '<div class="rows">' + h + '</div>'; $('#homeExtra').hidden = !h; $('#v-home .hero').classList.toggle('again', !!h);
   }
   $('#toTell').textContent = begun() ? 'ادامه‌ی روایتت' : 'روایتت رو بگو';
-  $('#pairBox').hidden = !!d.pair;
 }
 function renderTell() {
+  if (S.draft.pair && S.draft.pair.had && !begun()) S.draft.pair.had = false; // the words from before are gone
   const d = S.draft, h = waitRow(), n = pairNote();
   $('#tellExtra').innerHTML = h && '<div class="rows">' + h + '</div>'; $('#tellExtra').hidden = !h;
   if ($('#pairNote').innerHTML !== n) $('#pairNote').innerHTML = n;
@@ -1470,8 +1492,11 @@ function renderTell() {
   $('#kbHint').hidden = canRecord();
 }
 function pairNote() {
-  const p = S.draft.pair; if (!p) return '';
-  return '<div class="note">به کدِ پارتنرت وصل شدی (<span class="ltr">' + esc(p.code) + '</span>). حالا همین ماجرا رو از نگاهِ خودت بگو. حرفای اون رو نمی‌بینی؛ حرفای هر دوتون با هم در نظر گرفته میشه و نتیجه‌ی دونفره به هر دوتون نشون داده میشه.</div>';
+  const p = S.draft.pair; if (!p) return linkSays && '<div class="note">' + linkSays + '</div>';
+  const alone = '<button class="linkish" type="button" data-unpair="1">می‌خوام برای خودم بگم</button>';
+  if (p.off) return '<div class="note">هنوز به پارتنرت وصل نشدی. ' + esc(p.off) + '<div class="links"><button class="linkish" type="button" data-rejoin="1">دوباره وصل کن</button>' + alone + '</div></div>';
+  return '<div class="note">' + (p.on ? 'به پارتنرت وصل شدی.' : 'دارم به پارتنرت وصلت می‌کنم…') + ' همین ماجرا رو از نگاهِ خودت بگو. حرفای همدیگه رو نمی‌بینین؛ فقط نتیجه‌ای رو که از حرفای هر دوتون درمیاد.'
+    + (p.had ? ' <b>چیزی که قبلاً اینجا گفته بودی هنوز هست؛ اگه مالِ یه ماجرای دیگه‌ست، اول پاکش کن.</b>' : '') + '<div class="links">' + alone + '</div></div>';
 }
 function renderChoose() {
   const d = S.draft, therapy = d.picks.includes('therapy');
@@ -1519,11 +1544,11 @@ function renderPlan() {
 function pairInvite(c) {
   if (!c || c.couple || (c.area || 'self') !== 'rel' || c.risk === 'high' || c.quiet) return '';
   if (c.pair && c.pair.role === 'a' && !c.pair.done) {
-    const text = 'کدِ «از نو»: ' + c.pair.code + ' — تو صفحه‌ی اول، روی «پارتنرت برات کد فرستاده؟» بزن و واردش کن تا ماجرا رو از نگاهِ خودت هم بگی و یه نتیجه‌ی دونفره بگیریم. ' + location.origin + location.pathname;
-    return '<div class="box"><h2>کدت رو برای پارتنرت بفرست</h2><div class="codebox">' + esc(c.pair.code) + '</div><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با کد</button></div>';
+    const link = linkTo(c.pair.code), text = 'این لینک رو باز کن و تو «از نو» ماجرا رو از نگاهِ خودت هم بگو تا یه نتیجه‌ی دونفره بگیریم. حرفای همدیگه رو نمی‌بینیم.\n' + link;
+    return '<div class="box"><h2>لینک رو برای پارتنرت بفرست</h2><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><p class="plink" hidden>' + esc(link) + '</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با لینک</button></div>';
   }
   if (c.pair) return '';
-  return '<div class="box"><h2>پارتنرت هم حرفِ خودش رو بزنه؟</h2><p>یه کد بساز و براش بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">کد بساز</button></div>';
+  return '<div class="box"><h2>پارتنرت هم حرفِ خودش رو بزنه؟</h2><p>یه لینک بساز و براش بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">لینک بساز</button></div>';
 }
 // ---------- archive: everything this person has told and got here ----------
 const chip = (attrs, tone, label) => '<button class="chip" type="button" data-tone="' + tone + '" ' + attrs + '><i aria-hidden="true"></i>' + label + '</button>';
@@ -1702,7 +1727,6 @@ document.addEventListener('click', e => {
   if (ds.story) { S.caseId = ds.story; go('story'); return; }
   if (ds.form) { S.formId = ds.form; go('form'); return; }
   if (t.id === 'backBtn') { if (navDepth > 0) history.back(); else back(); return; }
-  if (t.id === 'pairToggle') { const f = $('#codeForm'); f.hidden = !f.hidden; if (!f.hidden) $('#codeIn').focus(); return; }
   if (t.id === 's1next') { toChoose(); return; }
   if (ds.pick) { const p = S.draft.picks, i = p.indexOf(ds.pick); if (i < 0) p.push(ds.pick); else p.splice(i, 1); $('#genMsg').textContent = ''; renderChoose(); saveState(); if (ds.pick === 'therapy' && i < 0) scrollBy({ top: Math.max(0, $('#pickForm').getBoundingClientRect().top - innerHeight * .4), behavior: 'smooth' }); return; } // the therapists come into view, the tile stays
   if (t.id === 's2next') { submitPicks(); return; }
@@ -1713,7 +1737,9 @@ document.addEventListener('click', e => {
   if (ds.to) { S.caseId = ds.case; go(ds.to); return; }
   if (ds.pair) { t.disabled = true; t.textContent = 'دارم می‌سازمش…'; makePairCode(ds.pair); return; }
   if (ds.import) { importPair(ds.import); return; }
-  if (ds.copy != null) { const txt = ds.copy; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('کپی شد. حالا برای پارتنرت بفرستش.'), () => toast('کپی نشد؛ کد رو از روی صفحه بنویس.')); return; }
+  if (ds.copy != null) { const txt = ds.copy; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('کپی شد. حالا برای پارتنرت بفرستش.'), () => { t.previousElementSibling.hidden = false; toast('کپی نشد؛ دستت رو روی لینک نگه دار و خودت کپیش کن.'); }); return; }
+  if (ds.unpair) { S.draft.pair = null; render(); return; }
+  if (ds.rejoin) { t.disabled = true; joinPair(); return; }
   if (t.id === 'logSave') { saveLog(); return; }
   if (ds.match) { adminMatch(ds.match); return; }
   if (t.id === 'adminReload') { adminLoad(); return; }
@@ -1736,7 +1762,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.tagName === 'TEXTAREA') grow(t);
-  if (t.id === 'story') { S.draft.story = t.value; $('#s1Msg').textContent = ''; paintRec(); IR.shape(draftShape()); }
+  if (t.id === 'story') { S.draft.story = t.value; $('#s1Msg').textContent = ''; if (S.draft.pair && S.draft.pair.had && !begun()) renderTell(); paintRec(); IR.shape(draftShape()); }
   else if (t.id === 'logIn') { S.logDraft = t.value; $('#logSave').disabled = !t.value.trim(); }
   else if (t.id === 'fName' || t.id === 'pName') S.form.name = t.value;
   else if (t.id === 'fContact' || t.id === 'pContact') S.form.contact = t.value;
@@ -1748,17 +1774,17 @@ document.addEventListener('input', e => {
 });
 $('#story').addEventListener('blur', paintRec); if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (S.view === 'tell') paintRec(); });
 for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0], ['pointerup', 0], ['pointercancel', 0]]) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.mic')) IR.near(on); }, { passive: true });
-$('#codeForm').addEventListener('submit', e => { e.preventDefault(); joinPair($('#codeIn').value); });
 $('#sessForm').addEventListener('submit', submitSession);
 $('#mailForm').addEventListener('submit', e => { e.preventDefault(); mailSend($('#mailIn').value); });
 $('#codeMail').addEventListener('submit', e => { e.preventDefault(); mailOpen(); });
 $('#adminForm').addEventListener('submit', e => { e.preventDefault(); const k = $('#adminKey').value.trim(); if (!k) return; admin.key = k; LS.set('binesh-admin', k); $('#adminKey').value = ''; adminLoad(); });
 window.addEventListener('popstate', () => {
+  if (/^#BN/i.test(location.hash)) return; // a partner's link, opened while the site was open in this tab: hashchange takes it
   if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; }
   if (navDepth > 0) navDepth--;
   $('#consent').hidden = true; $('#wipeSheet').hidden = true; $('#askSheet').hidden = true; back();
 });
-window.addEventListener('hashchange', () => { if (location.hash === '#admin' && S.view !== 'admin') go('admin', true); });
+window.addEventListener('hashchange', () => { if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; } const l = linkIn(); if (l !== null) openLink(l); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; checkPairs(); if (S.pending) poll(0); else if (AC.on && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
 
 // ---------- start ----------
@@ -1780,7 +1806,8 @@ function restore() {
   if (S.view === 'session') fillSession();
 }
 async function boot() {
-  restore(); render();
+  const link = linkIn(); restore();
+  if (link !== null) openLink(link, true); else { render(); if (S.draft.pair && !S.draft.pair.on) joinPair(); }
   if (S.view === 'admin') adminLoad();
   if (S.pending) { if (S.pending.wait) showBusy(); poll(0); }
   try { const w = sessionStorage.getItem('binesh-wiped'); if (w) { sessionStorage.removeItem('binesh-wiped'); toast(w === 'out' ? 'از این گوشی خارج شدی. مسیرت سرِ جاشه.' : 'همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
