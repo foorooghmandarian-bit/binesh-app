@@ -39,6 +39,11 @@ def around(page, sel): # the lines are drawn, and exactly around the element tha
       const d = document.querySelector('#iris').getContext('2d').getImageData(0, 0, 720, 720).data; let ink = 0; for (let i = 3; i < d.length; i += 400) if (d[i]) ink++;
       return ink > 200 && Math.hypot(b.x + b.width / 2 - m.x - m.width / 2, b.y + b.height / 2 - m.y - m.height / 2) < 4 && Math.abs(b.width * .2 - m.width) < m.width * .15; }""", sel)
 
+def people(page, view, name): # a drawing of people stands on this page in the place of the pupil: it is there, nothing is cut off, it lies under the words, and the lines are away
+    page.wait_for_timeout(700)
+    return page.evaluate("""([v, n]) => { const i = document.querySelector(v + ' .folk'); if (!i) return false; const r = i.getBoundingClientRect(), words = [...document.querySelectorAll(v + ' :is(.lead,#toTell)')].map(e => e.getBoundingClientRect().bottom);
+      return i.getAttribute('src') === 'art/' + n + '.svg' && i.complete && i.naturalWidth > 0 && r.height > 90 && r.left > -1 && r.right < innerWidth + 1 && words.every(b => b <= r.top + 1) && getComputedStyle(document.querySelector('#irisBox')).opacity === '0'; }""", [view, name])
+
 hook('?reset=1&slow=900&risk=none&thin=&stt=ok&claude=ok')
 with sync_playwright() as p:
     browser = p.chromium.launch(args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'])
@@ -47,12 +52,13 @@ with sync_playwright() as p:
     ctxA, A = new_page(browser, 'A')
     ok(A.evaluate("fetch('manifest.webmanifest').then(r=>r.json()).then(m=>m.icons.length)") == 3 and A.evaluate("fetch('icons/og.jpg').then(r=>r.status)") == 200, 'app manifest, icons and preview image are served')
     A.wait_for_timeout(900)
-    ok(around(A, '#v-home .eye'), 'the lines are drawn and sit exactly around the pupil')
+    ok(people(A, '#v-home', 'home'), 'two people sit on the first page, under the button; no lines there')
     ok(A.locator('#v-home .intro li').count() == 3 and 'فضای روان‌شناسی' in A.inner_text('#v-home .intro p') and A.locator('#v-home [data-mic], #v-home textarea, #v-home [data-pick]').count() == 0, 'the first page says what this is and how it goes; nothing to tell or to choose there yet')
     ok(names(A.locator('.tab:visible')) == ['خانه', 'روایتِ من', 'مسیرِ من', 'ارتباط با ما'], 'the four pages at the bottom of the screen, in his order')
     for tab, view, title in (('tell', 'tell', 'روایتِ من'), ('archive', 'archive', 'مسیرِ من'), ('contact', 'contact', 'ارتباط با ما')):
         A.click(f'.tab[data-tab={tab}]'); ok(A.is_visible(f'#v-{view}') and title in A.inner_text(f'#v-{view} h1') and A.locator('.tab.on').count() == 1 and A.get_attribute('.tab.on', 'data-tab') == tab and A.is_hidden('#backBtn'), f'bottom of the screen: {tab} opens its page')
-    A.click('.tab[data-tab=home]'); A.click('#v-home [data-go=team]'); ok(A.is_visible('#v-team') and 'همراه مناسب خودت را پیدا کن' in A.inner_text('#v-team h1') and 'تخصص، رویکرد و تجربه' in A.inner_text('#v-team .lead') and A.is_visible('#backBtn'), 'therapists page: opens from the first page, with his words'); A.click('#backBtn'); A.wait_for_selector('#v-home:not([hidden])')
+        if tab != 'tell': ok(people(A, f'#v-{view}', {'archive': 'way', 'contact': 'hello'}[view]), f'{view}: its drawing of people is there')
+    A.click('.tab[data-tab=home]'); A.click('#v-home [data-go=team]'); ok(people(A, '#v-team', 'talk'), 'therapists page: two people talking'); ok(A.is_visible('#v-team') and 'همراه مناسب خودت را پیدا کن' in A.inner_text('#v-team h1') and 'تخصص، رویکرد و تجربه' in A.inner_text('#v-team .lead') and A.is_visible('#backBtn'), 'therapists page: opens from the first page, with his words'); A.click('#backBtn'); A.wait_for_selector('#v-home:not([hidden])')
     ok('آرشیو' not in A.evaluate("fetch('index.html').then(r => r.text())"), 'the archive is called «مسیرِ من» everywhere')
     A.click('.tab[data-tab=home]'); A.click('#toTell'); A.wait_for_selector('#v-tell:not([hidden])'); A.wait_for_timeout(1300)
     ok(A.is_visible('#v-tell #bigMic') and A.is_visible('#v-tell #story') and 'میشه از نو شروع کرد' in A.inner_text('#v-tell .lead') and A.inner_text('#v-tell h1') == 'روایتِ من', '«روایتِ من»: speak or write, right there')
@@ -82,11 +88,12 @@ with sync_playwright() as p:
     A.click('#s2next')
     A.wait_for_selector('#busy:not([hidden])', timeout=5000)
     A.wait_for_selector('#busySteps li[data-s="think"].on', timeout=8000)
+    up = lambda pg: float(pg.evaluate("getComputedStyle(document.querySelector('#busy')).getPropertyValue('--up')")); sun = up(A); ok(people(A, '#busy', 'wait') and 0 < sun < 1, 'waiting screen: someone is waiting there too')
     ok(A.is_visible('#busySteps li[data-s="hear"].done') and 'می‌تونی صفحه رو ببندی' in A.inner_text('#busy'), 'waiting screen shows real steps and says leaving is fine')
     shot(A, 'M1-working')
     A.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=30000)
     hook('?slow=900')
-    ok(A.is_hidden('#busy'), 'overlay closes when the result is ready')
+    ok(A.is_hidden('#busy') and up(A) > sun, 'overlay closes when the result is ready; until then the sun has been rising')
     txt = A.inner_text('#v-analysis')
     ok('Carrère & Gottman, 1999 — Harsh start-up' in txt and 'Christensen & Heavey, 1990' in txt and 'این نباید دیده بشه' not in txt, 'analysis shows library citations only')
     ok('این قدم چقدر جواب میده؟' in txt and 'از تمرینِ «شروعِ نرم» میاد' in txt and '۶۷٪' in txt and 'Hawkins et al., 2008' in txt, 'analysis: the first step shows how well it works, with its study')
@@ -218,7 +225,14 @@ with sync_playwright() as p:
         ok(F.evaluate("document.querySelector('#toTell').getBoundingClientRect().bottom < " + TOP + " && [...document.querySelectorAll('.intro li')].every(e => e.clientHeight < 48) && document.documentElement.scrollWidth <= innerWidth"), f'{w}x{h}: the whole introduction and the way to «روایتِ من» are on the first screen')
         tell(F); F.wait_for_timeout(250)
         ok(F.evaluate("document.querySelector('#story').getBoundingClientRect().bottom < " + TOP + " && document.querySelector('#v-tell .lead').getBoundingClientRect().bottom < document.querySelector('#bigMic').getBoundingClientRect().top && (r => r.left >= 8 && r.right <= innerWidth - 8 && r.height < 56)(document.querySelector('.capn').getBoundingClientRect())"), f'{w}x{h}: title, sentence, microphone and the line to write on fit one screen; the four names stand on one line')
-    F.set_viewport_size({'width': 390, 'height': 844})
+    for w, h in ((320, 568), (820, 1180), (1000, 700), (1280, 800), (1680, 1000)): # a small phone, a tablet, a laptop, large screens: the people stand under the words or beside them, never on them
+        F.set_viewport_size({'width': w, 'height': h}); bad = []
+        for view, way in (('home', '.tab[data-tab=home]'), ('team', '#v-home [data-go=team]'), ('archive', '.tab[data-tab=archive]'), ('contact', '.tab[data-tab=contact]')):
+            F.click(way); F.wait_for_timeout(250)
+            if not F.evaluate("""v => { const f = document.querySelector('#v-' + v + ' .folk').getBoundingClientRect(), box = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+              return document.documentElement.scrollWidth <= innerWidth && f.width > 280 && f.left > -1 && [...document.querySelectorAll('#v-' + v + ' .cover :is(.eyebrow,h1,.lead,.intro,.btn)')].map(box).filter(b => b.width).every(b => b.left >= f.right - 1 || b.bottom <= f.top + 1); }""", view): bad.append(view)
+        ok(not bad, f'{w}x{h}: the drawings fit the screen and leave the words free {bad or ""}'.rstrip())
+    F.set_viewport_size({'width': 390, 'height': 844}); tell(F)
     F.fill('#story', 'حالم بده'); F.click('#s1next')
     ok('بیشتر بگو' in F.inner_text('#s1Msg') and F.is_visible('#v-tell'), 'too short to go on: says so right there')
     F.fill('#story', 'حالم خوب نیست و گاهی به خودکشی فکر می‌کنم.'); ok(F.inner_text('#s1Msg') == '', 'the note goes when more is written')

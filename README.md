@@ -16,6 +16,7 @@
 | مسیر | چیه |
 |---|---|
 | `index.html`، `config.js`، `fonts/`، `icons/`، `manifest.webmanifest` | خودِ سایت (GitHub Pages)؛ ظاهرش تو بخشِ «The look» فایلِ CLAUDE.md توضیح داده شده |
+| `art/` | طرح‌های خطیِ آدم‌ها تو پنج صفحه‌ی سایت؛ ساخته میشن، دستی عوض نمیشن |
 | `info.js` | **درمانگرها و راه‌های ارتباط**؛ برای اضافه کردنِ درمانگر یا یه راهِ ارتباطِ دیگه فقط همین فایل عوض میشه |
 | `model/library.mjs` | **کتابخونه‌ی پژوهش‌ها و تمرین‌ها**؛ منبعِ اصلیِ دانشِ مدل |
 | `model/evidence.mjs` | درصدِ موفقیتِ هر تمرین با پژوهشی که پشتشه |
@@ -24,6 +25,7 @@
 | `supabase/functions/api/index.ts` | فایلی که روی Supabase میره (ساخته میشه) |
 | `supabase/migrations/` | جدول‌ها و تابع‌های دیتابیس |
 | `tools/build.mjs` | از `src/api.ts`، `model/library.mjs` و `model/evidence.mjs` فایل‌های ساخته‌شده رو می‌سازه |
+| `tools/people.py`، `tools/people.json` | خط‌های طرحِ آدم‌ها و برنامه‌ای که ازشون فایل‌های `art/` رو می‌سازه |
 | `tools/odds.mjs` | نتیجه‌ی پژوهش‌ها رو به درصد و یه جمله‌ی ساده تبدیل می‌کنه |
 | `tools/verify-citations.mjs` | منبع‌های کتابخونه رو با Crossref چک می‌کنه |
 | `tools/verify-evidence.mjs` | درصدها رو دوباره تو خودِ مقاله‌ها پیدا می‌کنه |

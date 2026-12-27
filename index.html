@@ -123,15 +123,13 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .minimic.on{background:var(--btn);border-color:var(--btn);color:var(--btnink);transform:scale(calc(1 + var(--lvl) * .16))}
 
 /* ---------- first page: what this is, how it goes, and the way to «روایتِ من» ---------- */
-.first{--e:min(31vw,124px)}.first .display{white-space:nowrap}
+.first .display{white-space:nowrap}
 /* the introduction: one sentence, then three stops on a line */
 .intro{margin-top:min(2.7svh,20px)}.intro p{font-size:20px;line-height:1.7;color:var(--ink);text-wrap:pretty}.intro p b{font:600 1em/1.6 var(--fh)}
 .intro ol{list-style:none;margin:min(1.9svh,14px) 0 0;padding:0 25px 0 0}.intro li{--y:15px;position:relative;display:flex;align-items:baseline;gap:12px;padding:6px 0;font:400 min(3.5vw,14.5px)/1.65 var(--f);color:var(--mute)}
 .intro li b{flex:0 0 5.75em;font:600 20px/1.5 var(--fh);color:var(--ink);white-space:nowrap}
 .intro li::before{content:"";position:absolute;right:-25px;top:var(--y);width:12px;height:12px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}.intro li:not(:last-child)::after{content:"";position:absolute;right:-19.5px;top:calc(var(--y) + 14px);height:calc(100% - 15px);width:1px;background:var(--main)}
 .first .btn{margin-top:min(3.8svh,30px)}.first .again .intro{display:none}
-/* the pupil rises over the edge of the paper; it leads to «روایتِ من» too, where it becomes the microphone */
-.first .at.eye{border:0;padding:0;background:none;border-radius:50%;width:var(--e);height:var(--e);bottom:calc(var(--e) / -2)}
 :is(#homeExtra,#tellExtra){margin-top:14px}:is(#homeExtra,#tellExtra) .lrow{padding:14px 0}:is(#homeExtra,#tellExtra) .lt{font-size:16px;line-height:1.7}
 
 /* ---------- «روایتِ من»: tell it here, by voice or in writing. Title, sentence, microphone and the first line to write on fit one screen ---------- */
@@ -196,9 +194,14 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
 .cover>.in{position:relative;padding-top:calc(106px + env(safe-area-inset-top));padding-bottom:138px}
-.first>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(var(--e) * 1.27)}.tell>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cover .lead{margin-top:12px}:is(#v-archive,#v-contact) .cover>.in{padding-bottom:114px}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
+.first>.in{padding-top:calc(88px + env(safe-area-inset-top))}.tell>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cover .lead{margin-top:12px}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
 .cover .atitle{max-width:15em}.atitle br{display:none}.cover.dark{color:var(--ink)}
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
+/* the people: on five pages a line drawing stands in the place of the pupil (art/*.svg). --w = how wide it is, --h = its height for a width of 1 */
+#v-home{--h:.436}#v-archive{--h:.449}#v-team{--h:.405}#v-contact{--h:.423}
+.drawn{--w:min(100vw,560px)}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 18px)}
+.folk{position:absolute;left:0;bottom:0;width:var(--w);height:auto;pointer-events:none;-webkit-user-select:none;user-select:none}
+@media (min-width:561px){#v-archive .folk{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent)}}
 .pull{font:400 19px/2.1 var(--f);color:var(--text);text-wrap:pretty}
 .sec{margin-top:50px}.sec:first-child{margin-top:0}.sec h2,.box h2{font:600 21px/1.7 var(--fh);color:var(--ink);margin-bottom:10px}
 .sec p{color:var(--soft)}.sec p+p{margin-top:14px}
@@ -289,7 +292,9 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 
 .busy{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:calc(40px + env(safe-area-inset-top)) var(--gut) calc(40px + env(safe-area-inset-bottom));text-align:center}
 body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
-.busy .at{display:block;width:min(38vw,150px);height:min(38vw,150px);margin:0 auto min(46vw,190px)}
+.dawn{position:relative;width:min(88vw,350px);margin:0 auto 34px}.dawn .folk{position:static;display:block;width:100%}
+/* behind her the sun comes up while the answer is being made: --up goes from 0 to 1 */
+.dawn i{position:absolute;inset:0 0 5%;overflow:hidden}.dawn i::before{content:"";position:absolute;left:12%;bottom:0;width:9.7%;aspect-ratio:1;border-radius:50%;background:var(--lemon);transform:translateY(calc(66% - var(--up,0) * 84%));transition:transform 1s linear}
 .busy h2{font:700 25px/1.7 var(--fh)}
 .bsteps{list-style:none;margin:14px auto 0;padding:0;display:grid;gap:6px}
 .bsteps li{font:400 15px/1.9 var(--f);color:var(--faint);transition:color .5s}.bsteps li.on{font-weight:500;color:var(--ink)}.bsteps li.done{color:var(--mute)}
@@ -323,7 +328,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .dlg{align-items:center;padding:24px}.dlg>div{border-radius:30px;padding:44px}
   .btn{width:auto;min-width:240px}.btn.sm{min-width:0}.acts2 .btn{width:100%}
   .atitle{font-size:44px;line-height:1.5}.atitle br{display:inline}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
-  .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}
+  .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 30px)}
   .page{padding-top:70px}.ofig{grid-template-columns:190px 1fr;gap:40px}.oring{width:190px;height:190px}.oring b{font-size:37px}.oring b.two{font-size:24px}
   .cap{font-size:25px}.small{width:64px;height:64px;top:132px}
 }
@@ -335,7 +340,10 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .recbar{bottom:36px}.toast{bottom:36px}
   body[data-view=tell] #irisFade{--over:1;--cut:102%}
   :is(.first,.tell) .hero{max-width:none;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-content:center;column-gap:4vw;padding-top:104px;padding-bottom:40px}.tell .hero{grid-template-rows:auto auto auto}
-  .first{--e:min(16.5vw,29svh)}.first .at.eye{position:static;place-self:center}
+  .first .folk{position:static;align-self:center;justify-self:end;width:min(54vw,900px);margin-left:calc(-1 * var(--gut))}
+  .drawn:not(.first){--x:362px;--w:min(600px,50vw - 32px)}#v-team .drawn{--x:480px;--w:min(560px,50vw - 150px)}
+  .drawn:not(.first)>.in{display:flex;flex-direction:column;justify-content:center;min-height:calc(var(--w) * var(--h) + 134px);padding-top:118px;padding-bottom:44px}
+  .drawn:not(.first) .folk{left:auto;right:calc(var(--gut) + var(--x))}#v-team .atitle{font-size:36px}#v-team .cover :is(.atitle,.lead){max-width:470px}
   .tell .said .lead{display:block}.tell .said .talk{--d:min(16.5vw,29svh);padding:0}.said .mic svg{width:44px;height:44px}.said .mic .mtime{font-size:30px}.said .mic #micTxt{position:static;width:auto;height:auto;clip-path:none}
   .intro p,.intro li b{font-size:22px}.intro li{--y:16.5px;font-size:15.5px;gap:16px}
   .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.tell .st{font-size:min(5.4vw,12svh)}.tell .lead{font-size:19px;margin-top:12px}
@@ -363,7 +371,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 </div></header>
 
 <section class="view" id="v-home">
-  <div class="cover first">
+  <div class="cover first drawn">
     <div class="in hero">
       <div class="hd">
         <h1 class="display"><span data-path="0"><i>نزدیک به خود،</i></span> <span data-path="1"><i>نزدیک‌تر به هم.</i></span></h1>
@@ -378,7 +386,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
         </div>
         <button class="btn" type="button" data-go="tell" id="toTell">روایتت رو بگو</button>
       </div>
-      <button class="at eye" type="button" data-go="tell" data-iris="whole" tabindex="-1" aria-hidden="true"></button>
+      <img class="folk" src="art/home.svg" width="780" height="340" alt="" decoding="async">
     </div>
   </div>
   <div class="page"><div class="in wide">
@@ -525,11 +533,11 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 </section>
 
 <section class="view" id="v-team" hidden>
-  <div class="cover dark"><div class="in">
+  <div class="cover dark drawn"><div class="in">
     <p class="eyebrow">انتخابِ درمانگر</p>
     <h1 class="atitle">برای قدم بعدی، <br>همراه مناسب خودت را پیدا کن.</h1>
     <p class="lead">در «از نو» می‌توانی با بررسی تخصص، رویکرد و تجربه درمانگران، آگاهانه همراهی را انتخاب کنی که با نیازهایت هماهنگ‌تر است.</p>
-    <i class="at" data-iris="whole" data-tone="night"></i>
+    <img class="folk" src="art/talk.svg" width="780" height="316" alt="" decoding="async">
   </div></div>
   <div class="page"><div class="in who2">
     <p class="hint">روی درمانگری که می‌خوای بزن تا انتخابش کنی.</p>
@@ -540,10 +548,10 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 </section>
 
 <section class="view" id="v-contact" hidden>
-  <div class="cover"><div class="in">
+  <div class="cover drawn"><div class="in">
     <h1 class="atitle">ارتباط با ما</h1>
     <p class="lead">هر جا راحت‌تری، همون‌جا برامون پیام بذار.</p>
-    <i class="at" data-iris="whole"></i>
+    <img class="folk" src="art/hello.svg" width="780" height="330" alt="" decoding="async">
   </div></div>
   <div class="page"><div class="in" id="contactBody"></div></div>
 </section>
@@ -565,7 +573,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 
 <div class="busy" id="busy" hidden>
   <div role="status">
-    <i class="at" data-iris></i>
+    <div class="dawn" aria-hidden="true"><i></i><img class="folk" src="art/wait.svg" width="700" height="300" alt="" decoding="async"></div>
     <h2 id="busyTitle">دارم آماده‌ش می‌کنم</h2>
     <ol class="bsteps" id="busySteps">
       <li data-s="hear">به حرفات گوش می‌دم</li>
@@ -774,12 +782,12 @@ function mark(id) {
 const twoPaths = v => v === 'home' || v === 'tell';
 const IR = (() => {
   const box = $('#irisBox'), cv = $('#iris'), x = cv.getContext && cv.getContext('2d');
-  if (!x) { box.hidden = true; document.body.classList.add('flat'); const no = () => {}; return { shape: no, hear: no, rest: no, near: no, fill: no, place: no, start: no }; }
+  if (!x) { box.hidden = true; document.body.classList.add('flat'); const no = () => {}; return { shape: no, hear: no, rest: no, near: no, place: no, start: no }; }
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2, U = 720, PUPIL = .2, C = 260, P0 = U / 2 * PUPIL, M = 180, FLAT = .3;
   const CO = [], SI = [], AN = []; for (let i = 0; i <= M; i++) { const a = i / M * TAU - Math.PI / 2; AN.push(a); CO.push(Math.cos(a)); SI.push(Math.sin(a)); }
   const V = new Float32Array(M).fill(FLAT), past = new Float32Array(48); let T = Array(M).fill(FLAT); // the hills now, and where they are heading
   let night = false, lemon = false, walk = 0, W0 = 0, W1 = 0; // night = on the deep blue; lemon = a lemon pupil; walk = which of the two paths is lit
-  let D = 1, S1 = 1, K = 15, raf = 0, idle = 0, last = 0, open = 0, lvl = 0, want = 0, full = 1, shp = null, live = false, away = false, slow = 0, pos = '';
+  let D = 1, S1 = 1, K = 15, raf = 0, idle = 0, last = 0, open = 0, lvl = 0, want = 0, shp = null, live = false, away = false, gone = false, slow = 0, pos = ''; // gone = this page has people on it and no pupil: nothing to draw
   function size() {
     const d = Math.min(slow < 0 ? 1.25 : 2.5, (window.devicePixelRatio || 1) * Math.max(1, S1)); K = (S1 < .42 ? 8 : S1 < .8 ? 12 : 15) - (slow < 0 ? 4 : 0);
     if (Math.abs(d - D) > .15 || !cv.width || cv.width !== Math.round(C * 2 * D)) { D = d; cv.width = cv.height = Math.round(C * 2 * D); }
@@ -805,7 +813,7 @@ const IR = (() => {
     const v = [];
     for (let i = 0; i < M; i++) {
       if (rec) { const turn = Math.floor((rec.length - 1) / M) * M, j = i + turn < rec.length ? i + turn : i + turn - M; v.push(j >= 0 ? Math.pow(rec[j] / 99, .75) : 0); }
-      else v.push(shp && i / M <= full ? along(shp, i / M) : FLAT);
+      else v.push(shp ? along(shp, i / M) : FLAT);
     }
     T = hills(v, rec ? 5 : shp ? 8 : 0);
   }
@@ -821,34 +829,34 @@ const IR = (() => {
     // a phone that can't keep up gets a lighter drawing, once
     if (slow >= 0 && go && dt > .034 && ++slow > 24) { slow = -1; size(); }
   }
-  const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && !gone) raf = requestAnimationFrame(tick); };
   function anchor() {
-    if (!$('#busy').hidden) return $('#busy [data-iris]');
-    const v = $('.view:not([hidden])'); if (!v) return null;
+    const v = $('#busy').hidden && $('.view:not([hidden])'); if (!v) return null;
     return $$('[data-iris]', v).find(e => e.getBoundingClientRect().width) || null;
   }
   function place() {
-    const el = anchor(); box.classList.toggle('off', !el); if (!el) return;
+    const el = anchor(), was = gone; gone = !el; if (gone) { box.classList.add('off'); return; }
     document.body.dataset.iris = el.dataset.iris || 'fade'; night = el.dataset.tone === 'night'; lemon = night || S.view === 'consult'; wake();
     const m = $('#main').getBoundingClientRect(), r = el.getBoundingClientRect(), q = r.width / (U * PUPIL), s = 'translate(' + P1(r.left + r.width / 2 - m.left) + 'px,' + P1(r.top + r.height / 2 - m.top) + 'px) scale(' + q.toFixed(4) + ')';
     if (Math.abs(q - S1) > .01) { S1 = q; size(); wake(); }
-    if (s !== pos) { pos = s; box.style.transform = s; }
+    if (was) { box.classList.remove('set'); pos = box.style.transform = s; void box.offsetWidth; box.classList.add('set'); } // it comes out of nothing: at its place at once, not gliding in from the last one
+    else if (s !== pos) pos = box.style.transform = s;
+    box.classList.remove('off');
   }
   size(); aim();
   return {
     place,
     start() { place(); wake(); if (window.IntersectionObserver) new IntersectionObserver(es => { away = !es[es.length - 1].isIntersecting; if (!away) wake(); }).observe(cv); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('set'))); if (window.ResizeObserver) new ResizeObserver(() => place()).observe($('#main')); addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); },
     // a = numbers 0–99 around the circle, or null for the site's own lines
-    shape(a) { if (live) return; const key = a ? a.join() : ''; if (key === (shp ? shp.join() : '') && full === 1) return; shp = a; aim(); wake(); },
+    shape(a) { if (live) return; const key = a ? a.join() : ''; if (key === (shp ? shp.join() : '')) return; shp = a; aim(); wake(); },
     hear(l) { if (!cur) return; live = true; want = l; aim(cur.lv); wake(); },
     rest() { if (!live) return; live = false; want = 0; aim(); wake(); },
     near(on) { if (live) return; want = on ? 1 : 0; wake(); }, // the pupil opens a little under a finger or a pointer
-    fill(p) { full = p; aim(); wake(); },
     path(i) { walk = i; wake(); }
   };
 })();
 // the two halves of the slogan are two paths: closer to yourself, closer to each other. They light up in turn, in the words and in the drawing; a tap picks one.
-// The drawing keeps them where it becomes the microphone.
+// The drawing shows them where its pupil is the microphone; on the first page, where the two people sit, only the words do.
 const PATHS = $$('.display [data-path]'); let pathT = 0;
 function lightPath(i) { PATHS.forEach((e, k) => e.classList.toggle('on', k === i)); IR.path(i); }
 function turnPaths(i) { clearInterval(pathT); lightPath(i); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pathT = setInterval(() => { if (twoPaths(S.view) && !document.hidden && !cur && document.activeElement !== $('#story')) lightPath(PATHS[0].classList.contains('on') ? 1 : 0); }, 4200); }
@@ -1094,16 +1102,16 @@ function paintBusy(c) {
   const ready = c ? PARTS.filter(x => p.parts.includes(x) && c[x]).length : 0;
   const base = [4, 28, 52][at], span = [24, 24, 44][at], secs = [15, 25, 60][at];
   const f = 1 - Math.exp(-(Date.now() - (p.ts || Date.now())) / (secs * 500));
-  IR.fill(Math.min(97, base + span * Math.max(f, p.parts.length ? ready / p.parts.length : 0)) / 100);
+  $('#busy').style.setProperty('--up', (Math.min(97, base + span * Math.max(f, p.parts.length ? ready / p.parts.length : 0)) / 100).toFixed(3)); // the sun of the waiting page
 }
 function showBusy() {
   const p = S.pending; if (!p) return;
   const one = p.parts.length === 1 ? p.parts[0] : '';
   $('#busyTitle').textContent = { analysis: 'دارم مشکلت رو تحلیل می‌کنم', plan: 'دارم راه‌حلت رو می‌سازم', consult: 'دارم احتمالات رو می‌سنجم' }[one] || 'دارم آماده‌شون می‌کنم';
-  $('#busy').hidden = false; document.body.classList.add('wait'); scrollTo(0, 0); IR.shape(shapeOf(p.id)); IR.place(); paintBusy(getCase(p.id));
+  $('#busy').hidden = false; document.body.classList.add('wait'); scrollTo(0, 0); IR.place(); paintBusy(getCase(p.id));
   clearInterval(barT); barT = setInterval(() => paintBusy(null), 700);
 }
-function hideBusy() { $('#busy').hidden = true; document.body.classList.remove('wait'); clearInterval(barT); busyStep = ''; IR.fill(1); IR.place(); }
+function hideBusy() { $('#busy').hidden = true; document.body.classList.remove('wait'); clearInterval(barT); busyStep = ''; IR.place(); }
 function poll(ms) { clearTimeout(pollT); pollT = setTimeout(tick, ms == null ? 2500 : ms); }
 async function tick() {
   const p = S.pending; if (!p) return;
@@ -1437,7 +1445,7 @@ function render() {
 const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.caseId) : cases.find(c => c.plan) || null;
 const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '') + '" type="button" ' + attrs + '>' + (mk || '') + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>';
 // a page: its title on lapis, its text on paper
-const spread = o => '<div class="cover"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle">' + o.title + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + '<i class="at" data-iris="whole"></i></div></div><div class="page"><div class="in">' + o.body + '</div></div>';
+const spread = o => '<div class="cover' + (o.art ? ' drawn' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle">' + o.title + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
 const lost = t => spread({ title: t, body: '<button class="btn" type="button" data-tab="home">صفحه‌ی اول</button>' });
 function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
@@ -1535,7 +1543,7 @@ function renderArchive() {
   if (pl) { const n = pl.plan.exercises.length, k = Object.values(pl.logs || {}).reduce((a, l) => a + l.length, 0); h += '<button class="svc bar" type="button" data-case="' + esc(pl.id) + '" data-to="plan"' + (top ? ' style="margin-top:24px"' : '') + '><b>تمرینام</b><span>' + fa(n) + ' تا تمرینِ مخصوصِ خودت' + (k ? '؛ تا حالا ' + fa(k) + ' بار انجامشون دادی' : '') + '</span></button>'; }
   h += list.length ? '<div class="ars">' + list.map(x => x.h).join('') + '</div>' : top ? '' : '<p class="pull">هنوز چیزی اینجا نیست.</p><button class="btn" style="margin-top:26px" type="button" data-tab="tell">از اینجا شروع کن</button>';
   h += arFoot(list.length > 0);
-  $('#arBody').innerHTML = spread({ title: 'مسیرِ من', lead: 'هرچی گفتی و هر جوابی که گرفتی، اینجا برات می‌مونه.', body: h });
+  $('#arBody').innerHTML = spread({ title: 'مسیرِ من', lead: 'هرچی گفتی و هر جوابی که گرفتی، اینجا برات می‌مونه.', art: '<img class="folk" src="art/way.svg" width="780" height="350" alt="" decoding="sync">', body: h });
 }
 // where the archive opens, and how to leave or erase it
 function arFoot(has) {
@@ -1739,7 +1747,7 @@ document.addEventListener('input', e => {
   saveState();
 });
 $('#story').addEventListener('blur', paintRec); if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (S.view === 'tell') paintRec(); });
-for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0], ['pointerup', 0], ['pointercancel', 0]]) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.mic,.eye')) IR.near(on); }, { passive: true });
+for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0], ['pointerup', 0], ['pointercancel', 0]]) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.mic')) IR.near(on); }, { passive: true });
 $('#codeForm').addEventListener('submit', e => { e.preventDefault(); joinPair($('#codeIn').value); });
 $('#sessForm').addEventListener('submit', submitSession);
 $('#mailForm').addEventListener('submit', e => { e.preventDefault(); mailSend($('#mailIn').value); });
@@ -1785,6 +1793,7 @@ async function boot() {
 }
 boot();
 IR.start(); setTimeout(() => turnPaths(0), 900);
+addEventListener('load', () => { new Image().src = 'art/way.svg'; }); // «مسیرِ من» is made in the script; its drawing should be there when it opens
 }
 </script>
 </body>
