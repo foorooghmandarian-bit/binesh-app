@@ -127,11 +127,11 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 /* ---------- first page: what this is, how it goes, and the way to «روایتِ من» ---------- */
 .first .display{white-space:nowrap}
 /* the introduction: one sentence, then three stops on a line */
-.intro{margin-top:min(4.4svh,38px)}.intro p{font-size:20px;line-height:1.7;color:var(--ink);text-wrap:pretty}.intro p b{font:600 1em/1.6 var(--fh)}
-.intro ol{list-style:none;margin:min(1.9svh,14px) 0 0;padding:0 25px 0 0}.intro li{--y:15px;position:relative;display:flex;align-items:baseline;gap:12px;padding:6px 0;font:400 min(3.5vw,14.5px)/1.65 var(--f);color:var(--mute)}
+.intro{margin-top:min(6.2svh,46px)}.intro p{font-size:20px;line-height:1.7;color:var(--ink);text-wrap:pretty}.intro p b{font:600 1em/1.6 var(--fh)}
+.intro ol{list-style:none;margin:min(3.3svh,24px) 0 0;padding:0 25px 0 0}.intro li{--y:15px;position:relative;display:flex;align-items:baseline;gap:12px;padding:6px 0;font:400 min(3.5vw,14.5px)/1.65 var(--f);color:var(--mute)}
 .intro li b{flex:0 0 5.75em;font:600 20px/1.5 var(--fh);color:var(--ink);white-space:nowrap}
 .intro li::before{content:"";position:absolute;right:-25px;top:var(--y);width:12px;height:12px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}.intro li:not(:last-child)::after{content:"";position:absolute;right:-19.5px;top:calc(var(--y) + 14px);height:calc(100% - 15px);width:1px;background:var(--main)}
-.first .btn{margin-top:min(3.8svh,30px)}.first .again .intro{display:none}
+.first .btn{margin-top:min(5.3svh,38px)}.first .again .intro{display:none}
 :is(#homeExtra,#tellExtra){margin-top:14px}:is(#homeExtra,#tellExtra) .lrow{padding:14px 0}:is(#homeExtra,#tellExtra) .lt{font-size:16px;line-height:1.7}
 
 /* ---------- «روایتِ من»: tell it here, by voice or in writing. Title, sentence, microphone and the first line to write on fit one screen ---------- */
@@ -230,7 +230,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
 /* the people: on five pages a line drawing stands in the place of the pupil (art/*.svg). --w = how wide it is, --h = its height for a width of 1 */
 #v-home{--h:.436}#v-archive{--h:.449}#v-team{--h:.405}#v-contact{--h:.423}
-.drawn{--w:min(100vw,560px)}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 18px)}
+.drawn{--w:min(100vw,560px)}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + var(--air,18px))}.first{--air:10px}
 .first{min-height:100vh;min-height:100svh}.first>.in{min-height:calc(100svh - 92px - env(safe-area-inset-bottom))} /* the first screen is all cover: the people sit just above the bar, the foot begins under it */
 .folk{position:absolute;left:0;bottom:0;width:var(--w);height:auto;pointer-events:none;-webkit-user-select:none;user-select:none;opacity:0}.folk.on{opacity:1;transition:opacity .6s ease-out}
 @media (min-width:561px){#v-archive .folk{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 82%,transparent)}}
@@ -347,9 +347,9 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 }
 @media (max-width:374px){.intro p,.intro li b{font-size:18px}.intro li{--y:13.5px;font-size:13px;gap:9px}}
 @media (max-width:399px){.recbar:not(.up):not(.last) #recLabel{display:none}.recbar.last #recLabel{font-size:13px}}
-@media (max-width:345px){.chip{padding:8px 12px;gap:8px;font-size:13.5px}.intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.picks .svc .ck{width:24px;height:24px;left:14px;top:18px}}
+@media (max-width:345px){.chip{padding:8px 12px;gap:8px;font-size:13.5px}.first .intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.picks .svc .ck{width:24px;height:24px;left:14px;top:18px}}
 @media (max-height:600px) and (max-width:759px){
-  .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
+  .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.intro{margin-top:min(4.4svh,38px)}.intro ol{margin-top:min(1.9svh,14px)}.first .btn{margin-top:min(3.8svh,30px)}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
   .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:11.5px;line-height:1.45;max-width:84px}.tell .mic small{font-size:11px;margin-top:0}
 }
 /* ---------- wide screens ---------- */
