@@ -112,8 +112,7 @@ with sync_playwright() as p:
     hook('?slow=900')
     ok(A.is_hidden('#busy') and up(A) > sun, 'overlay closes when the result is ready; until then the sun has been rising')
     txt = A.inner_text('#v-analysis')
-    ok('Carrère & Gottman, 1999 — Harsh start-up' in txt and 'Christensen & Heavey, 1990' in txt and 'این نباید دیده بشه' not in txt, 'analysis shows library citations only')
-    ok('این قدم چقدر جواب میده؟' in txt and 'از تمرینِ «شروعِ نرم» میاد' in txt and '۶۷٪' in txt and 'Hawkins et al., 2008' in txt, 'analysis: the first step shows how well it works, with its study')
+    ok(A.locator('#v-analysis .sec h2').count() >= 4 and all(x not in txt for x in ('پژوهش‌هایی که پشتشه', 'این قدم چقدر جواب میده', 'Carrère', '۶۷٪', 'این نباید دیده بشه')), 'analysis: no numbers for the first step and no list of studies (his wish)')
     ok('هوش مصنوعی' in txt and 'ممکنه اشتباه کنه' in txt, 'result says that AI wrote it, and that it can be wrong')
     rq = hook()['DB']['requests'][0]
     ok(rq['case_id'] and len(rq['voices']) == 1 and rq['type'] == 'درمان' and rq['want'] == 'آرین فروغمند', 'therapy form went out linked to the case, with the therapist they chose')
@@ -145,8 +144,8 @@ with sync_playwright() as p:
     ok(A.is_hidden('#busySteps li[data-s="hear"]'), 'later part skips hearing and understanding')
     A.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=30000)
     co = A.inner_text('#v-consult')
-    ok('پژوهش · Rusbult, 1983' in co and 'Samuelson & Zeckhauser, 1988 — Status quo bias' in co, 'possibilities show their research')
-    ok('این راه چقدر جواب داده؟' in co and '۷۰٪' in co and 'از هر ۱۰۰ زوجی که زوج‌درمانی رفتن' in co and 'Lebow et al., 2012' in co and 'تو کتابخونه‌مون نیست' in co and 'از تمرینِ «شروعِ نرم» میاد' in co and 'Dippel, Brosschot & Verkuil, 2023' in co, 'possibilities: measured results of a path, and of the small step')
+    ok('پژوهش · Rusbult, 1983' in co and 'یه قدمِ کوچیک برای این هفته' in co and all(x not in co for x in ('پژوهش‌هایی که پشتشه', 'Samuelson', 'این قدم چقدر جواب میده', 'Dippel')), 'possibilities: a study beside what may happen; no numbers for the small step, no list of studies (his wish)')
+    ok('این راه چقدر جواب داده؟' in co and '۷۰٪' in co and 'از هر ۱۰۰ زوجی که زوج‌درمانی رفتن' in co and 'Lebow et al., 2012' in co and 'تو کتابخونه‌مون نیست' in co, 'possibilities: measured results of a path')
     ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['consult'], 'only the new part was written')
     shot(A, 'M4-possibilities', True)
 
