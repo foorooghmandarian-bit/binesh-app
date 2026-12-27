@@ -50,6 +50,14 @@ WALKS = """async v => { const c = document.querySelector(v + ' .folk'), g = c.ge
 def walks(page, view): # her feet move, and the path goes by (how much of the picture changes there in half a second, in percent)
     feet, path = page.evaluate(WALKS, view); return feet > 10 and path > 2
 
+def door(page): # the therapists' own page: nothing leads to it since 27 Dec 2026, so the test makes itself a way in from «ارتباط با ما»
+    page.evaluate("(() => { const b = document.createElement('button'); b.dataset.go = 'team'; document.querySelector('#v-contact .page .in').append(b); b.click(); b.remove(); })()")
+def free(page): # the recorder at the bottom: its words don't run into the cross
+    return page.evaluate("(() => { const g = document.createRange(), x = document.querySelector('#recCancel svg').getBoundingClientRect(); g.selectNodeContents(document.querySelector('#recBar .rtext')); return [...g.getClientRects()].every(r => !r.width || r.left >= x.right + 4); })()")
+WORDS = '\u200eامروز با خواهرم سرِ مهمونی بحثم شد. بهش گفتم: «تو هیچ‌وقت به حرفِ من گوش نمی‌دی.»\nگفت: «من از صبح دارم غذا درست می‌کنم، باز هم ایراد می‌گیری؟»\n' # invented; the mark in front is one that comes along from other apps
+SHAPE = """(() => { const r = s => document.querySelector(s).getBoundingClientRect(), g = document.createRange(), s = document.querySelector('#story'), t = r('.words'), b = r('#s1next'), m = r('#bigMic'); g.selectNodeContents(document.querySelector('#v-tell h1')); const h = g.getBoundingClientRect();
+  return { one: document.documentElement.scrollHeight <= innerHeight, wide: document.documentElement.scrollWidth <= innerWidth, inside: s.scrollHeight > s.clientHeight + 40, under: h.bottom <= t.top && t.bottom <= b.top, tabs: b.bottom <= r('.capn').top, apart: innerWidth < 1000 ? m.bottom <= t.top && m.right + m.width * .7 < h.left : m.right + m.width * .5 < t.left, room: t.height, dir: s.dir + ' ' + getComputedStyle(s).unicodeBidi, marks: /[\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]/.test(s.value) }; })()"""
+
 hook('?reset=1&slow=900&risk=none&thin=&stt=ok&claude=ok')
 with sync_playwright() as p:
     browser = p.chromium.launch(args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'])
@@ -66,7 +74,7 @@ with sync_playwright() as p:
         if tab != 'tell': ok(people(A, f'#v-{view}', {'archive': 'way', 'contact': 'hello'}[view]), f'{view}: its drawing of people is there')
         if tab == 'archive': ok(walks(A, '#v-archive'), '«مسیرِ من»: she walks, and the path goes by under her')
     A.click('.tab[data-tab=home]'); ok(A.locator('#v-home :is([data-go=team],[data-go=contact])').count() == 0 and A.evaluate("(() => { const c = document.querySelector('#v-home .cover').getBoundingClientRect(), f = document.querySelector('#v-home .folk').getBoundingClientRect(), b = document.querySelector('.capn').getBoundingClientRect(); return c.bottom >= innerHeight - 1 && f.bottom <= b.top; })()"), 'first page: no tiles; the first screen is all cover, the people sit above the bar')
-    A.click('.tab[data-tab=contact]'); A.click('#v-contact [data-go=team]'); ok(people(A, '#v-team', 'talk'), 'therapists page: two people talking'); ok(A.is_visible('#v-team') and 'همراه مناسب خودت را پیدا کن' in A.inner_text('#v-team h1') and 'تخصص، رویکرد و تجربه' in A.inner_text('#v-team .lead') and A.is_visible('#backBtn') and 'on' in A.get_attribute('.tab[data-tab=contact]', 'class').split(), 'therapists page: opens from «ارتباط با ما», with his words')
+    A.click('.tab[data-tab=contact]'); ok(A.locator('[data-go=team]').count() == 0, 'nothing leads to the therapists\' own page any more'); door(A); ok(people(A, '#v-team', 'talk'), 'therapists page: two people talking'); ok(A.is_visible('#v-team') and 'همراه مناسب خودت را پیدا کن' in A.inner_text('#v-team h1') and 'تخصص، رویکرد و تجربه' in A.inner_text('#v-team .lead') and A.is_visible('#backBtn') and 'on' in A.get_attribute('.tab[data-tab=contact]', 'class').split(), 'therapists page: his words')
     A.click('#v-team [data-go=session]'); A.wait_for_selector('#v-session:not([hidden])'); ok('on' in A.get_attribute('.tab[data-tab=contact]', 'class').split(), 'the form opened there still belongs to «ارتباط با ما»'); A.click('#backBtn'); A.click('#backBtn'); A.wait_for_selector('#v-contact:not([hidden])'); A.click('.tab[data-tab=home]')
     ok('آرشیو' not in A.evaluate("fetch('index.html').then(r => r.text())"), 'the archive is called «مسیرِ من» everywhere')
     A.click('.tab[data-tab=home]'); A.click('#toTell'); A.wait_for_selector('#v-tell:not([hidden])'); A.wait_for_timeout(1300)
@@ -226,7 +234,7 @@ with sync_playwright() as p:
 
     # ---- D: therapists, and the form straight from there
     ctxD, D = new_page(browser, 'D')
-    D.click('[data-tab=contact]'); D.click('#v-contact [data-go="team"]'); D.wait_for_selector('#v-team:not([hidden]) .tp'); te = D.inner_text('#v-team')
+    D.click('[data-tab=contact]'); door(D); D.wait_for_selector('#v-team:not([hidden]) .tp'); te = D.inner_text('#v-team')
     ok('آرین فروغمند' in te and 'میلانو-بیکوکا' in te and D.locator('#v-team .tp').count() == D.evaluate('AZNO.therapists.length'), 'therapists page: one card for each therapist in info.js')
     shot(D, 'M12-team', True)
     D.click('#v-team [data-go="session"]'); D.wait_for_selector('#v-session:not([hidden])')
@@ -255,11 +263,15 @@ with sync_playwright() as p:
     ok('تا ۱۵ دقیقه' in R.inner_text('#bigMic') and R.inner_text('#wordCap') == 'تا ۱۵۰۰ کلمه', 'both limits are written where one speaks and where one writes')
     def speak(): R.click('#bigMic'); R.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000); R.wait_for_timeout(1600)
     speak(); ok('از ۱۵:۰۰' in R.inner_text('#recTime') and R.evaluate('screenOn') == 1 and 'تا ۱۵ دقیقه' not in R.inner_text('#bigMic'), 'while speaking: how long, out of how much; the screen stays on')
-    R.evaluate('void (window.skew = 400000)'); R.wait_for_timeout(500); R.click('#recCancel'); ok(R.is_visible('#recDone') and 'یه بارِ دیگه بزن' in R.inner_text('#toast'), 'one tap does not throw a long recording away')
+    R.evaluate('void (window.skew = 400000)'); R.wait_for_timeout(500); fit = []
+    for w in (344, 360, 375, 390, 402, 430): R.set_viewport_size({'width': w, 'height': 760}); R.wait_for_timeout(120); fit.append(free(R))
+    ok(all(fit), f'the recorder fits narrow phones {"" if all(fit) else fit}'.rstrip()); R.set_viewport_size({'width': 390, 'height': 844}); R.click('#recCancel'); ok(R.is_visible('#recDone') and 'یه بارِ دیگه بزن' in R.inner_text('#toast'), 'one tap does not throw a long recording away')
     R.evaluate("void mic.getTracks()[0].dispatchEvent(new Event('ended'))"); R.wait_for_selector('[data-clips="story"] .cst:text("ذخیره شد")', timeout=15000)
     ok('ضبط قطع شد' in R.inner_text('#toast') and '۶:۴' in R.inner_text('[data-clips="story"] .clen') and R.evaluate('screenOn') == 0, 'a call that takes the microphone away: what was said until then is kept')
     speak(); left = R.inner_text('#recTime').split('از')[1].strip(); ok(left.startswith('۸:'), f'the next recording has what is left of the 15 minutes {left}')
-    R.evaluate('void (window.skew += 460000)'); R.wait_for_timeout(500); ok('کمتر از یه دقیقه' in R.inner_text('#recLabel'), 'the last minute is announced'); shot(R, 'M21-last-minute')
+    R.evaluate('void (window.skew += 460000)'); R.wait_for_timeout(500); fit = []
+    for w in (344, 360, 390, 402, 430): R.set_viewport_size({'width': w, 'height': 760}); R.wait_for_timeout(120); fit.append(free(R))
+    R.set_viewport_size({'width': 390, 'height': 844}); ok('کمتر از یه دقیقه' in R.inner_text('#recLabel') and all(fit), 'the last minute is announced, on narrow phones too'); shot(R, 'M21-last-minute')
     R.evaluate('void (window.skew += 60000)'); R.wait_for_function("document.querySelectorAll('[data-clips=\"story\"] .cst').length === 2 && [...document.querySelectorAll('[data-clips=\"story\"] .cst')].every(e => e.textContent === 'ذخیره شد')", timeout=15000)
     ok('۱۵ دقیقه شد' in R.inner_text('#toast') and 'سقفِ صدا پر شد' in R.inner_text('#micHint'), 'at 15 minutes it stops by itself, and the recording is kept'); R.click('#bigMic'); R.wait_for_timeout(400)
     ok(R.is_hidden('#recBar') and 'پر شده' in R.inner_text('#toast'), 'then there is no more to record')
@@ -274,6 +286,29 @@ with sync_playwright() as p:
         S_.click(f'.tab[data-tab={tab}]'); S_.wait_for_timeout(600); one = S_.evaluate(PIXELS, '#v-' + view); S_.wait_for_timeout(700); still.append(bool(one) and one[0] > .1 and one == S_.evaluate(PIXELS, '#v-' + view))
     ok(all(still), 'where motion is switched off, the people are there and keep still'); ctxS.close()
 
+    # ---- W: words on «روایتِ من». However many there are, the page keeps one shape: nothing lies over them, and a longer text moves inside its frame.
+    # The keyboard of the phone is a stand-in: it covers the lower part of the screen, as Safari and Chrome do it
+    ctxW, W = new_page(browser, 'W')
+    ctxW.add_init_script('''{ const f = new EventTarget(); let kb = 0; for (const [k, get] of Object.entries({ height: () => innerHeight - kb, width: () => innerWidth, offsetTop: () => 0, offsetLeft: () => 0, pageTop: () => scrollY, scale: () => 1 })) Object.defineProperty(f, k, { get });
+      Object.defineProperty(window, 'visualViewport', { get: () => f, configurable: true }); window.keyboard = px => { kb = px; f.dispatchEvent(new Event('resize')); }; }''')
+    W.goto(BASE); W.wait_for_load_state('networkidle'); bad = {}
+    for w, h in ((402, 714), (390, 664), (375, 553), (360, 616), (820, 1100), (1280, 760)):
+        W.set_viewport_size({'width': w, 'height': h}); tell(W)
+        for n in (1, 45): W.fill('#story', WORDS * n); W.evaluate('document.activeElement.blur()'); W.wait_for_timeout(500); x = W.evaluate(SHAPE); good = x['one'] and x['wide'] and x['under'] and (x['tabs'] or w > 999) and x['apart'] and x['room'] > (57 if w > 999 else 130) and x['inside'] == (n > 1) and x['dir'].startswith('rtl') and 'plaintext' not in x['dir'] and not x['marks']; good or bad.update({f'{w}x{h}/{n}': x})
+        if w in (402, 1280): shot(W, f'M22-words-{w}')
+    ok(not bad, f'words on «روایتِ من»: one screen, from right to left, nothing over them, on phones, a tablet and a laptop {bad or ""}'.rstrip())
+    W.fill('#story', 'Dishab ba khaharam bahsam shod. Goftam: "chera?"'); ok(W.get_attribute('#story', 'dir') == 'ltr', 'Finglish runs from the left'); W.fill('#story', ''); W.evaluate('document.activeElement.blur()'); W.wait_for_timeout(500)
+    for w, h, kb in ((402, 714, 326), (375, 553, 260), (750, 340, 200)):
+        W.set_viewport_size({'width': w, 'height': h}); W.reload(); W.wait_for_load_state('networkidle'); tell(W); W.wait_for_timeout(300); W.tap('#story'); W.wait_for_timeout(200); early = W.evaluate("document.body.classList.contains('typing') && document.activeElement.id === 'story'"); W.evaluate(f'keyboard({kb})'); W.wait_for_timeout(1200)
+        W.keyboard.insert_text(WORDS * 6); W.keyboard.type('آخرش', delay=20); W.wait_for_timeout(300)
+        x = W.evaluate("(() => { const t = document.querySelector('.words').getBoundingClientRect(), s = document.querySelector('#story'); return [t.top, t.bottom, s.scrollHeight - s.clientHeight - s.scrollTop, getComputedStyle(document.querySelector('.tabs')).visibility, scrollY]; })()"); bad = not (early and 0 < x[0] and h - kb - 24 < x[1] <= h - kb and x[1] - x[0] > 80 and x[2] < 24 and x[3] == 'hidden' and x[4] == 0)
+        if w == 402: shot(W, 'M23-writing')
+        W.evaluate('keyboard(0)'); W.evaluate('document.activeElement.blur()'); W.wait_for_timeout(600); y = W.evaluate(SHAPE); ok(not bad and y['under'] and (y['tabs'] or h < 400) and 'آخرش' in W.input_value('#story') and W.is_visible('.tabs'), f'{w}x{h}, the keyboard open: only paper and words above it, the line being written in sight; afterwards the page as before {x if bad else ""}'.rstrip())
+        W.fill('#story', ''); W.evaluate('document.activeElement.blur()'); W.wait_for_timeout(500); ok(W.is_visible('#v-tell .lead') or h < 400, f'{w}x{h}: without words the page is as at the beginning') if w == 402 else None
+    W.set_viewport_size({'width': 844, 'height': 390}); W.reload(); W.wait_for_load_state('networkidle'); tell(W); W.fill('#story', WORDS * 3); W.evaluate('document.activeElement.blur()'); W.wait_for_timeout(500); W.set_viewport_size({'width': 390, 'height': 844}); W.wait_for_timeout(900)
+    ok(W.evaluate('innerWidth') == 390 and W.evaluate(SHAPE)['tabs'], 'a phone that is turned: the page is as wide as the screen again')
+    ctxW.close()
+
     # ---- F: the first page and the choices, in detail
     ctxF, F = new_page(browser, 'F')
     TOP = "document.querySelector('.capn').getBoundingClientRect().top"
@@ -284,8 +319,8 @@ with sync_playwright() as p:
         ok(F.evaluate("document.querySelector('#story').getBoundingClientRect().bottom < " + TOP + " && document.querySelector('#v-tell .lead').getBoundingClientRect().bottom < document.querySelector('#bigMic').getBoundingClientRect().top && (r => r.left >= 8 && r.right <= innerWidth - 8 && r.height < 56)(document.querySelector('.capn').getBoundingClientRect())"), f'{w}x{h}: title, sentence, microphone and the line to write on fit one screen; the four names stand on one line')
     for w, h in ((320, 568), (820, 1180), (1000, 700), (1280, 800), (1680, 1000)): # a small phone, a tablet, a laptop, large screens: the people stand under the words or beside them, never on them
         F.set_viewport_size({'width': w, 'height': h}); bad = []
-        for view, way in (('home', '.tab[data-tab=home]'), ('archive', '.tab[data-tab=archive]'), ('contact', '.tab[data-tab=contact]'), ('team', '#v-contact [data-go=team]')):
-            F.click(way); F.wait_for_timeout(250)
+        for view, way in (('home', '.tab[data-tab=home]'), ('archive', '.tab[data-tab=archive]'), ('contact', '.tab[data-tab=contact]'), ('team', None)):
+            F.click(way) if way else door(F); F.wait_for_timeout(250)
             if not F.evaluate("""v => { const f = document.querySelector('#v-' + v + ' .folk').getBoundingClientRect(), box = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
               return document.documentElement.scrollWidth <= innerWidth && f.width > 280 && f.left > -1 && [...document.querySelectorAll('#v-' + v + ' .cover :is(.eyebrow,h1,.lead,.intro,.btn)')].map(box).filter(b => b.width).every(b => b.left >= f.right - 1 || b.bottom <= f.top + 1); }""", view): bad.append(view)
         ok(not bad, f'{w}x{h}: the drawings fit the screen and leave the words free {bad or ""}'.rstrip())
@@ -308,7 +343,7 @@ with sync_playwright() as p:
     ok(F.is_visible('#v-home') and F.locator('[data-tab=method], [data-go=method], #v-method').count() == 0, 'the method page is gone; a visit saved there opens on the first page')
     F.click('[data-tab=home]'); F.click('[data-tab=contact]'); F.wait_for_selector('#v-contact:not([hidden]) .lrow')
     hrefs = F.evaluate("[...document.querySelectorAll('#v-contact a')].map(a => [a.href, a.target, a.rel])")
-    ok([h[0] for h in hrefs] == ['https://www.instagram.com/foorooghmand/', 'https://wa.me/989023507918'] and all(h[1] == '_blank' and 'noopener' in h[2] for h in hrefs) and '0902 350 7918' in F.inner_text('#v-contact') and F.locator('#v-contact .page button').all_inner_texts() == ['با درمانگرهای «از نو» آشنا شو'], 'contact page: his Instagram, his WhatsApp and the way to the therapists, and nothing else')
+    ok([h[0] for h in hrefs] == ['https://www.instagram.com/foorooghmand/', 'https://wa.me/989023507918'] and all(h[1] == '_blank' and 'noopener' in h[2] for h in hrefs) and '0902 350 7918' in F.inner_text('#v-contact') and F.locator('#v-contact .page button').count() == 0, 'contact page: his Instagram and his WhatsApp, and nothing else')
     shot(F, 'M13-contact', True)
 
     # ---- E: failures speak plainly; urgent material is handled as urgent

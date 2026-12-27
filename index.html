@@ -105,7 +105,7 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2)}
 .btn.sm{background:var(--deep);color:var(--paper);width:auto;min-height:48px;padding:8px 24px;font-size:14.5px}
 .field{display:block;width:100%;min-height:54px;border:0;border-bottom:1px solid var(--hair2);border-radius:0;background:none;color:var(--ink);padding:12px 0;font:400 16.5px/2 var(--f);transition:border-color .2s}
-textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{color:var(--faint);opacity:1}#fProblem{min-height:164px}
+textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.field::placeholder{color:var(--faint);opacity:1}#fProblem{min-height:164px}
 .field:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1px 0 0 var(--ink)}
 .field.ltr{font-family:var(--fe)}.field:not(.ltr):placeholder-shown{direction:rtl;text-align:right}
 .form{display:grid;gap:30px}.form label{display:block;font:400 14px/1.8 var(--f);color:var(--mute);margin-bottom:2px}
@@ -136,12 +136,38 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .tell .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .tell .lead{max-width:22em;text-wrap:balance;margin-top:4px}.tell #pairNote .note{background:rgba(255,255,255,.62);margin-top:14px;padding:14px 20px 8px;font-size:15px;line-height:1.9}#pairNote .links{margin-top:0}.tell .full .lead{display:none}
 .tell .talk{flex:1;align-content:center;--d:max(84px,min(42vw,26svh - 52px));padding:min(7svh,60px) 0}.tell .full .talk{--d:max(84px,min(28vw,15.6svh));padding:min(4svh,60px) 0}
-/* once something is told, the pupil draws back, so that the words, the recording and «ادامه» fit one screen */
+/* once there is a recording, the pupil draws back, so that it, the line to write on and «ادامه» fit one screen */
 .tell .said .lead{display:none}.tell .said .talk{--d:max(52px,min(34vw,26svh - 96px));padding:min(4.4svh,34px) 0 min(4svh,30px)}
 .said .mic svg{width:clamp(26px,4.2svh,36px);height:clamp(26px,4.2svh,36px)}.said .mic .mtime{font-size:21px}.said .mic #micTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .write{position:relative}.write .clips{margin:0 0 18px}.write .field{min-height:58px;padding:8px 0 12px}.write .or{margin-bottom:0}
 /* «ادامه» stands above the tabs here, so that they stay in reach */
 .tell .dock{bottom:calc(80px + env(safe-area-inset-bottom));margin:22px 0 0;padding:0;background:none}.tell .dock .btn{box-shadow:0 14px 34px -16px rgba(24,48,64,.55)}
+/* a longer text moves inside its own frame; where there is more of it, it runs out softly */
+.words{border-bottom:1px solid var(--hair2);transition:border-color .2s}.words:focus-within{border-color:var(--ink);box-shadow:0 1px 0 0 var(--ink)}
+.words .field{border:0;box-shadow:none;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--hair2) transparent;--a:0px;--b:0px}.words.up .field{--a:22px}.words.down .field{--b:34px}
+.words:is(.up,.down):not(:focus-within) .field{--m:linear-gradient(transparent,#000 var(--a),#000 calc(100% - var(--b)),transparent);-webkit-mask-image:var(--m);mask-image:var(--m)}
+/* On a phone the page keeps one shape once there are words in it, however long they are: title and pupil on the tinted field, the words on paper between two
+   fine lines, «ادامه» below. While the keyboard is open (.typing, --see = what it leaves of the screen) there is only paper: the words from the head of the page down to the keyboard */
+@media (max-width:999px){
+  body.wrote #bg{background:linear-gradient(180deg,#F7F5F0 0,#D3E1E4 210px,#D3E1E4 max(50%,var(--fold,0px)),var(--paper) max(50%,var(--fold,0px)))}
+  body[data-view=tell].wrote #irisFade{--sky:32%;--rise:4%;--over:0;--cut:60.4%;--fall:1%}
+  .tell .hero.wrote{display:grid;grid-template:auto auto auto minmax(0,1fr) auto/minmax(0,1fr) auto;--end:calc(80px + env(safe-area-inset-bottom));padding-bottom:var(--end)}body.rec .tell .hero.wrote{--end:calc(94px + env(safe-area-inset-bottom))}
+  .wrote::before{content:"";grid-area:4/1/6/3;z-index:-1;animation:show .3s ease-out;margin:0 calc(50% - 50vw) calc(-1 * var(--end));background:var(--paper)}
+  .wrote .hd{display:contents}.tell .wrote .lead{display:none}.wrote .st{grid-area:1/1;padding-bottom:26px}
+  .wrote #tellExtra{grid-area:2/1/3/3;margin:0 0 24px}.wrote #pairNote{grid-area:3/1/4/3}.wrote #pairNote .note{margin:0 0 24px}
+  .tell .wrote .talk{grid-area:1/2;align-self:start;--d:54px;padding:0;margin:5px 0 0 26px}.wrote .mic .mici{width:23px;height:23px}.wrote .mic .mtime{font-size:16px}
+  .wrote .mic #micTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wrote .mic small{position:absolute;top:calc(100% + 13px);left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--mute)}
+  .wrote .write{grid-area:4/1/5/3;display:flex;flex-direction:column;padding-top:14px}.wrote .write .or{padding-bottom:9px;border-bottom:1px solid var(--hair)}
+  .wrote .words{position:relative;flex:1;min-height:132px;border-color:var(--hair);box-shadow:none}.wrote .words .field{position:absolute;inset:0;height:100%!important;min-height:0;padding:var(--in,12px) 0 16px;color:var(--text)}
+  .tell .wrote .dock{grid-area:5/1/6/3;position:static;margin-top:14px}.tell .wrote .dock .btn{box-shadow:none}
+  body.typing #bg{background:var(--paper)}body.typing .tabs,body.typing.low .top{visibility:hidden}.typing .wrote :is(.st,.talk,.dock,#tellExtra,#pairNote,.clips){display:none}.wrote .hint{display:none}
+  .typing .tell .hero.wrote{min-height:0;height:calc(var(--see) - 10px);padding-top:calc(76px + env(safe-area-inset-top));padding-bottom:0}.typing.low .tell .hero.wrote{padding-top:calc(4px + env(safe-area-inset-top))}.typing .wrote .words{min-height:64px}
+}
+@media (max-width:999px) and (max-height:600px){
+  .wrote .st{padding-bottom:22px}.tell .wrote .talk{--d:44px;margin:2px 0 0 26px}.wrote .mic .mici{width:20px;height:20px}.wrote .mic .mtime{font-size:13px}.wrote .mic small{top:calc(100% + 9px)}
+  .wrote .write{padding-top:8px}.wrote .write .or{padding-bottom:5px}.tell .hero.wrote{--in:8px}
+}
+@media (max-width:999px) and (max-height:680px){.wrote .words{min-height:84px}.wrote .write .clips{margin-bottom:6px}.wrote .clip{padding:2px 0}.wrote #pairNote .note{margin-bottom:14px;padding:10px 18px 4px;font-size:14px;line-height:1.75}}
 
 /* ---------- tiles: the four choices, and the two sections of the first page ---------- */
 .svcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
@@ -152,7 +178,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .svc .ck{position:absolute;bottom:15px;left:15px;width:30px;height:30px;box-shadow:inset 0 0 0 1.5px rgba(36,75,99,.42)}.svc[data-tone=night] .ck{box-shadow:inset 0 0 0 1.5px rgba(247,245,240,.5)}
 .picks .svc::after{left:-65px;bottom:-65px}.svc[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
 .svc[data-tone=night][aria-checked=true]{box-shadow:inset 0 0 0 3px var(--lemon)}.svc[data-tone=night][aria-checked=true] .ck{background:var(--lemon)}.svc[data-tone=night] .ck::after{background:var(--deep)}
-.svc.bar{width:100%;min-height:0;padding:18px 20px 20px}.svc.bar b{font-size:22px}#v-contact .svc{min-height:104px;justify-content:center;margin-top:36px}#v-contact .svc::after{left:-100px;bottom:-104px}
+.svc.bar{width:100%;min-height:0;padding:18px 20px 20px}.svc.bar b{font-size:22px}
 
 .rows{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .lrow{text-decoration:none;display:grid;grid-template-columns:1fr 20px;align-items:center;gap:18px;width:100%;padding:18px 0;border:0;background:none;text-align:right;color:var(--ink)}
@@ -286,7 +312,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .recbar>div{pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(372px,calc(100% - 32px));min-height:62px;padding:7px 8px 7px 10px;border-radius:999px;background:var(--deep);color:var(--paper);box-shadow:0 16px 38px -16px rgba(24,48,64,.6)}
 .rdot{width:10px;height:10px;border-radius:50%;background:var(--lemon);transform:scale(calc(.8 + var(--lvl) * 1.1));transition:transform .08s linear;flex:none}
 .recbar.up .rdot{background:none;border:1.5px solid rgba(247,245,240,.3);border-top-color:var(--paper);width:16px;height:16px;transform:none;animation:spin 1s linear infinite}
-.rtext{flex:1;font:400 14px/1.5 var(--f);white-space:nowrap}.rtime{font:500 14.5px/1 var(--f);margin-inline-start:8px}
+.rtext{flex:1;font:400 14px/1.5 var(--f);white-space:nowrap}.recbar.last .rtime{display:none}.rtime{font:500 14.5px/1 var(--f);margin-inline-start:8px}
 .rbtn{height:46px;border-radius:999px;border:0;padding:0 20px;margin-inline-end:4px;font:500 14.5px/1 var(--f);background:var(--lemon);color:var(--deep);flex:none}
 .rbtn.x{width:40px;padding:0;background:none;color:rgba(247,245,240,.86);display:grid;place-items:center}.rbtn.x svg{width:17px;height:17px}.recbar.up .rbtn{display:none}
 
@@ -317,7 +343,8 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .svcs.picks{margin-top:12px;gap:10px}.picks .svc{min-height:138px;padding:13px 16px}.picks .svc span{line-height:1.65}#v-choose .dock{padding-top:22px}
 }
 @media (max-width:374px){.intro p,.intro li b{font-size:18px}.intro li{--y:13.5px;font-size:13px;gap:9px}}
-@media (max-width:345px){.intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar:not(.up) #recLabel{display:none}.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
+@media (max-width:399px){.recbar:not(.up):not(.last) #recLabel{display:none}.recbar.last #recLabel{font-size:13px}}
+@media (max-width:345px){.intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
 @media (max-height:600px) and (max-width:759px){
   .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
   .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:11.5px;line-height:1.45;max-width:84px}.tell .mic small{font-size:11px;margin-top:0}
@@ -347,7 +374,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .tell .said .lead{display:block}.tell .said .talk{--d:min(16.5vw,29svh);padding:0}.said .mic svg{width:44px;height:44px}.said .mic .mtime{font-size:30px}.said .mic #micTxt{position:static;width:auto;height:auto;clip-path:none}
   .intro p,.intro li b{font-size:22px}.intro li{--y:16.5px;font-size:15.5px;gap:16px}
   .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.tell .st{font-size:min(5.4vw,12svh)}.tell .lead{font-size:19px;margin-top:12px}
-  .tell :is(.hd,.write,.dock){grid-column:1}.tell .write{margin-top:34px;max-width:520px}.tell #pairNote{max-width:520px}.tell .dock{margin-top:26px}.tell .dock .btn{box-shadow:none}
+  .tell :is(.hd,.write,.dock){grid-column:1}.tell .write{margin-top:34px;max-width:520px}.tell :is(#pairNote,#tellExtra){max-width:520px}body[data-view=tell] .recbar{right:50%}.tell .dock{margin-top:26px}.tell .dock .btn{box-shadow:none}
   .tell .talk,.tell .full .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
   .svcs{gap:18px;margin-top:26px}.svc{padding:26px 28px;border-radius:32px}.svc span{font-size:15.5px}.svc.bar{padding:22px 28px 24px}
   .dock{position:static;background:none;padding:34px 0 0;margin:0}.step{padding-top:118px;padding-bottom:60px}.st{font-size:56px}
@@ -410,7 +437,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div class="write">
         <div class="clips" data-clips="story"></div>
         <p class="or"><span id="micHint">یا اگه راحت‌تری، بنویس</span><span id="wordCap">تا ۱۵۰۰ کلمه</span></p>
-        <textarea dir="auto" class="field" id="story" rows="1" placeholder="چی شده، از کِی شروع شده و چه حسی داری؟" aria-label="مشکلت با حرفای خودت"></textarea>
+        <div class="words"><textarea dir="rtl" class="field" id="story" rows="1" placeholder="چی شده، از کِی شروع شده و چه حسی داری؟" aria-label="مشکلت با حرفای خودت"></textarea></div>
         <p class="hint" id="kbHint" style="margin-top:14px" hidden>تو این مرورگر ضبط کار نمی‌کنه؛ میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن، خودش می‌نویسه.</p>
         <div class="msg" id="s1Msg" role="alert"></div>
       </div>
@@ -479,7 +506,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <div id="exBody"></div>
   <div class="page" id="logBox"><div class="in">
     <div class="sec"><h2>بعد از انجام دادن، یه خط بنویس چی شد</h2>
-    <textarea dir="auto" class="field" id="logIn" placeholder="مثلاً: این بار گفتم نگران شدم، نه اینکه چرا دیر کردی." aria-label="یادداشتِ بعد از تمرین"></textarea>
+    <textarea dir="rtl" class="field" id="logIn" placeholder="مثلاً: این بار گفتم نگران شدم، نه اینکه چرا دیر کردی." aria-label="یادداشتِ بعد از تمرین"></textarea>
     <button class="btn" type="button" id="logSave" style="margin-top:22px" disabled>ثبت</button>
     <div class="hist" id="logHist" style="margin-top:26px"></div></div>
   </div></div>
@@ -503,7 +530,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div><label for="fContact">از کجا بهت پیام بدیم؟</label><input dir="auto" class="field" id="fContact" placeholder="آیدیِ تلگرام یا شماره‌ی واتساپ" autocomplete="off"></div>
       <div>
         <div class="fhead"><label for="fProblem" style="margin:0">مشکلت چیه؟</label><button class="minimic" id="fMic" type="button" data-mic="fProblem" aria-label="با صدای خودت بگو"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg></button></div>
-        <textarea dir="auto" class="field" id="fProblem" placeholder="لازم نیست مرتب باشه؛ هرچی تو دلته بنویس یا میکروفون رو بزن و با صدای خودت بگو، صدات هم همراهِ فرم فرستاده میشه."></textarea>
+        <textarea dir="rtl" class="field" id="fProblem" placeholder="لازم نیست مرتب باشه؛ هرچی تو دلته بنویس یا میکروفون رو بزن و با صدای خودت بگو، صدات هم همراهِ فرم فرستاده میشه."></textarea>
         <div class="clips" data-clips="fProblem"></div>
         <div id="fRisk"></div>
         <p class="hint" id="fHint" style="margin-top:12px" hidden>تو گوشی، میکروفونِ کیبورد رو بزن و حرف بزن.</p>
@@ -517,6 +544,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   </div></div>
 </section>
 
+<!-- the therapists' own page: nothing leads to it since 27 Dec 2026; the same cards stand in the form and where people pick «کار با درمانگر» -->
 <section class="view" id="v-team" hidden>
   <div class="cover dark drawn"><div class="in">
     <p class="eyebrow">انتخابِ درمانگر</p>
@@ -540,7 +568,6 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   </div></div>
   <div class="page"><div class="in">
     <div id="contactBody"></div>
-    <button class="svc bar" type="button" data-go="team" data-tone="night"><b>با درمانگرهای «از نو» آشنا شو</b></button>
   </div></div>
 </section>
 
@@ -1123,7 +1150,6 @@ const recLeft = t => Math.max(0, MAXREC - voicesOf(t).reduce((s, v) => s + (v.du
 const hasVoice = () => S.draft.voices.some(v => v.path);
 const storyReady = () => S.draft.story.trim().length >= 20 || hasVoice();
 const begun = () => S.draft.story.trim().length > 1 || hasVoice();
-const typing = () => document.activeElement === $('#story') && !!window.visualViewport && visualViewport.height < document.documentElement.clientHeight * .78; // the phone's keyboard is open
 function micClick(target, b) {
   if (cur && cur.target === target) { recStop(true); return; }
   if (!canRecord()) { const ta = document.getElementById(target); if (ta) ta.focus(); toast('ضبطِ صدا تو این مرورگر کار نمی‌کنه؛ لطفاً بنویس.'); return; }
@@ -1297,11 +1323,11 @@ function paintWords() { // the limit, and near the end how much room is left
   el.textContent = n < 0 ? fa(-n) + ' کلمه زیادیه' : n < 200 ? fa(n) + ' کلمه مونده' : 'تا ' + fa(MAXWORDS) + ' کلمه';
   el.classList.toggle('over', n < 0);
 }
-function paintRec() {
+function paintRec() { // everything that says how far the telling is
   for (const b of $$('[data-mic]')) b.classList.toggle('on', !!cur && b.dataset.mic === cur.target);
   const bar = $('#recBar'), secs = cur ? (Date.now() - cur.t0) / 1000 : 0;
-  if (cur) { bar.hidden = false; bar.classList.remove('up'); $('#recLabel').textContent = secs > cur.max - 60 && cur.max > 90 ? 'کمتر از یه دقیقه مونده' : 'دارم ضبط می‌کنم'; $('#recTime').textContent = mmss(secs) + ' از ' + mmss(cur.max); }
-  else if (ups) { bar.hidden = false; bar.classList.add('up'); $('#recLabel').textContent = 'دارم صدات رو ذخیره می‌کنم…'; $('#recTime').textContent = upAt > 0 && upAt < 1 ? fa(Math.round(upAt * 100)) + '٪' : ''; }
+  if (cur) { const last = secs > cur.max - 60 && cur.max > 90; bar.hidden = false; bar.classList.remove('up'); bar.classList.toggle('last', last); $('#recLabel').textContent = last ? 'کمتر از یه دقیقه مونده' : 'دارم ضبط می‌کنم'; $('#recTime').textContent = mmss(secs) + ' از ' + mmss(cur.max); }
+  else if (ups) { bar.hidden = false; bar.classList.add('up'); bar.classList.remove('last'); $('#recLabel').textContent = 'دارم صدات رو ذخیره می‌کنم…'; $('#recTime').textContent = upAt > 0 && upAt < 1 ? fa(Math.round(upAt * 100)) + '٪' : ''; }
   else bar.hidden = true;
   const on = !!cur && cur.target === 'story', saved = !on && !starting && !ups && hasVoice();
   document.body.classList.toggle('rec', !bar.hidden);
@@ -1311,8 +1337,10 @@ function paintRec() {
   $('#micHint').textContent = !saved ? 'یا اگه راحت‌تری، بنویس' : recLeft('story') < 3 ? 'سقفِ صدا پر شد؛ اگه حرفی مونده، بنویس' : 'اگه حرفی مونده، دوباره بزن یا بنویس';
   paintWords();
   $('#s1next').disabled = !begun() || !!cur || starting || ups > 0;
-  const hero = $('#v-tell .hero'), was = hero.classList.contains('said'), now = !begun() && !ups ? false : was || hasVoice() || ups > 0 || !typing();
-  if (was !== now) hero.classList.toggle('said', now);
+  const hero = $('#v-tell .hero'), wrote = !!S.draft.story.trim() || writing();
+  hero.classList.toggle('said', hasVoice() || ups > 0); if (hero.classList.contains('wrote') !== wrote || document.body.classList.contains('wrote') !== (wrote && S.view === 'tell')) { hero.classList.toggle('wrote', wrote); document.body.classList.toggle('wrote', wrote && S.view === 'tell'); grow(story); }
+  if (wrote && S.view === 'tell') document.body.style.setProperty('--fold', Math.ceil($('#v-tell .write').getBoundingClientRect().top + scrollY) + 'px');
+  edges();
   if (S.view === 'tell') IR.place(); // «ادامه» or a longer text moves the pupil too, on a tall phone without making the page any taller
 }
 
@@ -1674,7 +1702,16 @@ function toChoose() {
 
 // ---------- rendering ----------
 let arriveT = 0;
-const grow = t => { if (t && t.offsetParent) { t.style.height = 'auto'; t.style.height = Math.max(t.id === 'story' ? 58 : 120, t.scrollHeight + 2) + 'px'; } };
+// a text runs one way from its first line to its last: from the right, unless there is not one Persian letter in it (English, Finglish)
+const flow = t => { const d = /[\u0600-\u06ff]/.test(t.value) || !/[a-z]/i.test(t.value) ? 'rtl' : 'ltr'; if (t.dir !== d) t.dir = d; };
+// marks nobody sees, which come along when a text is copied out of another app and turn single paragraphs round
+const plain = s => String(s || '').replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069\ufeff]/g, '');
+function tidy(t) { const v = t.value; if (plain(v) !== v) { const [a, b] = [t.selectionStart, t.selectionEnd].map(n => plain(v.slice(0, n)).length); t.value = plain(v); if (document.activeElement === t) t.setSelectionRange(a, b); } flow(t); grow(t); }
+const grow = t => { // as tall as its words; on «روایتِ من» never so tall that the page leaves the screen: from there on the words move inside
+  if (!t || !t.offsetParent) return; const own = t.id === 'story'; if (own && phone.matches && document.body.classList.contains('wrote')) { t.style.height = ''; return; } // there the frame has its own height
+  const page = document.documentElement, at = t.scrollTop; t.style.height = 'auto'; const h = Math.max(own ? 58 : 120, t.scrollHeight + 2); t.style.height = h + 'px';
+  if (own && h > 132 && page.scrollHeight > page.clientHeight) { t.style.height = Math.max(132, h - page.scrollHeight + page.clientHeight) + 'px'; t.scrollTop = at; }
+};
 function render() {
   if (S.view === 'plan' && !cases.some(c => c.plan)) S.view = 'archive';
   const v = S.view;
@@ -1702,7 +1739,7 @@ function render() {
   if (v === 'admin') renderAdmin();
   paintTeam();
   paintClips(); paintRec(); saveState(); loadKept();
-  $$('.view:not([hidden]) textarea').forEach(grow);
+  $$('.view:not([hidden]) textarea').forEach(tidy); edges();
   if (came) { document.body.classList.toggle('arrive', ['analysis', 'consult', 'plan', 'exercise', 'story', 'form'].includes(v)); clearTimeout(arriveT); arriveT = setTimeout(() => document.body.classList.remove('arrive'), 1200); }
   IR.shape(twoPaths(v) || v === 'choose' ? draftShape() : v === 'form' ? shapeOf(S.formId) : ['story', 'analysis', 'consult', 'exercise'].includes(v) ? shapeOf(S.caseId) : v === 'plan' && planCase() ? shapeOf(planCase().id) : null); IR.place(); showFolk();
 }
@@ -2003,8 +2040,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.tagName === 'TEXTAREA') grow(t);
-  if (t.id === 'story') { S.draft.story = t.value; $('#s1Msg').textContent = ''; if (S.draft.pair && S.draft.pair.had && !begun()) renderTell(); paintRec(); IR.shape(draftShape()); }
+  if (t.tagName === 'TEXTAREA') { if (e.isComposing) { flow(t); grow(t); } else tidy(t); }
+  if (t.id === 'story') { S.draft.story = t.value; if (document.activeElement === t) inSight(); $('#s1Msg').textContent = ''; if (S.draft.pair && S.draft.pair.had && !begun()) renderTell(); paintRec(); IR.shape(draftShape()); }
   else if (t.id === 'logIn') { S.logDraft = t.value; $('#logSave').disabled = !t.value.trim(); }
   else if (t.id === 'fName' || t.id === 'pName') S.form.name = t.value;
   else if (t.id === 'fContact' || t.id === 'pContact') S.form.contact = t.value;
@@ -2014,7 +2051,41 @@ document.addEventListener('input', e => {
   else return;
   saveState();
 });
-$('#story').addEventListener('blur', paintRec); if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (S.view === 'tell') paintRec(); });
+// ---------- writing on «روایتِ من» ----------
+// Title, pupil and the frame of the words stay where they are, whatever is written. On a phone the keyboard takes the lower half: the frame ends above it (--see), and the line that
+// is being written stays in sight. On a phone the frame opens before the keyboard comes, so that the browser has no reason to push the page about.
+const story = $('#story'), vv = window.visualViewport, phone = matchMedia('(max-width:999px)'), finger = matchMedia('(pointer:coarse)'), full = {};
+let coming = 0, leaving = 0, kbWas = 0, ghost = null; // until when the keyboard may still be on its way; until when a tap that ended the writing may still need its target; how much the keyboard covered last time
+function writing() { return document.activeElement === story || Date.now() < leaving; }
+function edges() { const more = story.scrollHeight - story.clientHeight, c = story.parentNode.classList; c.toggle('up', more > 4 && story.scrollTop > 4); c.toggle('down', story.scrollTop < more - 20); } // is there more above, is there more below (the last 20 px are empty)
+const screenful = () => { if (!/^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName)) full[innerWidth] = Math.max(full[innerWidth] || 0, document.documentElement.clientHeight); }; // how tall the page is without a keyboard
+function fit() {
+  screenful(); const on = document.activeElement === story && S.view === 'tell', h = document.documentElement.clientHeight, w = innerWidth;
+  const over = vv ? Math.round(h - vv.height * vv.scale) : 0, less = (full[w] || h) - h; if (over > 120) kbWas = over; // some browsers lay the keyboard over the page, others make the page shorter
+  const open = on && phone.matches && (over > 120 || less > 120 || Date.now() < coming);
+  const see = over > 120 ? Math.round(vv.height * vv.scale) : less > 120 ? h : h - (kbWas || Math.round(h * .46)), b = document.body.classList;
+  if (open) $('#v-tell .hero').style.setProperty('--see', see + 'px'); b.toggle('typing', open); b.toggle('low', open && see < 330); // low: little room is left, so the head of the page goes too
+  if (open) { if (scrollY || (vv && vv.offsetTop)) scrollTo(0, 0); inSight(); }
+  edges(); IR.place();
+}
+function inSight() { // after the frame has changed its height: the line where the caret stands
+  if (story.scrollHeight - story.clientHeight < 4) return;
+  const c = getComputedStyle(story), line = parseFloat(c.lineHeight) || 32; ghost = ghost || document.createElement('div');
+  ghost.style.cssText = 'position:absolute;top:0;right:0;visibility:hidden;pointer-events:none;white-space:pre-wrap;overflow-wrap:break-word;width:' + story.clientWidth + 'px;padding:' + c.padding + ';font-family:' + c.fontFamily + ';font-size:' + c.fontSize + ';font-weight:' + c.fontWeight + ';line-height:' + c.lineHeight + ';direction:' + c.direction;
+  ghost.textContent = story.value.slice(0, story.selectionEnd) + '\u200b'; document.body.appendChild(ghost); const y = ghost.offsetHeight - parseFloat(c.paddingBottom); ghost.remove(); // it must not stay: on a phone that is turned it would be wider than the page
+  if (y > story.scrollTop + story.clientHeight - 6) story.scrollTop = y - story.clientHeight + 14; else if (y - line < story.scrollTop) story.scrollTop = Math.max(0, y - line - 12);
+}
+story.addEventListener('mousedown', e => { // the first tap: the field is going to move up, so it takes the focus itself, without the browser scrolling to where the field was
+  if (phone.matches && finger.matches && document.activeElement !== story && !S.draft.story.trim()) { e.preventDefault(); story.focus({ preventScroll: true }); }
+});
+story.addEventListener('focus', () => { // in a text that is there already the tap has to find its place first; there the frame waits for the keyboard
+  leaving = 0; if (finger.matches) { coming = Date.now() + 1100; setTimeout(fit, 1120); } paintRec(); grow(story); if (!S.draft.story.trim()) fit();
+});
+story.addEventListener('blur', () => { coming = 0; leaving = Date.now() + 350; setTimeout(() => { paintRec(); fit(); }, 360); fit(); });
+story.addEventListener('scroll', edges, { passive: true });
+for (const [o, ev] of [[vv, 'resize'], [window, 'resize']]) if (o) o.addEventListener(ev, () => { if (S.view === 'tell') { fit(); grow(story); edges(); } else screenful(); });
+screenful();
+let pushed = 0; if (vv) vv.addEventListener('scroll', () => { clearTimeout(pushed); if (document.body.classList.contains('typing')) pushed = setTimeout(fit, 140); }); // a browser that pushed the page up after all
 for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0], ['pointerup', 0], ['pointercancel', 0]]) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.mic')) IR.near(on); }, { passive: true });
 $('#sessForm').addEventListener('submit', submitSession);
 $('#mailForm').addEventListener('submit', e => { e.preventDefault(); mailSend($('#mailIn').value); });
@@ -2035,7 +2106,7 @@ function restore() {
   const d = LS.get('binesh-state', null);
   if (d && typeof d === 'object') {
     const dr = d.draft || {};
-    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: String(dr.story || ''), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || '') }), form: Object.assign(blankForm(), d.form || {}) });
+    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: plain(dr.story), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || '') }), form: Object.assign(blankForm(), d.form || {}) });
     for (const list of [S.draft.voices, S.form.voices]) for (let i = list.length - 1; i >= 0; i--) if (!list[i] || !list[i].path) list.splice(i, 1); else if (list[i].state !== 'saved') list[i].state = 'saved';
     const p = d.pending;
     S.pending = p && p.id && Array.isArray(p.parts) && Date.now() - (p.t0 || 0) < 30 * 60000 ? Object.assign({}, p, { miss: 0, ts: 0 }) : null;
@@ -2063,7 +2134,7 @@ async function boot() {
 }
 boot();
 IR.start(); setTimeout(() => turnPaths(0), 900);
-addEventListener('load', () => FOLK.fetch(['way', 'talk', 'hello', 'wait'])); // so that they are there when their page opens
+addEventListener('load', () => FOLK.fetch(['way', 'hello', 'wait'])); // so that they are there when their page opens
 }
 </script>
 </body>
