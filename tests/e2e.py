@@ -39,10 +39,11 @@ def around(page, sel): # the lines are drawn, and exactly around the element tha
       const d = document.querySelector('#iris').getContext('2d').getImageData(0, 0, 720, 720).data; let ink = 0; for (let i = 3; i < d.length; i += 400) if (d[i]) ink++;
       return ink > 200 && Math.hypot(b.x + b.width / 2 - m.x - m.width / 2, b.y + b.height / 2 - m.y - m.height / 2) < 4 && Math.abs(b.width * .2 - m.width) < m.width * .15; }""", sel)
 
-def people(page, view, name): # a drawing of people stands on this page in the place of the pupil: it is there, nothing is cut off, it lies under the words, and the lines are away
-    page.wait_for_timeout(700)
-    return page.evaluate("""([v, n]) => { const i = document.querySelector(v + ' .folk'); if (!i) return false; const r = i.getBoundingClientRect(), words = [...document.querySelectorAll(v + ' :is(.lead,#toTell)')].map(e => e.getBoundingClientRect().bottom);
-      return i.getAttribute('src') === 'art/' + n + '.svg' && i.complete && i.naturalWidth > 0 && r.height > 90 && r.left > -1 && r.right < innerWidth + 1 && words.every(b => b <= r.top + 1) && getComputedStyle(document.querySelector('#irisBox')).opacity === '0'; }""", [view, name])
+PIXELS = """v => { const c = document.querySelector(v + ' .folk'); if (!c || !c.classList.contains('on')) return null; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0, h = 0; for (let i = 3; i < d.length; i += 4) { if (d[i]) n++; h = (h * 31 + d[i - 3] * 7 + d[i]) | 0; } return [n / (c.width * c.height), h]; }"""
+def people(page, view, name): # a drawing of people stands on this page in the place of the pupil: it is there and moves a little, nothing is cut off, it lies under the words, and the lines are away
+    page.wait_for_timeout(700); one = page.evaluate(PIXELS, view); page.wait_for_timeout(400); two = page.evaluate(PIXELS, view)
+    return bool(one and two) and one[0] > .1 and one[1] != two[1] and page.evaluate("""([v, n]) => { const c = document.querySelector(v + ' .folk'), r = c.getBoundingClientRect(), words = [...document.querySelectorAll(v + ' :is(.lead,#toTell)')].map(e => e.getBoundingClientRect().bottom);
+      return c.dataset.art === n && r.height > 90 && r.left > -1 && r.right < innerWidth + 1 && words.every(b => b <= r.top + 1) && getComputedStyle(document.querySelector('#irisBox')).opacity === '0'; }""", [view, name])
 
 hook('?reset=1&slow=900&risk=none&thin=&stt=ok&claude=ok')
 with sync_playwright() as p:
@@ -260,6 +261,12 @@ with sync_playwright() as p:
     R.fill('#story', ' '.join(['حرف'] * 1350)); ok(R.inner_text('#wordCap') == '۱۵۰ کلمه مونده', 'near the end the page counts the words that are left')
     R.fill('#story', ' '.join(['حرف'] * 1512)); ok(R.inner_text('#wordCap') == '۱۲ کلمه زیادیه', 'and the words that are too many'); R.click('#s1next'); ok(R.is_visible('#v-tell') and '۱۲ کلمه از سقف بیشتره' in R.inner_text('#s1Msg'), 'nothing is cut silently: it asks to shorten the text')
     R.fill('#story', ' '.join(['حرف'] * 1500)); R.click('#s1next'); R.wait_for_selector('#v-choose:not([hidden])'); ok(True, 'exactly 1500 words may go on'); ctxR.close()
+
+    # ---- S: a phone whose owner has switched motion off
+    ctxS = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, locale='fa-IR', reduced_motion='reduce'); ctxS.route('**/config.js', lambda r: r.fulfill(content_type='application/javascript', body=TEST_CONFIG)); S_ = ctxS.new_page(); S_.goto(BASE); S_.wait_for_load_state('networkidle'); still = []
+    for tab, view in (('home', 'home'), ('archive', 'archive'), ('contact', 'contact')):
+        S_.click(f'.tab[data-tab={tab}]'); S_.wait_for_timeout(600); one = S_.evaluate(PIXELS, '#v-' + view); S_.wait_for_timeout(700); still.append(bool(one) and one[0] > .1 and one == S_.evaluate(PIXELS, '#v-' + view))
+    ok(all(still), 'where motion is switched off, the people are there and keep still'); ctxS.close()
 
     # ---- F: the first page and the choices, in detail
     ctxF, F = new_page(browser, 'F')

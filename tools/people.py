@@ -11,6 +11,7 @@ pixel on a phone, x runs to the right and y down:
                                                     a stroke through these points. a, b: 1 = this end runs out thin over the
                                                     length `run`, down to `thin` of the width; 0 = it meets another line
 A stroke is written as a filled shape, so that it can swell and run out like one made with a brush.
+The page lets them move a little and names the strokes by their number here, from 0 (`RIG` in index.html).
 """
 import json, os
 import numpy as np
