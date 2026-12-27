@@ -178,7 +178,8 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .svc::after{content:"";position:absolute;z-index:-1;left:-74px;bottom:-84px;width:190px;height:190px;border-radius:50%;opacity:.42;background:repeating-radial-gradient(circle,transparent 0 7px,currentColor 7.6px 8.4px,transparent 9px);-webkit-mask-image:radial-gradient(circle,transparent 26%,#000 27%,transparent 71%);mask-image:radial-gradient(circle,transparent 26%,#000 27%,transparent 71%)}
 .svc[data-pick=plan],.svc.bar{background:var(--sage)}.svc[data-pick=consult]{background:var(--lemon)}.svc[data-tone=night]{background:var(--deep);color:var(--paper)}.svc[data-tone=night] span{color:rgba(247,245,240,.92)}.svc[data-pick=therapy] span{text-wrap:wrap}
 .svc .ck{position:absolute;bottom:15px;left:15px;width:30px;height:30px;box-shadow:inset 0 0 0 1.5px rgba(36,75,99,.42)}.svc[data-tone=night] .ck{box-shadow:inset 0 0 0 1.5px rgba(247,245,240,.5)}
-.picks .svc::after{left:-65px;bottom:-65px}.svc[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
+.svcs.picks{grid-template-columns:1fr;gap:12px}.picks .svc{min-height:0;padding:14px 20px 17px 64px}.picks .svc b{font-size:22px}.picks .svc span{font-size:14.5px;line-height:1.8;text-wrap:pretty}.picks .svc .goal{margin-top:2px}.goal i{font-style:normal;font-weight:500}.picks .svc .ck{top:18px;bottom:auto;left:18px}
+.picks .svc::after{left:-108px;bottom:-112px;opacity:.34}.svc[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
 .svc[data-tone=night][aria-checked=true]{box-shadow:inset 0 0 0 3px var(--lemon)}.svc[data-tone=night][aria-checked=true] .ck{background:var(--lemon)}.svc[data-tone=night] .ck::after{background:var(--deep)}
 .svc.bar{width:100%;min-height:0;padding:18px 20px 20px}.svc.bar b{font-size:22px}
 
@@ -221,7 +222,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
 .cover>.in{position:relative;padding-top:calc(106px + env(safe-area-inset-top));padding-bottom:138px}
-.first>.in{padding-top:calc(88px + env(safe-area-inset-top))}.tell>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cover .lead{margin-top:12px}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
+.first>.in{padding-top:calc(88px + env(safe-area-inset-top))}.tell>.in{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cover .lead{margin-top:12px}.about+.lead{font-size:15px;line-height:1.95;margin-top:10px;max-width:27em}#v-mail .cover>.in{padding-bottom:92px}#v-mail .page{padding-top:36px}
 .cover .atitle{max-width:15em}.atitle br{display:none}.cover.dark{color:var(--ink)}
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
 /* the people: on five pages a line drawing stands in the place of the pupil (art/*.svg). --w = how wide it is, --h = its height for a width of 1 */
@@ -336,11 +337,11 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 @media (max-height:730px) and (max-width:759px){
   .first>.in,.tell>.in{padding-top:calc(80px + env(safe-area-inset-top))}.tell .mic{gap:7px}
   .step{padding-top:calc(78px + env(safe-area-inset-top))}.sub{margin-top:0;font-size:15px}
-  .svcs.picks{margin-top:12px;gap:10px}.picks .svc{min-height:138px;padding:13px 16px}.picks .svc span{line-height:1.65}#v-choose .dock{padding-top:22px}
+  .svcs.picks{margin-top:12px;gap:10px}.picks .svc{padding:11px 16px 14px 58px}.picks .svc span{line-height:1.7}#v-choose .dock{padding-top:22px}
 }
 @media (max-width:374px){.intro p,.intro li b{font-size:18px}.intro li{--y:13.5px;font-size:13px;gap:9px}}
 @media (max-width:399px){.recbar:not(.up):not(.last) #recLabel{display:none}.recbar.last #recLabel{font-size:13px}}
-@media (max-width:345px){.intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
+@media (max-width:345px){.intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.picks .svc .ck{width:24px;height:24px;left:14px;top:18px}}
 @media (max-height:600px) and (max-width:759px){
   .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
   .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:11.5px;line-height:1.45;max-width:84px}.tell .mic small{font-size:11px;margin-top:0}
@@ -372,7 +373,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.tell .st{font-size:min(5.4vw,12svh)}.tell .lead{font-size:19px;margin-top:12px}
   .tell :is(.hd,.write,.dock){grid-column:1}.tell .write{margin-top:34px;max-width:520px}.tell :is(#pairNote,#tellExtra){max-width:520px}body[data-view=tell] .recbar{right:50%}.tell .dock{margin-top:26px}.tell .dock .btn{box-shadow:none}
   .tell .talk,.tell .full .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
-  .svcs{gap:18px;margin-top:26px}.svc{padding:26px 28px;border-radius:32px}.svc span{font-size:15.5px}.svc.bar{padding:22px 28px 24px}
+  .svcs{gap:18px;margin-top:26px}.svcs.picks{grid-template-columns:1fr 1fr;gap:18px}.picks .svc{padding:24px 28px 28px 74px}.picks .svc b{font-size:27px}.svc{padding:26px 28px;border-radius:32px}.svc span{font-size:15.5px}.svc.bar{padding:22px 28px 24px}
   .dock{position:static;background:none;padding:34px 0 0;margin:0}.step{padding-top:118px;padding-bottom:60px}.st{font-size:56px}
   .small{left:calc(50% - 330px + 20px);top:150px}
 }
@@ -402,7 +403,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
           <p><b>«از نو»</b> یه فضای روان‌شناسیه که کمکت می‌کنه خودت و رابطه‌هات رو بهتر بفهمی.</p>
           <ol>
             <li><b>میگی چی شده</b> <span>با صدای خودت یا با نوشتن</span></li>
-            <li><b>انتخاب می‌کنی</b> <span>تحلیل، احتمالات، راه‌حل یا درمانگر</span></li>
+            <li><b>انتخاب می‌کنی</b> <span>تحلیل، احتمالات، تمرین یا درمانگر</span></li>
             <li><b>جواب می‌گیری</b> <span>و توی «مسیرِ من» برات می‌مونه</span></li>
           </ol>
         </div>
@@ -449,9 +450,9 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <p class="sub">می‌تونی چند تا رو با هم انتخاب کنی.</p>
     <div id="riskBox"></div>
     <div class="svcs picks" role="group" aria-label="چی می‌خوای؟">
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><i class="ck" aria-hidden="true"></i><b>تحلیل</b><span>بدونی موضوع چیه</span></button>
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="consult"><i class="ck" aria-hidden="true"></i><b>احتمالات</b><span>راه‌های مختلفِ پیشِ روت</span></button>
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="plan"><i class="ck" aria-hidden="true"></i><b>راه‌حل</b><span>برنامه‌ی عملیِ قدم‌به‌قدم</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><i class="ck" aria-hidden="true"></i><b>تحلیل</b><span>از روی حرفات می‌بینی چی داره اتفاق می‌افته، و چرا تکرار میشه.</span><span class="goal"><i>هدف:</i> موضوع برات روشن بشه.</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="consult"><i class="ck" aria-hidden="true"></i><b>احتمالات</b><span>راه‌هایی که جلوته، کنارِ هم میان: هر کدوم به کجا می‌رسه، و چی ازت می‌گیره.</span><span class="goal"><i>هدف:</i> با چشمِ باز تصمیم بگیری.</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="plan"><i class="ck" aria-hidden="true"></i><b>راه‌حل و تمرین</b><span>چند تا تمرین برای همین ماجرا می‌گیری، که قدم‌به‌قدم توضیح داده شدن.</span><span class="goal"><i>هدف:</i> از همین هفته، یه چیزی عوض بشه.</span></button>
       <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="therapy" data-tone="night"><i class="ck" aria-hidden="true"></i><b>کار با درمانگر</b><span>جلسه با درمانگرِ مناسبِ تو</span></button>
     </div>
     <div class="form" id="pickForm" hidden>
@@ -511,7 +512,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <section class="view" id="v-session" hidden>
   <div class="cover dark"><div class="in">
     <h1 class="atitle">ارتباط با درمانگر</h1>
-    <p class="lead">این فرم رو پر کن؛ آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام می‌دیم.</p>
+    <p class="lead">این فرم رو پر کن؛ آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام میدیم.</p>
     <i class="at" data-iris="whole" data-tone="night"></i>
   </div></div>
   <div class="page"><div class="in">
@@ -531,7 +532,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div class="msg" id="sessMsg" role="status"></div>
       <button class="btn" type="submit" id="sessGo">فرستادن</button>
     </form>
-    <div class="sec" id="sessDone" hidden><h2>فرمِت رسید</h2><p>آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام می‌دیم.</p><div id="doneRisk"></div></div>
+    <div class="sec" id="sessDone" hidden><h2>فرمِت رسید</h2><p>آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام میدیم.</p><div id="doneRisk"></div></div>
   </div></div>
 </section>
 
@@ -582,7 +583,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <div class="dawn" aria-hidden="true"><i></i><canvas class="folk" data-art="wait" width="700" height="300"></canvas></div>
     <h2 id="busyTitle">دارم آماده‌ش می‌کنم</h2>
     <ol class="bsteps" id="busySteps">
-      <li data-s="hear">به حرفات گوش می‌دم</li>
+      <li data-s="hear">به حرفات گوش میدم</li>
       <li data-s="think">ماجرا رو می‌فهمم</li>
       <li data-s="write">جوابت رو آماده می‌کنم</li>
     </ol>
@@ -610,7 +611,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <h2 id="consentT">قبل از شروع</h2>
   <ul>
     <li>صدا یا نوشته‌هات، بدون اسم، روی سرورِ «از نو» ذخیره میشه، تا چیزهایی که انتخاب می‌کنی، برات آماده بشه؛ و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
-    <li>برای تحلیل، راه‌حل و احتمالات، حرفات با سرویس‌های هوش مصنوعی پردازش میشه.</li>
+    <li>برای تحلیل، احتمالات، و راه‌حل و تمرین، حرفات با سرویس‌های هوش مصنوعی پردازش میشه.</li>
     <li id="consentMail" hidden>اگه خودت «مسیرِ من» رو به ایمیلت وصل کنی، با کدی که به همون ایمیل میاد، روی گوشی‌ها و مرورگرهای دیگه هم باز میشه.</li>
     <li>اگه درمانگر بخوای، آقای فروغمند حرف‌ها و صداهایی رو که می‌فرستی، می‌بینه تا درمانگرِ مناسبِ تو مشخص بشه.</li>
     <li>هر وقت خواستی، از پایینِ صفحه‌ی اول، همش رو پاک کن.</li>
@@ -664,7 +665,7 @@ const titleOf = c => c.title || c.topic || 'روایتِ من';
 const rowTitle = c => c.quiet ? 'یه ماجرای قبلی' : titleOf(c); // in lists others might see
 const PARTS = ['analysis', 'plan', 'consult'];
 const SHOWN = ['analysis', 'consult', 'plan']; // the order in which they are offered and listed
-const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل', consult: 'احتمالات', therapy: 'کار با درمانگر' };
+const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل و تمرین', consult: 'احتمالات', therapy: 'کار با درمانگر' };
 const hasAny = c => !!c && PARTS.some(p => c[p]);
 const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'analysis';
 const RISKY = /خودکشی|خودمو بکشم|خودم رو بکشم|بکشمش|نمی‌?خوام زنده|زنده نباشم|بمیرم|رگم|رگ ?زدن|خودزنی|آسیب بزنم|کتکم|کتک می‌?زنه|می‌?زنتم|تهدیدم می‌?کنه|تجاوز/;
@@ -1291,7 +1292,7 @@ function paintRec() { // everything that says how far the telling is
   const on = !!cur && cur.target === 'story', saved = !on && !starting && !ups && hasVoice();
   document.body.classList.toggle('rec', !bar.hidden);
   $('#micTime').textContent = on ? mmss(secs) : '';
-  $('#micTxt').textContent = on ? 'دارم گوش می‌دم' : starting ? 'یه لحظه…' : ups ? 'دارم ذخیره‌ش می‌کنم' : saved ? 'ذخیره شد' : 'بزن و حرف بزن';
+  $('#micTxt').textContent = on ? 'دارم گوش میدم' : starting ? 'یه لحظه…' : ups ? 'دارم ذخیره‌ش می‌کنم' : saved ? 'ذخیره شد' : 'بزن و حرف بزن';
   $('#micMax').hidden = on || starting || ups > 0 || saved;
   $('#micHint').textContent = !saved ? 'یا اگه راحت‌تری، بنویس' : recLeft('story') < 3 ? 'سقفِ صدا پر شد؛ اگه حرفی مونده، بنویس' : 'اگه حرفی مونده، دوباره بزن یا بنویس';
   paintWords();
@@ -1356,7 +1357,7 @@ function finishJob(c, code) {
       S.caseId = c.id;
       if (p.more) go(firstView(c, p.parts)); else { S.hist = []; go(firstView(c, p.parts), true); }
       if (failed.length) toast('«' + failed.map(x => PART_NAME[x]).join('» و «') + '» این بار آماده نشد؛ از پایینِ صفحه، دوباره بزن.');
-      else if (p.req) toast('فرمِت هم رسید؛ آقای فروغمند می‌خوندش و بعد، بهت پیام می‌دیم.');
+      else if (p.req) toast('فرمِت هم رسید؛ آقای فروغمند می‌خوندش و بعد، بهت پیام میدیم.');
     } else { render(); toast(c.quiet ? 'نتیجه‌ت آماده شد؛ از «مسیرِ من» بازش کن.' : '«' + titleOf(c) + '» آماده شد؛ از «مسیرِ من» بازش کن.'); }
   } else {
     if (code === 'solo' && p.draft && S.draft.cid === p.id) S.draft.pair = null;
@@ -1409,7 +1410,7 @@ async function submitPicks() {
   }
   if (!ai.length) { sentText = story; S.draft = blankDraft(); S.sent = true; S.hist = []; go('session', true); return; }
   if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمِت رسید.' : '')).trim(); renderChoose(); }
-  else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِت هم رسید؛ آقای فروغمند می‌خوندش و بعد، بهت پیام می‌دیم.');
+  else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِت هم رسید؛ آقای فروغمند می‌خوندش و بعد، بهت پیام میدیم.');
   btn.disabled = !d.picks.length; saveState();
 }
 async function buildMore(cid, part) {
@@ -1746,9 +1747,16 @@ function renderChoose() {
 }
 const urgent = c => c.level === 'therapy' || c.risk === 'high';
 const PART_READY = { analysis: 'تحلیلش آماده‌ست؛ ببینش', plan: 'برنامه‌ت آماده‌ست؛ ببینش', consult: 'آماده‌ست؛ ببینش' };
-const PART_WHAT = { analysis: 'بدونی موضوع چیه و تحلیلش چیه', plan: 'یه برنامه‌ی عملی و قدم‌به‌قدم', consult: 'احتمالاتِ مختلف و راه‌های پیشِ روت' };
+const PART_WHAT = { analysis: 'ببینی چی داره اتفاق می‌افته، و چرا', plan: 'چند تا تمرینِ قدم‌به‌قدم، برای همین ماجرا', consult: 'ببینی هر راه به کجا می‌رسه، تا راحت‌تر تصمیم بگیری' };
+// what a page does and what it is for, in two sentences at its top (his wish). Not where someone is in danger: there the page has other things to say
+const ABOUT = {
+  analysis: c => 'از روی حرفای ' + (c.couple ? 'هر دوتون می‌بینین' : 'خودت می‌بینی') + ' چی داره اتفاق می‌افته، و چرا تکرار میشه. هدف اینه که موضوع ' + (c.couple ? 'براتون' : 'برات') + ' روشن بشه.',
+  consult: c => 'راه‌هایی که ' + (c.couple ? 'جلوتونه' : 'جلوته') + '، کنارِ هم: هر کدوم به کجا می‌رسه، و چی ' + (c.couple ? 'ازتون' : 'ازت') + ' می‌گیره. هدف اینه که با چشمِ باز تصمیم ' + (c.couple ? 'بگیرین.' : 'بگیری.'),
+  plan: c => 'چند تا تمرین برای همین ماجرا، که از ساده‌ترینش شروع میشه. هدف اینه که از همین هفته، یه چیزی عوض بشه.',
+};
+const aim = (c, p) => c.risk === 'high' || c.quiet ? '' : ABOUT[p](c);
 const partRow = (c, p) => lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', PART_NAME[p], c[p] ? PART_READY[p] : PART_WHAT[p]);
-const therapyRow = (c, note) => lrow('data-open="therapy" data-case="' + esc(c.id) + '"', PART_NAME.therapy, requested.has(c.id) ? 'فرمِت رسیده؛ برای هماهنگی، بهت پیام می‌دیم'
+const therapyRow = (c, note) => lrow('data-open="therapy" data-case="' + esc(c.id) + '"', PART_NAME.therapy, requested.has(c.id) ? 'فرمِت رسیده؛ برای هماهنگی، بهت پیام میدیم'
   : urgent(c) ? 'برای این موضوع، قدمِ بعدیِ درست، حرف زدن با درمانگره' : esc(note || 'جلسه با درمانگرِ مناسبِ تو'));
 function moreOptions(c, curPart, therapyNote) {
   const rows = SHOWN.filter(p => p !== curPart).map(p => partRow(c, p)), th = therapyRow(c, therapyNote);
@@ -1790,7 +1798,7 @@ function renderPlan() {
   const s = JSON.stringify([c, cases.map(x => x.id + (x.plan ? 'p' : '') + (x.analysis ? 'a' : '') + (x.consult ? 'c' : '')), [...pairReady], requested.size]);
   if (sig.plan === s) return; sig.plan = s;
   let h = readyRows() ? '<div class="rows" style="margin-bottom:44px">' + readyRows() + '</div>' : '';
-  const top = { title: c.couple ? 'برنامه‌ی دونفره‌تون' : 'برنامه‌ی تو', about: esc(titleOf(c)) };
+  const top = { title: c.couple ? 'برنامه‌ی دونفره‌تون' : 'برنامه‌ی تو', about: esc(titleOf(c)), lead: aim(c, 'plan') };
   h += headNote(c) + '<div class="tip"><i aria-hidden="true"></i><p><b>روی هر تمرین بزن؛</b> قدم‌به‌قدم توضیح داده شده که چی کار کنی.</p></div>';
   h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exCard(x, c) })));
   h += madeBy('این برنامه') + moreOptions(c, 'plan') + pairInvite(c);
@@ -1842,7 +1850,7 @@ function renderStory() {
   if (!c) { $('#stBody').innerHTML = lost('این ماجرا پیدا نشد.'); return; }
   const got = SHOWN.filter(p => c[p]), rest = SHOWN.filter(p => !c[p]), f = formOf(c.id), sent = !!f || requested.has(c.id);
   const words = c.quiet ? '' : (c.story ? '<div class="said">' + paras(c.story) + '</div>' : '') + keptBox(c.voices);
-  const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ برای هماهنگی، بهت پیام می‌دیم') : therapyRow(c);
+  const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ برای هماهنگی، بهت پیام میدیم') : therapyRow(c);
   const rows = got.map(p => partRow(c, p)), more = rest.map(p => partRow(c, p));
   if (sent) rows.push(ther); else if (urgent(c)) more.unshift(ther); else more.push(ther);
   $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: 'روایتِ تو', about: esc(rowTitle(c)), body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
@@ -1854,7 +1862,7 @@ function renderForm() {
   const f = forms.find(x => x.id === S.formId), c = f && getCase(f.caseId);
   if (!f) { $('#foBody').innerHTML = lost('این فرم پیدا نشد.'); return; }
   const kv = [['اسمت', f.name], ['از کجا بهت پیام بدیم', f.contact], ['وقت‌هایی که برات بهتره', f.times], ['درمانگری که انتخاب کردی', f.want]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p><bdi>' + esc(x[1]) + '</bdi></p></div>').join('');
-  $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: 'آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام می‌دیم.', body:
+  $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: 'آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام میدیم.', body:
     (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم روی گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">همش رو پاک کن</button></div>' : '')
     + (f.problem || (f.voices || []).length ? '<div class="sec">' + (f.problem ? '<div class="said">' + paras(f.problem) + '</div>' : '') + keptBox(f.voices) + '</div>' : '') + (kv && '<div class="kv"' + (f.problem || (f.voices || []).length ? ' style="margin-top:34px"' : '') + '>' + kv + '</div>')
     + (c && hasAny(c) ? '<div class="sec"><div class="rows">' + lrow('data-story="' + esc(c.id) + '"', esc(rowTitle(c)), 'ماجرایی که همراهِ فرم رفت', mark(c.id)) + '</div></div>' : '') });
@@ -1890,7 +1898,7 @@ function renderAnalysis() {
     h += madeBy('این تحلیل');
   }
   h += moreOptions(c, 'analysis') + pairInvite(c);
-  $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', about: esc(titleOf(c)), body: h });
+  $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', about: esc(titleOf(c)), lead: aim(c, 'analysis'), body: h });
 }
 function renderConsult() {
   const c = getCase(S.caseId);
@@ -1905,7 +1913,7 @@ function renderConsult() {
   if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس:</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
   if (k.step) h += '<div class="note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>' + howWell(k.first);
   h += madeBy('این صفحه') + moreOptions(c, 'consult', k.counselor) + pairInvite(c);
-  $('#coBody').innerHTML = spread({ title: 'احتمالات و راه‌های پیشِ روت', about: esc(titleOf(c)), body: h });
+  $('#coBody').innerHTML = spread({ title: 'احتمالات و راه‌های پیشِ روت', about: esc(titleOf(c)), lead: aim(c, 'consult'), body: h });
 }
 function curEx() {
   const c = getCase(S.caseId), x = c && c.plan ? c.plan.exercises.find(e => e.id === S.exId) : null;

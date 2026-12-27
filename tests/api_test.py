@@ -62,16 +62,18 @@ rs = c['analysis']['research']
 ok([x['id'] for x in rs] == ['startup', 'demand'] and rs[0]['name'] == 'Carrère & Gottman' and rs[0]['year'] == '1999' and rs[0]['term'] == 'Harsh start-up' and rs[1]['name'] == 'Christensen & Heavey', 'analysis citations filled from the library; unknown id dropped')
 ex = c['plan']['exercises']
 ok(ex[0]['src'] == {'id': 'startup', 'name': 'Carrère & Gottman', 'year': '1999', 'term': 'Harsh start-up'} and ex[0]['ifthen'].startswith('اگه'), 'exercise carries its research source and an if-then line')
-ok(ex[1]['title'] == 'وقفه‌ی بیست‌دقیقه‌ای' and ex[1]['src']['name'] == 'Levenson & Gottman' and ex[1]['caution'], 'missing title/source fall back to the technique card')
+ok(ex[1]['title'] == 'بیست دقیقه آتش‌بس' and ex[1]['src']['name'] == 'Levenson & Gottman' and ex[1]['caution'], 'missing title/source fall back to the technique card')
 ok([e['tech'] for e in ex] == ['soft_startup', 'time_out', 'name_it', 'if_then'], 'every exercise is one of the library: the one the model made up is thrown away')
 EV = {x['id']: x.get('ev') for x in LIBRARY['exercises']}
 ok(all(e['ev'] == EV[e['tech']] for e in ex) and ex[0]['ev']['w'] == 67 and ex[0]['ev']['b'] == 50 and ex[0]['ev']['who'] == 'Hawkins et al.' and ex[0]['ev']['doi'] == '10.1037/a0012584', 'each exercise carries the success rate and study of the library')
 ok(ex[3]['ev']['w'] == [61, 75] and not any(x in json.dumps(c, ensure_ascii=False) for x in ['۹۹٪', '۹۸٪', 'عددِ ساختگی']), 'a success rate written by the model never gets through')
-ok(ex[2]['title'] == 'اسم گذاشتن روی احساس', 'an exercise keeps the name it has in the library')
+ok(ex[2]['title'] == 'اسمِ این حس چیه؟', 'an exercise keeps the name it has in the library')
+ok(c['analysis']['sections'][0]['body'] == 'یکی دیر میاد، و خبر نمیده.\n\nاون یکی نگران میشه و با گله شروع می‌کنه.' and ex[0]['steps'][1] == 'بگو: «نگرانت شدم».' and c['consult']['question'].endswith('؟'), 'marks that slipped are repaired: spaces, Latin marks, straight quotes, the end of a sentence')
+hook('?oldname=1'); older = next(x for x in call('cases', A)['cases'] if x['id'] == c['id']); ok([e['title'] for e in older['plan']['exercises']] == [e['title'] for e in ex], 'an older plan shows the names of today')
 ok('none' in ex[2]['ev'] and 'w' not in ex[2]['ev'], 'an exercise without a study says so instead of showing a number')
-ok(c['analysis']['first'] == {'id': 'soft_startup', 'name': 'شروعِ نرم', 'ev': EV['soft_startup']} and c['consult']['first']['ev'] == EV['worry_time'], 'the first step of the analysis and the small step of the possibilities carry theirs too')
+ok(c['analysis']['first'] == {'id': 'soft_startup', 'name': 'سه دقیقه‌ی اولِ بحث', 'ev': EV['soft_startup']} and c['consult']['first']['ev'] == EV['worry_time'], 'the first step of the analysis and the small step of the possibilities carry theirs too')
 co = c['consult']
-ok(co['options'][2]['ev']['w'] == 70 and co['options'][2]['ev']['who'] == 'Lebow et al.' and 'from' not in co['options'][2] and co['options'][0]['ev'] == EV['soft_startup'] and co['options'][0]['from'] == 'شروعِ نرم' and 'none' in co['options'][1]['ev'], 'a path is rated by its own research card, or by the exercise it consists of, or not at all')
+ok(co['options'][2]['ev']['w'] == 70 and co['options'][2]['ev']['who'] == 'Lebow et al.' and 'from' not in co['options'][2] and co['options'][0]['ev'] == EV['soft_startup'] and co['options'][0]['from'] == 'سه دقیقه‌ی اولِ بحث' and 'none' in co['options'][1]['ev'], 'a path is rated by its own research card, or by the exercise it consists of, or not at all')
 ok(co['options'][0]['src']['name'] == 'Rusbult' and co['options'][1]['src'] is None and co['research'][0]['name'] == 'Samuelson & Zeckhauser', 'possibilities cite the library; made-up id becomes no citation')
 L = hook()['LOG']
 kinds = [p['kind'] for p in L['prompts']]
@@ -81,7 +83,7 @@ ok(fxp['model'] == 'claude-sonnet-5-6' and fxp['effort'] == 'medium' and fxp['ve
 ok('<library_index>' in fxp['user'] and 'startup | Harsh start-up (Carrère & Gottman, 1999) | fits when:' in fxp['user'] and '\nask |' not in fxp['user'] and HEARD in fxp['user'], 'understand step sees the voice text and the library index')
 wp = {p['kind']: p for p in L['prompts'][1:]}
 ok(all(p['effort'] == 'low' and 'You write for' in p['system'] for p in wp.values()), 'write steps use the writing rules')
-ok(all(x in wp['plan']['user'] for x in ['<formulation>', '[startup] Harsh start-up', '[flooding]', '[demand]', '[soft_startup] «شروعِ نرم»', '[time_out]', '[cycle_map]', '[if_then]', '[track]', 'Fits here because: opens with complaints']) and '[bogus]' not in wp['plan']['user'], 'plan prompt: formulation + chosen research + their techniques')
+ok(all(x in wp['plan']['user'] for x in ['<formulation>', '[startup] Harsh start-up', '[flooding]', '[demand]', '[soft_startup] «سه دقیقه‌ی اولِ بحث»', '[time_out]', '[cycle_map]', '[if_then]', '[track]', 'Fits here because: opens with complaints']) and '[bogus]' not in wp['plan']['user'], 'plan prompt: formulation + chosen research + their techniques')
 tcards = ''.join(p['user'].split('<technique_cards>')[1].split('</technique_cards>')[0] for p in wp.values())
 ok('evidence: tested itself' in tcards and 'evidence: tested as part of a programme' in tcards and 'evidence: no outcome figure yet' in tcards and not any(x in tcards for x in ['٪', 'Hawkins', 'doi', '19,951', '۵۰']), 'the model learns how strong the evidence is, never the number')
 ok('[forecast]' in wp['consult']['user'] and '[regret_lens]' in wp['consult']['user'] and '[statusquo]' in wp['consult']['user'], 'possibilities prompt adds the decision research')
@@ -131,7 +133,7 @@ call('start', B, case={'id': cid4, 'story': STORY}, parts=['plan']); c4 = wait(B
 pp = hook()['LOG']['prompts'][-1]['user']
 tc = pp.split('<technique_cards>')[1].split('</technique_cards>')[0]
 ok(c4['risk'] == 'high' and c4['level'] == 'therapy' and '[slow_breath]' in tc and '[grounding]' in tc and '[ask_support]' in tc and '[soft_startup]' not in tc and '[if_then]' not in tc, 'high risk: therapy level, only settling techniques offered')
-ok([e['title'] for e in c4['plan']['exercises']] == ['نفسِ آروم', 'برگشتن به اینجا', 'کمک خواستنِ مشخص'], 'high risk: exercises that were not offered are dropped even if the model writes them')
+ok([e['title'] for e in c4['plan']['exercises']] == ['یه نفسِ بلند و آروم', 'برگرد به همین‌جا', '«میشه فقط گوش بدی؟»'], 'high risk: exercises that were not offered are dropped even if the model writes them')
 
 ok(all('ev' not in e for e in c4['plan']['exercises']), 'high risk: settling steps are not rated')
 

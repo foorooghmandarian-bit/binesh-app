@@ -54,7 +54,7 @@ def door(page): # the therapists' own page: nothing leads to it since 27 Dec 202
     page.evaluate("(() => { const b = document.createElement('button'); b.dataset.go = 'team'; document.querySelector('#v-contact .page .in').append(b); b.click(); b.remove(); })()")
 def free(page): # the recorder at the bottom: its words don't run into the cross
     return page.evaluate("(() => { const g = document.createRange(), x = document.querySelector('#recCancel svg').getBoundingClientRect(); g.selectNodeContents(document.querySelector('#recBar .rtext')); return [...g.getClientRects()].every(r => !r.width || r.left >= x.right + 4); })()")
-WORDS = '\u200eامروز با خواهرم سرِ مهمونی بحثم شد. بهش گفتم: «تو هیچ‌وقت به حرفِ من گوش نمی‌دی.»\nگفت: «من از صبح دارم غذا درست می‌کنم، باز هم ایراد می‌گیری؟»\n' # invented; the mark in front is one that comes along from other apps
+WORDS = '\u200eامروز با خواهرم سرِ مهمونی بحثم شد. بهش گفتم: «تو هیچ‌وقت به حرفِ من گوش نمیدی.»\nگفت: «من از صبح دارم غذا درست می‌کنم، باز هم ایراد می‌گیری؟»\n' # invented; the mark in front is one that comes along from other apps
 SHAPE = """(() => { const r = s => document.querySelector(s).getBoundingClientRect(), g = document.createRange(), s = document.querySelector('#story'), t = r('.words'), b = r('#s1next'), m = r('#bigMic'); g.selectNodeContents(document.querySelector('#v-tell h1')); const h = g.getBoundingClientRect();
   return { one: document.documentElement.scrollHeight <= innerHeight, wide: document.documentElement.scrollWidth <= innerWidth, inside: s.scrollHeight > s.clientHeight + 40, under: h.bottom <= t.top && t.bottom <= b.top, tabs: b.bottom <= r('.capn').top, apart: innerWidth < 1000 ? m.bottom <= t.top && m.right + m.width * .7 < h.left : m.right + m.width * .5 < t.left, room: t.height, dir: s.dir + ' ' + getComputedStyle(s).unicodeBidi, marks: /[\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]/.test(s.value) }; })()"""
 
@@ -94,7 +94,7 @@ with sync_playwright() as p:
     A.wait_for_timeout(1300); ok(around(A, '#bigMic'), 'the lines are still exactly around the pupil')
     A.click('.tab[data-tab=home]'); ok(A.inner_text('#toTell') == 'ادامه‌ی روایتت', 'the first page knows that something has been told and leads back to it'); A.click('#toTell')
     A.click('#s1next'); A.wait_for_selector('#v-choose:not([hidden])'); A.wait_for_timeout(200); shot(A, 'M0-choose')
-    ok(A.locator('[data-pick] b').all_inner_texts() == ['تحلیل', 'احتمالات', 'راه‌حل', 'کار با درمانگر'], 'then the four choices, in his order')
+    ok(A.locator('[data-pick] b').all_inner_texts() == ['تحلیل', 'احتمالات', 'راه‌حل و تمرین', 'کار با درمانگر'] and A.locator('#v-choose .goal').count() == 3, 'then the four choices, in his order; each says what is done and what it is for')
     ok(A.is_hidden('#pickForm'), 'the therapists are not shown to someone who did not ask for one')
     A.click('[data-pick="analysis"]'); A.click('[data-pick="plan"]'); A.click('[data-pick="therapy"]')
     intro = A.inner_text('#pickForm'); ok(A.locator('#pickForm .tp').count() == A.evaluate('AZNO.therapists.length') and 'آرین فروغمند' in intro and 'میلانو-بیکوکا' in intro and 'همراه مناسب خودت را پیدا کن' in intro, '«کار با درمانگر»: the therapists are introduced right there')
@@ -126,11 +126,11 @@ with sync_playwright() as p:
 
     A.click('#v-analysis [data-open="plan"]'); A.wait_for_selector('#v-plan:not([hidden]) .xc')
     rows = [r.inner_text() for r in A.locator('#v-plan .xc').all()]
-    ok(len(rows) == 4 and all('تمرینِ من‌درآوردی' not in r for r in rows) and 'اسم گذاشتن روی احساس' in rows[2] and all(x not in A.inner_text('#v-plan') for x in ('٪', 'درصد', 'بی‌اثر')), 'plan list: the exercises, without numbers (his wish)')
+    ok(len(rows) == 4 and all('تمرینِ من‌درآوردی' not in r for r in rows) and 'اسمِ این حس چیه؟' in rows[2] and all(x not in A.inner_text('#v-plan') for x in ('٪', 'درصد', 'بی‌اثر')), 'plan list: the exercises, without numbers (his wish)')
     shot(A, 'M3a-plan', True)
     A.click('#v-plan .xc >> nth=1'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     ex = A.inner_text('#v-exercise')
-    ok('چرا به دردت می‌خوره' in ex and 'قدم‌به‌قدم' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'وقفه‌ی بیست‌دقیقه‌ای' in ex, 'exercise page: why, step by step, if-then and caution')
+    ok('چرا به دردت می‌خوره' in ex and 'قدم‌به‌قدم' in ex and 'قرارت با خودت' in ex and 'حواست باشه' in ex and 'بیست دقیقه آتش‌بس' in ex, 'exercise page: why, step by step, if-then and caution')
     ok(all(x not in ex for x in ('چقدر جواب میده', '٪', 'Levenson', 'Fight Right', 'Shadish', 'کتابِ')) and A.locator('#v-exercise a[href*="doi.org"]').count() == 0, 'exercise page: no numbers, no studies, no books (his wish)')
     shot(A, 'M3-exercise', True)
     A.go_back(); A.wait_for_selector('#v-plan:not([hidden])'); A.go_back(); A.wait_for_selector('#v-analysis:not([hidden])')
@@ -151,7 +151,7 @@ with sync_playwright() as p:
 
     # archive: what was told and everything that came back
     A.click('[data-tab=archive]'); A.wait_for_selector('#v-archive .ar')
-    ok(A.locator('#v-archive .ar').count() == 1 and A.locator('#v-archive .chip').all_inner_texts() == ['تحلیل', 'احتمالات', 'راه‌حل', 'فرمِ درمانگر'], 'archive: the story with every result and the form')
+    ok(A.locator('#v-archive .ar').count() == 1 and A.locator('#v-archive .chip').all_inner_texts() == ['تحلیل', 'احتمالات', 'راه‌حل و تمرین', 'فرمِ درمانگر'], 'archive: the story with every result and the form')
     ok('۴ تا تمرینِ مخصوصِ خودت' in A.inner_text('#v-archive .svc.bar') and 'همین گوشی و همین مرورگر' in A.inner_text('#v-archive'), 'archive: the exercises on top, and where it can be opened')
     shot(A, 'M10-archive', True)
     A.click('#v-archive .lrow[data-story]'); A.wait_for_selector('#v-story:not([hidden]) [data-kept] .cplay', timeout=8000)

@@ -33,7 +33,7 @@ function study(id) {
     return { kind: 'rate', w, b, big: range(w) + '٪', line, ...out };
   }
   const w = pack(list(e.r !== undefined ? rToD(e.r) : e.d).map(u3));
-  const line = 'از هر ۱۰۰ ' + u0 + ' که ' + e.did + '، ' + some(w, u1) + ' ' + e.of + ' از حدِ وسطِ ' + (e.vs || 'بقیه') + ' بهتر بودن (۵۰ یعنی بی‌اثر).';
+  const line = 'از هر ۱۰۰ ' + u0 + ' که ' + e.did + '، ' + some(w, u1) + '، ' + e.of + '، از حدِ وسطِ ' + (e.vs || 'بقیه') + (e.vs ? '،' : '') + ' بهتر بودن (۵۰ یعنی بی‌اثر).';
   return { kind: 'u3', w, b: 50, big: range(w) + '٪', line, ...out };
 }
 
