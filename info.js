@@ -15,8 +15,8 @@ window.AZNO = {
 
   // «ارتباط با ما»: only these two, his wish (27 Dec 2026). The number opens a chat in WhatsApp, so people can leave a message.
   contact: [
-    { name: 'اینستاگرام', note: 'فروغمند', at: '@foorooghmand', url: 'https://www.instagram.com/foorooghmand/' },
-    { name: 'واتساپ', note: '', at: '0902 350 7918', url: 'https://wa.me/989023507918' }
+    { icon: 'camera', name: 'اینستاگرامِ فروغمند', at: '@foorooghmand', url: 'https://www.instagram.com/foorooghmand/' },
+    { icon: 'bubble', name: 'واتساپ', at: '0902 350 7918', url: 'https://wa.me/989023507918' }
   ],
   // the line under them (his wish and his address, 27 Dec 2026): problems with the site, questions and comments go to this e-mail address.
   help: { text: 'اگه توی استفاده از سایت به مشکلی خوردی، یا سوال و نظری داشتی، از طریقِ ایمیل بهمون خبر بده:', mail: 'Azno.psy@gmail.com' }

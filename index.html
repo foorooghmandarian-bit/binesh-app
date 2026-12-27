@@ -243,7 +243,6 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 /* ---------- exercises ---------- */
 .grp{font:600 25px/1.6 var(--fh);color:var(--ink);margin:56px 0 14px}.tip+.grp{margin-top:34px}
 /* where to tap: a lemon dot with a ring that opens now and then */
-.nt{margin-inline-end:10px}
 .tip{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;font-size:15.5px;line-height:1.95;color:var(--soft)}.tip b{font-weight:500;color:var(--ink)}
 .tip i{position:relative;width:44px;height:44px}.tip i::before,.tip i::after{content:"";position:absolute;inset:0;margin:auto;border-radius:50%}.tip i::before{width:16px;height:16px;background:var(--lemon)}.tip i::after{width:38px;height:38px;border:1.5px solid var(--deep);animation:tap 3.2s var(--ease) infinite}@keyframes tap{0%{transform:scale(.42);opacity:0}18%{opacity:.9}62%,to{transform:none;opacity:0}}@media (prefers-reduced-motion:reduce){.tip i::after{animation:none;opacity:.35}}
 /* a card for each exercise, with a small line drawing (art/small.js); three colours take turns */
@@ -283,7 +282,8 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .field.code{font:600 32px/1.5 var(--fe);letter-spacing:.34em;text-align:center;padding-left:.34em;font-feature-settings:"tnum"}
 
 /* ---------- therapists, contact ---------- */
-#contactBody small{font-size:15px;line-height:1.75;margin-top:3px}#contactBody small .ltr{font-weight:600;font-size:19.5px;color:var(--ink)}
+#contactBody .lrow{padding:20px 0}#contactBody .lt .ltr{display:block;font-weight:600;font-size:19.5px;line-height:1.5;color:var(--ink);text-align:right}#contactBody small{font-size:14px;line-height:1.7;margin-top:2px}
+.cic{width:52px;height:52px;display:block;fill:none;stroke:var(--deep);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.cic .sn{fill:var(--lemon);stroke:none}.cic .pf{fill:var(--paper)}.cic .dt{fill:var(--deep);stroke:none}
 .help{margin-top:24px;font-size:16px;line-height:2.1;color:var(--soft);text-wrap:pretty}.help a{display:block;width:fit-content;margin-top:2px;padding:6px 0;color:var(--ink);font-weight:500;font-size:17px;text-decoration:underline;text-decoration-color:var(--main);text-underline-offset:7px;overflow-wrap:anywhere}
 /* the same cards on their own page, under «کار با درمانگر» and in the form; the whole card is the button, marked like the tiles of the four choices */
 .who2>.cap{text-wrap:balance}.who2>.hint{text-wrap:pretty}.who2>.cap+.hint{margin-top:4px}.who2>.hint+.tps{margin-top:16px}.tps{display:grid;gap:14px}
@@ -1884,9 +1884,14 @@ function paintTeam() {
   for (const b of $$('[data-want]')) { const on = b.dataset.want === S.form.want; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.parentNode.classList.toggle('on', on); }
 }
 const HELP = INFO.help || {}; // without an address there is nothing to point to
+// in the hand of the small drawings, one lemon thing each: a camera for the pictures, a bubble for the messages. Our own signs, not the logos of the two apps
+const ICON = Object.fromEntries(Object.entries({
+  camera: '<circle class="sn" cx="43" cy="15" r="8.5"/><path class="pf" d="M9.500 20H17l3.300-5.200c.6-.9 1.500-1.400 2.500-1.400h9.600c1 0 1.900.5 2.500 1.400L38.200 20h7.300c2 0 3.500 1.500 3.500 3.500v18c0 2-1.500 3.500-3.500 3.500h-36C7.500 45 6 43.500 6 41.500v-18C6 21.500 7.500 20 9.500 20Z"/><circle cx="27.500" cy="32" r="8.200"/><path d="M23.500 31.500c.3-2 1.700-3.400 3.600-3.700" stroke-width="1.300"/><path d="M41 26h3" stroke-width="1.500"/>',
+  bubble: '<circle class="sn" cx="14" cy="15" r="8.500"/><path class="pf" d="M37.500 13H18.500C12 13 7 18 7 24.500v3C7 34 12 39 18.500 39H28l9 7.500V39c7 0 12-5 12-11.500v-3C49 18 44 13 37.500 13Z"/><circle class="dt" cx="19" cy="26" r="1.900"/><circle class="dt" cx="28" cy="26" r="1.900"/><circle class="dt" cx="37" cy="26" r="1.900"/>'
+}).map(([k, v]) => [k, '<svg class="cic" viewBox="0 0 56 56" aria-hidden="true">' + v.replace(/(\.\d*?[1-9])0+(?=\D)/g, '$1') + '</svg>']));
 function renderContact() {
   if (sig.contact) return; sig.contact = 1;
-  $('#contactBody').innerHTML = '<div class="rows">' + (INFO.contact || []).map(x => out(x.url, '<span class="lt">' + esc(x.name) + '<small>' + (x.note ? '<span class="nt">' + esc(x.note) + '</span> ' : '') + (x.at ? '<span class="ltr">' + esc(x.at) + '</span>' : '') + '</small></span>' + CHEV, 'lrow')).join('') + '</div>' + (HELP.mail ? '<p class="help">' + esc(HELP.text) + ' <a class="ltr" href="mailto:' + esc(HELP.mail) + '">' + esc(HELP.mail) + '</a></p>' : '');
+  $('#contactBody').innerHTML = '<div class="rows">' + (INFO.contact || []).map(x => out(x.url, (ICON[x.icon] || '') + '<span class="lt"><span class="ltr">' + esc(x.at) + '</span><small>' + esc(x.name) + '</small></span>' + CHEV, 'lrow m')).join('') + '</div>' + (HELP.mail ? '<p class="help">' + esc(HELP.text) + ' <a class="ltr" href="mailto:' + esc(HELP.mail) + '">' + esc(HELP.mail) + '</a></p>' : '');
 }
 function renderAnalysis() {
   const c = getCase(S.caseId);
