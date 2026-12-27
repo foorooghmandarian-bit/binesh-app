@@ -340,7 +340,7 @@ with sync_playwright() as p:
     ok(F.is_visible('#v-home') and F.locator('[data-tab=method], [data-go=method], #v-method').count() == 0, 'the method page is gone; a visit saved there opens on the first page')
     F.click('[data-tab=home]'); F.click('[data-tab=contact]'); F.wait_for_selector('#v-contact:not([hidden]) .lrow')
     hrefs = F.evaluate("[...document.querySelectorAll('#v-contact a')].map(a => [a.href, a.target, a.rel])")
-    ok([h[0] for h in hrefs] == ['https://www.instagram.com/foorooghmand/', 'https://wa.me/989023507918'] and all(h[1] == '_blank' and 'noopener' in h[2] for h in hrefs) and '0902 350 7918' in F.inner_text('#v-contact') and F.locator('#v-contact .page button').count() == 0, 'contact page: his Instagram and his WhatsApp, and nothing else')
+    ok([h[0] for h in hrefs] == ['https://www.instagram.com/foorooghmand/', 'https://wa.me/989023507918', 'mailto:Azno.psy@gmail.com'] and all(h[1] == '_blank' and 'noopener' in h[2] for h in hrefs[:2]) and 'از طریقِ ایمیل' in F.inner_text('#v-contact .help') and '0902 350 7918' in F.inner_text('#v-contact') and F.locator('#v-contact .page button').count() == 0, 'contact page: his Instagram, his WhatsApp, and under them the address for problems, questions and comments')
     shot(F, 'M13-contact', True)
 
     # ---- E: failures speak plainly; urgent material is handled as urgent

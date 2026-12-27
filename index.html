@@ -283,6 +283,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .field.code{font:600 32px/1.5 var(--fe);letter-spacing:.34em;text-align:center;padding-left:.34em;font-feature-settings:"tnum"}
 
 /* ---------- therapists, contact ---------- */
+.help{margin-top:24px;font-size:16px;line-height:2.1;color:var(--soft);text-wrap:pretty}.help a{display:block;width:fit-content;margin-top:2px;padding:6px 0;color:var(--ink);font-weight:500;font-size:17px;text-decoration:underline;text-decoration-color:var(--main);text-underline-offset:7px;overflow-wrap:anywhere}
 /* the same cards on their own page, under «کار با درمانگر» and in the form; the whole card is the button, marked like the tiles of the four choices */
 .who2>.cap{text-wrap:balance}.who2>.hint{text-wrap:pretty}.who2>.cap+.hint{margin-top:4px}.who2>.hint+.tps{margin-top:16px}.tps{display:grid;gap:14px}
 .tp{position:relative;padding:0 18px 18px;border-radius:26px;box-shadow:inset 0 0 0 1px var(--hair2);transition:box-shadow .25s var(--ease)}.step .tp{background:rgba(255,255,255,.5)}.tp.on{box-shadow:inset 0 0 0 3px var(--deep)}
@@ -1880,9 +1881,10 @@ function paintTeam() {
     + '<div class="kv">' + (x.facts || []).map(f => '<div><small>' + esc(f[0]) + '</small><p>' + esc(f[1]) + '</p></div>').join('') + '</div></article>').join('');
   for (const b of $$('[data-want]')) { const on = b.dataset.want === S.form.want; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.parentNode.classList.toggle('on', on); }
 }
+const HELP = INFO.help || {}; // without an address there is nothing to point to
 function renderContact() {
   if (sig.contact) return; sig.contact = 1;
-  $('#contactBody').innerHTML = '<div class="rows">' + (INFO.contact || []).map(x => out(x.url, '<span class="lt">' + esc(x.name) + '<small>' + (x.note ? '<span class="nt">' + esc(x.note) + '</span> ' : '') + (x.at ? '<span class="ltr">' + esc(x.at) + '</span>' : '') + '</small></span>' + CHEV, 'lrow')).join('') + '</div>';
+  $('#contactBody').innerHTML = '<div class="rows">' + (INFO.contact || []).map(x => out(x.url, '<span class="lt">' + esc(x.name) + '<small>' + (x.note ? '<span class="nt">' + esc(x.note) + '</span> ' : '') + (x.at ? '<span class="ltr">' + esc(x.at) + '</span>' : '') + '</small></span>' + CHEV, 'lrow')).join('') + '</div>' + (HELP.mail ? '<p class="help">' + esc(HELP.text) + ' <a class="ltr" href="mailto:' + esc(HELP.mail) + '">' + esc(HELP.mail) + '</a></p>' : '');
 }
 function renderAnalysis() {
   const c = getCase(S.caseId);
