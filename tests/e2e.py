@@ -239,6 +239,28 @@ with sync_playwright() as p:
     D.go_back(); D.wait_for_selector('#v-archive:not([hidden])'); D.click('#v-archive [data-form] >> nth=1'); D.wait_for_selector('#v-form:not([hidden]) .said')
     ok(STORY_C in D.inner_text('#v-form .said') and '+49 170 0000000' in D.inner_text('#v-form .kv'), 'a form sent on its own is in the archive too')
 
+    # ---- R: how much one can tell: 15 minutes, 1500 words. The clock of this phone can jump ahead; its microphone and its screen are watched
+    ctxR, R = new_page(browser, 'R')
+    ctxR.add_init_script('''{ const n = Date.now; window.skew = 0; Date.now = () => n() + window.skew;
+      const m = navigator.mediaDevices, g = m.getUserMedia.bind(m); m.getUserMedia = async c => (window.mic = await g(c));
+      window.screenOn = 0; Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { window.screenOn++; return { addEventListener() {}, release: async () => { window.screenOn--; } }; } } }); }''')
+    R.goto(BASE); R.evaluate("localStorage.setItem('binesh-consent', '1')"); R.reload(); R.wait_for_load_state('networkidle'); tell(R)
+    ok('تا ۱۵ دقیقه' in R.inner_text('#bigMic') and R.inner_text('#wordCap') == 'تا ۱۵۰۰ کلمه', 'both limits are written where one speaks and where one writes')
+    def speak(): R.click('#bigMic'); R.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000); R.wait_for_timeout(1600)
+    speak(); ok('از ۱۵:۰۰' in R.inner_text('#recTime') and R.evaluate('screenOn') == 1 and 'تا ۱۵ دقیقه' not in R.inner_text('#bigMic'), 'while speaking: how long, out of how much; the screen stays on')
+    R.evaluate('void (window.skew = 400000)'); R.wait_for_timeout(500); R.click('#recCancel'); ok(R.is_visible('#recDone') and 'یه بارِ دیگه بزن' in R.inner_text('#toast'), 'one tap does not throw a long recording away')
+    R.evaluate("void mic.getTracks()[0].dispatchEvent(new Event('ended'))"); R.wait_for_selector('[data-clips="story"] .cst:text("ذخیره شد")', timeout=15000)
+    ok('ضبط قطع شد' in R.inner_text('#toast') and '۶:۴' in R.inner_text('[data-clips="story"] .clen') and R.evaluate('screenOn') == 0, 'a call that takes the microphone away: what was said until then is kept')
+    speak(); left = R.inner_text('#recTime').split('از')[1].strip(); ok(left.startswith('۸:'), f'the next recording has what is left of the 15 minutes {left}')
+    R.evaluate('void (window.skew += 460000)'); R.wait_for_timeout(500); ok('کمتر از یه دقیقه' in R.inner_text('#recLabel'), 'the last minute is announced'); shot(R, 'M21-last-minute')
+    R.evaluate('void (window.skew += 60000)'); R.wait_for_function("document.querySelectorAll('[data-clips=\"story\"] .cst').length === 2 && [...document.querySelectorAll('[data-clips=\"story\"] .cst')].every(e => e.textContent === 'ذخیره شد')", timeout=15000)
+    ok('۱۵ دقیقه شد' in R.inner_text('#toast') and 'سقفِ صدا پر شد' in R.inner_text('#micHint'), 'at 15 minutes it stops by itself, and the recording is kept'); R.click('#bigMic'); R.wait_for_timeout(400)
+    ok(R.is_hidden('#recBar') and 'پر شده' in R.inner_text('#toast'), 'then there is no more to record')
+    X = '[data-unclip] >> nth=0'; R.click(X); one = R.locator('[data-clips="story"] .clip').count(); R.click(X); ok((one, R.locator('[data-clips="story"] .clip').count()) == (2, 1) and R.inner_text('#micHint').startswith('اگه حرفی مونده'), 'a long recording needs two taps to go; then there is room again')
+    R.fill('#story', ' '.join(['حرف'] * 1350)); ok(R.inner_text('#wordCap') == '۱۵۰ کلمه مونده', 'near the end the page counts the words that are left')
+    R.fill('#story', ' '.join(['حرف'] * 1512)); ok(R.inner_text('#wordCap') == '۱۲ کلمه زیادیه', 'and the words that are too many'); R.click('#s1next'); ok(R.is_visible('#v-tell') and '۱۲ کلمه از سقف بیشتره' in R.inner_text('#s1Msg'), 'nothing is cut silently: it asks to shorten the text')
+    R.fill('#story', ' '.join(['حرف'] * 1500)); R.click('#s1next'); R.wait_for_selector('#v-choose:not([hidden])'); ok(True, 'exactly 1500 words may go on'); ctxR.close()
+
     # ---- F: the first page and the choices, in detail
     ctxF, F = new_page(browser, 'F')
     TOP = "document.querySelector('.capn').getBoundingClientRect().top"

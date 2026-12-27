@@ -117,7 +117,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 .mic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .mic.on .mici{display:none}
 .mic span{font:500 13.5px/1.6 var(--f);color:var(--paper);max-width:112px;text-align:center}
-.mic .mtime{font:600 30px/1 var(--fh);max-width:none}.mic .mtime:empty{display:none}
+.mic .mtime{font:600 30px/1 var(--fh);max-width:none}.mic .mtime:empty{display:none}.mic small{font:400 12px/1 var(--f);color:rgba(247,245,240,.84);margin-top:-5px}
 .flat .mic{background:var(--deep)}
 .minimic{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair2);background:none;display:grid;place-items:center;padding:0;color:var(--ink);flex:none;transition:transform .12s linear,background .2s,color .2s}
 .minimic.on{background:var(--btn);border-color:var(--btn);color:var(--btnink);transform:scale(calc(1 + var(--lvl) * .16))}
@@ -170,7 +170,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden}.field::placeholder{
 /* ---------- choosing ---------- */
 .step{padding-top:calc(94px + env(safe-area-inset-top));padding-bottom:calc(136px + env(safe-area-inset-bottom));min-height:100svh}
 .sub{font-size:15.5px;line-height:2;color:var(--soft);margin-top:4px;max-width:24em}
-.or{font:400 14px/1.8 var(--f);color:var(--mute)}
+.or{font:400 14px/1.8 var(--f);color:var(--mute)}.write .or{display:flex;justify-content:space-between;gap:14px}#wordCap{white-space:nowrap}#wordCap.over{font-weight:500;color:var(--ink)}
 .prow{display:flex;gap:14px;align-items:end;margin-top:10px}.prow .field{flex:1;width:auto}.prow .btn{flex:none}
 .past{margin-top:56px}.past h3{font:600 17px/1.7 var(--fh);color:var(--ink);margin-bottom:12px}
 .clips{display:grid;margin-top:14px}.clips:empty{display:none}
@@ -320,7 +320,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 @media (max-width:345px){.intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar:not(.up) #recLabel{display:none}.svc .ck{width:24px;height:24px;left:12px;bottom:12px}}
 @media (max-height:600px) and (max-width:759px){
   .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
-  .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:12.5px;line-height:1.45;max-width:62px}
+  .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:11.5px;line-height:1.45;max-width:84px}.tell .mic small{font-size:11px;margin-top:0}
 }
 /* ---------- wide screens ---------- */
 @media (min-width:760px){
@@ -405,11 +405,11 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
         <div id="pairNote" role="status"></div>
       </div>
       <div class="talk">
-        <button class="mic" type="button" data-mic="story" data-iris id="bigMic" aria-label="بزن و حرف بزن"><svg class="mici" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg><span class="mtime" id="micTime"></span><span id="micTxt" aria-live="polite">بزن و حرف بزن</span></button>
+        <button class="mic" type="button" data-mic="story" data-iris id="bigMic" aria-label="بزن و حرف بزن"><svg class="mici" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg><span class="mtime" id="micTime"></span><span id="micTxt" aria-live="polite">بزن و حرف بزن</span><small id="micMax">تا ۱۵ دقیقه</small></button>
       </div>
       <div class="write">
         <div class="clips" data-clips="story"></div>
-        <p class="or" id="micHint">یا اگه راحت‌تری، بنویس</p>
+        <p class="or"><span id="micHint">یا اگه راحت‌تری، بنویس</span><span id="wordCap">تا ۱۵۰۰ کلمه</span></p>
         <textarea dir="auto" class="field" id="story" rows="1" placeholder="چی شده، از کِی شروع شده و چه حسی داری؟" aria-label="مشکلت با حرفای خودت"></textarea>
         <p class="hint" id="kbHint" style="margin-top:14px" hidden>تو این مرورگر ضبط کار نمی‌کنه؛ میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن، خودش می‌نویسه.</p>
         <div class="msg" id="s1Msg" role="alert"></div>
@@ -902,7 +902,9 @@ function needConsent(fn) {
 }
 
 // ---------- voice: record and save ----------
-const MAXREC = 300;
+const MAXREC = 15 * 60; // seconds for one story, all its recordings together; it stands under the microphone
+const MAXWORDS = 1500, MAXLETTERS = 12000; // it stands over the line to write on; the server keeps as many letters (MAX_TYPED in src/api.ts), so nothing is cut without a word
+const wordsLeft = s => Math.min(MAXWORDS - (s.match(/\S+/g) || []).length, Math.floor((MAXLETTERS - s.length) / 8));
 const canRecord = () => !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.isSecureContext !== false);
 function pickType() {
   for (const t of ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm']) { try { if (MediaRecorder.isTypeSupported(t)) return t; } catch (e) {} }
@@ -912,6 +914,7 @@ let cur = null, starting = false, ups = 0, meterCtx = null, meterRaf = 0, recTic
 const blobs = new Map(), raws = new Map(), player = new Audio();
 let playingId = '';
 const voicesOf = t => t === 'fProblem' ? S.form.voices : S.draft.voices;
+const recLeft = t => Math.max(0, MAXREC - voicesOf(t).reduce((s, v) => s + (v.dur || 0), 0));
 const hasVoice = () => S.draft.voices.some(v => v.path);
 const storyReady = () => S.draft.story.trim().length >= 20 || hasVoice();
 const begun = () => S.draft.story.trim().length > 1 || hasVoice();
@@ -922,9 +925,25 @@ function micClick(target, b) {
   if (!needConsent(() => recStart(target))) return;
   recStart(target);
 }
+let awake = null; // the screen stays on while someone speaks: a phone that goes to sleep stops listening
+async function stayAwake(on) {
+  try {
+    if (!on) { const a = awake; awake = null; if (a) await a.release(); return; }
+    if (awake || !navigator.wakeLock) return;
+    awake = await navigator.wakeLock.request('screen'); awake.addEventListener('release', () => { awake = null; });
+    if (!cur) stayAwake(false);
+  } catch (e) { awake = null; }
+}
+let twice = { key: '', at: 0 };
+function sure(key, msg) { // a long recording is not thrown away with one tap
+  if (twice.key === key && Date.now() - twice.at < 5000) { twice.key = ''; return true; }
+  twice = { key, at: Date.now() }; toast(msg); return false;
+}
 async function recStart(target) {
   if (starting) return;
   if (cur) recStop(true);
+  const room = recLeft(target);
+  if (room < 3) { toast('سقفِ ۱۵ دقیقه پر شده. اگه حرفی مونده، بنویسش.'); return; }
   const AC = window.AudioContext || window.webkitAudioContext;
   let ctx = null; try { ctx = AC ? new AC() : null; } catch (e) {}
   starting = true; paintRec();
@@ -936,17 +955,18 @@ async function recStart(target) {
     return;
   }
   starting = false;
-  const type = pickType();
+  const type = pickType(), rate = /opus/.test(type) ? 32000 : 48000; // enough for speech, and small enough to send from a slow line
   let mr;
-  try { mr = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 48000 } : { audioBitsPerSecond: 48000 }); }
+  try { mr = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: rate } : { audioBitsPerSecond: rate }); }
   catch (e) { try { mr = new MediaRecorder(stream); } catch (e2) { stream.getTracks().forEach(t => t.stop()); if (ctx) ctx.close().catch(() => {}); toast('ضبط شروع نشد. می‌تونی بنویسی.'); paintRec(); return; } }
-  const r = { target, mr, stream, chunks: [], t0: Date.now(), send: false, done: false, lv: [] };
+  const r = { target, mr, stream, chunks: [], t0: Date.now(), max: room, send: false, done: false, lv: [] };
+  const cutOff = () => { if (cur !== r) return; recStop(true); toast('ضبط قطع شد؛ تا همین‌جاش نگه داشته شد.'); }; // a call, or the phone took the microphone away
   mr.ondataavailable = ev => { if (ev.data && ev.data.size) r.chunks.push(ev.data); };
-  mr.onstop = () => finishRec(r);
+  mr.onstop = () => { cutOff(); finishRec(r); }; mr.onerror = cutOff; for (const x of stream.getTracks()) x.onended = cutOff;
   try { mr.start(1000); } catch (e) { stream.getTracks().forEach(t => t.stop()); if (ctx) ctx.close().catch(() => {}); toast('ضبط شروع نشد. می‌تونی بنویسی.'); paintRec(); return; }
   cur = r;
-  meter(ctx, stream);
-  recTick = setInterval(() => { if (cur && (Date.now() - cur.t0) / 1000 >= MAXREC) { recStop(true); toast('پنج دقیقه شد؛ این تیکه ذخیره شد. اگه حرفت مونده، دوباره بزن.'); } paintRec(); }, 250);
+  meter(ctx, stream); stayAwake(true);
+  recTick = setInterval(() => { if (cur && (Date.now() - cur.t0) / 1000 >= cur.max) { recStop(true); toast('۱۵ دقیقه شد و نگه داشته شد. اگه حرفی مونده، بنویسش.'); } paintRec(); }, 250);
   paintRec();
 }
 function meter(ctx, stream) {
@@ -968,7 +988,7 @@ function meter(ctx, stream) {
 }
 function recStop(send) {
   const r = cur; if (!r) return;
-  cur = null; r.send = send; IR.rest();
+  cur = null; r.send = send; IR.rest(); stayAwake(false);
   clearInterval(recTick); cancelAnimationFrame(meterRaf); document.documentElement.style.setProperty('--lvl', '0');
   if (meterCtx) { meterCtx.close().catch(() => {}); meterCtx = null; }
   try { if (r.mr.state !== 'inactive') r.mr.stop(); else finishRec(r); } catch (e) { finishRec(r); }
@@ -986,15 +1006,24 @@ function finishRec(r) {
   voicesOf(r.target).push(v); blobs.set(v.id, URL.createObjectURL(blob)); raws.set(v.id, blob); if (r.target === 'story') IR.shape(draftShape());
   sendVoice(v);
 }
+let upAt = 0; // how much of a long recording has gone up, 0 to 1
+function sendFile(fd) { // what fetch cannot say: how far it is
+  return new Promise((yes, no) => {
+    const x = new XMLHttpRequest(), h = hdrs(); x.open('POST', API); for (const k in h) x.setRequestHeader(k, h[k]);
+    x.upload.onprogress = e => { if (e.lengthComputable && e.total > 5e5) { upAt = e.loaded / e.total; paintRec(); } };
+    x.onload = () => { let j = null; try { j = JSON.parse(x.responseText); } catch (e) {} yes({ ok: x.status >= 200 && x.status < 300, status: x.status, j }); };
+    x.onerror = x.onabort = x.ontimeout = () => no({ code: 'offline' });
+    x.send(fd);
+  });
+}
 async function sendVoice(v) {
   const blob = raws.get(v.id); if (!blob) return;
-  v.state = 'up'; ups++; paintClips(); paintRec(); saveState();
+  v.state = 'up'; upAt = 0; ups++; paintClips(); paintRec(); saveState();
   try {
     if (!API) throw { code: 'not_ready' };
     const ext = /mp4|aac|m4a/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
     const fd = new FormData(); fd.append('token', TOKEN); fd.append('file', blob, 'voice.' + ext);
-    let res; try { res = await fetch(API, { method: 'POST', headers: hdrs(), body: fd }); } catch (e) { throw { code: 'offline' }; }
-    const j = await res.json().catch(() => null);
+    const res = await sendFile(fd), j = res.j;
     if (!res.ok || !j || j.error || !j.path) throw { code: (j && j.error) || 'http_' + res.status };
     v.path = String(j.path); v.state = 'saved'; raws.delete(v.id);
   } catch (e) { v.state = 'err'; toast(errText(e)); }
@@ -1009,6 +1038,8 @@ function whenVoiceDone(fn) {
   return false;
 }
 function unclip(id) {
+  const long = [...S.draft.voices, ...S.form.voices].find(v => v.id === id && v.dur > 20);
+  if (long && !sure(id, 'اگه می‌خوای این صدا پاک بشه، یه بارِ دیگه بزن.')) return;
   for (const list of [S.draft.voices, S.form.voices]) {
     const i = list.findIndex(v => v.id === id); if (i < 0) continue;
     const [v] = list.splice(i, 1);
@@ -1056,17 +1087,24 @@ async function loadKept() {
   catch (e) { for (const p of need) kept.set(p, 0); }
   paintKept();
 }
+function paintWords() { // the limit, and near the end how much room is left
+  const n = wordsLeft(S.draft.story), el = $('#wordCap');
+  el.textContent = n < 0 ? fa(-n) + ' کلمه زیادیه' : n < 200 ? fa(n) + ' کلمه مونده' : 'تا ' + fa(MAXWORDS) + ' کلمه';
+  el.classList.toggle('over', n < 0);
+}
 function paintRec() {
   for (const b of $$('[data-mic]')) b.classList.toggle('on', !!cur && b.dataset.mic === cur.target);
   const bar = $('#recBar'), secs = cur ? (Date.now() - cur.t0) / 1000 : 0;
-  if (cur) { bar.hidden = false; bar.classList.remove('up'); $('#recLabel').textContent = secs > MAXREC - 30 ? 'کمتر از نیم دقیقه مونده' : 'دارم ضبط می‌کنم'; $('#recTime').textContent = mmss(secs); }
-  else if (ups) { bar.hidden = false; bar.classList.add('up'); $('#recLabel').textContent = 'دارم صدات رو ذخیره می‌کنم…'; $('#recTime').textContent = ''; }
+  if (cur) { bar.hidden = false; bar.classList.remove('up'); $('#recLabel').textContent = secs > cur.max - 60 && cur.max > 90 ? 'کمتر از یه دقیقه مونده' : 'دارم ضبط می‌کنم'; $('#recTime').textContent = mmss(secs) + ' از ' + mmss(cur.max); }
+  else if (ups) { bar.hidden = false; bar.classList.add('up'); $('#recLabel').textContent = 'دارم صدات رو ذخیره می‌کنم…'; $('#recTime').textContent = upAt > 0 && upAt < 1 ? fa(Math.round(upAt * 100)) + '٪' : ''; }
   else bar.hidden = true;
   const on = !!cur && cur.target === 'story', saved = !on && !starting && !ups && hasVoice();
   document.body.classList.toggle('rec', !bar.hidden);
   $('#micTime').textContent = on ? mmss(secs) : '';
   $('#micTxt').textContent = on ? 'دارم گوش می‌دم' : starting ? 'یه لحظه…' : ups ? 'دارم ذخیره‌ش می‌کنم' : saved ? 'ذخیره شد' : 'بزن و حرف بزن';
-  $('#micHint').textContent = saved ? 'اگه حرفی مونده، دوباره بزن یا بنویس' : 'یا اگه راحت‌تری، بنویس';
+  $('#micMax').hidden = on || starting || ups > 0 || saved;
+  $('#micHint').textContent = !saved ? 'یا اگه راحت‌تری، بنویس' : recLeft('story') < 3 ? 'سقفِ صدا پر شد؛ اگه حرفی مونده، بنویس' : 'اگه حرفی مونده، دوباره بزن یا بنویس';
+  paintWords();
   $('#s1next').disabled = !begun() || !!cur || starting || ups > 0;
   const hero = $('#v-tell .hero'), was = hero.classList.contains('said'), now = !begun() && !ups ? false : was || hasVoice() || ups > 0 || !typing();
   if (was !== now) hero.classList.toggle('said', now);
@@ -1088,7 +1126,7 @@ function paintBusy(c) {
     li.className = i < at ? 'done' : i === at ? 'on' : '';
   }
   const ready = c ? PARTS.filter(x => p.parts.includes(x) && c[x]).length : 0;
-  const base = [4, 28, 52][at], span = [24, 24, 44][at], secs = [15, 25, 60][at];
+  const base = [4, 28, 52][at], span = [24, 24, 44][at], secs = [15 + (p.talk || 0) / 20, 25, 60][at];
   const f = 1 - Math.exp(-(Date.now() - (p.ts || Date.now())) / (secs * 500));
   $('#busy').style.setProperty('--up', (Math.min(97, base + span * Math.max(f, p.parts.length ? ready / p.parts.length : 0)) / 100).toFixed(3)); // the sun of the waiting page
 }
@@ -1141,7 +1179,7 @@ function finishJob(c, code) {
 async function startJob(parts, body, pairCode, opt) {
   const c = (await call('start', { parts, case: body, pairCode: pairCode || '' })).case;
   if (opt && opt.draft) keepShape(c.id, draftShape());
-  S.pending = Object.assign({ id: c.id, parts, wait: true, voiced: !!(body.voices && body.voices.length), draft: false, req: false, more: false, t0: Date.now(), miss: 0 }, opt || {});
+  S.pending = Object.assign({ id: c.id, parts, wait: true, voiced: !!(body.voices && body.voices.length), talk: MAXREC - recLeft('story'), draft: false, req: false, more: false, t0: Date.now(), miss: 0 }, opt || {});
   saveState();
   if (!c.job || c.job.state !== 'run') { finishJob(c, c.job && c.job.code); return c; }
   showBusy(); paintBusy(c); poll(1200);
@@ -1313,6 +1351,7 @@ async function wipe() {
   forget('1');
 }
 function forget(why) { // this phone starts again as a new one
+  recStop(false); raws.clear();
   clearTimeout(saveT); ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes', 'binesh-mail'].forEach(k => LS.del(k));
   try { sessionStorage.setItem('binesh-wiped', why); } catch (e) {}
   location.replace(location.pathname + location.search);
@@ -1423,6 +1462,7 @@ function back() {
 function toChoose() {
   if (!whenVoiceDone(toChoose)) return;
   if (!storyReady()) { $('#s1Msg').textContent = errText({ code: 'short' }); $('#story').focus(); return; }
+  const over = -wordsLeft(S.draft.story); if (over > 0) { $('#s1Msg').textContent = 'نوشته‌ت ' + fa(over) + ' کلمه از سقف بیشتره. یکم کوتاهش کن، یا بقیه‌ش رو با صدات بگو.'; $('#story').focus(); return; }
   if (!needConsent(toChoose)) return;
   $('#genMsg').textContent = ''; go('choose');
 }
@@ -1713,7 +1753,7 @@ document.addEventListener('click', e => {
   const ds = t.dataset;
   if (ds.mic) { micClick(ds.mic, t); return; }
   if (t.id === 'recDone') { recStop(true); return; }
-  if (t.id === 'recCancel') { recStop(false); toast('ضبط لغو شد.'); return; }
+  if (t.id === 'recCancel') { if (cur && Date.now() - cur.t0 > 20000 && !sure('rec', 'اگه می‌خوای این ضبط پاک بشه، یه بارِ دیگه بزن.')) return; recStop(false); toast('ضبط لغو شد.'); return; }
   if (ds.play) { playClip(ds.play); return; }
   if (ds.unclip) { unclip(ds.unclip); return; }
   if (ds.retry) { const v = S.draft.voices.concat(S.form.voices).find(x => x.id === ds.retry); if (v) sendVoice(v); return; }
@@ -1782,7 +1822,8 @@ window.addEventListener('popstate', () => {
   $('#consent').hidden = true; $('#wipeSheet').hidden = true; $('#askSheet').hidden = true; back();
 });
 window.addEventListener('hashchange', () => { if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; } const l = linkIn(); if (l !== null) openLink(l); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) return; checkPairs(); if (S.pending) poll(0); else if (AC.on && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
+window.addEventListener('beforeunload', e => { if (cur || ups || raws.size) { e.preventDefault(); e.returnValue = ''; } }); // a recording that is not on the server yet
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (cur) stayAwake(true); checkPairs(); if (S.pending) poll(0); else if (AC.on && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
 
 // ---------- start ----------
 function restore() {

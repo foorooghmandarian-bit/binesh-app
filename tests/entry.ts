@@ -1,7 +1,7 @@
 // Test entry: fakes Claude, ElevenLabs and a mail server (:8465), exposes test hooks on :8001, then runs the real Binesh API on :8000.
 // BG=1 gives the function a fake EdgeRuntime.waitUntil so the background-job path is exercised.
 import { BREAK, DB, FILES } from "./mock-supabase.ts";
-export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok" };
+export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "" };
 export const LOG: { prompts: { kind: string; system: string; user: string; model: string; effort: string; version: string }[]; stt: { model: string; lang: string; size: number; type: string }[] } = { prompts: [], stt: [] };
 if (Deno.env.get("BG") === "1") (globalThis as any).EdgeRuntime = { waitUntil(_p: Promise<unknown>) {} };
 const realFetch = globalThis.fetch;
@@ -91,7 +91,7 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     if (FLAGS.stt === "busy") return new Response('{"detail":"try later"}', { status: 503 });
     if (FLAGS.stt === "old" && fd.get("model_id") !== "scribe_v2") return new Response('{"detail":{"status":"invalid_model_id"}}', { status: 400 });
     await sleep(300);
-    return new Response(JSON.stringify({ language_code: "fa", text: HEARD }), { headers: { "content-type": "application/json" } });
+    return new Response(JSON.stringify({ language_code: "fa", text: FLAGS.talk ? HEARD + " حرف".repeat(+FLAGS.talk) + " و این آخرِ حرفمه" : HEARD }), { headers: { "content-type": "application/json" } });
   }
   return realFetch(input, init);
 };

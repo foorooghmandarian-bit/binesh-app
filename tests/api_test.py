@@ -17,11 +17,13 @@ def call(action, tok, ip='203.0.113.7', **body):
         with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read())
     except urllib.error.HTTPError as e:
         return {'http': e.code, **json.loads(e.read() or b'{}')}
-def upload(tok):
-    b = '----x' + uuid.uuid4().hex
-    data = (f'--{b}\r\nContent-Disposition: form-data; name="token"\r\n\r\n{tok}\r\n--{b}\r\nContent-Disposition: form-data; name="file"; filename="v.webm"\r\nContent-Type: audio/webm\r\n\r\n').encode() + open('/tmp/t.webm', 'rb').read() + f'\r\n--{b}--\r\n'.encode()
+def upload(tok, size=0): return uploaded(tok, size)['path']
+def uploaded(tok, size=0): # size: filled up to so many bytes
+    b = '----x' + uuid.uuid4().hex; voice = open('/tmp/t.webm', 'rb').read(); voice += b'\0' * max(0, size - len(voice))
+    data = (f'--{b}\r\nContent-Disposition: form-data; name="token"\r\n\r\n{tok}\r\n--{b}\r\nContent-Disposition: form-data; name="file"; filename="v.webm"\r\nContent-Type: audio/webm\r\n\r\n').encode() + voice + f'\r\n--{b}--\r\n'.encode()
     req = urllib.request.Request(API, data=data, headers={'content-type': 'multipart/form-data; boundary=' + b})
-    return json.loads(urllib.request.urlopen(req).read())['path']
+    try: return json.loads(urllib.request.urlopen(req).read())
+    except urllib.error.HTTPError as e: return {'http': e.code, **json.loads(e.read() or b'{}')}
 def new_id(): return 't' + secrets.token_hex(6)
 def tok(): return secrets.token_hex(24)
 def wait(t, cid, secs=25):
@@ -295,6 +297,25 @@ hook('?maillogin='); ok(call('me', X)['mail'] is False and call('mailCode', tok(
 q = urllib.parse.quote; hook('?mailodd=' + q('Gmail app password') + '&value=' + q('abcd efgh ijkl mnop')); hook('?mailodd=' + q('my gmail') + '&value=' + q('codes@azno.test'))
 ok(call('me', X)['mail'] and call('mailCode', tok(), mail='x3@example.com', ip='198.51.100.3').get('ok'), 'e-mail: a mailbox saved in two secrets with names of their own is found')
 hook('?mailodd=' + q('my gmail')); hook('?mailodd=' + q('Gmail app password')); hook('?mailodd=' + q('codes@azno.test') + '&value=abcdefghijklmnop'); r = [call('me', X)['mail']]; hook('?mailodd=' + q('codes@azno.test')); hook('?maillogin=' + q('codes@azno.test : abcd efgh ijkl mnop')); r.append(call('mailCode', tok(), mail='x4@example.com', ip='198.51.100.3').get('ok')); ok(r == [True, True], 'e-mail: so is one whose name is the address, and one with a colon between the two')
+hook('?reset=1&slow=500')
+
+# 8c. how much one can tell: 1500 words, 15 minutes. What the page promises has to arrive whole
+L = tok(); long = ' '.join(['ماجراش'] * 1499 + ['تهِ‌نوشته‌ام']); cl = new_id()
+call('start', L, case={'id': cl, 'story': long}, parts=['analysis']); cw = wait(L, cl); pr = [x['user'] for x in hook()['LOG']['prompts']]
+ok(len(long.split()) == 1500 and cw['story'] == long and all('تهِ‌نوشته‌ام' in x for x in pr[-2:]), '1500 words arrive whole, to the last one')
+hook('?talk=2400'); vl = upload(L, 6 * 1024 * 1024); cl = new_id(); n = len(hook()['LOG']['prompts']); seen = []
+call('start', L, case={'id': cl, 'story': '', 'voices': [vl]}, parts=['analysis']); end = time.time() + 20
+while time.time() < end:
+    c = call('status', L, caseId=cl)['case']; s = c['job'].get('step'); seen += [s] if not seen or seen[-1] != s else []
+    if c['job']['state'] != 'run': break
+    time.sleep(.1)
+pr = [x['user'] for x in hook()['LOG']['prompts']][n:]; hook('?talk=')
+ok(c.get('analysis') and len(pr) == 2 and all('و این آخرِ حرفمه' in x for x in pr) and hook()['LOG']['stt'][-1]['size'] > 6e6, 'a quarter of an hour of speech is heard to its end')
+if mode == 'bg': ok(seen[-3:] == ['hear', 'think', 'write'], f'hearing, understanding and writing follow each other, each in a run of its own {seen}')
+ok('path' in uploaded(L, 16 * 1024 * 1024) and uploaded(L, 21 * 1024 * 1024).get('error') == 'too_big', 'a recording may have 20 MB, enough for 15 minutes in any browser')
+ok(call('_think', L, dev='x', id=cl, k='wrong').get('http') == 403 and call('_write', L, dev='x', id=cl, k='wrong').get('http') == 403, 'nobody but the server itself can move a job on')
+rq = call('request', L, form={'name': 'تست', 'contact': '@t', 'problem': long, 'caseId': cl}); adm = call('adminList', L, key='test-admin')['requests'][0]
+ok(rq.get('ok') and adm['problem'] == long and adm['heard'].endswith('و این آخرِ حرفمه'), 'the form, and what was said, reach #admin whole')
 hook('?reset=1&slow=500')
 
 # 9. limits

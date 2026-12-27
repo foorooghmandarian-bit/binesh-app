@@ -41,6 +41,8 @@ const LIM_VOICE = +env("DAILY_VOICE_PER_DEVICE", "25");
 const LIM_VOICE_IP = +env("DAILY_VOICE_PER_IP", "150");
 const LIM_VOICE_ALL = +env("DAILY_VOICE_TOTAL", "300");
 const LIM_MAIL_ALL = +env("DAILY_MAIL_TOTAL", "300"); // Gmail itself stops at about 500 a day
+const MAX_TYPED = 12_000; // letters of a typed story. The page says 1500 words: they always fit in here, nothing is cut without a word
+const MAX_HEARD = 24_000; // letters of what was said. The page stops at 15 minutes, about 2000 words; fast speakers fit in as well
 const STALE = 170_000; // a job step that has not moved for this long is dead (the platform stops a function at 150 s)
 
 const CORS = {
@@ -150,7 +152,7 @@ let voiceDenied = false;
 async function transcribe(path: string): Promise<string> {
   const key = voiceKey();
   if (!key) return "";
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45_000); // hearing and understanding share one 150 s run
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 120_000); // hearing has a run of its own (150 s): a quarter of an hour of speech takes its time
   try {
     const { data, error } = await SB.storage.from("voices").download(path);
     if (error || !data) { console.error("voice download", path, error); return ""; }
@@ -173,7 +175,7 @@ async function transcribe(path: string): Promise<string> {
     }
     voiceDenied = r.status === 401 || r.status === 403; // the key is wrong or has no permission for speech to text
     if (!r.ok) { console.error("speech-to-text", r.status, (await r.text()).slice(0, 400)); return ""; }
-    return str((await r.json()).text, 8000);
+    return str((await r.json()).text, MAX_HEARD);
   } catch (e) { console.error("speech-to-text", e); return ""; }
   finally { clearTimeout(timer); }
 }
@@ -309,7 +311,7 @@ Safety (the formulation's "risk" and "flags")
 Output: one JSON object and nothing else, in exactly the shape the task gives; no markdown. Set "risk" to "high", "watch" or "none" by your own reading of the material: it may be higher than the formulation's, never lower.`;
 
 function sideText(d: Any, tag: string) {
-  const typed = str(d.story, 8000), heard = str(d.heard, 16000);
+  const typed = str(d.story, MAX_TYPED), heard = str(d.heard, MAX_HEARD);
   return tag
     + (typed ? '\nWhat they wrote:\n"""' + typed + '"""' : "")
     + (heard ? '\nWhat they said in voice notes (automatic transcript, may contain mistakes):\n"""' + heard + '"""' : "");
@@ -670,8 +672,18 @@ async function idle(id: string) {
 }
 
 // ---------- the pipeline ----------
-// A: hear + understand, then hand the writing to a fresh run of this function (each run may last 150 s).
-async function runA(dev: string, id: string, k: string) {
+// Hear, understand, write: each hands the job on to a fresh run of this function (a run may last 150 s). False = nobody took it, go on here.
+async function handOn(action: "_think" | "_write", dev: string, id: string, k: string) {
+  if (!BG) return false;
+  try {
+    const key = env("SUPABASE_ANON_KEY");
+    const r = await fetch(SELF, { method: "POST", headers: { "content-type": "application/json", apikey: key, authorization: "Bearer " + key }, body: JSON.stringify({ action, dev, id, k }) });
+    if (!r.ok) console.error("handover", action, r.status, (await r.text()).slice(0, 200));
+    return r.ok;
+  } catch (e) { console.error("handover", action, e); return false; }
+}
+// A: hear, then understand. "listened" = the voices have had their turn already.
+async function runA(dev: string, id: string, k: string, listened = false) {
   let c = await getCase(dev, id);
   if (!c || c.job?.k !== k) return;
   const job0 = c.job;
@@ -681,27 +693,19 @@ async function runA(dev: string, id: string, k: string) {
     return next;
   };
   try {
-    if (arr(c.voices).length && !c.heard) {
+    if (!listened && arr(c.voices).length && !c.heard) {
       const heard = (await Promise.all(arr(c.voices).map(transcribe))).filter(Boolean).join("\n\n");
       c = await step("think", { heard });
+      if (heard && await handOn("_think", dev, id, k)) return;
     }
-    if (str(c.story, 8000).length < 10 && !str(c.heard, 100)) throw new Fail(!arr(c.voices).length ? "short" : voiceKey() && !voiceDenied ? "unheard" : "voice_off", 422);
+    if (str(c.story, 100).length < 10 && !str(c.heard, 100)) throw new Fail(!arr(c.voices).length ? "short" : voiceKey() && !voiceDenied ? "unheard" : "voice_off", 422);
     if (!c.fx) {
       const fx = cleanFx(await claude({ system: SYS_UNDERSTAND, user: userUnderstand(c, await partnerOf(c)), max: 6000, effort: EFFORT_UNDERSTAND, ms: 78_000 }));
       if (!fx.enough) throw new Fail("thin", 422);
       if (c.couple && (unsafe(fx) || fx.risk === "high")) throw new Fail("solo", 422);
       c = await step("write", { fx, title: fx.title || c.title || "", topic: c.topic || fx.topic, area: c.couple ? "rel" : fx.area, level: fx.level }, fx.risk);
     } else c = await step("write");
-    let handed = false;
-    if (BG) {
-      try {
-        const key = env("SUPABASE_ANON_KEY");
-        const r = await fetch(SELF, { method: "POST", headers: { "content-type": "application/json", apikey: key, authorization: "Bearer " + key }, body: JSON.stringify({ action: "_write", dev, id, k }) });
-        handed = r.ok;
-        if (!r.ok) console.error("handover", r.status, (await r.text()).slice(0, 200));
-      } catch (e) { console.error("handover", e); }
-    }
-    if (!handed) await runB(dev, id, k);
+    if (!await handOn("_write", dev, id, k)) await runB(dev, id, k);
   } catch (e) {
     if (!(e instanceof Fail)) console.error(e);
     await patch(dev, id, { job: { ...job0, state: "fail", code: e instanceof Fail ? e.code : "server", failed: job0.parts, t: Date.now() } }).catch((x) => console.error(x));
@@ -826,7 +830,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     let c = await getCase(dev, id);
     if (running(c)) return out({ case: strip(c) });
     if (!c) {
-      const story = str(inp.story, 8000), voices = ownVoices(dev, inp.voices, 10, raw);
+      const story = str(inp.story, MAX_TYPED), voices = ownVoices(dev, inp.voices, 10, raw);
       if (story.length < 10 && !voices.length) throw new Fail("short");
       c = {
         id, createdAt: Number(inp.createdAt) || Date.now(), story, heard: "", fx: null, title: "", topic: "", area: "self", level: "",
@@ -889,7 +893,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
 
   async request(dev, b, _ip, raw) {
     const f = b.form || {};
-    const name = str(f.name, 80), contact = str(f.contact, 120), problem = str(f.problem, 6000);
+    const name = str(f.name, 80), contact = str(f.contact, 120), problem = str(f.problem, MAX_TYPED);
     let voices = ownVoices(dev, f.voices, 10, raw);
     const cid = str(f.caseId, 40);
     const c = cid ? await getCase(dev, cid) : null;
@@ -997,7 +1001,7 @@ const admin: Record<string, (b: Body) => Promise<Response>> = {
         id: r.id, type: r.type, name: r.name, contact: r.contact, problem: r.problem, times: r.times, want: r.want || "", status: r.status, therapist: r.therapist, at: r.created_at, audio,
         risk: maxRisk(r.risk || "none", c?.risk || "none"), level: c?.fx?.level || "", flags: c?.fx?.flags || [],
         context: c ? [c.title, c.fx?.gist || c.analysis?.summary].filter(Boolean).join(" — ").slice(0, 1200) : "",
-        heard: c ? str(c.heard, 3000) : "",
+        heard: c ? str(c.heard, MAX_HEARD) : "",
       });
     }
     return out({ requests: list });
@@ -1017,7 +1021,7 @@ async function voice(req: Request) {
   const dev = await ownerOf(await deviceOf(form.get("token")));
   const file = form.get("file");
   if (!(file instanceof File) || file.size < 500) throw new Fail("file");
-  if (file.size > 10 * 1024 * 1024) throw new Fail("too_big");
+  if (file.size > 20 * 1024 * 1024) throw new Fail("too_big"); // 15 minutes are about 4 MB; a browser that ignores the bitrate we ask for sends up to 15
   const ip = await ipOf(req);
   if ((await bump("voice:" + dev)) > LIM_VOICE) throw new Fail("limit", 429);
   if (ip && (await bump("voice:" + ip)) > LIM_VOICE_IP) throw new Fail("limit", 429);
@@ -1038,11 +1042,11 @@ Deno.serve(async (req) => {
     if ((req.headers.get("content-type") || "").startsWith("multipart/form-data")) return await voice(req);
     const b: Body = await req.json().catch(() => ({}));
     const a = String(b.action || "");
-    if (a === "_write") { // this function calling itself to continue a job; the job's key is the pass
+    if (a === "_write" || a === "_think") { // this function calling itself to continue a job; the job's key is the pass
       const dev = str(b.dev, 60), id = str(b.id, 40), k = str(b.k, 60);
       const c = await getCase(dev, id);
       if (!k || !c || c.job?.k !== k) return fail("job", 403);
-      const w = bg(runB(dev, id, k));
+      const w = bg(a === "_think" ? runA(dev, id, k, true) : runB(dev, id, k));
       if (w) await w;
       return out({ ok: true }, 202);
     }
