@@ -8,7 +8,7 @@ window.AZNO = {
       id: 'arian-foroughmand', name: 'آرین فروغمند', role: 'روان‌شناس و بنیان‌گذارِ «از نو»', photo: '',
       facts: [
         ['تحصیلات', 'دانش‌آموخته‌ی روان‌شناسی از دانشگاه میلانو-بیکوکا'],
-        ['سابقه', 'دو سال تحتِ نظارتِ دکتر آذرخش مکری']
+        ['سابقه', 'دو سال، تحتِ نظارتِ دکتر آذرخش مکری']
       ]
     }
   ],
@@ -16,6 +16,6 @@ window.AZNO = {
   // «ارتباط با ما»: only these two, his wish (27 Dec 2026). The number opens a chat in WhatsApp, so people can leave a message.
   contact: [
     { name: 'اینستاگرام', note: 'فروغمند', at: '@foorooghmand', url: 'https://www.instagram.com/foorooghmand/' },
-    { name: 'واتساپ', note: 'پیام بذار', at: '0902 350 7918', url: 'https://wa.me/989023507918' }
+    { name: 'واتساپ', note: '', at: '0902 350 7918', url: 'https://wa.me/989023507918' }
   ]
 };

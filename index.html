@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>از نو | AZNO</title>
-<meta name="description" content="از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده تا قدمِ اول رو با هم برداریم.">
+<meta name="description" content="از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده، تا قدمِ اول رو با هم برداریم.">
 <meta name="theme-color" content="#F7F5F0">
 <meta property="og:title" content="از نو | AZNO">
-<meta property="og:description" content="از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده تا قدمِ اول رو با هم برداریم.">
+<meta property="og:description" content="از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده، تا قدمِ اول رو با هم برداریم.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -92,6 +92,7 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 .st{font:700 min(11.4vw,46px)/1.4 var(--fh);color:var(--ink)}
 .atitle{font:700 min(8vw,32px)/1.6 var(--fh);color:var(--ink);text-wrap:balance}
 .eyebrow{font:400 14px/1.7 var(--f);color:var(--mute);margin-bottom:8px}
+.atitle.kind{font-size:min(9.8vw,38px);line-height:1.5}.about{font:400 17px/1.95 var(--f);color:var(--soft);max-width:23em;margin-top:6px;text-wrap:balance}.about::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lemon);margin-inline-end:9px}
 .lead{font-size:16px;line-height:2.05;color:var(--soft)}
 .hint{font-size:13.5px;line-height:2;color:var(--faint)}
 .cap{font:600 21px/1.6 var(--fh);color:var(--ink)}
@@ -238,7 +239,11 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .pct{color:var(--soft)}.pct b{display:block;font:600 46px/1.35 var(--fh);color:var(--ink)}.pct b.w{font-size:32px;line-height:1.7}
 
 /* ---------- exercises ---------- */
-.grp{font:400 14px/1.8 var(--f);color:var(--faint);margin:44px 0 10px}
+.grp{font:600 25px/1.6 var(--fh);color:var(--ink);margin:56px 0 14px}.tip+.grp{margin-top:34px}
+/* where to tap: a lemon dot with a ring that opens now and then */
+.nt{margin-inline-end:10px}
+.tip{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;font-size:15.5px;line-height:1.95;color:var(--soft)}.tip b{font-weight:500;color:var(--ink)}
+.tip i{position:relative;width:44px;height:44px}.tip i::before,.tip i::after{content:"";position:absolute;inset:0;margin:auto;border-radius:50%}.tip i::before{width:16px;height:16px;background:var(--lemon)}.tip i::after{width:38px;height:38px;border:1.5px solid var(--deep);animation:tap 3.2s var(--ease) infinite}@keyframes tap{0%{transform:scale(.42);opacity:0}18%{opacity:.9}62%,to{transform:none;opacity:0}}@media (prefers-reduced-motion:reduce){.tip i::after{animation:none;opacity:.35}}
 .exrow{display:block;width:100%;text-align:right;padding:24px 0 22px;border:0;background:none;color:var(--ink)}
 .exrow>b{display:block;font:600 19.5px/1.7 var(--fh)}.exrow p{font-size:15px;line-height:2;color:var(--soft);margin-top:2px}
 .exrow .meta{display:flex;justify-content:space-between;gap:10px;font:400 13.5px/1.8 var(--f);color:var(--faint);margin-top:10px}
@@ -383,7 +388,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
           <ol>
             <li><b>میگی چی شده</b> <span>با صدای خودت یا با نوشتن</span></li>
             <li><b>انتخاب می‌کنی</b> <span>تحلیل، احتمالات، راه‌حل یا درمانگر</span></li>
-            <li><b>جواب می‌گیری</b> <span>و تو «مسیرِ من» برات می‌مونه</span></li>
+            <li><b>جواب می‌گیری</b> <span>و توی «مسیرِ من» برات می‌مونه</span></li>
           </ol>
         </div>
         <button class="btn" type="button" data-go="tell" id="toTell">روایتت رو بگو</button>
@@ -403,7 +408,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <div class="in hero">
       <div class="hd">
         <h1 class="st">روایتِ من</h1>
-        <p class="lead">از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده تا قدمِ اول رو با هم برداریم.</p>
+        <p class="lead">از هر جا که هستی، میشه از نو شروع کرد؛ بگو چی شده، تا قدمِ اول رو با هم برداریم.</p>
         <div id="tellExtra" hidden></div>
         <div id="pairNote" role="status"></div>
       </div>
@@ -414,7 +419,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
         <div class="clips" data-clips="story"></div>
         <p class="or"><span id="micHint">یا اگه راحت‌تری، بنویس</span><span id="wordCap">تا ۱۵۰۰ کلمه</span></p>
         <div class="words"><textarea dir="rtl" class="field" id="story" rows="1" placeholder="چی شده، از کِی شروع شده و چه حسی داری؟" aria-label="مشکلت با حرفای خودت"></textarea></div>
-        <p class="hint" id="kbHint" style="margin-top:14px" hidden>تو این مرورگر ضبط کار نمی‌کنه؛ میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن، خودش می‌نویسه.</p>
+        <p class="hint" id="kbHint" style="margin-top:14px" hidden>توی این مرورگر، ضبط کار نمی‌کنه. میکروفونِ کیبوردِ گوشی رو بزن و حرف بزن؛ خودش می‌نویسه.</p>
         <div class="msg" id="s1Msg" role="alert"></div>
       </div>
       <div class="dock"><button class="btn" type="button" id="s1next" disabled>ادامه</button></div>
@@ -432,17 +437,17 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><i class="ck" aria-hidden="true"></i><b>تحلیل</b><span>بدونی موضوع چیه</span></button>
       <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="consult"><i class="ck" aria-hidden="true"></i><b>احتمالات</b><span>راه‌های مختلفِ پیشِ روت</span></button>
       <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="plan"><i class="ck" aria-hidden="true"></i><b>راه‌حل</b><span>برنامه‌ی عملیِ قدم‌به‌قدم</span></button>
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="therapy" data-tone="night"><i class="ck" aria-hidden="true"></i><b>کار با درمانگر</b><span>جلسه با درمانگرِ مناسبت</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="therapy" data-tone="night"><i class="ck" aria-hidden="true"></i><b>کار با درمانگر</b><span>جلسه با درمانگرِ مناسبِ تو</span></button>
     </div>
     <div class="form" id="pickForm" hidden>
       <div class="who2">
         <h3 class="cap">برای قدم بعدی، همراه مناسب خودت را پیدا کن.</h3>
-        <p class="hint">روی درمانگری که می‌خوای بزن تا انتخابش کنی. اگه مطمئن نیستی، انتخاب نکن؛ آقای فروغمند درمانگرِ مناسبت رو پیدا می‌کنه.</p>
+        <p class="hint">روی درمانگری که می‌خوای، بزن تا انتخابش کنی. اگه مطمئن نیستی، انتخاب نکن؛ آقای فروغمند، درمانگرِ مناسبِ تو رو پیدا می‌کنه.</p>
         <div class="tps" data-team></div>
       </div>
       <div><label for="pName">اسمت</label><input dir="auto" class="field" id="pName" placeholder="یا یه اسمِ مستعار" autocomplete="name"></div>
       <div><label for="pContact">از کجا بهت پیام بدیم؟</label><input dir="auto" class="field" id="pContact" placeholder="آیدیِ تلگرام یا شماره‌ی واتساپ" autocomplete="off"></div>
-      <div><label for="pTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="pTimes" placeholder="مثلاً شنبه‌ها، عصر، به وقت ایران"></div>
+      <div><label for="pTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="pTimes" placeholder="مثلاً: شنبه‌ها عصر، به وقتِ ایران"></div>
     </div>
     <div class="msg" id="genMsg" role="alert"></div>
     <div class="dock"><button class="btn" type="button" id="s2next" disabled>ادامه</button></div>
@@ -463,13 +468,13 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div><label for="mailIn">ایمیلت</label><input class="field ltr" id="mailIn" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="name@example.com"></div>
       <div><div class="msg" id="mailMsg" role="status" style="margin:0 0 14px"></div>
       <button class="btn" type="submit" id="mailGo">کد رو بفرست</button></div>
-      <p class="hint">هر کی به این ایمیل دسترسی داشته باشه، مسیرت رو هم می‌تونه باز کنه؛ ایمیلی رو بزن که فقط دستِ خودته. فقط برای فرستادنِ همین کد ازش استفاده می‌کنیم.</p>
+      <p class="hint">هر کی به این ایمیل دسترسی داشته باشه، مسیرت رو هم می‌تونه باز کنه؛ ایمیلی رو بزن که فقط دستِ خودته. فقط برای فرستادنِ همین کد، ازش استفاده می‌کنیم.</p>
     </form>
     <form class="form" id="codeMail" novalidate hidden>
       <div><label for="codeNum">کدِ شش‌رقمی</label><input class="field ltr code" id="codeNum" inputmode="numeric" autocomplete="one-time-code" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>
       <div><div class="msg" id="codeNote" role="status" style="margin:0 0 14px"></div>
       <button class="btn" type="submit" id="codeGo">باز کن</button></div>
-      <div><p class="hint" id="codeJoin" style="margin-bottom:14px">هرچی رو همین گوشی گفتی هم میره تو همون مسیر.</p>
+      <div><p class="hint" id="codeJoin" style="margin-bottom:14px">هرچی روی همین گوشی گفتی هم، میره توی همون مسیر.</p>
       <p class="hint">کد نیومد؟ پوشه‌ی اسپم رو هم نگاه کن.</p>
       <div class="links"><button class="linkish" type="button" id="codeAgain">دوباره بفرست</button><button class="linkish" type="button" id="codeOther">یه ایمیلِ دیگه</button></div></div>
     </form>
@@ -481,8 +486,8 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <section class="view" id="v-exercise" hidden>
   <div id="exBody"></div>
   <div class="page" id="logBox"><div class="in">
-    <div class="sec"><h2>بعد از انجام دادن، یه خط بنویس چی شد</h2>
-    <textarea dir="rtl" class="field" id="logIn" placeholder="مثلاً: این بار گفتم نگران شدم، نه اینکه چرا دیر کردی." aria-label="یادداشتِ بعد از تمرین"></textarea>
+    <div class="sec"><h2>بعد از انجام دادن، یه خط بنویس: چی شد؟</h2>
+    <textarea dir="rtl" class="field" id="logIn" aria-label="یادداشتِ بعد از تمرین"></textarea>
     <button class="btn" type="button" id="logSave" style="margin-top:22px" disabled>ثبت</button>
     <div class="hist" id="logHist" style="margin-top:26px"></div></div>
   </div></div>
@@ -491,32 +496,27 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <section class="view" id="v-session" hidden>
   <div class="cover dark"><div class="in">
     <h1 class="atitle">ارتباط با درمانگر</h1>
-    <p class="lead">این فرم رو پر کن؛ آقای فروغمند می‌خوندش و بعد برای هماهنگی بهت پیام می‌دیم.</p>
+    <p class="lead">این فرم رو پر کن؛ آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام می‌دیم.</p>
     <i class="at" data-iris="whole" data-tone="night"></i>
   </div></div>
   <div class="page"><div class="in">
     <form class="form" id="sessForm" novalidate>
-      <div class="who2" id="sessTeam">
-        <h2 class="cap">درمانگرت رو انتخاب کن</h2>
-        <p class="hint">اگه مطمئن نیستی، انتخاب نکن؛ آقای فروغمند درمانگرِ مناسبت رو پیدا می‌کنه.</p>
-        <div class="tps" data-team></div>
-      </div>
       <div class="attach" id="fWant" hidden><span>درمانگری که انتخاب کردی: <b id="fWantN"></b></span><button type="button" data-rechoose="1">عوض کردن</button></div>
       <div><label for="fName">اسمت</label><input dir="auto" class="field" id="fName" placeholder="یا یه اسمِ مستعار" autocomplete="name"></div>
       <div><label for="fContact">از کجا بهت پیام بدیم؟</label><input dir="auto" class="field" id="fContact" placeholder="آیدیِ تلگرام یا شماره‌ی واتساپ" autocomplete="off"></div>
       <div>
         <div class="fhead"><label for="fProblem" style="margin:0">مشکلت چیه؟</label><button class="minimic" id="fMic" type="button" data-mic="fProblem" aria-label="با صدای خودت بگو"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/></svg></button></div>
-        <textarea dir="rtl" class="field" id="fProblem" placeholder="لازم نیست مرتب باشه؛ هرچی تو دلته بنویس یا میکروفون رو بزن و با صدای خودت بگو، صدات هم همراهِ فرم فرستاده میشه."></textarea>
+        <textarea dir="rtl" class="field" id="fProblem" placeholder="لازم نیست مرتب باشه. هرچی توی دلته، بنویس؛ یا میکروفون رو بزن و با صدای خودت بگو. صدات هم همراهِ فرم فرستاده میشه."></textarea>
         <div class="clips" data-clips="fProblem"></div>
         <div id="fRisk"></div>
-        <p class="hint" id="fHint" style="margin-top:12px" hidden>تو گوشی، میکروفونِ کیبورد رو بزن و حرف بزن.</p>
+        <p class="hint" id="fHint" style="margin-top:12px" hidden>توی گوشی، میکروفونِ کیبورد رو بزن و حرف بزن.</p>
       </div>
       <div class="attach" id="fAttach" hidden><span>همراهِ فرم: تحلیل و صدای ماجرای <b id="fAttachT"></b></span><button type="button" data-detach="1">برداشتن</button></div>
-      <div><label for="fTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="fTimes" placeholder="مثلاً شنبه‌ها، عصر، به وقت ایران"></div>
+      <div><label for="fTimes">چه روزها و ساعت‌هایی برات بهتره؟</label><input dir="auto" class="field" id="fTimes" placeholder="مثلاً: شنبه‌ها عصر، به وقتِ ایران"></div>
       <div class="msg" id="sessMsg" role="status"></div>
       <button class="btn" type="submit" id="sessGo">فرستادن</button>
     </form>
-    <div class="sec" id="sessDone" hidden><h2>فرمت رسید</h2><p>آقای فروغمند می‌خوندش و بعد برای هماهنگی بهت پیام می‌دیم.</p><div id="doneRisk"></div></div>
+    <div class="sec" id="sessDone" hidden><h2>فرمِت رسید</h2><p>آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام می‌دیم.</p><div id="doneRisk"></div></div>
   </div></div>
 </section>
 
@@ -525,14 +525,14 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <div class="cover dark drawn"><div class="in">
     <p class="eyebrow">انتخابِ درمانگر</p>
     <h1 class="atitle">برای قدم بعدی، <br>همراه مناسب خودت را پیدا کن.</h1>
-    <p class="lead">در «از نو» می‌توانی با بررسی تخصص، رویکرد و تجربه درمانگران، آگاهانه همراهی را انتخاب کنی که با نیازهایت هماهنگ‌تر است.</p>
+    <p class="lead">در «از نو» می‌توانی، با بررسی تخصص، رویکرد و تجربه درمانگران، آگاهانه همراهی را انتخاب کنی که با نیازهایت هماهنگ‌تر است.</p>
     <canvas class="folk" data-art="talk" width="780" height="316" aria-hidden="true"></canvas>
   </div></div>
   <div class="page"><div class="in who2">
-    <p class="hint">روی درمانگری که می‌خوای بزن تا انتخابش کنی.</p>
+    <p class="hint">روی درمانگری که می‌خوای، بزن تا انتخابش کنی.</p>
     <div class="tps" data-team></div>
     <button class="btn" type="button" data-go="session" style="margin-top:30px">فرمِ درمانگر رو پر کن</button>
-    <p class="hint" style="margin-top:14px">اگه مطمئن نیستی، انتخاب نکن؛ آقای فروغمند درمانگرِ مناسبت رو پیدا می‌کنه.</p>
+    <p class="hint" style="margin-top:14px">اگه مطمئن نیستی، انتخاب نکن؛ آقای فروغمند، درمانگرِ مناسبِ تو رو پیدا می‌کنه.</p>
   </div></div>
 </section>
 
@@ -548,7 +548,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 </section>
 
 <section class="view" id="v-admin" hidden>
-  <div class="cover"><div class="in"><h1 class="atitle">درخواست‌ها</h1><p class="lead">فرم‌ها رو بخون و درمانگری که برای هر کدوم انتخاب می‌کنی رو ثبت کن.</p><i class="at" data-iris="whole"></i></div></div>
+  <div class="cover"><div class="in"><h1 class="atitle">درخواست‌ها</h1><p class="lead">فرم‌ها رو بخون، و درمانگری رو که برای هر کدوم انتخاب می‌کنی، ثبت کن.</p><i class="at" data-iris="whole"></i></div></div>
   <div class="page"><div class="in">
     <form class="form" id="adminForm" hidden>
       <div><label for="adminKey">رمزِ ادمین</label><input class="field ltr" id="adminKey" type="password" autocomplete="current-password" spellcheck="false"></div>
@@ -571,7 +571,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <li data-s="think">ماجرا رو می‌فهمم</li>
       <li data-s="write">جوابت رو آماده می‌کنم</li>
     </ol>
-    <p class="hint">معمولاً یکی دو دقیقه طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی همین‌جاست.</p>
+    <p class="hint">معمولاً یکی دو دقیقه طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.</p>
     <button class="linkish" type="button" id="busyStop" style="margin-top:14px">منتظر نمی‌مونم</button>
   </div>
 </div>
@@ -594,12 +594,12 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 <div class="dlg" id="consent" hidden><div role="dialog" aria-modal="true" aria-labelledby="consentT">
   <h2 id="consentT">قبل از شروع</h2>
   <ul>
-    <li>صدا یا نوشته‌هات، بدون اسم، روی سرورِ «از نو» ذخیره میشه تا چیزهایی که انتخاب می‌کنی برات آماده بشه و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
+    <li>صدا یا نوشته‌هات، بدون اسم، روی سرورِ «از نو» ذخیره میشه، تا چیزهایی که انتخاب می‌کنی، برات آماده بشه؛ و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
     <li>برای تحلیل، راه‌حل و احتمالات، حرفات با سرویس‌های هوش مصنوعی پردازش میشه.</li>
-    <li id="consentMail" hidden>اگه خودت «مسیرِ من» رو به ایمیلت وصل کنی، با کدی که به همون ایمیل میاد رو گوشی‌ها و مرورگرهای دیگه هم باز میشه.</li>
-    <li>اگه درمانگر بخوای، آقای فروغمند حرف‌ها و صداهایی که می‌فرستی رو می‌بینه تا درمانگرِ مناسبت مشخص بشه.</li>
-    <li>هر وقت خواستی، از پایینِ صفحه‌ی اول همش رو پاک کن.</li>
-    <li>«از نو» جای درمانگر رو نمی‌گیره و برای شرایطِ اضطراری نیست.</li>
+    <li id="consentMail" hidden>اگه خودت «مسیرِ من» رو به ایمیلت وصل کنی، با کدی که به همون ایمیل میاد، روی گوشی‌ها و مرورگرهای دیگه هم باز میشه.</li>
+    <li>اگه درمانگر بخوای، آقای فروغمند حرف‌ها و صداهایی رو که می‌فرستی، می‌بینه تا درمانگرِ مناسبِ تو مشخص بشه.</li>
+    <li>هر وقت خواستی، از پایینِ صفحه‌ی اول، همش رو پاک کن.</li>
+    <li>«از نو» جای درمانگر رو نمی‌گیره، و برای شرایطِ اضطراری نیست.</li>
     <li>این سایت برای افرادِ ۱۸ سال به بالاست.</li>
   </ul>
   <div class="acts2" id="consentAsk">
@@ -633,6 +633,7 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fa = s => String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const latin = s => String(s || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); // digits from a Persian or Arabic keyboard
+const quest = h => /^(چی |چرا |از کجا |کِی |چطور |کجا )/.test(h || '') && !/[؟?!.:…]$/.test(h) ? h + '؟' : h; // headings of results from before 27 Dec 2026 have no question mark
 const paras = s => String(s || '').split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => '<p>' + esc(t) + '</p>').join('');
 const day = t => { try { return new Intl.DateTimeFormat('fa-IR', Object.assign({ day: 'numeric', month: 'long' }, Date.now() - t > 300 * 864e5 ? { year: 'numeric' } : {})).format(new Date(t)); } catch (e) { return ''; } };
 const dayTime = t => { try { return new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(t)); } catch (e) { return ''; } };
@@ -653,12 +654,12 @@ const hasAny = c => !!c && PARTS.some(p => c[p]);
 const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'analysis';
 const RISKY = /خودکشی|خودمو بکشم|خودم رو بکشم|بکشمش|نمی‌?خوام زنده|زنده نباشم|بمیرم|رگم|رگ ?زدن|خودزنی|آسیب بزنم|کتکم|کتک می‌?زنه|می‌?زنتم|تهدیدم می‌?کنه|تجاوز/;
 const FEAR = /می‌?ترسم ازش|ازش می‌?ترسم|واکنشش می‌?ترسم|گوشی‌?(م|مو|م رو) ?چک|خشونت|دست بلند|کتک|تهدید|تجاوز|آزارم/; // words of a form that are better not left on a phone
-const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی تو سرته یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: تو ایران <b>۱۲۳</b> یا <b>۱۴۸۰</b>، تو آلمان <b class="ltr">0800 111 0 111</b>، و اگه خطر فوریه <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
+const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی توی سرته، یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: توی ایران، <b>۱۲۳</b> یا <b>۱۴۸۰</b>؛ توی آلمان، <b class="ltr">0800 111 0 111</b>؛ و اگه خطر فوریه، <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
 const riskNote = t => RISKY.test(t || '') ? '<div class="note" style="margin-top:18px"><b>قبل از هر چیزی، حالِ خودت مهم‌تره.</b> ' + SAFE + '</div>' : '';
 const SAFE_NOTE = '<div class="note"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE + '</div>';
-const QUIET_NOTE = '<div class="note"><b>حواست به امنیتت باشه.</b> اگه ممکنه کسی گوشیت رو ببینه، بعد از خوندن همش رو پاک کن. کسایی هستن که کارشون کمک تو همین موقعیته: تو ایران <b>۱۲۳</b>، تو آلمان <b class="ltr">116 016</b> (رایگان و شبانه‌روزی، فارسی هم دارن). اگه خطر فوریه، به پلیس زنگ بزن: <b>۱۱۰</b> (تو ایران و آلمان). <button class="linkish" type="button" data-wipe="1">همین حالا پاکش کن</button></div>';
+const QUIET_NOTE = '<div class="note"><b>حواست به امنیتت باشه.</b> اگه ممکنه کسی گوشیت رو ببینه، بعد از خوندن، همش رو پاک کن. کسایی هستن که کارشون کمک کردن توی همین موقعیته: توی ایران، <b>۱۲۳</b>؛ توی آلمان، <b class="ltr">116 016</b> (رایگان و شبانه‌روزی؛ فارسی هم دارن). اگه خطر فوریه، به پلیس زنگ بزن: <b>۱۱۰</b> (توی ایران و آلمان). <button class="linkish" type="button" data-wipe="1">همین حالا پاکش کن</button></div>';
 const P1 = n => Math.round(n * 10) / 10;
-const headNote = c => (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '') + (c.deaf ? '<p class="hint" style="margin-top:14px">این بار فقط از روی نوشته‌هات ساخته شد؛ صدات ذخیره‌ست.</p>' : '');
+const headNote = c => (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '') + (c.deaf ? '<p class="hint" style="margin-top:14px">این بار، فقط از روی نوشته‌هات ساخته شد؛ صدات ذخیره‌ست.</p>' : '');
 
 // ---------- storage on this device ----------
 const LS = {
@@ -1040,25 +1041,25 @@ function errText(e) {
   const c = e && e.code;
   if (c === 'cancelled') return '';
   return ({
-    not_ready: 'سایت داره راه‌اندازی میشه؛ یه‌کم دیگه دوباره سر بزن.',
+    not_ready: 'سایت داره راه‌اندازی میشه؛ یه‌کم دیگه، دوباره سر بزن.',
     offline: 'به سرور وصل نشد. اینترنتت رو چک کن و دوباره امتحان کن.',
     limit: 'امروز به سقفِ استفاده رسیدی. فردا دوباره سر بزن.',
-    busy: 'الان درخواست‌ها زیاد شده. چند دقیقه دیگه دوباره امتحان کن.',
+    busy: 'الان درخواست‌ها زیاد شده. چند دقیقه‌ی دیگه، دوباره امتحان کن.',
     full: 'ظرفیتِ امروزِ «از نو» پر شده. فردا دوباره سر بزن.',
-    short: 'یه‌کم بیشتر بگو؛ با صدا یا نوشتن.',
-    thin: 'از حرفات چیزِ زیادی دستگیرم نشد. یه‌کم بیشتر بگو: چی شده، از کِی، و چه حسی داری.',
-    voice_off: 'صدات ذخیره شد. فعلاً جواب فقط از روی نوشته ساخته میشه؛ برگرد، همین ماجرا رو چند خط بنویس و دوباره بزن.',
-    unheard: 'صدات ذخیره شده، ولی الان نشد ازش چیزی بسازیم. چند دقیقه دیگه دوباره امتحان کن، یا چند خط هم بنویس.',
-    timeout: 'این بار بیشتر از حد طول کشید. دوباره بزن؛ از همون‌جا ادامه میده.',
+    short: 'یه‌کم بیشتر بگو؛ با صدا، یا با نوشتن.',
+    thin: 'از حرفات چیزِ زیادی دستگیرم نشد. یه‌کم بیشتر بگو: چی شده، از کِی شروع شده، و چه حسی داری؟',
+    voice_off: 'صدات ذخیره شد. فعلاً، جواب فقط از روی نوشته ساخته میشه؛ برگرد، همین ماجرا رو توی چند خط بنویس، و دوباره بزن.',
+    unheard: 'صدات ذخیره شده، ولی الان نشد ازش چیزی بسازیم. چند دقیقه‌ی دیگه، دوباره امتحان کن؛ یا چند خط هم بنویس.',
+    timeout: 'این بار، بیشتر از حد طول کشید. دوباره بزن؛ از همون‌جا ادامه میده.',
     refused: 'این موضوع رو اینجا نمی‌تونم بررسی کنم. بهتره با یه درمانگر درباره‌ش حرف بزنی.',
     too_big: 'این صدا خیلی بزرگه؛ کوتاه‌ترش کن.',
     file: 'این صدا ضبط نشد. دوباره امتحان کن.',
-    pair: 'لینکِ پارتنرت دیگه کار نمی‌کنه. دوباره بزن تا همین ماجرا رو برای خودت ادامه بدی.',
-    solo: 'نتیجه‌ی دونفره الان در دسترس نیست. دوباره بزن تا همین ماجرا رو برای خودت ادامه بدی.',
+    pair: 'لینکِ پارتنرت دیگه کار نمی‌کنه. دوباره بزن، تا همین ماجرا رو برای خودت ادامه بدی.',
+    solo: 'نتیجه‌ی دونفره الان در دسترس نیست. دوباره بزن، تا همین ماجرا رو برای خودت ادامه بدی.',
     form: 'فرم کامل نیست.',
     mail: 'این ایمیل درست به نظر نمیاد. یه بار دیگه نگاش کن.',
-    mail_off: 'ورود با ایمیل الان کار نمی‌کنه. یه‌کم دیگه دوباره سر بزن.',
-    mail_failed: 'ایمیل نرفت. چند دقیقه دیگه دوباره امتحان کن.',
+    mail_off: 'ورود با ایمیل، الان کار نمی‌کنه. یه‌کم دیگه، دوباره سر بزن.',
+    mail_failed: 'ایمیل نرفت. چند دقیقه‌ی دیگه، دوباره امتحان کن.',
     codes: 'امروز زیاد کد خواستی. فردا دوباره امتحان کن.',
     code_bad: 'کد درست نیست. یه بار دیگه نگاش کن.',
     code_old: 'این کد دیگه کار نمی‌کنه. یکی دیگه بگیر.',
@@ -1095,7 +1096,7 @@ const storyReady = () => S.draft.story.trim().length >= 20 || hasVoice();
 const begun = () => S.draft.story.trim().length > 1 || hasVoice();
 function micClick(target, b) {
   if (cur && cur.target === target) { recStop(true); return; }
-  if (!canRecord()) { const ta = document.getElementById(target); if (ta) ta.focus(); toast('ضبطِ صدا تو این مرورگر کار نمی‌کنه؛ لطفاً بنویس.'); return; }
+  if (!canRecord()) { const ta = document.getElementById(target); if (ta) ta.focus(); toast('ضبطِ صدا توی این مرورگر کار نمی‌کنه؛ لطفاً بنویس.'); return; }
   if (!needConsent(() => recStart(target))) return;
   recStart(target);
 }
@@ -1140,7 +1141,7 @@ async function recStart(target) {
   try { mr.start(1000); } catch (e) { stream.getTracks().forEach(t => t.stop()); if (ctx) ctx.close().catch(() => {}); toast('ضبط شروع نشد. می‌تونی بنویسی.'); paintRec(); return; }
   cur = r;
   meter(ctx, stream); stayAwake(true);
-  recTick = setInterval(() => { if (cur && (Date.now() - cur.t0) / 1000 >= cur.max) { recStop(true); toast('۱۵ دقیقه شد و نگه داشته شد. اگه حرفی مونده، بنویسش.'); } paintRec(); }, 250);
+  recTick = setInterval(() => { if (cur && (Date.now() - cur.t0) / 1000 >= cur.max) { recStop(true); toast('۱۵ دقیقه شد؛ صدات نگه داشته شد. اگه حرفی مونده، بنویسش.'); } paintRec(); }, 250);
   paintRec();
 }
 function meter(ctx, stream) {
@@ -1322,7 +1323,7 @@ async function tick() {
   catch (e) {
     if (e && e.code === 'case') { finishJob(null, 'gone'); return; }
     p.miss = (p.miss || 0) + 1;
-    if (p.miss === 4 && p.wait) toast('اتصال قطع شده؛ همین که وصل بشه ادامه میدم.');
+    if (p.miss === 4 && p.wait) toast('اتصال قطع شده؛ همین که وصل بشه، ادامه میدم.');
     poll(Math.min(2500 + p.miss * 1000, 12000)); return;
   }
   p.miss = 0;
@@ -1339,12 +1340,12 @@ function finishJob(c, code) {
     if (p.wait) {
       S.caseId = c.id;
       if (p.more) go(firstView(c, p.parts)); else { S.hist = []; go(firstView(c, p.parts), true); }
-      if (failed.length) toast('«' + failed.map(x => PART_NAME[x]).join('» و «') + '» این بار آماده نشد؛ از پایینِ صفحه دوباره بزن.');
-      else if (p.req) toast('فرمت هم رسید؛ آقای فروغمند می‌خوندش و بعد بهت پیام می‌دیم.');
+      if (failed.length) toast('«' + failed.map(x => PART_NAME[x]).join('» و «') + '» این بار آماده نشد؛ از پایینِ صفحه، دوباره بزن.');
+      else if (p.req) toast('فرمِت هم رسید؛ آقای فروغمند می‌خوندش و بعد، بهت پیام می‌دیم.');
     } else { render(); toast(c.quiet ? 'نتیجه‌ت آماده شد؛ از «مسیرِ من» بازش کن.' : '«' + titleOf(c) + '» آماده شد؛ از «مسیرِ من» بازش کن.'); }
   } else {
     if (code === 'solo' && p.draft && S.draft.cid === p.id) S.draft.pair = null;
-    const m = errText({ code: code || 'server' }) + (p.req ? ' فرمت رسید.' : '');
+    const m = errText({ code: code || 'server' }) + (p.req ? ' فرمِت رسید.' : '');
     if (p.draft && S.view === 'choose') $('#genMsg').textContent = m;
     else toast(m);
     render();
@@ -1389,11 +1390,11 @@ async function submitPicks() {
       d.picks = d.picks.filter(p => p !== 'therapy');
       S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact });
       if (S.pending) S.pending.req = true;
-    } catch (e) { if (!started) { msg.textContent = errText(e); btn.disabled = false; saveState(); return; } toast('فرمِ درمانگر نرسید؛ بعداً از صفحه‌ی نتیجه دوباره بفرستش.'); }
+    } catch (e) { if (!started) { msg.textContent = errText(e); btn.disabled = false; saveState(); return; } toast('فرمِ درمانگر نرسید؛ بعداً، از صفحه‌ی نتیجه، دوباره بفرستش.'); }
   }
   if (!ai.length) { sentText = story; S.draft = blankDraft(); S.sent = true; S.hist = []; go('session', true); return; }
-  if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمت رسید.' : '')).trim(); renderChoose(); }
-  else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمت هم رسید؛ آقای فروغمند می‌خوندش و بعد بهت پیام می‌دیم.');
+  if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمِت رسید.' : '')).trim(); renderChoose(); }
+  else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِت هم رسید؛ آقای فروغمند می‌خوندش و بعد، بهت پیام می‌دیم.');
   btn.disabled = !d.picks.length; saveState();
 }
 async function buildMore(cid, part) {
@@ -1424,8 +1425,8 @@ const linkTo = code => location.origin + location.pathname + '#' + code;
 const LINK_SAYS = {
   code: 'این لینک کامل نرسیده. از پارتنرت بخواه یه بارِ دیگه بفرستش.',
   nocode: 'این لینک دیگه کار نمی‌کنه. از پارتنرت بخواه یه بارِ دیگه بفرستش.',
-  used: 'با این لینک قبلاً نتیجه‌ی دونفره ساخته شده. اگه خودت بودی، نتیجه تو «مسیرِ من»ِ همون گوشی یا مرورگره.',
-  self: 'این لینک برای پارتنرته؛ باید تو گوشیِ خودش بازش کنه.',
+  used: 'با این لینک، قبلاً نتیجه‌ی دونفره ساخته شده. اگه خودت بودی، نتیجه توی «مسیرِ من» روی همون گوشی یا مرورگره.',
+  self: 'این لینک برای پارتنرته؛ باید توی گوشیِ خودش بازش کنه.',
 };
 let linkSays = ''; // why a link did not work; it stands on «روایتِ من» until the person leaves that page
 function linkIn() { // the code in the address; '' when it was cut off on the way, null when there is none
@@ -1548,8 +1549,8 @@ async function sync() {
   cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(hasAny)); saveCases();
   if (Array.isArray(j.forms)) { forms = j.forms; LS.set('binesh-forms', forms); for (const f of forms) markRequested(f.caseId); }
   if (!hasConsent() && filled()) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it
-  if (gone) { toast('مسیرت دیگه رو این گوشی باز نیست. با ایمیلت دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
-  if (AC.on && before && AC.phones > before) toast('مسیرت رو یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ «مسیرِ من» بیرونش کن.');
+  if (gone) { toast('مسیرت دیگه روی این گوشی باز نیست؛ با ایمیلت، دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
+  if (AC.on && before && AC.phones > before) toast('مسیرت روی یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ «مسیرِ من» بیرونش کن.');
   sig = {}; render();
 }
 let mailBusy = false, mailT = 0;
@@ -1562,7 +1563,7 @@ function renderMail() {
   $('#mailForm').hidden = !!m; $('#codeMail').hidden = !m;
   $('#mailT').textContent = m ? 'کد رو بزن' : own ? 'مسیرت رو همه‌جا داشته باش' : 'مسیرت رو باز کن';
   $('#mailLead').innerHTML = m ? 'یه کدِ شش‌رقمی به <bdi class="ltr">' + esc(m.to) + '</bdi> فرستادیم؛ تا ۱۵ دقیقه کار می‌کنه.'
-    : own ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. از این به بعد مسیرت با همین ایمیل رو هر گوشی و مرورگری باز میشه.' : 'همون ایمیلی رو بزن که مسیرت رو بهش وصل کردی؛ یه کدِ شش‌رقمی برات میاد.';
+    : own ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. از این به بعد، مسیرت با همین ایمیل، روی هر گوشی و مرورگری باز میشه.' : 'همون ایمیلی رو بزن که مسیرت رو بهش وصل کردی؛ یه کدِ شش‌رقمی برات میاد.';
   $('#codeJoin').hidden = !own; // so that nobody puts what someone else told on this phone into their own archive without knowing
   $('#mailGo').disabled = $('#codeGo').disabled = mailBusy;
   if (m) { paintAgain(); if (!mailT && waitLeft() > 0) mailT = setInterval(paintAgain, 1000); }
@@ -1594,11 +1595,11 @@ async function mailOpen() {
   mailBusy = false; msg.textContent = ''; inp.value = ''; $('#mailIn').value = ''; S.mail = null; setAC({ mail: true, on: true }); AC.to = masked(to); LS.set('binesh-mail', AC); saveState(true); // the address itself does not stay here
   await sync().catch(() => {}); checkPairs();
   S.hist = []; S.view = 'archive'; sig = {}; render(); scrollTo(0, 0);
-  toast(j.fresh === false ? 'مسیرت باز شد.' : own ? 'مسیرت به ایمیلت وصل شد.' : 'به این ایمیل هنوز چیزی وصل نبود. از این به بعد هرچی بگی بهش وصله.');
+  toast(j.fresh === false ? 'مسیرت باز شد.' : own ? 'مسیرت به ایمیلت وصل شد.' : 'به این ایمیل هنوز چیزی وصل نبود. از این به بعد، هرچی بگی، بهش وصله.');
 }
 const ASK = {
-  leave: ['از این گوشی خارج بشی؟', 'مسیرت از این گوشی برداشته میشه، ولی پاک نمیشه؛ هر وقت خواستی با همون ایمیل دوباره بازش کن.', 'خارج شو', () => mailLeave()],
-  part: ['از این ایمیل جدا بشه؟', 'مسیرت فقط رو همین گوشی می‌مونه و دیگه با این ایمیل جایی باز نمیشه. بعدش می‌تونی به یه ایمیلِ دیگه وصلش کنی.', 'جداش کن', () => mailPart()]
+  leave: ['از این گوشی خارج بشی؟', 'مسیرت از این گوشی برداشته میشه، ولی پاک نمیشه؛ هر وقت خواستی، با همون ایمیل دوباره بازش کن.', 'خارج شو', () => mailLeave()],
+  part: ['از این ایمیل جدا بشه؟', 'مسیرت فقط روی همین گوشی می‌مونه، و دیگه با این ایمیل جایی باز نمیشه. بعدش، می‌تونی به یه ایمیلِ دیگه وصلش کنی.', 'جداش کن', () => mailPart()]
 };
 let asking = '';
 function ask(k) { asking = k; const a = ASK[k], b = $('#askYes'); $('#askT').textContent = a[0]; $('#askP').textContent = a[1]; b.textContent = a[2]; b.disabled = false; $('#askSheet').hidden = false; }
@@ -1613,17 +1614,17 @@ async function mailPart() {
   const b = $('#askYes'); b.disabled = true; if (!whenVoiceDone(mailPart)) return; let j = null;
   try { j = await call('mailPart'); } catch (e) { b.disabled = false; toast(errText(e)); return; }
   for (const v of S.draft.voices.concat(S.form.voices)) if (v.path && j.from && v.path.startsWith(j.from + '/')) v.path = j.to + v.path.slice(j.from.length);
-  $('#askSheet').hidden = true; setAC({ mail: AC.mail, on: false }); await sync().catch(() => {}); sig = {}; render(); toast('مسیرت از اون ایمیل جدا شد. الان فقط رو همین گوشیه.');
+  $('#askSheet').hidden = true; setAC({ mail: AC.mail, on: false }); await sync().catch(() => {}); sig = {}; render(); toast('مسیرت از اون ایمیل جدا شد. الان، فقط روی همین گوشیه.');
 }
 async function mailOthers(b) {
   b.disabled = true;
-  try { await call('mailOut', { others: true }); setAC(Object.assign({}, AC, { phones: 1 })); renderArchive(); toast('مسیرت الان فقط رو همین گوشی بازه.'); }
+  try { await call('mailOut', { others: true }); setAC(Object.assign({}, AC, { phones: 1 })); renderArchive(); toast('مسیرت الان فقط روی همین گوشی بازه.'); }
   catch (e) { b.disabled = false; toast(errText(e)); }
 }
 // under a result, for someone who has not tied their archive to an address: where this answer is kept, and how to keep it for good
 // Not offered where someone at home is to be feared: whoever holds the phone could tie the archive to an address of their own
 const offer = () => AC.mail && !AC.on && !cases.some(c => c.quiet);
-const keepLine = () => offer() ? '<p class="hint" style="margin-top:10px">این جواب فعلاً فقط رو همین گوشی می‌مونه. <button class="linkish tiny" type="button" data-go="mail">به ایمیلت وصلش کن</button></p>' : '';
+const keepLine = () => offer() ? '<p class="hint" style="margin-top:10px">این جواب، فعلاً فقط روی همین گوشی می‌مونه. <button class="linkish tiny" type="button" data-go="mail">به ایمیلت وصلش کن</button></p>' : '';
 
 // ---------- navigation ----------
 function pushNav() { try { history.pushState({ binesh: 1 }, ''); navDepth++; } catch (e) {} }
@@ -1689,7 +1690,7 @@ function render() {
 const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.caseId) : cases.find(c => c.plan) || null;
 const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '') + '" type="button" ' + attrs + '>' + (mk || '') + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>';
 // a page: its title on lapis, its text on paper
-const spread = o => '<div class="cover' + (o.art ? ' drawn' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle">' + o.title + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
+const spread = o => '<div class="cover' + (o.art ? ' drawn' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.about ? ' kind' : '') + '">' + o.title + '</h1>' + (o.about ? '<p class="about">' + o.about + '</p>' : '') + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
 const lost = t => spread({ title: t, body: '<button class="btn" type="button" data-tab="home">صفحه‌ی اول</button>' });
 function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
@@ -1717,8 +1718,8 @@ function pairNote() {
   const p = S.draft.pair; if (!p) return linkSays && '<div class="note">' + linkSays + '</div>';
   const alone = '<button class="linkish" type="button" data-unpair="1">می‌خوام برای خودم بگم</button>';
   if (p.off) return '<div class="note">هنوز به پارتنرت وصل نشدی. ' + esc(p.off) + '<div class="links"><button class="linkish" type="button" data-rejoin="1">دوباره وصل کن</button>' + alone + '</div></div>';
-  return '<div class="note">' + (p.on ? 'به پارتنرت وصل شدی.' : 'دارم به پارتنرت وصلت می‌کنم…') + ' همین ماجرا رو از نگاهِ خودت بگو. حرفای همدیگه رو نمی‌بینین؛ فقط نتیجه‌ای رو که از حرفای هر دوتون درمیاد.'
-    + (p.had ? ' <b>چیزی که قبلاً اینجا گفته بودی هنوز هست؛ اگه مالِ یه ماجرای دیگه‌ست، اول پاکش کن.</b>' : '') + '<div class="links">' + alone + '</div></div>';
+  return '<div class="note">' + (p.on ? 'به پارتنرت وصل شدی.' : 'دارم به پارتنرت وصلت می‌کنم…') + ' همین ماجرا رو از نگاهِ خودت بگو. حرفای همدیگه رو نمی‌بینین؛ فقط نتیجه‌ای رو می‌بینین که از حرفای هر دوتون درمیاد.'
+    + (p.had ? ' <b>چیزی که قبلاً اینجا گفته بودی، هنوز هست؛ اگه مالِ یه ماجرای دیگه‌ست، اول پاکش کن.</b>' : '') + '<div class="links">' + alone + '</div></div>';
 }
 function renderChoose() {
   const d = S.draft, therapy = d.picks.includes('therapy');
@@ -1732,8 +1733,8 @@ const urgent = c => c.level === 'therapy' || c.risk === 'high';
 const PART_READY = { analysis: 'تحلیلش آماده‌ست؛ ببینش', plan: 'برنامه‌ت آماده‌ست؛ ببینش', consult: 'آماده‌ست؛ ببینش' };
 const PART_WHAT = { analysis: 'بدونی موضوع چیه و تحلیلش چیه', plan: 'یه برنامه‌ی عملی و قدم‌به‌قدم', consult: 'احتمالاتِ مختلف و راه‌های پیشِ روت' };
 const partRow = (c, p) => lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', PART_NAME[p], c[p] ? PART_READY[p] : PART_WHAT[p]);
-const therapyRow = (c, note) => lrow('data-open="therapy" data-case="' + esc(c.id) + '"', PART_NAME.therapy, requested.has(c.id) ? 'فرمت رسیده؛ برای هماهنگی بهت پیام می‌دیم'
-  : urgent(c) ? 'برای این موضوع، قدمِ بعدیِ درست حرف زدن با درمانگره' : esc(note || 'جلسه با درمانگری که خودت انتخاب می‌کنی'));
+const therapyRow = (c, note) => lrow('data-open="therapy" data-case="' + esc(c.id) + '"', PART_NAME.therapy, requested.has(c.id) ? 'فرمِت رسیده؛ برای هماهنگی، بهت پیام می‌دیم'
+  : urgent(c) ? 'برای این موضوع، قدمِ بعدیِ درست، حرف زدن با درمانگره' : esc(note || 'جلسه با درمانگرِ مناسبِ تو'));
 function moreOptions(c, curPart, therapyNote) {
   const rows = SHOWN.filter(p => p !== curPart).map(p => partRow(c, p)), th = therapyRow(c, therapyNote);
   if (urgent(c)) rows.unshift(th); else rows.push(th);
@@ -1742,14 +1743,14 @@ function moreOptions(c, curPart, therapyNote) {
 // How well the first step works: the number from the studies and one sentence that goes on from it, nothing else. The number comes ready from the server (tools/odds.mjs).
 // The sentence has to stay. Most of these numbers don't say for how many people it worked, but how many did better than the middle of the others (50 = no effect),
 // and often a whole programme or a therapy was tested. Where nothing was measured, nothing is shown.
-const WHOSE = { 'با این تمرین': 'این تمرین رو انجام دادن', 'با تمرینِ مشابه': 'یه تمرینِ شبیهِ این انجام دادن', 'با کلِ برنامه': 'برنامه‌ی کاملش رو رفتن', 'با درمانگر': 'با درمانگر روش کار کردن', 'با همین تیکه': 'یه تیکه از این تمرین رو انجام دادن', 'با عذرخواهی': 'از طرفشون عذرخواهی شنیدن' };
+const WHOSE = { 'با این تمرین': 'این تمرین رو انجام دادن', 'با تمرینِ مشابه': 'یه تمرینِ شبیهِ این انجام دادن', 'با کلِ برنامه': 'برنامه‌ی کاملش رو رفتن', 'با درمانگر': 'با درمانگر روی همین موضوع کار کردن', 'با همین تیکه': 'یه تیکه از این تمرین رو انجام دادن', 'با عذرخواهی': 'از طرفشون عذرخواهی شنیدن' };
 const GOT = { 'با عذرخواهی': 'راحت‌تر از حدِ وسطِ بقیه بخشیدن', 'با هم موندن': 'پنج سال بعد هنوز با هم بودن', 'رد شدن ازش': 'تونستن ازش رد بشن' };
 function howWell(first) {
   const e = first && first.ev; if (!e || e.none || !e.big) return '';
   const who = e.kind !== 'more' && WHOSE[e.lab], got = GOT[e.tag] || GOT[e.lab] || (e.kind === 'u3' ? 'نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن' : 'نتیجه گرفتن');
-  return '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p class="pct"><b' + (e.kind === 'more' ? ' class="w"' : '') + '>' + esc(e.big) + '</b>' + (who ? 'از کسایی که ' + who + '، طبقِ پژوهش‌ها ' + got + '.' : 'طبقِ پژوهش‌ها، ' + esc(e.line)) + '</p></div>';
+  return '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p class="pct"><b' + (e.kind === 'more' ? ' class="w"' : '') + '>' + esc(e.big) + '</b>' + (who ? 'از کسایی که ' + who + '، طبقِ پژوهش‌ها، ' + got + '.' : 'طبقِ پژوهش‌ها، ' + esc(e.line)) + '</p></div>';
 }
-const madeBy = what => '<p class="hint" style="margin-top:40px">' + what + ' رو هوش مصنوعی از روی حرفای خودت و پژوهش‌های منتشرشده نوشته؛ ممکنه اشتباه کنه و جای درمانگر رو نمی‌گیره.</p>' + keepLine();
+const madeBy = what => '<p class="hint" style="margin-top:40px">' + what + ' رو هوش مصنوعی، از روی حرفای خودت و پژوهش‌های منتشرشده، نوشته. ممکنه اشتباه کنه، و جای درمانگر رو نمی‌گیره.</p>' + keepLine();
 function exRow(x, c) {
   const n = c.logs && c.logs[x.id] ? c.logs[x.id].length : 0;
   return '<button class="exrow" type="button" data-ex="' + esc(x.id) + '" data-case="' + esc(c.id) + '"><b>' + esc(x.title) + '</b><p>' + esc(x.short) + '</p><div class="meta"><span>' + esc(x.freq) + '</span>' + (n ? '<span>' + fa(n) + ' بار انجامش دادی</span>' : '') + '</div></button>';
@@ -1763,8 +1764,8 @@ function renderPlan() {
   const s = JSON.stringify([c, cases.map(x => x.id + (x.plan ? 'p' : '') + (x.analysis ? 'a' : '') + (x.consult ? 'c' : '')), [...pairReady], requested.size]);
   if (sig.plan === s) return; sig.plan = s;
   let h = readyRows() ? '<div class="rows" style="margin-bottom:44px">' + readyRows() + '</div>' : '';
-  const top = { eye: c.couple ? 'برنامه‌ی دونفره‌تون برای' : 'برنامه‌ی تو برای', title: esc(titleOf(c)) };
-  h += headNote(c);
+  const top = { title: c.couple ? 'برنامه‌ی دونفره‌تون' : 'برنامه‌ی تو', about: esc(titleOf(c)) };
+  h += headNote(c) + '<div class="tip"><i aria-hidden="true"></i><p><b>روی هر تمرین بزن؛</b> قدم‌به‌قدم توضیح داده شده که چی کار کنی.</p></div>';
   h += groups(c.plan.exercises.map(x => Object.assign({}, x, { html: exRow(x, c) })));
   h += madeBy('این برنامه') + moreOptions(c, 'plan') + pairInvite(c);
   const others = cases.filter(x => x.plan && x.id !== c.id);
@@ -1774,7 +1775,7 @@ function renderPlan() {
 function pairInvite(c) {
   if (!c || c.couple || (c.area || 'self') !== 'rel' || c.risk === 'high' || c.quiet) return '';
   if (c.pair && c.pair.role === 'a' && !c.pair.done) {
-    const link = linkTo(c.pair.code), text = 'این لینک رو باز کن و تو «از نو» ماجرا رو از نگاهِ خودت هم بگو تا یه نتیجه‌ی دونفره بگیریم. حرفای همدیگه رو نمی‌بینیم.\n' + link;
+    const link = linkTo(c.pair.code), text = 'این لینک رو باز کن و توی «از نو»، ماجرا رو از نگاهِ خودت هم بگو، تا یه نتیجه‌ی دونفره بگیریم. حرفای همدیگه رو نمی‌بینیم.\n' + link;
     return '<div class="box"><h2>لینک رو برای پارتنرت بفرست</h2><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><p class="plink" hidden>' + esc(link) + '</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با لینک</button></div>';
   }
   if (c.pair) return '';
@@ -1803,11 +1804,11 @@ function renderArchive() {
 // where the archive opens, and how to leave or erase it
 function arFoot(has) {
   const erase = '<button class="linkish" type="button" data-wipe="1">پاک کردنِ همش</button>';
-  if (AC.on) return '<div style="margin-top:34px"><p class="hint">مسیرت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله و رو هر گوشی و مرورگری با همین ایمیل باز میشه.' + (AC.phones > 1 ? ' الان رو ' + (AC.phones > 2 ? fa(AC.phones - 1) : 'یه') + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" data-others="1">از ' + (AC.phones > 2 ? 'اونا' : 'اون') + ' خارج شو</button>' : '') + '</p>'
+  if (AC.on) return '<div style="margin-top:34px"><p class="hint">مسیرت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله، و روی هر گوشی و مرورگری، با همین ایمیل، باز میشه.' + (AC.phones > 1 ? ' الان روی ' + (AC.phones > 2 ? fa(AC.phones - 1) : 'یه') + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" data-others="1">از ' + (AC.phones > 2 ? 'اونا' : 'اون') + ' خارج شو</button>' : '') + '</p>'
     + '<div class="links"><button class="linkish" type="button" data-ask="leave">خروج از این گوشی</button><button class="linkish" type="button" data-ask="part">جدا کردن از این ایمیل</button>' + (has ? erase : '') + '</div></div>';
   if (!has) return AC.mail ? '<p class="hint" style="margin-top:26px">قبلاً مسیرت رو به ایمیلت وصل کردی؟ <button class="linkish tiny" type="button" data-go="mail">بازش کن</button></p>' : '';
   if (!offer()) return '<p class="hint" style="margin-top:34px">مسیرت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>';
-  return '<div class="box"><h2>مسیرت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. به ایمیلت وصلش کن تا جاهای دیگه هم با یه کد باز بشه.</p><button class="btn ghost" type="button" style="margin-top:16px" data-go="mail">به ایمیلم وصلش کن</button></div><div class="links" style="margin-top:22px">' + erase + '</div>';
+  return '<div class="box"><h2>مسیرت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. به ایمیلت وصلش کن، تا جاهای دیگه هم با یه کد باز بشه.</p><button class="btn ghost" type="button" style="margin-top:16px" data-go="mail">به ایمیلم وصلش کن</button></div><div class="links" style="margin-top:22px">' + erase + '</div>';
 }
 function renderStory() {
   const c = getCase(S.caseId), s = JSON.stringify([c, requested.has(S.caseId), forms.length]);
@@ -1815,10 +1816,10 @@ function renderStory() {
   if (!c) { $('#stBody').innerHTML = lost('این ماجرا پیدا نشد.'); return; }
   const got = SHOWN.filter(p => c[p]), rest = SHOWN.filter(p => !c[p]), f = formOf(c.id), sent = !!f || requested.has(c.id);
   const words = c.quiet ? '' : (c.story ? '<div class="said">' + paras(c.story) + '</div>' : '') + keptBox(c.voices);
-  const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ برای هماهنگی بهت پیام می‌دیم') : therapyRow(c);
+  const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ برای هماهنگی، بهت پیام می‌دیم') : therapyRow(c);
   const rows = got.map(p => partRow(c, p)), more = rest.map(p => partRow(c, p));
   if (sent) rows.push(ther); else if (urgent(c)) more.unshift(ther); else more.push(ther);
-  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: esc(rowTitle(c)), body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
+  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: 'روایتِ تو', about: esc(rowTitle(c)), body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
     + (words ? '<div class="sec"' + (c.risk === 'high' ? ' style="margin-top:34px"' : '') + '>' + words + '</div>' : '')
     + '<div class="sec"><h2>چیزایی که گرفتی</h2><div class="rows">' + rows.join('') + '</div></div>'
     + (more.length ? '<div class="sec"><h2>چیزای دیگه‌ای که می‌تونی بگیری</h2><div class="rows">' + more.join('') + '</div></div>' : '') });
@@ -1827,8 +1828,8 @@ function renderForm() {
   const f = forms.find(x => x.id === S.formId), c = f && getCase(f.caseId);
   if (!f) { $('#foBody').innerHTML = lost('این فرم پیدا نشد.'); return; }
   const kv = [['اسمت', f.name], ['از کجا بهت پیام بدیم', f.contact], ['وقت‌هایی که برات بهتره', f.times], ['درمانگری که انتخاب کردی', f.want]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p><bdi>' + esc(x[1]) + '</bdi></p></div>').join('');
-  $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: 'آقای فروغمند می‌خوندش و بعد برای هماهنگی بهت پیام می‌دیم.', body:
-    (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم رو گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">همش رو پاک کن</button></div>' : '')
+  $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: 'آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام می‌دیم.', body:
+    (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم روی گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">همش رو پاک کن</button></div>' : '')
     + (f.problem || (f.voices || []).length ? '<div class="sec">' + (f.problem ? '<div class="said">' + paras(f.problem) + '</div>' : '') + keptBox(f.voices) + '</div>' : '') + (kv && '<div class="kv"' + (f.problem || (f.voices || []).length ? ' style="margin-top:34px"' : '') + '>' + kv + '</div>')
     + (c && hasAny(c) ? '<div class="sec"><div class="rows">' + lrow('data-story="' + esc(c.id) + '"', esc(rowTitle(c)), 'ماجرایی که همراهِ فرم رفت', mark(c.id)) + '</div></div>' : '') });
 }
@@ -1845,7 +1846,7 @@ function paintTeam() {
 }
 function renderContact() {
   if (sig.contact) return; sig.contact = 1;
-  $('#contactBody').innerHTML = '<div class="rows">' + (INFO.contact || []).map(x => out(x.url, '<span class="lt">' + esc(x.name) + '<small>' + (x.note ? esc(x.note) + (x.at ? '، ' : '') : '') + (x.at ? '<span class="ltr">' + esc(x.at) + '</span>' : '') + '</small></span>' + CHEV, 'lrow')).join('') + '</div>';
+  $('#contactBody').innerHTML = '<div class="rows">' + (INFO.contact || []).map(x => out(x.url, '<span class="lt">' + esc(x.name) + '<small>' + (x.note ? '<span class="nt">' + esc(x.note) + '</span>' : '') + (x.at ? '<span class="ltr">' + esc(x.at) + '</span>' : '') + '</small></span>' + CHEV, 'lrow')).join('') + '</div>';
 }
 function renderAnalysis() {
   const c = getCase(S.caseId);
@@ -1855,15 +1856,15 @@ function renderAnalysis() {
   const a = c.analysis;
   let h = headNote(c);
   if (!a) {
-    h += '<p class="pull">برای این ماجرا هنوز تحلیل نگرفتی.</p><button class="btn" style="margin-top:26px" type="button" data-open="analysis" data-case="' + esc(c.id) + '">تحلیلش رو بگیر</button>';
+    h += '<p class="pull">برای این ماجرا، هنوز تحلیل نگرفتی.</p><button class="btn" style="margin-top:26px" type="button" data-open="analysis" data-case="' + esc(c.id) + '">تحلیلش رو بگیر</button>';
   } else {
     if (a.summary) h += '<p class="pull"' + (h ? ' style="margin-top:34px"' : '') + '>' + esc(a.summary) + '</p>';
-    h += (a.sections || []).map(x => '<div class="sec"><h2>' + esc(x.h) + '</h2>' + paras(x.body) + '</div>').join('') + howWell(a.first);
-    if (a.seek) h += '<div class="box"><h2>کِی بهتره با درمانگر حرف بزنی</h2><p>' + esc(a.seek) + '</p></div>';
+    h += (a.sections || []).map(x => '<div class="sec"><h2>' + esc(quest(x.h)) + '</h2>' + paras(x.body) + '</div>').join('') + howWell(a.first);
+    if (a.seek) h += '<div class="box"><h2>کِی بهتره با درمانگر حرف بزنی؟</h2><p>' + esc(a.seek) + '</p></div>';
     h += madeBy('این تحلیل');
   }
   h += moreOptions(c, 'analysis') + pairInvite(c);
-  $('#anBody').innerHTML = spread({ eye: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', title: esc(titleOf(c)), body: h });
+  $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ روایتِ شما' : 'تحلیلِ روایتِ تو', about: esc(titleOf(c)), body: h });
 }
 function renderConsult() {
   const c = getCase(S.caseId);
@@ -1874,11 +1875,11 @@ function renderConsult() {
   let h = headNote(c);
   if (k.question) h += '<p class="pull"' + (h ? ' style="margin-top:34px"' : '') + '>' + esc(k.question) + '</p>';
   h += '<div class="sec"><h2 class="cap">راه‌هایی که پیشِ روته</h2>' + (k.options || []).map(o => '<div class="optc"><h3>' + esc(o.name) + '</h3>' + (o.what ? '<p>' + esc(o.what) + '</p>' : '') + '<div class="kv">'
-    + [['احتمالاً چی پیش میاد', o.likely], ['چی به دست میاری', o.gain], ['چی می‌پردازی', o.cost], ['به دردت می‌خوره اگه', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p></div>').join('') + '</div></div>').join('') + '</div>';
-  if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
+    + [['احتمالاً چی پیش میاد؟', o.likely], ['چی به دست میاری؟', o.gain], ['چی می‌پردازی؟', o.cost], ['کِی به دردت می‌خوره؟', o.fits]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p>' + esc(x[1]) + '</p></div>').join('') + '</div></div>').join('') + '</div>';
+  if ((k.ask || []).length) h += '<div class="sec"><h2>قبل از تصمیم، از خودت بپرس:</h2><ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>';
   if (k.step) h += '<div class="note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>' + howWell(k.first);
   h += madeBy('این صفحه') + moreOptions(c, 'consult', k.counselor) + pairInvite(c);
-  $('#coBody').innerHTML = spread({ eye: 'احتمالات و راه‌های پیشِ روت', title: esc(titleOf(c)), body: h });
+  $('#coBody').innerHTML = spread({ title: 'احتمالات و راه‌های پیشِ روت', about: esc(titleOf(c)), body: h });
 }
 function curEx() {
   const c = getCase(S.caseId), x = c && c.plan ? c.plan.exercises.find(e => e.id === S.exId) : null;
@@ -1892,7 +1893,7 @@ function renderExercise() {
     sig.ex = s; $('#logBox').hidden = !x;
     if (!x) { $('#exBody').innerHTML = lost('این تمرین پیدا نشد.'); return; }
     $('#exBody').innerHTML = spread({ eye: esc([x.group, x.freq].filter(Boolean).join('، ')), title: esc(x.title), lead: x.short ? esc(x.short) : '', body:
-      (x.why ? '<div class="sec"><h2>چرا به دردت می‌خوره</h2>' + paras(x.why) + '</div>' : '')
+      (x.why ? '<div class="sec"><h2>چرا به دردت می‌خوره؟</h2>' + paras(x.why) + '</div>' : '')
       + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
       + (x.ifthen ? '<div class="note"><b>قرارت با خودت:</b> ' + esc(x.ifthen) + '</div>' : '')
       + (x.watch ? '<div class="note" style="margin-top:14px">' + esc(x.watch) + '</div>' : '')
@@ -1906,13 +1907,13 @@ function renderExercise() {
 function fillSession() { const f = S.form; $('#fName').value = f.name; $('#fContact').value = f.contact; $('#fProblem').value = f.problem; $('#fTimes').value = f.times; }
 let sawTeam = false; // they come from the therapists' page, so the form does not show the cards once more
 function renderSession() {
-  $('#sessTeam').hidden = sawTeam; $('#fWant').hidden = !sawTeam || !wanted(); $('#fWantN').textContent = wanted();
+  $('#fWant').hidden = !sawTeam || !wanted(); $('#fWantN').textContent = wanted();
   $('#fRisk').innerHTML = riskNote(S.form.problem); $('#doneRisk').innerHTML = S.sent ? riskNote(sentText) : '';
   $('#sessForm').hidden = S.sent; $('#sessDone').hidden = !S.sent;
   const c = S.form.caseId ? getCase(S.form.caseId) : null;
   $('#fAttach').hidden = !c; if (c) $('#fAttachT').textContent = '«' + titleOf(c) + '»';
   $('#fMic').hidden = !canRecord();
-  $('#fHint').hidden = canRecord(); if (!canRecord()) $('#fProblem').placeholder = 'لازم نیست مرتب باشه؛ هرچی تو دلته بنویس.'; // no microphone here, so no word about it
+  $('#fHint').hidden = canRecord(); if (!canRecord()) $('#fProblem').placeholder = 'لازم نیست مرتب باشه؛ هرچی توی دلته، بنویس.'; // no microphone here, so no word about it
 }
 function renderAdmin() {
   $('#adminForm').hidden = !!admin.key; $('#adminBox').hidden = !admin.key;
@@ -1948,8 +1949,8 @@ document.addEventListener('click', e => {
   if (ds.retry) { const v = S.draft.voices.concat(S.form.voices).find(x => x.id === ds.retry); if (v) sendVoice(v); return; }
   if (ds.tab) { S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
   if (ds.go) { if (ds.go === 'session') { S.sent = false; sawTeam = S.view === 'team'; fillSession(); } go(ds.go); return; }
+  if (ds.rechoose) { go('team'); return; }
   if (ds.want) { S.form.want = S.form.want === ds.want ? '' : ds.want; paintTeam(); saveState(); return; }
-  if (ds.rechoose) { sawTeam = false; renderSession(); return; }
   if (ds.story) { S.caseId = ds.story; go('story'); return; }
   if (ds.form) { S.formId = ds.form; go('form'); return; }
   if (t.id === 'backBtn') { if (navDepth > 0) history.back(); else back(); return; }
@@ -1970,12 +1971,12 @@ document.addEventListener('click', e => {
   if (ds.match) { adminMatch(ds.match); return; }
   if (t.id === 'adminReload') { adminLoad(); return; }
   if (t.id === 'adminOut') { admin.key = ''; admin.list = null; LS.del('binesh-admin'); sig.admin = ''; renderAdmin(); return; }
-  if (t.id === 'busyStop') { if (S.pending) { S.pending.wait = false; hideBusy(); sig = {}; if (S.pending.draft) { S.hist = []; S.view = 'home'; } render(); toast('باشه؛ آماده که شد همین‌جا خبرت می‌کنم.'); saveState(); } else hideBusy(); return; }
+  if (t.id === 'busyStop') { if (S.pending) { S.pending.wait = false; hideBusy(); sig = {}; if (S.pending.draft) { S.hist = []; S.view = 'home'; } render(); toast('باشه؛ آماده که شد، همین‌جا خبرت می‌کنم.'); saveState(); } else hideBusy(); return; }
   if (ds.privacy) { $('#consentAsk').hidden = !!hasConsent(); $('#consentInfo').hidden = !hasConsent(); $('#consent').hidden = false; return; }
   if (t.id === 'consentYes') { LS.set('binesh-consent', CONSENT_V); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
   if (t.id === 'consentNo') { $('#consent').hidden = true; afterConsent = null; toast('باشه. بدونِ این، نمی‌تونم حرفات رو نگه دارم.'); return; }
   if (t.id === 'consentOk') { $('#consent').hidden = true; return; }
-  if (ds.wipe) { $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات از سرور و از همه‌ی گوشی‌هایی که مسیرت روشون بازه پاک میشه و دیگه برنمی‌گرده.' : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.'; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
+  if (ds.wipe) { $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات، از سرور و از همه‌ی گوشی‌هایی که مسیرت روشون بازه، پاک میشه و دیگه برنمی‌گرده.' : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.'; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
   if (t.id === 'wipeYes') { wipe(); return; }
   if (t.id === 'wipeNo') { $('#wipeSheet').hidden = true; return; }
   if (ds.ask) { ask(ds.ask); return; }
