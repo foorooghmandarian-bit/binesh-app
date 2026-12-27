@@ -1023,10 +1023,11 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
 
   async logAdd(dev, b) {
     const c = await getCase(dev, str(b.caseId, 40));
-    const ex = str(b.exId, 4), text = str(b.text, 600);
-    if (!c || !/^e\d$/.test(ex) || !text) throw new Fail("case", 404);
-    const logs = { ...(c.logs || {}) };
-    logs[ex] = arr(logs[ex]).concat([{ t: Date.now(), text }]).slice(-200);
+    const ex = str(b.exId, 4), text = str(b.text, 600), now = Date.now(); // writing is optional: «انجامش دادم» counts without a word
+    if (!c || !/^e\d$/.test(ex)) throw new Fail("case", 404);
+    const logs = { ...(c.logs || {}) }, last = arr(logs[ex]).at(-1);
+    if (last && str(last.text) === text && now - last.t < 60_000) return out({ case: strip(c) }); // the same tap once more: a finger that taps twice, or a phone that sends again
+    logs[ex] = arr(logs[ex]).concat([{ t: now, text }]).slice(-200);
     return out({ case: strip(await patch(dev, c.id, { logs })) });
   },
 

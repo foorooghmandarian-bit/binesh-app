@@ -114,6 +114,8 @@ ok(c2.get('plan') and c2.get('analysis') and [p['kind'] for p in L['prompts'][n:
 ok('What they wrote:' in L['prompts'][-1]['user'] and 'voice notes' not in L['prompts'][-1]['user'], 'typed story goes in as typed')
 lg = call('logAdd', A, caseId=cid2, exId='e0', text='این بار گفتم نگران شدم')
 ok(len(lg['case']['logs']['e0']) == 1 and lg['case'].get('plan'), 'exercise note saved without touching the parts')
+lg = call('logAdd', A, caseId=cid2, exId='e0'); l2 = call('logAdd', A, caseId=cid2, exId='e0', text='')
+ok([l['text'] for l in lg['case']['logs']['e0']] == ['این بار گفتم نگران شدم', ''] and len(l2['case']['logs']['e0']) == 2, '«انجامش دادم» counts without a word, and the same tap twice counts once')
 
 # 3. too thin to formulate; listing hides the empty case
 hook('?thin=1'); cid3 = new_id()
