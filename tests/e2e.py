@@ -112,7 +112,7 @@ with sync_playwright() as p:
     hook('?slow=900')
     ok(A.is_hidden('#busy') and up(A) > sun, 'overlay closes when the result is ready; until then the sun has been rising')
     txt = A.inner_text('#v-analysis')
-    ok('این قدم چقدر جواب میده؟' in txt and txt.count('٪') == 1 and '۶۷٪' in txt and 'از کسایی که برنامه‌ی کاملش رو رفتن، طبقِ پژوهش‌ها، نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن.' in txt, 'analysis: the first step has one number and one line that says whose it is (his wish)')
+    ok('این قدم چقدر جواب میده؟' in txt and txt.count('٪') == 1 and '۶۷٪' in txt and 'از کسایی که برنامه‌ی کاملش رو رفتن، طبقِ پژوهش‌ها، نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن.' in txt, 'analysis: the first step has one number and one line that says whose it is (his wish)'); ok(A.evaluate("(() => { const p = document.querySelector('#v-analysis .pct'), b = p.querySelector('b'), k = parseFloat(getComputedStyle(b).fontSize) / parseFloat(getComputedStyle(p).fontSize); return k > 1.05 && k < 1.35 && getComputedStyle(b).display === 'inline'; })()"), 'the number opens its sentence and is only a little larger than it (his wish)')
     ok(all(x not in txt for x in ('پژوهش‌هایی که پشتشه', 'Carrère', 'Hawkins', 'بدونش', 'این نباید دیده بشه')) and A.locator('#v-analysis .sec h2').count() >= 5, 'analysis: no list of studies, no comparison, no names')
     ok('حرف زدن بدونِ دعوا' not in txt and 'دیر اومدن و خبر' not in txt, 'a result does not repeat the name of the story, and does not say what is wrong')
     ok('هوش مصنوعی' not in txt, 'no line about AI under a result (his wish); the consent sheet says it before anyone speaks')

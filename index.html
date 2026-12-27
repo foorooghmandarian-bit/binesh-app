@@ -241,7 +241,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .page .note:first-child{margin-top:0}.step .note{background:rgba(255,255,255,.62);margin-top:22px}
 .box{margin-top:52px;padding:26px 24px 28px;border-radius:24px;background:var(--fill)}.box h2{font-size:19px;margin-bottom:6px}.box p{color:var(--soft);font-size:15.5px;line-height:2.05}
 .box .plink{direction:ltr;text-align:left;margin-top:14px;font:500 15px/1.7 var(--fe);color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
-.pct{color:var(--soft)}.pct b{display:block;font:600 46px/1.35 var(--fh);color:var(--ink)}.pct b.w{font-size:32px;line-height:1.7}
+.pct{color:var(--soft)}.pct b{font:600 1.2em/1 var(--fh);color:var(--ink);white-space:nowrap}
 
 /* ---------- exercises ---------- */
 .grp{font:600 25px/1.6 var(--fh);color:var(--ink);margin:56px 0 14px}.tip+.grp{margin-top:34px}
@@ -1783,7 +1783,9 @@ const GOT = { 'با عذرخواهی': 'راحت‌تر از حدِ وسطِ ب�
 function howWell(first) {
   const e = first && first.ev; if (!e || e.none || !e.big) return '';
   const who = e.kind !== 'more' && WHOSE[e.lab], got = GOT[e.tag] || GOT[e.lab] || (e.kind === 'u3' ? 'نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن' : 'نتیجه گرفتن');
-  return '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p class="pct"><b' + (e.kind === 'more' ? ' class="w"' : '') + '>' + esc(e.big) + '</b>' + (who ? 'از کسایی که ' + who + '، طبقِ پژوهش‌ها، ' + got + '.' : 'طبقِ پژوهش‌ها، ' + esc(e.line)) + '</p></div>';
+  const pc = '<bdi>٪</bdi></b>', num = '<b>' + esc(e.big).replace(/٪.*/, '') + pc, line = esc(e.line); // <bdi>: the sign stands left of the number, also where the number opens the line
+  const told = line.replace(/([۰-۹]+(?: تا [۰-۹]+)?) درصد/g, '<b>$1' + pc); // «more»: the figure stands inside its own sentence
+  return '<div class="sec"><h2>این قدم چقدر جواب میده؟</h2><p class="pct">' + (who ? num + ' از کسایی که ' + who + '، طبقِ پژوهش‌ها، ' + got + '.' : told !== line ? 'طبقِ پژوهش‌ها، ' + told : num + '؛ طبقِ پژوهش‌ها، ' + line) + '</p></div>';
 }
 // The small drawings (art/small.js, written by tools/small.py). Two exercises of one plan never show the same one; the page of an exercise shows the drawing of its card.
 const ART = window.AZNO_ART || { art: {}, of: {} };
