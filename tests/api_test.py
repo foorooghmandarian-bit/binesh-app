@@ -237,6 +237,19 @@ call('start', E2, case={'id': ce, 'story': 'هر بار دیر میام خونه
 ok(c['job']['state'] == 'fail' and c['job']['code'] == 'solo' and not c.get('analysis') and c['risk'] == 'none' and not c.get('quiet') and call('pairCheck', D)['ready'] == [], 'couple: no joint result and no hint when there may be violence')
 hook('?flags=&risk=none')
 
+# 6bb. not only couples (his wish, 28 Dec 2026): a relative, a friend, a colleague; nobody where there is nobody to send a link to, and nobody under 18
+ADULT = ['sensate', 'brakes', 'responsive', 'sex_talk', 'mindful_touch', 'stay_go', 'affair_stages', 'rebuild_trust', 'beside_them']
+for who, says in (('family', 'two members of one family'), ('friend', 'two friends'), ('work', 'two people who work together')):
+    hook('?other=' + who); F1 = tok(); f1 = new_id(); call('start', F1, case={'id': f1, 'story': STORY}, parts=['analysis']); w = wait(F1, f1); fc = call('pairCreate', F1, caseId=f1)['case']['pair']['code']
+    F2 = tok(); f2 = new_id(); n = len(hook()['LOG']['prompts']); hook('?other='); call('start', F2, case={'id': f2, 'story': 'هر بار دیر میام خونه بهم گیر میده.'}, parts=['analysis', 'plan', 'consult'], pairCode=fc); j = wait(F2, f2); ps = hook()['LOG']['prompts'][n:]
+    r = call('pairImport', F1, caseId=f1)['case']
+    ok(w['other'] == who and j['couple'] and j['with'] == who and r['with'] == who and not j['other'] and j.get('analysis') and len(ps) == 5 and all(says in p['user'] and 'They are not a couple' in p['user'] and 'This is a couple' not in p['user'] for p in ps) and not any('[%s]' % t in p['user'].split('<technique_cards>')[-1] for p in ps if '<technique_cards>' in p['user'] for t in ADULT), 'two sides of one story: ' + says + ', and nothing in it that is meant for a couple')
+    call('wipe', F1); call('wipe', F2)
+for q, why in (('other=none', 'a story with nobody in it'), ('flags=minor', 'somebody under 18'), ('flags=child_risk&risk=watch', 'a child in danger')):
+    hook('?' + q); F1 = tok(); f1 = new_id(); call('start', F1, case={'id': f1, 'story': STORY}, parts=['analysis']); w = wait(F1, f1); ok(w.get('analysis') and w['other'] == '' and call('pairCreate', F1, caseId=f1).get('error') == 'case', why + ': no link'); call('wipe', F1); hook('?other=&flags=&risk=none')
+hook('?other=old'); F1 = tok(); f1 = new_id(); call('start', F1, case={'id': f1, 'story': STORY}, parts=['analysis']); w = wait(F1, f1); fc = call('pairCreate', F1, caseId=f1).get('case', {}).get('pair', {}).get('code'); ok(w['other'] == 'partner' and fc, 'a story about a relationship from before that day keeps its link')
+hook('?other=&flags=minor'); F2 = tok(); f2 = new_id(); call('start', F2, case={'id': f2, 'story': 'هر بار دیر میام خونه بهم گیر میده.'}, parts=['analysis'], pairCode=fc); j = wait(F2, f2); ok(j['job']['state'] == 'fail' and j['job']['code'] == 'solo' and not j.get('analysis'), 'the other one turns out to be under 18: no joint result'); hook('?flags='); call('wipe', F1); call('wipe', F2)
+
 # 6c. two taps at the same moment
 from concurrent.futures import ThreadPoolExecutor
 D3 = tok(); cd3 = new_id(); call('start', D3, case={'id': cd3, 'story': STORY}, parts=['analysis']); wait(D3, cd3); pc3 = call('pairCreate', D3, caseId=cd3)['case']['pair']['code']

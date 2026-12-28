@@ -236,6 +236,10 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .sec{margin-top:50px}.sec:first-child{margin-top:0}.sec h2,.box h2{font:600 21px/1.7 var(--fh);color:var(--ink);margin-bottom:10px}
 .sec p{color:var(--soft)}.sec p+p{margin-top:14px}
 .note{margin-top:28px;padding:20px 22px;border-radius:20px;background:var(--fill);font-size:15.5px;line-height:2.05;color:var(--soft)}.note b{color:var(--ink)}
+/* whom to call: what it is on the right, the number on the left, one tap away */
+.note.help{background:#FEFDFA;box-shadow:inset 0 0 0 1.2px rgba(36,75,99,.2);border-radius:26px}.lines{margin-top:12px}.note>p{margin-top:12px}.lines dl{margin:0;border-top:1px solid var(--hair)}.lines dl>div{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}
+.lines dt{font:400 15.5px/1.8 var(--f);color:var(--text)}.lines dt small{display:block;font:400 13.5px/1.8 var(--f);color:var(--mute)}.lines dd{margin:0}.lines dd a.go{font:500 16px/1.6 var(--f)}.lines dd a{display:block;padding:4px 0;font:600 18px/1.5 var(--fe);color:var(--deep);text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:1px;text-underline-offset:6px;white-space:nowrap}
+.lines label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:10px;font:400 14px/1.9 var(--f);color:var(--mute)}.lines select{-webkit-appearance:none;appearance:none;border:0;border-bottom:1px solid var(--main);border-radius:0;padding:3px 0 3px 20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23244B63' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") 3px 55%/10px 6px no-repeat;font:500 16px/1.6 var(--f);color:var(--ink)}
 .page .note:first-child{margin-top:0}.step .note{background:rgba(255,255,255,.62);margin-top:22px}
 .box{margin-top:52px;padding:26px 24px 28px;border-radius:24px;background:var(--fill)}.box h2{font-size:19px;margin-bottom:6px}.box p{color:var(--soft);font-size:15.5px;line-height:2.05}
 .box .plink{direction:ltr;text-align:left;margin-top:14px;font:500 15px/1.7 var(--fe);color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
@@ -243,10 +247,16 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 
 
 /* ---------- analysis and possibilities: every word in one column, two bands of colour from edge to edge, few drawings ---------- */
-:is(#anBody,#coBody) .sec h2:not(.cap){font:700 22px/1.6 var(--fh)}:is(#anBody,#coBody) :is(.pull,.sec p,.asks li,.ends dd){text-align:justify;text-wrap:wrap}#anBody .pull{font-size:18px}/* even lines; `pretty` would tear the words apart in Safari */#coBody p.pull{font:600 21px/1.85 var(--fh);color:var(--ink);text-align:start;text-wrap:balance}
+:is(#anBody,#coBody) .sec h2:not(.cap){font:700 22px/1.6 var(--fh)}:is(#anBody,#coBody) :is(.pull,.sec p,.asks li,.ends dd){text-align:justify;text-wrap:wrap}#anBody .pull{font:500 20px/2.05 var(--f);color:var(--ink)}#anBody .lede{font:500 18.5px/2 var(--f);color:var(--ink);text-align:right;text-wrap:pretty}.lede+p{margin-top:12px}
+/* the way through the analysis: dots in the margin, and one of lemon that goes along with whoever reads. Under the loop, which has a way of its own, it is not to be seen */
+#anBody .page>.in{position:relative}.along,.band.deep::before{position:absolute;right:7.5px;width:3px;background:radial-gradient(circle,var(--deep) 1.05px,transparent 1.3px) 50% 0/3px 8px repeat-y;opacity:.55}.along{z-index:0}.band.deep::before{background-image:radial-gradient(circle,var(--paper) 1.05px,transparent 1.3px)}
+#anBody .band{position:relative}#anBody .band.deep::before{content:"";top:0;bottom:0}#anBody .band.loop{z-index:2}.along.b{z-index:1;background:none;opacity:1}
+.along b{position:sticky;top:46vh;display:block;width:12px;height:12px;margin:0 -4.5px 0 0;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}/* even lines; `pretty` would tear the words apart in Safari */#coBody p.pull{font:600 21px/1.85 var(--fh);color:var(--ink);text-align:start;text-wrap:balance}
 .sec mark{color:inherit;padding:0 .18em;margin:0 -.18em;background:linear-gradient(var(--lemon),var(--lemon)) 100% 82%/100% .42em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s var(--ease) .15s}.sec mark.wait{background-size:0 .42em}/* the lemon stroke of the slogan */
 .an>header{display:grid;grid-template-columns:1fr 84px;align-items:center;gap:12px;margin-bottom:8px}.an>header h2{margin:0!important;text-wrap:balance}
-.pic{--ln:var(--deep);--pf:var(--paper);--sn:var(--lemon);--dim:.55;display:block;width:84px;height:68.25px}.pic .mo{width:100%;height:100%;stroke-width:2.1}.pic .sn{transition:transform 1.1s var(--ease) .1s,opacity .8s ease .1s}.pic.wait .sn{transform:translateY(13px);opacity:0}
+.pic{--ln:var(--deep);--pf:var(--paper);--sn:var(--lemon);--dim:.55;display:block;width:84px;height:68.25px}.pic .mo{width:100%;height:100%;stroke-width:2.1}.pic .sn{transition:transform 1.1s var(--ease) .7s,opacity .8s ease .7s}.pic.wait .sn{transform:translateY(13px);opacity:0}
+/* a drawing draws itself when it comes into sight, and then its lemon thing comes up */
+.pic .ink{stroke-dasharray:1 1;transition:stroke-dashoffset 1.7s cubic-bezier(.45,.05,.3,1),opacity .25s}.pic.wait .ink{stroke-dashoffset:1;opacity:0}@media (prefers-reduced-motion:reduce){.pic .ink{transition:none}}
 .band{margin:46px calc(-1*var(--gut)) 0;padding:38px var(--gut) 44px;background:#D6E2E4}.band.deep{--ink:var(--paper);--soft:rgba(247,245,240,.95);background:var(--deep)}.band.deep .pic{--ln:var(--paper);--pf:var(--deep);--dim:.9}
 /* the loop: its steps are stops on a way that comes back to the first one; a lemon dot goes round */
 .round{position:relative;margin-top:16px;padding:26px 0 30px 24px}.round ol{display:grid;gap:18px;margin:0;padding:0;list-style:none;counter-reset:l}
@@ -504,7 +514,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><i class="ck" aria-hidden="true"></i><i class="pic" data-pic="glasses"></i><span class="tl"><b>تحلیل</b><em data-cost="analysis"></em></span><span>از روی حرفات می‌بینی چی داره اتفاق می‌افته، و چرا تکرار میشه.</span><span class="goal"><i>هدف:</i> شناختِ عمیق‌ترِ خودت.</span></button>
       <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="consult"><i class="ck" aria-hidden="true"></i><i class="pic" data-pic="sign"></i><span class="tl"><b>احتمالات</b><em data-cost="consult"></em></span><span>می‌بینی چه راه‌هایی داری، و با انتخابِ هر کدوم، احتمالاً چی پیش میاد.</span><span class="goal"><i>هدف:</i> تصمیم‌گیریِ آگاهانه.</span></button>
       <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="plan"><i class="ck" aria-hidden="true"></i><i class="pic" data-pic="steps"></i><span class="tl"><b>راه‌حل و تمرین</b><em data-cost="plan"></em></span><span>چند تا تمرین برای همین ماجرا می‌گیری، که قدم‌به‌قدم توضیح داده شدن.</span><span class="goal"><i>هدف:</i> تغییرِ عملی و پایدار.</span></button>
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="therapy"><i class="ck" aria-hidden="true"></i><i class="pic" data-pic="cups"></i><b>کار با درمانگر</b><span>جلسه با درمانگرِ مناسبِ تو</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="therapy"><i class="ck" aria-hidden="true"></i><i class="pic" data-pic="door"></i><b>کار با درمانگر</b><span>جلسه با درمانگرِ مناسبِ تو</span></button>
     </div>
     <p class="hint" id="pickZone" hidden></p>
     <div class="form" id="pickForm" hidden>
@@ -738,12 +748,59 @@ const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'an
 const RISKY = /خود[\u200c ]?کشی(?!د)|خودم(?:و| رو| را)? ?بکشم|بکشمش|نمی[\u200c ]?خوام زنده|زنده نباشم|زنده نمونم|بمیرم|مرگم|(?:^|[^\u0600-\u06ff])رگ(?:م| ?زدن)|خود[\u200c ]?زنی|آسیب بزنم|کتکم|کتک می[\u200c ]?زنه|می[\u200c ]?زنتم|تهدیدم می[\u200c ]?کنه|تجاوز|khod ?kosh|khodam(?:o| ro)? bokosham|bemiram|suicid|kill myself/i;
 const WORRY = /می[\u200c ]?ترسم ازش|ازش می[\u200c ]?ترسم|واکنشش می[\u200c ]?ترسم|گوشیم(?:و| رو| را)? ?چک|خشونت|دست بلند|تهدیدم|اگه (?:من )?نباشم|نباشم (?:بهتر|راحت)|کاش (?:من )?نبودم|بلایی سرِ? خودم|از زندگی(?: کردن)? (?:خسته|سیر|بیزار)|همه[\u200c ]?(?:چی|چیز)(?: رو)? تموم کنم/;
 const FEAR = /می‌?ترسم ازش|ازش می‌?ترسم|واکنشش می‌?ترسم|گوشی‌?(م|مو|م رو) ?چک|خشونت|دست بلند|کتک|تهدید|تجاوز|آزارم/; // words of a form that are better not left on a phone
-const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی توی سرته، یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: توی ایران، <b>۱۲۳</b> یا <b>۱۴۸۰</b>؛ توی آلمان، <b class="ltr">0800 111 0 111</b>؛ و اگه خطر فوریه، <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
-const riskNote = t => RISKY.test(t || '') ? '<div class="note" style="margin-top:18px"><b>قبل از هر چیزی، حالِ خودت مهم‌تره.</b> ' + SAFE + '</div>' : '';
-const SAFE_NOTE = '<div class="note"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE + '</div>';
-const QUIET_NOTE = '<div class="note"><b>حواست به امنیتت باشه.</b> اگه ممکنه کسی گوشیت رو ببینه، بعد از خوندن، همش رو پاک کن. کسایی هستن که کارشون کمک کردن توی همین موقعیته: توی ایران، <b>۱۲۳</b>؛ توی آلمان، <b class="ltr">116 016</b> (رایگان و شبانه‌روزی؛ فارسی هم دارن). اگه خطر فوریه، به پلیس زنگ بزن: <b>۱۱۰</b> (توی ایران و آلمان). <button class="linkish" type="button" data-wipe="1">همین حالا پاکش کن</button></div>';
+// Whom to call, country by country (his wish, 28 Dec 2026: the numbers of two countries are of no use to somebody in a third). home = against violence, talk = somebody
+// who listens in a crisis, p = police, a = ambulance (left out where one number is for both). A number with more words has them behind it: [number, what it is, what is
+// worth knowing]. Where every number comes from stands in CLAUDE.md («Numbers for help»); never add one from memory. No number known: the page leads to a directory.
+const LANDS = {
+  ir: { n: 'ایران', home: [['۱۲۳', 'اورژانسِ اجتماعی', 'رایگان، شبانه‌روزی']], talk: [['۱۲۳', 'اورژانسِ اجتماعی', 'رایگان، شبانه‌روزی'], ['۱۴۸۰', 'مشاوره‌ی تلفنیِ بهزیستی', 'رایگان، معمولاً ۸ صبح تا ۱۲ شب']], p: '۱۱۰', a: '۱۱۵' },
+  de: { n: 'آلمان', home: [['116 016', '', 'رایگان، شبانه‌روزی، به فارسی هم']], talk: ['0800 111 0 111'], p: '110', a: '112' },
+  at: { n: 'اتریش', home: ['0800 222 555'], talk: ['142'], p: '112' },
+  ch: { n: 'سوئیس', home: [['142', '', 'رایگان، شبانه‌روزی']], talk: ['143'], p: '112' },
+  tr: { n: 'ترکیه', home: ['183'], talk: ['183'], p: '112' },
+  gb: { n: 'بریتانیا', home: ['0808 2000 247'], talk: ['116 123'], p: '999' },
+  us: { n: 'آمریکا', home: [['1-800-799-7233', '', 'رایگان، شبانه‌روزی، با مترجم']], talk: ['988'], p: '911' },
+  ca: { n: 'کانادا', home: [], talk: ['988'], p: '911' },
+  au: { n: 'استرالیا', home: [['1800 737 732', '', 'رایگان، شبانه‌روزی، با مترجم']], talk: ['13 11 14'], p: '000' },
+  ae: { n: 'امارات', home: [['800 111', '', 'رایگان، شبانه‌روزی']], talk: ['800 4673'], p: '999', a: '998' },
+  se: { n: 'سوئد', home: [['116 016', '', 'رایگان، شبانه‌روزی']], talk: ['90101'], p: '112' },
+  no: { n: 'نروژ', home: ['116 006'], talk: ['116 123'], p: '112', a: '113' },
+  dk: { n: 'دانمارک', home: ['1888'], talk: ['70 201 201'], p: '112' },
+  fi: { n: 'فنلاند', home: ['080 005 005'], talk: ['09 2525 0111'], p: '112' },
+  nl: { n: 'هلند', home: ['0800 2000'], talk: ['113'], p: '112' },
+  be: { n: 'بلژیک', home: [['1712', '', 'به هلندی'], ['0800 30 030', '', 'به فرانسوی']], talk: [['106', '', 'به هلندی'], ['107', '', 'به فرانسوی']], p: '112' },
+  fr: { n: 'فرانسه', home: ['3919'], talk: ['3114'], p: '112' },
+  it: { n: 'ایتالیا', home: ['1522'], talk: [], p: '112' },
+  es: { n: 'اسپانیا', home: ['016'], talk: ['024'], p: '112' },
+};
+const ZONE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+// the country the clock of the phone suggests. Nobody else hears of it; a tap changes it
+const HERE = (() => {
+  const z = { Tehran: 'ir', Iran: 'ir', Berlin: 'de', Busingen: 'de', Vienna: 'at', Zurich: 'ch', Istanbul: 'tr', Turkey: 'tr', London: 'gb', Belfast: 'gb', Dubai: 'ae', Stockholm: 'se', Oslo: 'no', Longyearbyen: 'no', Copenhagen: 'dk', Helsinki: 'fi', Mariehamn: 'fi', Amsterdam: 'nl', Brussels: 'be', Paris: 'fr', Rome: 'it', Madrid: 'es', Canary: 'es', Ceuta: 'es' }[ZONE.split('/').pop()];
+  if (z) return z;
+  if (/^Australia\//.test(ZONE)) return 'au';
+  if (/^(Canada\/|America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|Moncton|St_Johns|Regina|Swift_Current|Whitehorse|Dawson|Yellowknife|Iqaluit|Glace_Bay|Goose_Bay|Thunder_Bay|Nipigon|Rainy_River|Inuvik|Cambridge_Bay|Rankin_Inlet|Resolute|Atikokan|Creston|Dawson_Creek|Fort_Nelson|Blanc-Sablon)$)/.test(ZONE)) return 'ca';
+  return /^(US\/|America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Boise|Anchorage|Juneau|Sitka|Nome|Adak|Yakutat|Metlakatla|Menominee|Indiana\/.+|Indianapolis|Kentucky\/.+|Louisville|North_Dakota\/.+)$|Pacific\/Honolulu$)/.test(ZONE) ? 'us' : '';
+})();
+const FIND = 'https://findahelpline.com'; // helplines in more than 175 countries, checked every day
+function helpList(kind) { // kind: home = somebody they fear, all = whoever may be in danger, from themselves or from others
+  const k = S.land || HERE, L = LANDS[k], num = n => '<a class="ltr" href="tel:' + latin(n).replace(/\D/g, '') + '">' + n + '</a>';
+  const row = (t, say, dd) => '<div><dt>' + t + (say ? '<small>' + say + '</small>' : '') + '</dt><dd>' + dd + '</dd></div>', rows = [], seen = new Set();
+  const add = (list, name) => list.forEach(x => { const [n, own, say] = [].concat(x); if (!seen.has(n)) { seen.add(n); rows.push(row(own || name, say, num(n))); } });
+  if (L) {
+    if (kind === 'all') add(L.talk, 'کسی که به حرفات گوش میده');
+    add(L.home, 'کمک در برابرِ خشونت');
+    if (kind === 'home' || !L.a) rows.push(row(L.a ? 'پلیس، اگه خطر فوریه' : 'پلیس و اورژانس، اگه خطر فوریه', '', num(L.p)));
+    else rows.push(row('اورژانس، اگه خطر فوریه', '', num(L.a)), row('پلیس، اگه خطر فوریه', '', num(L.p)));
+  } else rows.push(row('اگه خطر فوریه، به اورژانس یا پلیسِ همون‌جایی که هستی زنگ بزن.', '', ''));
+  if (!L || !L.home.length || (kind === 'all' && !L.talk.length)) rows.push(row('خط‌های کمک توی کشورِ خودت', 'فهرستِ بین‌المللی، به انگلیسی', '<a class="go" href="' + FIND + (L ? '/countries/' + k : '') + '" target="_blank" rel="noopener">بازش کن</a>'));
+  return '<div class="lines" data-lines="' + kind + '"><dl>' + rows.join('') + '</dl><label>' + (L ? 'شماره‌های' : 'کجایی؟') + ' <select data-land aria-label="کشور">' + (L ? '' : '<option value="">کشورت رو انتخاب کن</option>') + Object.keys(LANDS).map(c => '<option value="' + c + '"' + (c === k ? ' selected' : '') + '>' + LANDS[c].n + '</option>').join('') + (L ? '<option value="-">یه جای دیگه</option>' : '') + '</select></label></div>';
+}
+const SAFE = () => 'اگه فکرِ آسیب زدن به خودت یا کسی توی سرته، یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن:' + helpList('all');
+const riskNote = t => RISKY.test(t || '') ? '<div class="note help" style="margin-top:18px"><b>قبل از هر چیزی، حالِ خودت مهم‌تره.</b> ' + SAFE() + '</div>' : '';
+const safeNote = () => '<div class="note help"><b>اول از همه: لازم نیست اینو تنهایی تحمل کنی.</b> ' + SAFE() + '</div>';
+const quietNote = () => '<div class="note help"><b>حواست به امنیتت باشه.</b> اگه ممکنه کسی گوشیت رو ببینه، بعد از خوندن، همش رو پاک کن. <button class="linkish" type="button" data-wipe="1">همین حالا پاکش کن</button><p>کسایی هستن که کارشون کمک کردن توی همین موقعیته:</p>' + helpList('home') + '</div>';
 const P1 = n => Math.round(n * 10) / 10;
-const headNote = c => (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '') + (c.deaf ? '<p class="hint" style="margin-top:14px">این بار، فقط از روی نوشته‌هات ساخته شد؛ صدات ذخیره‌ست.</p>' : '');
+const headNote = c => (c.risk === 'high' ? safeNote() : '') + (c.quiet ? quietNote() : '') + (c.deaf ? '<p class="hint" style="margin-top:14px">این بار، فقط از روی نوشته‌هات ساخته شد؛ صدات ذخیره‌ست.</p>' : '');
 
 // ---------- storage on this device ----------
 const LS = {
@@ -760,7 +817,7 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 // ---------- state ----------
 const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '', paid: [], free: false }); // paid = what has been paid for but could not be made yet; free = nobody asks for money here
 const blankForm = () => ({ name: '', contact: '', problem: '', times: '', voices: [], caseId: '', want: '' }); // want = the therapist they chose
-let S = { ver: 2, view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null, region: '', bill: null, order: null };
+let S = { ver: 2, view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null, region: '', land: '', bill: null, order: null };
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
 let pairReady = new Set(), navDepth = 0, sig = {};
 const requested = new Set(LS.get('binesh-requested', []));
@@ -1139,7 +1196,7 @@ function errText(e) {
     refused: 'این موضوع رو اینجا نمی‌تونم بررسی کنم. بهتره با یه درمانگر درباره‌ش حرف بزنی.',
     too_big: 'این صدا خیلی بزرگه؛ کوتاه‌ترش کن.',
     file: 'این صدا ضبط نشد. دوباره امتحان کن.',
-    pair: 'لینکِ پارتنرت دیگه کار نمی‌کنه. دوباره بزن، تا همین ماجرا رو برای خودت ادامه بدی.',
+    pair: 'این لینک دیگه کار نمی‌کنه. دوباره بزن، تا همین ماجرا رو برای خودت ادامه بدی.',
     solo: 'نتیجه‌ی دونفره الان در دسترس نیست. دوباره بزن، تا همین ماجرا رو برای خودت ادامه بدی.',
     form: 'فرم کامل نیست.',
     mail: 'این ایمیل درست به نظر نمیاد. یه بار دیگه نگاش کن.',
@@ -1517,7 +1574,6 @@ function openPart(c, part) {
 // from the server. As long as it has none, PAY is null and nothing of this is to be seen. What is paid, and whether it was paid, is never decided here.
 let PAY = LS.get('binesh-pay', null), receipts = LS.get('binesh-receipts', []), payState = '', paying = false; // payState: '' | checking | open | dead | other | lost
 if (!Array.isArray(receipts)) receipts = [];
-const ZONE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
 const region = () => S.region || (/^(Asia\/Tehran|Iran)$/.test(ZONE) ? 'ir' : 'world'); // a guess from the clock of the phone, which nobody else hears of; a tap changes it
 const money = (n, r) => r === 'world' ? fa(n % 100 ? (n / 100).toFixed(2) : n / 100).replace('.', '٫') + ' یورو' : fa(String(n).replace(/\B(?=(\d{3})+$)/g, '٬')) + ' تومان';
 const cost = (parts, r) => PARTS.every(p => parts.includes(p)) ? PAY[r].all : parts.reduce((a, p) => a + PAY[r][p], 0);
@@ -1595,7 +1651,7 @@ function renderPay() {
   const note = payState === 'dead' ? 'پرداخت انجام نشد. اگه پولی از حسابت کم شده، از طریقِ ' + mailLink() + ' بهمون خبر بده.' : payState === 'open' ? 'پرداختت هنوز تأیید نشده. اگه پول از حسابت کم شده، لازم نیست دوباره پرداخت کنی. <button class="linkish" type="button" data-again="1">دوباره نگاه کن</button>' : '';
   let h = note && '<div class="note">' + note + '</div>';
   if (payState === 'other') h += '<p class="pull">جوابت داره آماده میشه. برگرد به همون گوشی و مرورگری که روایتت رو توش گفتی، و «مسیرِ من» رو باز کن.</p>';
-  if (free) h += SAFE_NOTE + '<p class="pull" style="margin-top:30px">جوابت رو بدونِ پرداخت می‌گیری.</p><div class="dock"><button class="btn" type="button" id="payGo">ادامه</button></div>';
+  if (free) h += safeNote() + '<p class="pull" style="margin-top:30px">جوابت رو بدونِ پرداخت می‌گیری.</p><div class="dock"><button class="btn" type="button" id="payGo">ادامه</button></div>';
   if (shop) {
     const total = cost(b.parts, r), all = PARTS.every(p => b.parts.includes(p)), row = (t, v, k) => '<div' + (k ? ' class="' + k + '"' : '') + '><dt>' + t + '</dt><dd>' + v + '</dd></div>', form = !b.more && S.draft.picks.includes('therapy');
     h += '<div class="band"><h2>چرا تعرفه‌ها متفاوته؟</h2><p>می‌دونیم شرایطِ اقتصادی همه‌جا یکی نیست. برای همین، تعرفه‌ها رو با هر منطقه هماهنگ کردیم <bdi>(PPP)</bdi>، تا هر جا که هستی، «از نو» با همین کیفیت کنارت بمونه.</p></div>'
@@ -1625,10 +1681,10 @@ async function makePairCode(cid) {
 }
 const linkTo = code => location.origin + location.pathname + '#' + code;
 const LINK_SAYS = {
-  code: 'این لینک کامل نرسیده. از پارتنرت بخواه یه بارِ دیگه بفرستش.',
-  nocode: 'این لینک دیگه کار نمی‌کنه. از پارتنرت بخواه یه بارِ دیگه بفرستش.',
+  code: 'این لینک کامل نرسیده. از کسی که برات فرستاده، بخواه یه بارِ دیگه بفرسته.',
+  nocode: 'این لینک دیگه کار نمی‌کنه. از کسی که برات فرستاده، بخواه یه بارِ دیگه بفرسته.',
   used: 'با این لینک، قبلاً نتیجه‌ی دونفره ساخته شده. اگه خودت بودی، نتیجه توی «مسیرِ من» روی همون گوشی یا مرورگره.',
-  self: 'این لینک برای پارتنرته؛ باید توی گوشیِ خودش بازش کنه.',
+  self: 'این لینک برای طرفِ مقابلته؛ باید توی گوشیِ خودش بازش کنه.',
 };
 let linkSays = ''; // why a link did not work; it stands on «روایتِ من» until the person leaves that page
 function linkIn() { // the code in the address; '' when it was cut off on the way, null when there is none
@@ -1907,7 +1963,7 @@ const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '')
 const spread = o => '<div class="cover' + (o.art ? ' drawn' : o.pic ? ' pic' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.kind ? ' kind' : '') + '">' + o.title + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || o.pic || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
 const lost = t => spread({ title: t, body: '<button class="btn" type="button" data-tab="home">صفحه‌ی اول</button>' });
 function readyRows() {
-  return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', fetching === id ? 'داره باز میشه…' : 'پارتنرت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
+  return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', fetching === id ? 'داره باز میشه…' : 'طرفِ مقابلت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
 }
 const waitRow = () => S.pending ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(S.pending.id)) : '';
 function renderHome() {
@@ -1931,8 +1987,8 @@ function renderTell() {
 function pairNote() {
   const p = S.draft.pair; if (!p) return linkSays && '<div class="note">' + linkSays + '</div>';
   const alone = '<button class="linkish" type="button" data-unpair="1">می‌خوام برای خودم بگم</button>';
-  if (p.off) return '<div class="note">هنوز به پارتنرت وصل نشدی. ' + esc(p.off) + '<div class="links"><button class="linkish" type="button" data-rejoin="1">دوباره وصل کن</button>' + alone + '</div></div>';
-  return '<div class="note">' + (p.on ? 'به پارتنرت وصل شدی.' : 'دارم به پارتنرت وصلت می‌کنم…') + ' همین ماجرا رو از نگاهِ خودت بگو. حرفای همدیگه رو نمی‌بینین؛ فقط نتیجه‌ای رو می‌بینین که از حرفای هر دوتون درمیاد.'
+  if (p.off) return '<div class="note">هنوز وصل نشدی. ' + esc(p.off) + '<div class="links"><button class="linkish" type="button" data-rejoin="1">دوباره وصل کن</button>' + alone + '</div></div>';
+  return '<div class="note">' + (p.on ? 'حالا نوبتِ توئه.' : 'دارم وصلت می‌کنم…') + ' همین ماجرا رو از نگاهِ خودت بگو. حرفای همدیگه رو نمی‌بینین؛ فقط نتیجه‌ای رو می‌بینین که از حرفای هر دوتون درمیاد.'
     + (p.had ? ' <b>چیزی که قبلاً اینجا گفته بودی، هنوز هست؛ اگه مالِ یه ماجرای دیگه‌ست، اول پاکش کن.</b>' : '') + '<div class="links">' + alone + '</div></div>';
 }
 function renderChoose() {
@@ -2012,13 +2068,14 @@ function renderPlan() {
   $('#planBody').innerHTML = spread(Object.assign(top, { body: h }));
 }
 function pairInvite(c) {
-  if (!c || c.couple || (c.area || 'self') !== 'rel' || c.risk === 'high' || c.quiet) return '';
+  // whom they could send it to, the server knows from the story: somebody they are with, of the family, a friend, a colleague; nobody where there is danger or somebody is under 18
+  if (!c || c.couple || c.risk === 'high' || c.quiet || !(c.other === undefined ? c.area === 'rel' : c.other)) return '';
   if (c.pair && c.pair.role === 'a' && !c.pair.done) {
     const link = linkTo(c.pair.code), text = 'این لینک رو باز کن و توی «از نو»، ماجرا رو از نگاهِ خودت هم بگو، تا یه نتیجه‌ی دونفره بگیریم. حرفای همدیگه رو نمی‌بینیم.\n' + link;
-    return '<div class="box"><h2>لینک رو برای پارتنرت بفرست</h2><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><p class="plink" hidden>' + esc(link) + '</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با لینک</button></div>';
+    return '<div class="box"><h2>لینک رو براش بفرست</h2><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><p class="plink" hidden>' + esc(link) + '</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با لینک</button></div>';
   }
   if (c.pair) return '';
-  return '<div class="box"><h2>پارتنرت هم حرفِ خودش رو بزنه؟</h2><p>یه لینک بساز و براش بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.' + (PAY ? ' هزینه‌ش رو پارتنرت، موقعِ انتخاب، پرداخت می‌کنه.' : '') + '</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">لینک بساز</button></div>';
+  return '<div class="box"><h2>روایتِ اون رو هم بشنویم؟</h2><p>یه لینک بساز و برای کسی که این ماجرا رو باهاش داری بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.' + (PAY ? ' هزینه‌ش رو خودش، موقعِ انتخاب، پرداخت می‌کنه.' : '') + '</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">لینک بساز</button></div>';
 }
 // ---------- archive: everything this person has told and got here ----------
 const chip = (attrs, tone, label) => '<button class="chip" type="button" data-tone="' + tone + '" ' + attrs + '><i aria-hidden="true"></i>' + label + '</button>';
@@ -2059,7 +2116,7 @@ function renderStory() {
   const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ برای هماهنگی، بهت پیام میدیم') : therapyRow(c);
   const rows = got.map(p => partRow(c, p)), more = rest.map(p => partRow(c, p));
   if (sent) rows.push(ther); else if (urgent(c)) more.unshift(ther); else more.push(ther);
-  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: c.couple ? 'نتیجه‌ی دونفره‌تون' : 'روایتِ تو', kind: 1, body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
+  $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: c.couple ? 'نتیجه‌ی دونفره‌تون' : 'روایتِ تو', kind: 1, body: (c.risk === 'high' ? safeNote() : '') + (c.quiet ? quietNote() : '')
     + (words ? '<div class="sec"' + (c.risk === 'high' ? ' style="margin-top:34px"' : '') + '>' + words + '</div>' : '')
     + (rows.length ? '<div class="sec"><h2>چیزایی که گرفتی</h2><div class="rows">' + rows.join('') + '</div></div>' : '')
     + (more.length ? '<div class="sec"><h2>چیزای دیگه‌ای که می‌تونی بگیری</h2><div class="rows">' + more.join('') + '</div></div>' : '')
@@ -2101,23 +2158,39 @@ function renderContact() {
 // joint results from before 27 Dec 2026 have the headings of an analysis for one person
 const BOTH = { 'چی داره اتفاق می‌افته': 'بینتون چی داره اتفاق می‌افته؟', 'چیزی که شاید نمی‌بینی': 'چیزی که شاید نمی‌بینین', 'از کجا شروع کنی': 'از کجا با هم شروع کنین؟' };
 // The parts of an analysis (28 Dec 2026: first more for the eye, then calmer again): three small drawings, the softer feeling underneath on a deep blue band, the loop
-// drawn on a pale one, and every word in the same column. Where somebody is in danger, or may be watched, the page stays plain: words only.
-const AN = [[/اتفاق/, 'what'], [/^چرا/, 'why', 'roots'], [/نمی‌بین|حس می‌کن/, 'band deep', 'shell'], [/شروع/, 'start', 'road']];
+// drawn on a pale one, and every word in the same column. The first sentence of a part
+// stands larger (`lede`), a dotted way runs along in the margin (`.along`). In a crisis (risk «high») the page stays plain: words only, the numbers first.
+const AN = [[/اتفاق/, 'what', 'glasses'], [/^چرا/, 'why', 'roots'], [/نمی‌بین|حس می‌کن/, 'band deep', 'shell'], [/شروع/, 'start', 'road']];
+// the first sentence of a part carries it and stands larger: who only looks over the page has read the heart of it. A sentence inside «» is not cut in two
+const lede = t => {
+  const [p, ...more] = String(t || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
+  for (const m of (p || '').matchAll(/[.؟!…]+»?(?=\s|$)/g)) {
+    const s = p.slice(0, m.index + m[0].length), rest = p.slice(s.length).trim();
+    if (s.length < 18 || s.split('«').length !== s.split('»').length) continue;
+    if (s.length > 170) break;
+    return '<p class="lede">' + esc(s) + '</p>' + paras([rest].concat(more).filter(Boolean).join('\n'));
+  }
+  return paras(t);
+};
 const head = (t, d) => d ? '<header><h2>' + esc(t) + '</h2><i class="pic">' + pic(d) + '</i></header>' : '<h2>' + esc(t) + '</h2>';
 function anBody(c, a) {
-  const plain = c.risk === 'high' || c.quiet;
+  const plain = c.risk === 'high', loop = plain ? '' : loopOf(a.loop);
   return (a.sections || []).map(x => {
     const t = quest(c.couple && BOTH[String(x.h || '').replace(/؟$/, '')] || x.h), k = !plain && AN.find(k => k[0].test(t));
-    return k ? '<div class="sec an ' + k[1] + '">' + head(t, k[2]) + paras(x.body) + '</div>' + (k[1] === 'what' ? loopOf(a.loop) : '') : '<div class="sec"><h2>' + esc(t) + '</h2>' + paras(x.body) + '</div>';
+    return k ? '<div class="sec an ' + k[1] + (k[1] === 'start' && !loop ? ' band' : '') + '">' + head(t, k[2]) + lede(x.body) + '</div>' + (k[1] === 'what' ? loop : '') : '<div class="sec"><h2>' + esc(t) + '</h2>' + paras(x.body) + '</div>';
   }).join('') + howWell(a.first);
 }
 const loopOf = s => (s || []).length < 3 ? '' : '<div class="sec band loop"><h2>چرخه‌ای که تکرار میشه</h2><div class="round"><svg class="ring" aria-hidden="true"><rect class="r" width="100%" height="100%" rx="26"/><rect class="d o" width="100%" height="100%" rx="26"/><rect class="d i" width="100%" height="100%" rx="26"/></svg><ol>'
   + s.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol><small>و دوباره از اول</small></div></div>';
 // how long the way round is: the dot needs to know
 const ringLen = el => { const r = el.getBoundingClientRect(); if (r.width) el.style.setProperty('--p', (2 * (r.width + r.height) - 52 * (4 - Math.PI)).toFixed(1) + 'px'); };
-const fit1 = el => (el.matches('.ring') ? ringLen : fanOut)(el), sized = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => fit1(e.target)));
+const fit1 = el => (el.matches('.ring') ? ringLen : el.matches('.fan') ? fanOut : alongIt)(el), sized = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => fit1(e.target)));
+// the dotted way in the margin runs from the first heading to the end of the last part
+const alongIt = box => { const p = [...box.querySelectorAll('.an')], a = p[0], z = p[p.length - 1]; if (a && a.offsetHeight) box.querySelectorAll(':scope > .along').forEach(el => { el.style.top = a.offsetTop + 17 + 'px'; el.style.height = z.offsetTop + z.offsetHeight - a.offsetTop - 30 + 'px'; }); };
 const dress = box => { // what a page needs once it stands: the drawn lines measured, the lemon things waiting for somebody to look
+  const way = box.querySelector('.along'); if (way) { alongIt(way.parentNode); if (sized) sized.observe(way.parentNode); }
   box.querySelectorAll('.ring,.fan').forEach(el => { fit1(el); if (sized) sized.observe(el); });
+  box.querySelectorAll('.pic .mo *').forEach(el => { if (!el.matches('.sn') && el.getAttribute('stroke') !== 'none') { el.setAttribute('pathLength', 1); el.classList.add('ink'); } });
   if (sunrise) box.querySelectorAll('.pic,mark').forEach(el => { el.classList.add('wait'); sunrise.observe(el); });
 };
 // the lemon thing of a drawing comes up when the drawing comes into sight
@@ -2137,6 +2210,7 @@ function renderAnalysis() {
     if (a.seek) h += '<div class="sec"><h2><mark>کِی بهتره با درمانگر حرف ' + (c.couple ? 'بزنین' : 'بزنی') + '؟</mark></h2><p>' + esc(a.seek) + '</p></div>';
     h += keepLine();
   }
+  if (a && c.risk !== 'high') h += '<i class="along" aria-hidden="true"></i><i class="along b" aria-hidden="true"><b></b></i>';
   h += moreOptions(c, 'analysis') + pairInvite(c);
   $('#anBody').innerHTML = spread({ title: c.couple ? 'تحلیلِ دونفره‌تون' : 'تحلیلِ روایتِ تو', kind: 1, lead: aim(c, 'analysis'), body: h });
   dress($('#anBody'));
@@ -2149,7 +2223,7 @@ function renderConsult() {
   const k = c.consult;
   let h = headNote(c);
   if (k.question) h += '<p class="pull"' + (h ? ' style="margin-top:34px"' : '') + '>' + esc(k.question) + '</p>';
-  const plain = c.risk === 'high' || c.quiet, asks = (k.ask || []).length ? ['قبل از تصمیم، از ' + (c.couple ? 'خودتون بپرسین' : 'خودت بپرس') + ':', '<ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul>'] : null;
+  const plain = c.risk === 'high', asks = (k.ask || []).length ? ['قبل از تصمیم، از ' + (c.couple ? 'خودتون بپرسین' : 'خودت بپرس') + ':', '<ul class="asks">' + k.ask.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul>'] : null;
   h += waysOf(c, k.options || [], plain);
   if (asks) h += plain ? '<div class="sec"><h2>' + asks[0] + '</h2>' + asks[1] + '</div>' : '<div class="sec an band deep">' + head(asks[0], 'lamp') + asks[1] + '</div>';
   if (k.step) h += (plain ? '<div class="note"><b>یه قدمِ کوچیک برای این هفته:</b> ' + esc(k.step) + '</div>' : '<div class="sec an start">' + head('یه قدمِ کوچیک برای این هفته', 'road') + '<p>' + esc(k.step) + '</p></div>') + howWell(k.first);
@@ -2158,7 +2232,7 @@ function renderConsult() {
   dress($('#coBody'));
 }
 // The possibilities as ways that part (his wish, 28 Dec 2026): a dotted line leads from where they stand to each of them; a tap lights one, and only that one is told below.
-// Where somebody is in danger, or may be watched, all of them stand open, one under the other, as before.
+// In a crisis (risk «high») all of them stand open, one under the other, in words only.
 const way = { id: '', i: 0 };
 const SIGN = { likely: 'M20.500 14H8M13 8.500L7.500 14 13 19.500', gain: 'M14 8.500V19.500M8.500 14H19.500', cost: 'M8.500 14H19.500', fits: 'M8.500 14.500L12.500 18.500 19.500 10' };
 function waysOf(c, L, plain) {
@@ -2205,7 +2279,7 @@ function renderExercise() {
       + '<div class="sec"><h2>قدم‌به‌قدم</h2><ol class="steps">' + x.steps.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>'
       + (x.ifthen ? '<div class="pact"><b>' + (x.group === 'برای دوتاتون' ? 'قرارتون با هم' : 'قرارت با خودت') + '</b>' + esc(x.ifthen) + '</div>' : '')
       + (x.caution ? '<p class="hint" style="margin-top:18px">حواست باشه: ' + esc(x.caution) + '</p>' : '')
-      + (c.quiet ? QUIET_NOTE : '') });
+      + (c.quiet ? quietNote() : '') });
     $('#logHist').innerHTML = logs.length ? '<p class="hint" style="margin:6px 0 2px">دفعه‌های قبل</p>' + logs.slice().reverse().map(l => '<div><time>' + esc(day(l.t)) + '</time>' + esc(l.text) + '</div>').join('') : '';
   }
   const ta = $('#logIn'); if (document.activeElement !== ta && ta.value !== S.logDraft) ta.value = S.logDraft;
@@ -2255,6 +2329,10 @@ let toastT;
 function toast(t) { if (!t) return; const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 4600); }
 
 // ---------- events ----------
+document.addEventListener('change', e => {
+  if (!e.target.matches('[data-land]')) return;
+  S.land = e.target.value; saveState(); for (const el of $$('[data-lines]')) el.outerHTML = helpList(el.dataset.lines);
+});
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if (!t) return;
   const ds = t.dataset;
@@ -2286,7 +2364,7 @@ document.addEventListener('click', e => {
   if (ds.to) { S.caseId = ds.case; go(ds.to); return; }
   if (ds.pair) { t.disabled = true; t.textContent = 'دارم می‌سازمش…'; makePairCode(ds.pair); return; }
   if (ds.import) { importPair(ds.import); return; }
-  if (ds.copy != null) { const txt = ds.copy; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('کپی شد. حالا برای پارتنرت بفرستش.'), () => { t.previousElementSibling.hidden = false; toast('کپی نشد؛ دستت رو روی لینک نگه دار و خودت کپیش کن.'); }); return; }
+  if (ds.copy != null) { const txt = ds.copy; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('کپی شد. حالا براش بفرستش.'), () => { t.previousElementSibling.hidden = false; toast('کپی نشد؛ دستت رو روی لینک نگه دار و خودت کپیش کن.'); }); return; }
   if (ds.unpair) { S.draft.pair = null; render(); return; }
   if (ds.rejoin) { t.disabled = true; joinPair(); return; }
   if (t.id === 'logSave') { saveLog(); return; }

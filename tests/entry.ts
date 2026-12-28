@@ -1,12 +1,12 @@
 // Test entry: fakes Claude, ElevenLabs, two payment gateways and a mail server (:8465), exposes test hooks on :8001, then runs the real Binesh API on :8000.
 // BG=1 gives the function a fake EdgeRuntime.waitUntil so the background-job path is exercised.
 import { BREAK, DB, FILES } from "./mock-supabase.ts";
-export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "", books: "ok", picks: "", stands: "", says: "", gate: "ok", care: "" };
+export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "", books: "ok", picks: "", stands: "", says: "", gate: "ok", care: "", other: "" };
 export const LOG: { prompts: { kind: string; system: string; user: string; model: string; effort: string; version: string }[]; stt: { model: string; lang: string; size: number; type: string }[]; gate: any[] } = { prompts: [], stt: [], gate: [] };
 if (Deno.env.get("BG") === "1") (globalThis as any).EdgeRuntime = { waitUntil(_p: Promise<unknown>) {} };
 const realFetch = globalThis.fetch;
 const HEARD = "دیشب دوباره سرِ دیر اومدن دعوامون شد و من خیلی ناراحت شدم.";
-const FX = () => ({ enough: !FLAGS.thin, risk: FLAGS.risk, flags: FLAGS.flags ? FLAGS.flags.split(",") : FLAGS.risk === "high" ? ["self_harm"] : [], level: "guided", area: "rel", topic: "دعوا تو رابطه", title: "دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن", dest: "حرف زدن بدونِ دعوا",
+const FX = () => ({ enough: !FLAGS.thin, risk: FLAGS.risk, flags: FLAGS.flags ? FLAGS.flags.split(",") : FLAGS.risk === "high" ? ["self_harm"] : [], level: "guided", area: "rel", ...(FLAGS.other === "old" ? {} : { other: FLAGS.other === "none" ? "" : FLAGS.other || "partner" }), topic: "دعوا تو رابطه", title: "دعواهایی که سرِ دیر اومدن و خبر ندادن شروع میشن", dest: "حرف زدن بدونِ دعوا",
   gist: "دیر اومدن و خبر ندادن بینتون تبدیل شده به جرقه‌ی دعوا. تو نگران و دلخور میشی و بحث زود بالا می‌گیره.", cycle: ["اون دیر میاد و خبر نمیده", "تو نگران میشی و فکر می‌کنی برات مهم نیست", "با گله شروع می‌کنی", "اون گارد می‌گیره و ساکت میشه"],
   under: "شاید زیرِ عصبانیت، ترس از مهم نبودن باشه.", strengths: "هنوز برات مهمه که درستش کنی.", want: "می‌خوای دعواها کمتر بشه.", decision: "بمونم و روش کار کنم یا فاصله بگیرم؟",
   notes: FLAGS.stands ? FLAGS.stands.split(",").map((id) => ({ id, why: "why " + id })) : [{ id: "attached.3", why: "her need wakes his distance" }, { id: "nagoski.1", why: "was not on the desk" }, { id: "fightright.1", why: "opens with a complaint" }, { id: "attached.3", why: "twice" }, { id: "danceanger.1", why: "anger as a signal" }],

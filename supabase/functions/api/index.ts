@@ -135,11 +135,19 @@ const RISKS = ["none", "watch", "high"];
 const riskOf = (r: Any) => (RISKS.includes(r?.risk) ? r.risk : "none");
 const maxRisk = (a: string, b: string) => RISKS[Math.max(RISKS.indexOf(a), RISKS.indexOf(b), 0)];
 const unsafe = (fx: Any) => arr(fx?.flags).includes("violence");
-// what the phone may see of a case: never the other partner's words, the text of the voice notes,
+// Two people can tell the same story, each for themselves. Until 28 Dec 2026 only couples could; since then somebody of the family, a friend or a colleague as well
+// (his wish). Who the other one is comes from the first one's story: `other` in the formulation, then `with` in the pair and in the joint case.
+const TIE: Record<string, string> = { partner: "This is a couple.", family: "These are two members of one family.", friend: "These are two friends.", work: "These are two people who work together." };
+const withOf = (c: Any): string => (TIE[c?.with] ? c.with : "partner");
+const YOUNG = ["minor", "child_risk"];
+// Whom somebody could send a link to; "" = nobody. Not where there is danger, and neither by nor to somebody under 18. Stories from before that day only know a relationship
+const otherOf = (c: Any): string => c?.couple || c?.risk === "high" || unsafe(c?.fx) || arr(c?.fx?.flags).some((f: string) => YOUNG.includes(f)) ? "" : typeof c?.fx?.other === "string" ? c.fx.other : c?.area === "rel" ? "partner" : "";
+// what the phone may see of a case: never the other one's words, the text of the voice notes,
 // the private formulation, or the job's key
 function strip(c: Any) {
   const { partnerSide: _p, heard: _h, care: _c, fx, job, ...rest } = c;
   rest.dest = c.risk === "high" || unsafe(fx) ? "" : fx?.dest || c.dest || ""; // stands in the place of a title; in danger there is nothing to call a destination
+  rest.other = otherOf(c); // the page offers the link only when there is somebody to send it to
   if (unsafe(fx)) rest.quiet = true; // someone they fear may look at this phone: the page offers to erase, hides the title and the partner code
   if (arr(c.voices).length && !str(c.heard, 10) && PARTS.some((p) => c[p])) rest.deaf = true; // written from the typed words alone: the page says so
   if (job) { const { k: _k, ...j } = job; rest.job = j; }
@@ -309,6 +317,7 @@ const notesFor = (fx: Any): { id: string; why: string }[] => {
     const n = noteOf(m?.id);
     if (!n) return false;
     if (only) return only.includes(m.id);
+    if (apart(fx) && ["sex", "date"].includes(n.g)) return false;
     return flags.every((f) => (!ONLY_SHELVES[f] || ONLY_SHELVES[f].includes(n.g)) && !NOT_SHELVES[f]?.includes(n.g) && !NOT_BOOKS[f]?.includes(String(m.id).split(".")[0]));
   });
 };
@@ -359,7 +368,7 @@ Output: one JSON object and nothing else; no markdown.`;
 const SYS_WRITE = `You write for «از نو» (AZNO), a Persian self-help service by the psychologist Arian Foorooghmand («فروغمند»). A real person told the service about a problem: typed, by voice, or both. Voice reaches you as an automatic transcript that may contain mistakes; read it for meaning, never quote it word for word, and never mention transcripts, recordings or text. A private formulation has already been made. You turn it into something the person reads, and you write directly to them.
 
 Voice
-- Natural spoken Tehrani Persian (محاوره‌ای), second person «تو» (for a couple: «شما» / «هر دوتون»), like the app itself: «مشکلت چیه؟»، «تمرینای من»، «می‌خوای».
+- Natural spoken Tehrani Persian (محاوره‌ای), second person «تو» (for two people reading together: «شما» / «هر دوتون»), like the app itself: «مشکلت چیه؟»، «تمرینای من»، «می‌خوای».
 - Correct spelling with half-spaces (می‌خوای، تمرین‌ها، نمی‌دونم), but the short spoken verbs joined, as the app writes them: میشه، میگه، میده، میاد، میره، میگم، میشن، میدیم، میشیم (never می‌شه، می‌گه، می‌ده، می‌دیم), and the endings as they are spoken: بقیه‌ش، دلتنگیت، گریه‌م (never بقیه‌اش، دلتنگی‌ات، گریه‌ام). Persian digits.
 - Warm, direct, concrete. No slogans, no motivational clichés, no emoji, no therapy jargon, no English words except in fields that ask for them.
 - Narrative logic: one connected line of thought. Each sentence follows from the one before and is tied to what this person actually said. Never a list of generic tips, never advice that would fit anyone.
@@ -403,6 +412,7 @@ Safety (the formulation's "risk" and "flags")
 - "trauma": no going back into the memory and no detailed writing about it; settling and support only; recommend trauma-focused therapy.
 - "minor": simpler wording; encourage involving a trusted adult; nothing about sex or adult relationships.
 - "psychosis_mania", "substance", "eating", "medical": do not try to treat it. Say it needs a professional (for "medical": a doctor first) and keep to general support.
+- Never write a phone number, neither of the police nor of an ambulance or a helpline, and never name the service of one country: you do not know which country they are in. At risk "high" and with the flag "violence" the page itself shows the right numbers for their country, above your text; there, and only there, you may say «یکی از شماره‌های بالای همین صفحه». Anywhere else «اورژانسِ جایی که هستی» is as far as you go.
 - Never give doses, diet numbers or methods of self-harm. Never promise confidentiality or results.
 
 Output: one JSON object and nothing else, in exactly the shape the task gives; no markdown. Set "risk" to "high", "watch" or "none" by your own reading of the material: it may be higher than the formulation's, never lower.`;
@@ -413,9 +423,10 @@ function sideText(d: Any, tag: string) {
     + (typed ? '\nWhat they wrote:\n"""' + typed + '"""' : "")
     + (heard ? '\nWhat they said in voice notes (automatic transcript, may contain mistakes):\n"""' + heard + '"""' : "");
 }
-const COUPLE = `This is a couple. Each partner told their own side of the same problem separately, and neither has read the other's words: never quote either one, and do not expose private details one of them gave. Address both together. To tell them apart, describe each by what they do in the story (for example «اونی که دیر میاد»), never as «نفر اول» or «نفر دوم». Show how each one's move pulls the other into theirs, and what each may feel underneath, without siding with either.`;
+const both = (w: string) => TIE[w] + ` Each of the two told their own side of the same problem separately, and neither has read the other's words: never quote either one, and do not expose private details one of them gave. Address both together. To tell them apart, describe each by what they do in the story (for example «اونی که دیر میاد»), never as «نفر اول» or «نفر دوم». Show how each one's move pulls the other into theirs, and what each may feel underneath, without siding with either.`
+  + (w === "partner" ? "" : ` They are not a couple: nothing about romance or sex, and nothing that sounds like couple therapy; what notes and cards say about couples helps here only as far as it holds between any two people (how to begin a hard talk, to listen, to apologise, to say no). Where one of them has more power than the other, a parent, an elder, a boss, say kindly what that does to the talk between them, and do not ask of the weaker one what only the stronger one can change.`);
 const people = (c: Any, partner: Any) => partner
-  ? COUPLE + "\n\n" + sideText(c, "The partner reading now:") + "\n\n" + sideText(partner, "The other partner:")
+  ? both(withOf(c)) + "\n\n" + sideText(c, "The one reading now:") + "\n\n" + sideText(partner, "The other one:")
   : sideText(c, "What the person told the service:");
 
 const INDEX = Object.entries(LIB.research).filter(([id]) => id !== "ask")
@@ -432,6 +443,7 @@ Task: formulate. Fields:
 - "enough": true or false.
 - "risk", "flags", "level": as defined.
 - "area": "rel" if it is mainly about a romantic partner or relationship, "fam" if mainly about family, otherwise "self".
+- "other": who this happens with, when there is one particular person who could tell their own side of it as well: "partner" (a husband, a wife, somebody they are or were together with), "family" (a parent, a grown child, a brother or sister, an in-law), "friend", or "work" (a boss, a colleague, somebody they do business with). "" when there is no such person or nobody stands out; and always "" when that person is under 18 or has died, when the two have broken off all contact, or when it is somebody who hurts, follows or frightens them.
 - "topic": 2 to 4 Persian words naming the area of the problem, like «دعوا توی رابطه» or «اضطرابِ کار».
 - "title": ${TITLE_RULE}. Only the psychologist reads it.
 - "dest": ${DEST_RULE}.
@@ -446,7 +458,7 @@ Task: formulate. Fields:
 - "unknown": up to 2 Persian phrases: things they did not say that would change the picture.
 
 Reply with only this JSON:
-{"enough":true,"risk":"none","flags":[],"level":"self","area":"self","topic":"...","title":"...","dest":"...","gist":"...","cycle":["..."],"under":"...","strengths":"...","want":"...","decision":"","notes":[{"id":"...","why":"..."}],"mech":[{"id":"...","why":"..."}],"unknown":["..."]}`;
+{"enough":true,"risk":"none","flags":[],"level":"self","area":"self","other":"","topic":"...","title":"...","dest":"...","gist":"...","cycle":["..."],"under":"...","strengths":"...","want":"...","decision":"","notes":[{"id":"...","why":"..."}],"mech":[{"id":"...","why":"..."}],"unknown":["..."]}`;
 }
 
 const cardLine = (id: string, why = "") => {
@@ -477,11 +489,12 @@ const BLOCK: Record<string, string[]> = {
   minor: ADULT,
   child_risk: ["solve_with_child", "step_back", "calm_observer"],
 };
-const blocked = (fx: Any) => new Set<string>(arr(fx?.flags).flatMap((f: string) => BLOCK[f] || []));
+const apart = (fx: Any) => !!fx?.with && fx.with !== "partner"; // a joint result of two people who are no couple
+const blocked = (fx: Any) => new Set<string>([...arr(fx?.flags).flatMap((f: string) => BLOCK[f] || []), ...(apart(fx) ? ADULT : [])]);
 function cardsFor(part: Part, fx: Any) {
   const home = unsafe(fx), high = fx.risk === "high", no = blocked(fx);
   // with fear or violence at home, nothing that explains it as a dance between two people
-  const mech = arr(fx.mech).filter((m: Any) => LIB.research[m.id] && !(home && ["rel", "sex"].includes(LIB.research[m.id].g)));
+  const mech = arr(fx.mech).filter((m: Any) => LIB.research[m.id] && !(home && ["rel", "sex"].includes(LIB.research[m.id].g)) && !(apart(fx) && LIB.research[m.id].g === "sex"));
   const ids = uniq([...mech.map((m: Any) => m.id as string), ...(home ? ["safety", "support"] : LIB.always[part])]);
   // exercises the chosen book notes lead to come first
   const notes = notesFor(fx), calm = !home && !high, lead = new Set(calm ? notes.flatMap((m) => noteOf(m.id)!.tech) : []);
@@ -594,6 +607,7 @@ function cleanFx(r: Any, offered: string[] = []) {
     enough: r?.enough !== false && gist.length > 15,
     risk, flags, level,
     area: ["rel", "fam", "self"].includes(r?.area) ? r.area : "self",
+    ...(typeof r?.other === "string" ? { other: TIE[r.other] ? r.other : "" } : {}),
     topic: label(r?.topic, 40), title: label(r?.title, 140), dest: label(r?.dest, 60), gist,
     cycle: arr(r?.cycle).map((s: unknown) => str(s, 220)).filter(Boolean).slice(0, 6),
     under: str(r?.under, 320), strengths: str(r?.strengths, 320), want: str(r?.want, 220), decision: str(r?.decision, 320),
@@ -960,9 +974,10 @@ async function runA(dev: string, id: string, k: string, listened = false) {
     if (str(c.story, 100).length < 10 && !str(c.heard, 100)) throw new Fail(!arr(c.voices).length ? "short" : voiceKey() && !voiceDenied ? "unheard" : "voice_off", 422);
     if (!c.fx) {
       const partner = await partnerOf(c), books = await openBooks(c, partner);
-      const fx = cleanFx(await claude({ system: SYS_UNDERSTAND, user: userUnderstand(c, partner, books), max: 7000, effort: EFFORT_UNDERSTAND, ms: 80_000 }), books);
+      const fx: Any = cleanFx(await claude({ system: SYS_UNDERSTAND, user: userUnderstand(c, partner, books), max: 7000, effort: EFFORT_UNDERSTAND, ms: 80_000 }), books);
       if (!fx.enough) throw new Fail("thin", 422);
-      if (c.couple && (unsafe(fx) || fx.risk === "high")) throw new Fail("solo", 422);
+      if (c.couple) { fx.with = withOf(c); fx.other = ""; }
+      if (c.couple && (unsafe(fx) || fx.risk === "high" || fx.flags.some((f: string) => YOUNG.includes(f)))) throw new Fail("solo", 422);
       c = await step("write", { fx, title: fx.title || c.title || "", topic: c.topic || fx.topic, area: c.couple ? "rel" : fx.area, level: fx.level }, fx.risk);
     } else if (!c.fx.notes) { // understood before 27 Dec 2026, when the books were not asked yet: they are opened before something new is written
       const books = await openBooks(c, await partnerOf(c)), ok = notesFor({ ...c.fx, notes: books.map((x) => ({ id: x, why: "" })) });
@@ -1027,7 +1042,7 @@ async function caseFor(dev: string, b: Body, raw: string) {
   if (code) {
     const pair = await getPair(code);
     if (!pair || pair.result || pair.a_device === dev) throw new Fail("pair");
-    c.couple = true; c.area = "rel"; c.topic = pair.a_side?.topic || ""; c.pair = { code, role: "b" };
+    c.couple = true; c.with = withOf(pair.a_side); c.area = "rel"; c.topic = pair.a_side?.topic || ""; c.pair = { code, role: "b" };
   }
   unsaved.add(c);
   return c;
@@ -1052,7 +1067,7 @@ async function fillDest(dev: string, list: Any[]) {
   for (const c of list) {
     if (!await patch(dev, c.id, { destTry: (c.destTry || 0) + 1 })) continue;
     const r = await claude({ system: "You name things for a Persian self-help service. Reply with only this JSON: {\"dest\":\"...\"}",
-      user: `Task: name the way.\n"dest": ${DEST_RULE}.\n\nWhat they want: ${c.fx.want || "not said"}\nWhat happened: ${c.fx.gist}\nThe decision they face: ${c.fx.decision || "none"}` + (c.couple ? "\nThis is for a couple; both read it." : ""), max: 2000, effort: "low", ms: 45_000 });
+      user: `Task: name the way.\n"dest": ${DEST_RULE}.\n\nWhat they want: ${c.fx.want || "not said"}\nWhat happened: ${c.fx.gist}\nThe decision they face: ${c.fx.decision || "none"}` + (c.couple ? "\nThis is for two people; both read it." : ""), max: 2000, effort: "low", ms: 45_000 });
     const dest = label(r?.dest, 60);
     if (dest) await patch(dev, c.id, { dest });
   }
@@ -1280,12 +1295,12 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
 
   async pairCreate(dev, b) {
     const c = await getCase(dev, str(b.caseId, 40));
-    if (!c || c.couple || !hasPart(c) || unsafe(c.fx) || c.risk === "high") throw new Fail("case");
+    if (!c || !hasPart(c) || !otherOf(c)) throw new Fail("case");
     if (c.pair && c.pair.role === "a" && !c.pair.done) return out({ case: strip(c) });
     let code = "";
     for (let i = 0; i < 5 && !code; i++) {
       const k = genCode();
-      const { error } = await SB.from("pairs").insert({ code: k, a_device: dev, a_case: c.id, a_side: sideOf(c) });
+      const { error } = await SB.from("pairs").insert({ code: k, a_device: dev, a_case: c.id, a_side: { ...sideOf(c), with: otherOf(c) } });
       if (!error) code = k;
     }
     if (!code) throw new Fail("server", 500);
@@ -1328,7 +1343,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     const n = had || {
       id: "j" + (await sha("binesh-joint:" + p.code)).slice(0, 22), createdAt: Date.now(), story: base.story, heard: base.heard || "", fx: r.fx || null, topic: r.topic || base.topic, area: "rel",
       title: r.title || base.title, risk: r.risk || "none", level: r.level || "", voices: [], analysis: r.analysis || null, plan: r.plan || null, consult: r.consult || null,
-      logs: {}, couple: true, pair: { code: p.code, role: "a", done: true }, job: null,
+      logs: {}, couple: true, with: withOf(p.a_side), pair: { code: p.code, role: "a", done: true }, job: null,
     };
     if (!had) await putCase(dev, n);
     const done = await patch(dev, base.id, { pair: { ...base.pair, done: true } });

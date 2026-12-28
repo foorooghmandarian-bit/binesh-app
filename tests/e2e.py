@@ -112,7 +112,9 @@ with sync_playwright() as p:
     hook('?slow=900')
     ok(A.is_hidden('#busy') and up(A) > sun, 'overlay closes when the result is ready; until then the sun has been rising')
     txt = A.inner_text('#v-analysis')
-    ok(A.locator('#v-analysis .an').count() == 4 and A.locator('#v-analysis .an .pic svg').count() == 3 and A.locator('#v-analysis .band').count() == 2 and A.locator('#v-analysis .loop li').all_inner_texts() == ['اون دیر میاد و خبر نمیده', 'تو نگران و دلخور میشی', 'با گله شروع می‌کنی', 'اون ساکت میشه'], 'analysis: three small drawings, two bands of colour, and the loop is drawn (his wishes)')
+    ok(A.locator('#v-analysis .an').count() == 4 and A.locator('#v-analysis .an .pic svg').count() == 4 and A.locator('#v-analysis .band').count() == 2 and A.locator('#v-analysis .loop li').all_inner_texts() == ['اون دیر میاد و خبر نمیده', 'تو نگران و دلخور میشی', 'با گله شروع می‌کنی', 'اون ساکت میشه'], 'analysis: a small drawing for each part, two bands of colour, and the loop is drawn (his wishes)')
+    ok(A.locator('#v-analysis .an .lede').count() == 4 and all(t.count('«') == t.count('»') and t.rstrip('»')[-1] in '.؟!…' for t in A.locator('#v-analysis .lede').all_inner_texts()), 'the first sentence of each part stands larger, and is a whole sentence')
+    ok(A.evaluate("(async () => { const l = document.querySelector('#v-analysis .along'), d = document.querySelector('#v-analysis .along b'), p = [...document.querySelectorAll('#v-analysis .an')], y = () => d.getBoundingClientRect().top - l.getBoundingClientRect().top, r = l.getBoundingClientRect(); const fits = Math.abs(r.top - p[0].getBoundingClientRect().top - 17) < 2 && r.bottom < p[3].getBoundingClientRect().bottom && r.left > p[0].getBoundingClientRect().right; const a = y(); scrollTo(0, p[2].getBoundingClientRect().top + scrollY - innerHeight * .4); await new Promise(r => setTimeout(r, 300)); const b = y(); scrollTo(0, 0); return fits && b > a + 300; })()"), 'the way in the margin runs along the parts, outside the text, and its lemon dot goes along with whoever reads')
     COL = "v => { const e = [...document.querySelectorAll(v + ' .page :is(.pull,.sec > p,dd)')].filter(x => x.offsetParent).map(x => x.getBoundingClientRect()); return e.length > 5 && new Set(e.map(r => Math.round(r.left) + ':' + Math.round(r.right))).size === 1; }"
     ok(all(A.locator('#v-choose [data-pick=%s] .goal' % p).text_content() == 'هدف: ' + g for p, g in (('analysis', 'شناختِ عمیق‌ترِ خودت.'), ('consult', 'تصمیم‌گیریِ آگاهانه.'), ('plan', 'تغییرِ عملی و پایدار.'))) and A.inner_text('#v-analysis .lead').endswith('هدف: شناختِ عمیق‌ترِ خودت.') and A.locator('#v-choose .svc .pic svg').count() == 4, 'the choices and the page of a result name the same goal; each choice has its drawing')
     ok(A.evaluate(COL, '#v-analysis'), 'analysis: every text stands in the same column (his wish: they were in no order)')
@@ -184,6 +186,13 @@ with sync_playwright() as p:
 
     # the partner's link: made under a result, sent as a message
     A.click('#v-archive .chip[data-to="analysis"]'); A.wait_for_selector('#v-analysis:not([hidden]) [data-pair]')
+    ok('روایتِ اون رو هم بشنویم؟' in A.inner_text('#v-analysis') and 'پارتنر' not in A.inner_text('#v-analysis'), 'the link is offered, and not only for a partner (his wish)')
+    mine = A.evaluate("JSON.parse(localStorage.getItem('binesh-cases')).find(c => c.area === 'rel' && !c.couple && c.analysis)")
+    def offered(**k): # the same story on a phone without a connection, with somebody else in it
+        c = {x: y for x, y in {**mine, 'pair': None, **k}.items() if y != 'drop'}; x = browser.new_context(viewport={'width': 390, 'height': 844}, locale='fa-IR', service_workers='block')
+        x.route('**/config.js', lambda r: r.fulfill(content_type='application/javascript', body=TEST_CONFIG)); x.route('http://localhost:8000/**', lambda r: r.abort()); g = x.new_page()
+        g.add_init_script("localStorage.setItem('binesh-cases', %s); localStorage.setItem('binesh-state', %s)" % (json.dumps(json.dumps([c])), json.dumps(json.dumps({'ver': 2, 'view': 'analysis', 'caseId': c['id']})))); g.goto(BASE); g.wait_for_selector('#v-analysis:not([hidden]) .sec'); n = g.locator('#v-analysis [data-pair]').count(); x.close(); return n
+    ok(mine['other'] == 'partner' and offered(area='self', other='friend') == 1 and offered(area='rel', other='drop') == 1 and offered(area='fam', other='drop') == 0 and offered(area='self', other='') == 0 and offered(other='partner', quiet=True) == 0, 'the link is for whoever the story is with; not where there is nobody, and not where somebody is afraid')
     A.click('#v-analysis [data-pair]'); A.wait_for_selector('#v-analysis [data-copy]')
     msg = A.get_attribute('#v-analysis [data-copy]', 'data-copy'); link = msg.split('\n')[-1]; code = link.split('#')[-1]
     ok(re.fullmatch(re.escape(BASE) + r'#BN-[2-9A-HJ-NP-Z]{6}', link) and msg.count('http') == 1 and 'مشکلم' not in msg and 'صفحه‌ی اول' not in msg and HEARD not in msg, 'the message to the partner carries a link with the code in it, and nothing of the story')
@@ -201,14 +210,14 @@ with sync_playwright() as p:
     B.goto(BASE + '#BN-222222'); B.wait_for_selector('#pairNote :text("دیگه کار نمی‌کنه")'); ok(B.evaluate("!JSON.parse(localStorage.getItem('binesh-state')).draft.pair"), 'a link that nobody made says so, and ties nothing')
     B.click('.tab[data-tab=home]'); tell(B); ok(B.is_hidden('#pairNote .note') and B.is_visible('#v-tell .lead'), 'and it is gone the next time')
     down = lambda route: route.fulfill(status=503, content_type='application/json', body='{"error":"busy"}') if '"pairJoin"' in (route.request.post_data or '') else route.fallback()
-    ctxB.route('**/*', down); B.goto('about:blank'); B.goto(link); B.wait_for_selector('#pairNote [data-rejoin]'); ok('هنوز به پارتنرت وصل نشدی' in B.inner_text('#pairNote'), 'no connection: the page says so and offers to try again')
-    ctxB.unroute('**/*', down); B.click('#pairNote [data-rejoin]'); B.wait_for_selector('#pairNote :text("به پارتنرت وصل شدی")')
+    ctxB.route('**/*', down); B.goto('about:blank'); B.goto(link); B.wait_for_selector('#pairNote [data-rejoin]'); ok('هنوز وصل نشدی' in B.inner_text('#pairNote'), 'no connection: the page says so and offers to try again')
+    ctxB.unroute('**/*', down); B.click('#pairNote [data-rejoin]'); B.wait_for_selector('#pairNote :text("حالا نوبتِ توئه")')
     B.click('#pairNote [data-unpair]'); ok(B.is_hidden('#pairNote .note') and B.is_visible('#v-tell .lead') and B.evaluate("!JSON.parse(localStorage.getItem('binesh-state')).draft.pair"), 'nobody is held: «برای خودم» leaves the link')
-    B.fill('#story', 'یه چیزِ دیگه که مالِ خودمه'); B.wait_for_timeout(400); B.goto('about:blank'); B.goto(link); B.wait_for_selector('#pairNote :text("به پارتنرت وصل شدی")'); ok('اول پاکش کن' in B.inner_text('#pairNote') and B.input_value('#story') != '', 'words from before stay, and the page points at them'); shot(B, 'M20-partner-before'); B.fill('#story', ''); ok('اول پاکش کن' not in B.inner_text('#pairNote'), 'once they are erased it no longer does')
-    B.click('#pairNote [data-unpair]'); B.goto('about:blank'); B.goto(link); B.wait_for_selector('#pairNote :text("به پارتنرت وصل شدی")'); B.wait_for_timeout(1300)
+    B.fill('#story', 'یه چیزِ دیگه که مالِ خودمه'); B.wait_for_timeout(400); B.goto('about:blank'); B.goto(link); B.wait_for_selector('#pairNote :text("حالا نوبتِ توئه")'); ok('اول پاکش کن' in B.inner_text('#pairNote') and B.input_value('#story') != '', 'words from before stay, and the page points at them'); shot(B, 'M20-partner-before'); B.fill('#story', ''); ok('اول پاکش کن' not in B.inner_text('#pairNote'), 'once they are erased it no longer does')
+    B.click('#pairNote [data-unpair]'); B.goto('about:blank'); B.goto(link); B.wait_for_selector('#pairNote :text("حالا نوبتِ توئه")'); B.wait_for_timeout(1300)
     ok(B.evaluate('location.hash') == '' and around(B, '#bigMic') and B.evaluate("['#pairNote .note', '#bigMic', '#story'].every(s => { const b = document.querySelector(s).getBoundingClientRect(); return b.top >= 0 && b.bottom <= document.querySelector('.tabs').getBoundingClientRect().top; })"), 'the link opens «روایتِ من»: note, microphone and line to write on are on one screen, the code is out of the address')
     shot(B, 'M20-partner')
-    B.reload(); B.wait_for_load_state('networkidle'); ok('به پارتنرت وصل شدی' in B.inner_text('#pairNote'), 'still tied to the partner after a reload')
+    B.reload(); B.wait_for_load_state('networkidle'); ok('حالا نوبتِ توئه' in B.inner_text('#pairNote'), 'still tied to the partner after a reload')
     B.fill('#story', STORY_B); B.click('#s1next')
     B.wait_for_selector('#consent:not([hidden])'); B.click('#consentYes')
     B.click('[data-pick="analysis"]'); B.click('[data-pick="consult"]'); B.click('#s2next')
@@ -249,7 +258,7 @@ with sync_playwright() as p:
     hook('?slow=900')
 
     # ---- D: therapists, and the form straight from there
-    ctxD, D = new_page(browser, 'D')
+    ctxD, D = new_page(browser, 'D', 'Asia/Tehran')
     D.click('[data-tab=contact]'); door(D); D.wait_for_selector('#v-team:not([hidden]) .tp'); te = D.inner_text('#v-team')
     ok('آرین فروغمند' in te and 'میلانو-بیکوکا' in te and D.locator('#v-team .tp').count() == D.evaluate('AZNO.therapists.length'), 'therapists page: one card for each therapist in info.js')
     shot(D, 'M12-team', True)
@@ -330,7 +339,7 @@ with sync_playwright() as p:
     ctxW.close()
 
     # ---- F: the first page and the choices, in detail
-    ctxF, F = new_page(browser, 'F')
+    ctxF, F = new_page(browser, 'F', 'Asia/Tehran')
     TOP = "document.querySelector('.capn').getBoundingClientRect().top"
     for w, h in ((390, 664), (375, 667), (360, 640), (412, 700), (430, 739)): # phones as they are with the browser's own bars
         F.set_viewport_size({'width': w, 'height': h}); F.click('.tab[data-tab=home]'); F.wait_for_timeout(250)
@@ -368,7 +377,7 @@ with sync_playwright() as p:
 
     # ---- E: failures speak plainly; urgent material is handled as urgent
     hook('?thin=1')
-    ctxE, E = new_page(browser, 'E')
+    ctxE, E = new_page(browser, 'E', 'Asia/Tehran')
     tell(E); E.fill('#story', 'سلام این فقط یه تسته همین'); E.click('#s1next'); E.wait_for_selector('#consent:not([hidden])'); E.click('#consentYes')
     E.click('[data-pick="analysis"]'); E.click('#s2next')
     E.wait_for_selector('#genMsg:has-text("چیزِ زیادی دستگیرم نشد")', timeout=20000)
@@ -380,6 +389,7 @@ with sync_playwright() as p:
     an = A.inner_text('#v-analysis'); ae = E.inner_text('#v-analysis')
     ok(E.locator('#v-analysis .an, #v-analysis .loop, #v-analysis .pic').count() == 0 and E.locator('#v-analysis .sec').count() >= 4, 'high risk: words only, no drawings and no loop')
     ok('لازم نیست اینو تنهایی تحمل کنی' in ae and '۱۴۸۰' in ae, 'high risk: crisis note on top')
+    ok(E.locator('#v-analysis .lines a[href="tel:1480"]').count() == 1 and E.locator('#v-analysis .lines a[href="tel:115"]').count() == 1 and E.locator('#v-analysis .lede, #v-analysis .along').count() == 0, 'the numbers can be tapped')
     rows = E.locator('#v-analysis [data-open]')
     ok(rows.nth(0).get_attribute('data-open') == 'therapy' and 'قدمِ بعدیِ درست' in rows.nth(0).inner_text() and E.locator('#v-analysis [data-pair]').count() == 0, 'high risk: therapy offered first, no partner invite')
     E.click('#v-analysis [data-open="therapy"]'); E.wait_for_selector('#v-session:not([hidden])'); ok(E.locator('#v-session .tp').count() == 0 and E.is_visible('#fName'), 'from a result: the form, and no choice of a therapist in it (his wish)')
@@ -395,9 +405,17 @@ with sync_playwright() as p:
     ok(Q.evaluate("JSON.parse(localStorage.getItem('binesh-forms')).every(f => f.hush && !f.problem && !f.contact)"), 'fear at home: the form that went along keeps no words on the phone')
     qp = Q.inner_text('#v-plan')
     ok('٪' not in qp, 'fear at home: no success rates')
-    ok('حواست به امنیتت باشه' in qp and '116 016' in qp and 'نقشه‌ی امنیتِ بی‌سروصدا' in qp and Q.locator('#v-plan [data-pair]').count() == 0, 'fear at home: safety note and quiet plan, no partner code')
+    ok('حواست به امنیتت باشه' in qp and '116 016' in qp and '۱۲۳' not in qp and 'نقشه‌ی امنیتِ بی‌سروصدا' in qp and Q.locator('#v-plan [data-pair]').count() == 0, 'fear at home: safety note with the numbers of the country the phone is in, and quiet plan, no partner code')
+    said = []; Q.on('request', lambda r: said.append((r.post_data or '') + r.url)); nums = lambda: [a.get_attribute('href') for a in Q.locator('#v-plan .lines dd a').all()]
+    ok(nums() == ['tel:116016', 'tel:110'] and Q.input_value('#v-plan [data-land]') == 'de', 'each number is one tap away')
+    Q.select_option('#v-plan [data-land]', 'ca'); ok(nums() == ['tel:911', 'https://findahelpline.com/countries/ca'], 'another country, other numbers; where one is missing, a directory of that country')
+    Q.select_option('#v-plan [data-land]', '-'); ok(nums() == ['https://findahelpline.com'] and 'همون‌جایی که هستی' in Q.inner_text('#v-plan .lines'), 'somewhere else: no number that does not work there')
+    Q.select_option('#v-plan [data-land]', 'ir'); Q.wait_for_timeout(500); Q.reload(); Q.wait_for_selector('#v-plan:not([hidden]) .lines'); ok(nums() == ['tel:123', 'tel:110'] and Q.input_value('#v-plan [data-land]') == 'ir', 'the choice stays'); ok(not any('land' in x for x in said), 'nobody else hears of the country')
+    lands = [o.get_attribute('value') for o in Q.locator('#v-plan [data-land] option').all()]
+    def works(l): Q.select_option('#v-plan [data-land]', l); n = nums(); return any(re.fullmatch(r'tel:\d{3,}', x) for x in n) and all(re.fullmatch(r'tel:\d{3,}|https://findahelpline\.com/countries/' + l, x) for x in n) and Q.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    ok(len(lands) == 20 and all(works(l) for l in lands if l != '-'), 'every country in the list has numbers that can be called'); Q.select_option('#v-plan [data-land]', 'de'); Q.wait_for_timeout(400)
     shot(Q, 'M9-quiet', True)
-    Q.click('#v-plan [data-open="consult"]'); Q.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=30000); ok(Q.locator('#v-consult .fan, #v-consult .pic, #v-consult .band').count() == 0 and Q.locator('#v-consult .optc:visible').count() == 3, 'fear at home: the possibilities stand plainly under each other')
+    Q.click('#v-plan [data-open="consult"]'); Q.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=30000); ok(Q.locator('#v-consult .fan').count() == 1 and Q.locator('#v-consult .optc:visible').count() == 1, 'fear at home: the possibilities look as they do for everybody')
     Q.go_back(); Q.wait_for_selector('#v-plan:not([hidden]) .xc')
     Q.click('#v-plan .xc >> nth=0'); Q.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     ok('Lundy Bancroft' not in Q.inner_text('#v-exercise') and 'همین حالا پاکش کن' in Q.inner_text('#v-exercise'), 'quiet exercise shows the erase button')
