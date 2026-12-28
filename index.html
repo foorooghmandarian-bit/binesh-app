@@ -172,18 +172,15 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 @media (max-width:999px) and (max-height:680px){.wrote .words{min-height:84px}.wrote .write .clips{margin-bottom:6px}.wrote .clip{padding:2px 0}.wrote #pairNote .note{margin-bottom:14px;padding:10px 18px 4px;font-size:14px;line-height:1.75}}
 
 /* ---------- tiles: the four choices, and the two sections of the first page ---------- */
-.svcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.svc{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:164px;padding:17px 18px;border:0;border-radius:26px;background:#B9D1D7;text-align:right;color:var(--deep);transition:transform .2s var(--ease),box-shadow .25s var(--ease)}.svc:active{transform:scale(.98)}
-.svc b{font:600 min(6.9vw,28px)/1.6 var(--fh)}.svc span{font:400 14px/1.75 var(--f);color:var(--text);text-wrap:balance}
-.svc::after{content:"";position:absolute;z-index:-1;left:-74px;bottom:-84px;width:190px;height:190px;border-radius:50%;opacity:.42;background:repeating-radial-gradient(circle,transparent 0 7px,currentColor 7.6px 8.4px,transparent 9px);-webkit-mask-image:radial-gradient(circle,transparent 26%,#000 27%,transparent 71%);mask-image:radial-gradient(circle,transparent 26%,#000 27%,transparent 71%)}
-.svc[data-pick=plan],.svc.bar{background:var(--sage)}.svc[data-pick=consult]{background:var(--lemon)}.svc[data-tone=night]{background:var(--deep);color:var(--paper)}.svc[data-tone=night] span{color:rgba(247,245,240,.92)}.svc[data-pick=therapy] span{text-wrap:wrap}
-.svc .ck{position:absolute;bottom:15px;left:15px;width:30px;height:30px;box-shadow:inset 0 0 0 1.5px rgba(36,75,99,.42)}.svc[data-tone=night] .ck{box-shadow:inset 0 0 0 1.5px rgba(247,245,240,.5)}
-.svcs.picks{grid-template-columns:1fr;gap:12px}.picks .svc{min-height:0;padding:14px 20px 17px 64px}.picks .svc b{font-size:22px}.picks .svc span{font-size:14.5px;line-height:1.8;text-wrap:pretty}.picks .svc .goal{margin-top:2px}.goal i{font-style:normal;font-weight:500}.picks .svc .ck{top:18px;bottom:auto;left:18px}
-:is(.picks .svc,.svc.bar)::after{left:-108px;bottom:-112px;opacity:.34}.svc[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
-.svc[data-tone=night][aria-checked=true]{box-shadow:inset 0 0 0 3px var(--lemon)}.svc[data-tone=night][aria-checked=true] .ck{background:var(--lemon)}.svc[data-tone=night] .ck::after{background:var(--deep)}
-.svc.bar{--ln:var(--deep);--pf:var(--paper);--sn:var(--lemon);--dim:.55;width:100%;min-height:0;padding:22px 22px 26px;border-radius:30px;background:var(--deep);color:var(--lemon)}.svc.bar::after{display:none}
-.svc.bar b{font:700 34px/1.5 var(--fh)}.svc.bar>span{color:rgba(247,245,240,.94);font-size:16px;line-height:1.85}.svc.bar>svg.i{position:absolute;left:22px;top:36px;width:24px;height:24px;color:var(--paper)}
-.svc.bar>.way{position:relative;display:flex;justify-content:space-between;gap:7px;align-self:stretch;margin-top:20px}.way::before{content:"";position:absolute;right:26px;left:26px;top:50%;height:1.5px;background:repeating-linear-gradient(to left,rgba(247,245,240,.65) 0 5px,transparent 5px 11px)}
+/* the four choices, and «تمرینام» on top of «مسیرِ من»: warm white with a thin line, and a small drawing (his choice, 28 Dec 2026). The full colours they had before were loud and stressful to him */
+.svcs{display:grid;gap:12px;margin-top:18px}
+.svc{position:relative;display:flex;flex-direction:column;align-items:flex-start;border:0;border-radius:26px;background:#FEFDFA;box-shadow:inset 0 0 0 1.2px rgba(36,75,99,.2);text-align:right;color:var(--deep);transition:transform .2s var(--ease),box-shadow .25s var(--ease)}.svc:active{transform:scale(.985)}
+.picks .svc{padding:14px 18px 16px 94px}.picks .svc b{font:600 22px/1.6 var(--fh);color:var(--deep)}.picks .svc span{font:400 14.5px/1.8 var(--f);color:var(--text);text-wrap:pretty}.picks .svc .goal{margin-top:2px}.goal i{font-style:normal;font-weight:500}.lead .goal{display:block;margin-top:4px}
+.picks .ck{position:absolute;top:15px;left:15px;width:26px;height:26px;box-shadow:inset 0 0 0 1.4px rgba(36,75,99,.38)}.picks .pic{position:absolute;left:12px;bottom:12px;width:76px;height:61.75px}.picks .svc:last-child .pic{left:52px;bottom:9px}
+.svc[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--deep)}.svc[aria-checked=true] .ck{background:var(--deep);box-shadow:none}.svc[aria-checked=true] .ck::after{transform:scale(1)}
+.svc.bar{--ln:var(--deep);--pf:var(--paper);--sn:var(--lemon);--dim:.55;width:100%;padding:22px 22px 26px;border-radius:30px}
+.svc.bar b{font:700 34px/1.5 var(--fh)}.svc.bar>span{font:400 16px/1.85 var(--f);color:var(--text);text-wrap:balance}.svc.bar>svg.i{position:absolute;left:22px;top:36px;width:24px;height:24px}
+.svc.bar>.way{position:relative;display:flex;justify-content:space-between;gap:7px;align-self:stretch;margin-top:20px}.way::before{content:"";position:absolute;right:26px;left:26px;top:50%;height:1.5px;background:repeating-linear-gradient(to left,rgba(36,75,99,.5) 0 5px,transparent 5px 11px)}
 .way i{position:relative;flex:1 1 0;max-width:62px;aspect-ratio:1;border-radius:50%;background:var(--paper);display:grid;place-items:center}.way i.on{box-shadow:0 0 0 3px var(--lemon)}.way .mo{width:84%;height:auto;stroke-width:3.2}
 
 .rows{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
@@ -390,11 +387,11 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 @media (max-height:730px) and (max-width:759px){
   .first>.in,.tell>.in{padding-top:calc(80px + env(safe-area-inset-top))}.tell .mic{gap:7px}
   .step{padding-top:calc(78px + env(safe-area-inset-top))}.sub{margin-top:0;font-size:15px}
-  .svcs.picks{margin-top:12px;gap:10px}.picks .svc{padding:11px 16px 14px 58px}.picks .svc span{line-height:1.7}#v-choose .dock{padding-top:22px}
+  .svcs{margin-top:12px;gap:9px}.picks .svc{padding:10px 16px 12px 94px}.picks .svc span{line-height:1.7}#v-choose .dock{padding-top:22px}
 }
 @media (max-width:374px){.intro p,.intro li b{font-size:18px}.intro li{--y:13.5px;font-size:13px;gap:9px}}
-@media (max-width:399px){.recbar:not(.up):not(.last) #recLabel{display:none}.recbar.last #recLabel{font-size:13px}}
-@media (max-width:345px){.chip{padding:8px 12px;gap:8px;font-size:13.5px}.first .intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.picks .svc .ck{width:24px;height:24px;left:14px;top:18px}}
+@media (max-width:399px){.recbar:not(.up):not(.last) #recLabel{display:none}.recbar.last #recLabel{font-size:13px}.picks .svc{padding-left:80px}.picks .pic{left:9px;width:66px;height:53.6px}}
+@media (max-width:345px){.chip{padding:8px 12px;gap:8px;font-size:13.5px}.first .intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.picks .svc{padding-left:78px}.picks .pic{width:62px;height:50.4px}.picks .svc:last-child .pic{left:46px}}
 @media (max-height:600px) and (max-width:759px){
   .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.intro{margin-top:min(4.4svh,38px)}.intro ol{margin-top:min(1.9svh,14px)}.first .btn{margin-top:min(3.8svh,30px)}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
   .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:11.5px;line-height:1.45;max-width:84px}.tell .mic small{font-size:11px;margin-top:0}
@@ -427,7 +424,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .first .display{font-size:min(5.4vw,12svh);line-height:1.36}.tell .st{font-size:min(5.4vw,12svh)}.tell .lead{font-size:19px;margin-top:12px}
   .tell :is(.hd,.write,.dock){grid-column:1}.tell .write{margin-top:34px;max-width:520px}.tell :is(#pairNote,#tellExtra){max-width:520px}body[data-view=tell] .recbar{right:50%}.tell .dock{margin-top:26px}.tell .dock .btn{box-shadow:none}
   .tell .talk,.tell .full .talk{--d:min(16.5vw,29svh);padding:0;grid-column:2;grid-row:1/4;align-self:center}.mic svg{width:44px;height:44px}.mic span{font-size:15px;max-width:150px}
-  .svcs{gap:18px;margin-top:26px}.svcs.picks{grid-template-columns:1fr 1fr;gap:18px}.picks .svc{padding:24px 28px 28px 74px}.picks .svc b{font-size:27px}.svc{padding:26px 28px;border-radius:32px}.svc span{font-size:15.5px}.svc.bar{padding:28px 32px 32px}.svc.bar>svg.i{left:32px;top:44px}
+  .svcs{gap:14px;margin-top:26px}.svc{border-radius:32px}.picks .svc{min-height:128px;justify-content:center;padding:16px 28px 20px 180px}.picks .svc b{font-size:25px}.picks .svc span{font-size:15.5px}.picks .ck{top:calc(50% - 14px);left:24px;width:28px;height:28px}.picks .pic,.picks .svc:last-child .pic{left:68px;bottom:calc(50% - 39px);width:96px;height:78px}.svc.bar{padding:28px 32px 32px}.svc.bar>svg.i{left:32px;top:44px}
   .dock{position:static;background:none;padding:34px 0 0;margin:0}.step{padding-top:118px;padding-bottom:60px}.st{font-size:56px}
   .small{left:calc(50% - 330px + 20px);top:150px}
 }
@@ -504,10 +501,10 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <p class="sub">می‌تونی چند تا رو با هم انتخاب کنی.<span id="pickLess"></span></p>
     <div id="riskBox"></div>
     <div class="svcs picks" role="group" aria-label="چی می‌خوای؟">
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><i class="ck" aria-hidden="true"></i><span class="tl"><b>تحلیل</b><em data-cost="analysis"></em></span><span>از روی حرفات می‌بینی چی داره اتفاق می‌افته، و چرا تکرار میشه.</span><span class="goal"><i>هدف:</i> موضوع برات روشن بشه.</span></button>
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="consult"><i class="ck" aria-hidden="true"></i><span class="tl"><b>احتمالات</b><em data-cost="consult"></em></span><span>راه‌هایی که جلوته، کنارِ هم میان: هر کدوم به کجا می‌رسه، و چی ازت می‌گیره.</span><span class="goal"><i>هدف:</i> با چشمِ باز تصمیم بگیری.</span></button>
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="plan"><i class="ck" aria-hidden="true"></i><span class="tl"><b>راه‌حل و تمرین</b><em data-cost="plan"></em></span><span>چند تا تمرین برای همین ماجرا می‌گیری، که قدم‌به‌قدم توضیح داده شدن.</span><span class="goal"><i>هدف:</i> از همین هفته، یه چیزی عوض بشه.</span></button>
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="therapy" data-tone="night"><i class="ck" aria-hidden="true"></i><b>کار با درمانگر</b><span>جلسه با درمانگرِ مناسبِ تو</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><i class="ck" aria-hidden="true"></i><i class="pic" data-pic="glasses"></i><span class="tl"><b>تحلیل</b><em data-cost="analysis"></em></span><span>از روی حرفات می‌بینی چی داره اتفاق می‌افته، و چرا تکرار میشه.</span><span class="goal"><i>هدف:</i> شناختِ عمیق‌ترِ خودت.</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="consult"><i class="ck" aria-hidden="true"></i><i class="pic" data-pic="sign"></i><span class="tl"><b>احتمالات</b><em data-cost="consult"></em></span><span>می‌بینی چه راه‌هایی داری، و با انتخابِ هر کدوم، احتمالاً چی پیش میاد.</span><span class="goal"><i>هدف:</i> تصمیم‌گیریِ آگاهانه.</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="plan"><i class="ck" aria-hidden="true"></i><i class="pic" data-pic="steps"></i><span class="tl"><b>راه‌حل و تمرین</b><em data-cost="plan"></em></span><span>چند تا تمرین برای همین ماجرا می‌گیری، که قدم‌به‌قدم توضیح داده شدن.</span><span class="goal"><i>هدف:</i> تغییرِ عملی و پایدار.</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="therapy"><i class="ck" aria-hidden="true"></i><i class="pic" data-pic="cups"></i><b>کار با درمانگر</b><span>جلسه با درمانگرِ مناسبِ تو</span></button>
     </div>
     <p class="hint" id="pickZone" hidden></p>
     <div class="form" id="pickForm" hidden>
@@ -1952,14 +1949,14 @@ function renderChoose() {
 }
 const urgent = c => c.level === 'therapy' || c.risk === 'high';
 const PART_READY = { analysis: 'تحلیلش آماده‌ست؛ ببینش', plan: 'برنامه‌ت آماده‌ست؛ ببینش', consult: 'آماده‌ست؛ ببینش' };
-const PART_WHAT = { analysis: 'ببینی چی داره اتفاق می‌افته، و چرا', plan: 'چند تا تمرینِ قدم‌به‌قدم، برای همین ماجرا', consult: 'ببینی هر راه به کجا می‌رسه، تا راحت‌تر تصمیم بگیری' };
+const PART_WHAT = { analysis: 'ببینی چی داره اتفاق می‌افته، و چرا', plan: 'چند تا تمرینِ قدم‌به‌قدم، برای همین ماجرا', consult: 'چه راه‌هایی داری، و هر کدوم احتمالاً به کجا می‌رسه' };
 // what a page does and what it is for, in two sentences at its top (his wish). Not where someone is in danger: there the page has other things to say
 const ABOUT = {
-  analysis: c => 'از روی حرفای ' + (c.couple ? 'هر دوتون می‌بینین' : 'خودت می‌بینی') + ' چی داره اتفاق می‌افته، و چرا تکرار میشه. هدف اینه که موضوع ' + (c.couple ? 'براتون' : 'برات') + ' روشن بشه.',
-  consult: c => 'راه‌هایی که ' + (c.couple ? 'جلوتونه' : 'جلوته') + '، کنارِ هم: هر کدوم به کجا می‌رسه، و چی ' + (c.couple ? 'ازتون' : 'ازت') + ' می‌گیره. هدف اینه که با چشمِ باز تصمیم ' + (c.couple ? 'بگیرین.' : 'بگیری.'),
-  plan: c => 'چند تا تمرین برای همین ماجرا، که از ساده‌ترینش شروع میشه. هدف اینه که از همین هفته، یه چیزی عوض بشه.',
+  analysis: c => ['از روی حرفای ' + (c.couple ? 'هر دوتون می‌بینین' : 'خودت می‌بینی') + ' چی داره اتفاق می‌افته، و چرا تکرار میشه.', 'شناختِ عمیق‌ترِ ' + (c.couple ? 'همدیگه.' : 'خودت.')],
+  consult: c => [(c.couple ? 'می‌بینین چه راه‌هایی دارین' : 'می‌بینی چه راه‌هایی داری') + '، و با انتخابِ هر کدوم، احتمالاً چی پیش میاد.', 'تصمیم‌گیریِ آگاهانه.'],
+  plan: () => ['چند تا تمرین برای همین ماجرا، که از ساده‌ترینش شروع میشه.', 'تغییرِ عملی و پایدار.'],
 };
-const aim = (c, p) => c.risk === 'high' || c.quiet ? '' : ABOUT[p](c);
+const aim = (c, p) => { if (c.risk === 'high' || c.quiet) return ''; const [what, goal] = ABOUT[p](c); return what + '<span class="goal"><i>هدف:</i> ' + goal + '</span>'; };
 const partName = (c, p) => c.couple && p === 'analysis' ? 'تحلیلِ دونفره' : PART_NAME[p];
 const partRow = (c, p) => lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', partName(c, p), c[p] ? PART_READY[p] : (c.due || []).includes(p) ? 'پرداختش انجام شده؛ بزن تا آماده بشه' : PART_WHAT[p] + (toPay(c, [p]).length ? '؛ <b>' + money(PAY[region()][p], region()) + '</b>' : ''));
 const therapyRow = (c, note) => lrow('data-open="therapy" data-case="' + esc(c.id) + '"', PART_NAME.therapy, requested.has(c.id) ? 'فرمِت رسیده؛ برای هماهنگی، بهت پیام میدیم'
