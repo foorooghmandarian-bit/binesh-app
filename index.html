@@ -246,6 +246,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 
 /* ---------- analysis and possibilities: every word in one column, two bands of colour from edge to edge, few drawings ---------- */
 :is(#anBody,#coBody) .sec h2:not(.cap){font:700 22px/1.6 var(--fh)}:is(#anBody,#coBody) :is(.pull,.sec p,.asks li,.ends dd){text-align:justify;text-wrap:wrap}#anBody .pull{font-size:18px}/* even lines; `pretty` would tear the words apart in Safari */#coBody p.pull{font:600 21px/1.85 var(--fh);color:var(--ink);text-align:start;text-wrap:balance}
+.sec mark{color:inherit;padding:0 .18em;margin:0 -.18em;background:linear-gradient(var(--lemon),var(--lemon)) 100% 82%/100% .42em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s var(--ease) .15s}.sec mark.wait{background-size:0 .42em}/* the lemon stroke of the slogan */
 .an>header{display:grid;grid-template-columns:1fr 84px;align-items:center;gap:12px;margin-bottom:8px}.an>header h2{margin:0!important;text-wrap:balance}
 .pic{--ln:var(--deep);--pf:var(--paper);--sn:var(--lemon);--dim:.55;display:block;width:84px;height:68.25px}.pic .mo{width:100%;height:100%;stroke-width:2.1}.pic .sn{transition:transform 1.1s var(--ease) .1s,opacity .8s ease .1s}.pic.wait .sn{transform:translateY(13px);opacity:0}
 .band{margin:46px calc(-1*var(--gut)) 0;padding:38px var(--gut) 44px;background:#D6E2E4}.band.deep{--ink:var(--paper);--soft:rgba(247,245,240,.95);background:var(--deep)}.band.deep .pic{--ln:var(--paper);--pf:var(--deep);--dim:.9}
@@ -1955,7 +1956,7 @@ const ringLen = el => { const r = el.getBoundingClientRect(); if (r.width) el.st
 const fit1 = el => (el.matches('.ring') ? ringLen : fanOut)(el), sized = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => fit1(e.target)));
 const dress = box => { // what a page needs once it stands: the drawn lines measured, the lemon things waiting for somebody to look
   box.querySelectorAll('.ring,.fan').forEach(el => { fit1(el); if (sized) sized.observe(el); });
-  if (sunrise) box.querySelectorAll('.pic').forEach(el => { el.classList.add('wait'); sunrise.observe(el); });
+  if (sunrise) box.querySelectorAll('.pic,mark').forEach(el => { el.classList.add('wait'); sunrise.observe(el); });
 };
 // the lemon thing of a drawing comes up when the drawing comes into sight
 const sunrise = window.IntersectionObserver && new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); o.unobserve(e.target); } }), { threshold: .5 });
@@ -1971,7 +1972,7 @@ function renderAnalysis() {
   } else {
     if (a.summary) h += '<p class="pull"' + (h ? ' style="margin-top:34px"' : '') + '>' + esc(a.summary) + '</p>';
     h += anBody(c, a);
-    if (a.seek) h += '<div class="sec"><h2>کِی بهتره با درمانگر حرف ' + (c.couple ? 'بزنین' : 'بزنی') + '؟</h2><p>' + esc(a.seek) + '</p></div>';
+    if (a.seek) h += '<div class="sec"><h2><mark>کِی بهتره با درمانگر حرف ' + (c.couple ? 'بزنین' : 'بزنی') + '؟</mark></h2><p>' + esc(a.seek) + '</p></div>';
     h += keepLine();
   }
   h += moreOptions(c, 'analysis') + pairInvite(c);
