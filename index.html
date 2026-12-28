@@ -53,7 +53,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 
 /* the field behind never scrolls; paper slides over it */
 #bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#F7F5F0 0%,#EDF1EF 42%,#D6E3E5 100%)}
-body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body:is([data-view=analysis],[data-view=consult],[data-view=archive],[data-view=story],[data-view=form],[data-view=mail],[data-view=contact],[data-view=pay]) #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body.night #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
+body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body:is([data-view=analysis],[data-view=consult],[data-view=archive],[data-view=story],[data-view=form],[data-view=mail],[data-view=contact],[data-view=pay]) #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body[data-view=pay] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D6E2E4 58%)}body.night #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
 main{position:relative;z-index:1;min-height:100vh;min-height:100svh;overflow:hidden;overflow:clip;display:flow-root}
 .view{position:relative;z-index:1;animation:show .55s .12s ease-out both}
 @keyframes show{from{opacity:0}to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
@@ -247,6 +247,12 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .lines label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:10px;font:400 14px/1.9 var(--f);color:var(--mute)}.lines select{-webkit-appearance:none;appearance:none;border:0;border-bottom:1px solid var(--main);border-radius:0;padding:3px 0 3px 20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23244B63' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") 3px 55%/10px 6px no-repeat;font:500 16px/1.6 var(--f);color:var(--ink)}
 .page .note:first-child{margin-top:0}.step .note{background:rgba(255,255,255,.62);margin-top:22px}
 .box{margin-top:52px;padding:26px 24px 28px;border-radius:24px;background:var(--fill)}.box h2{font-size:19px;margin-bottom:6px}.box p{color:var(--soft);font-size:15.5px;line-height:2.05}
+/* the box for the other side of a story */
+.inv{padding:20px 24px 20px;border-radius:30px;background:var(--deep);color:var(--paper)}.inv h2{font:700 23px/1.6 var(--fh);color:var(--lemon);margin-bottom:4px;text-wrap:balance}.inv p{font-size:16px;line-height:2;text-wrap:pretty}.inv .btn{width:100%;margin-top:18px}
+.inv .priv{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;font-size:14.5px;line-height:1.9;color:var(--mute)}.priv svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sights{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 10px;overflow:visible;fill:none;stroke:var(--paper);stroke-linecap:round}.sights text{font:600 16px var(--fh);text-anchor:middle;fill:var(--paper);stroke:none}.sights .own path{stroke-width:1.15;opacity:.82}.sights .pu{fill:var(--paper);stroke:none}.sights .own text{fill:var(--deep)}.sights .both{fill:var(--lemon);stroke:none}
+.dots{stroke-width:1.5;stroke-dasharray:.1 5.200;opacity:.62;transform-origin:106px 72px;animation:spin 150s linear infinite}.gap{stroke-width:1.5;stroke-dasharray:3 4}.sent .dots{animation-duration:44s}.sent .gap{animation:await 3.4s ease-in-out infinite}@keyframes await{50%{opacity:.35}}
+.sights :is(.own,.oth){transition:transform 1.3s var(--ease) .1s}.sights .both{transform-box:fill-box;transform-origin:center;transition:transform .8s var(--ease) .75s,opacity .4s .75s}.sights.wait .own{transform:translateX(24px)}.sights.wait .oth{transform:translateX(-24px)}.sights.wait .both{transform:scaleX(0);opacity:0}
 .box .plink{direction:ltr;text-align:left;margin-top:14px;font:500 15px/1.7 var(--fe);color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .pct{color:var(--soft)}.pct b{font:600 1.2em/1 var(--fh);color:var(--ink);white-space:nowrap}
 
@@ -279,12 +285,21 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .trail u{position:absolute;z-index:1;top:15.5px;right:calc(50% + 30px);width:calc(100% - 50px);height:15px;text-decoration:none;animation:carry 5.2s cubic-bezier(.45,.05,.4,1) infinite}.trail u::after{content:"";position:absolute;right:-1px;top:0;width:12px;height:12px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}@keyframes carry{0%{transform:none;opacity:0}12%{opacity:1}78%{opacity:1}92%,to{transform:translateX(calc(-100% + 11px));opacity:0}}@media (prefers-reduced-motion:reduce){.trail u{display:none}}
 :is(#sessForm,#pickForm) label{font:500 16px/1.8 var(--f);color:var(--ink)}
 
-/* payment: two doorways, one for each region («درگاه» means both), with the lines of the site around them; the sun stands in the one they chose */
-.gates>.in{padding-bottom:44px}.gates.open>.in{padding-bottom:0}.doors{display:flex;justify-content:space-between;gap:6px;max-width:400px;margin:22px auto 0}
-.door{position:relative;flex:0 1 190px;padding:0;border:0;background:none;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent}.door svg{display:block;width:100%;height:auto;overflow:hidden}
-.door .ar{fill:none;stroke:var(--main);stroke-width:1.3;opacity:.34;transition:opacity .5s}.door .df{fill:rgba(255,255,255,.62);stroke:var(--hair2);stroke-width:1.2;transition:fill .45s,stroke .45s}.door .ds{fill:var(--lemon);transform:translateY(30px);transition:transform .8s var(--ease)}
-.door b,.door span{position:absolute;inset-inline:0;transition:color .45s}.door b{top:39%;font:600 min(4.2vw,18px)/1.6 var(--fh)}.door span{top:54%;font:400 min(3.6vw,14.5px)/1.6 var(--f);color:var(--soft)}
-.door[aria-checked=true] .ar{opacity:.95}.door[aria-checked=true] .df{fill:var(--deep);stroke:var(--deep)}.door[aria-checked=true] .ds{transform:none}.door[aria-checked=true] b,.door[aria-checked=true] span{color:var(--paper)}
+/* payment: two cards like in a wallet, one for each region. The one they pay with lies in front, deep blue, with its picture; the other one looks out behind it.
+   A tap lets the front one drop away and the other one come forward; the sun comes up, always at the same place */
+.gates>.in{padding-bottom:44px}.gates.open>.in{padding-top:calc(82px + env(safe-area-inset-top));padding-bottom:24px}.gates.open .lead{margin-top:2px}
+.gts{display:grid;padding-top:54px;margin-top:16px}
+.gt{grid-area:1/1;position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:354/190;padding:0;border:0;border-radius:28px;text-align:right;transform-origin:50% 0;-webkit-tap-highlight-color:transparent;transition:background-color .3s,color .3s,box-shadow .3s;
+  --ln:#DCE7EA;--pf:var(--paper);--sn:var(--lemon);--m1:#2E5872;--m2:#1F4259;--m3:#2A526B;--m4:#7FA7B1;background-color:var(--deep);color:var(--lemon);z-index:2}
+.gt .gn{position:absolute;z-index:1;top:13px;right:22px}.gt b{display:block;font:700 26px/1.5 var(--fh)}.gt small{display:block;font:400 15px/1.7 var(--f);color:rgba(247,245,240,.94)}.gt .sh{display:none}
+.gt .ck{position:absolute;z-index:1;top:18px;left:22px;width:26px;height:26px;background:var(--paper);box-shadow:none}.gt .ck::after{transform:scale(1)}
+.gt svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ln);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
+.gt .sn{fill:var(--sn);stroke:none}.gt[aria-checked=true] .sn{animation:sunup 1.1s .22s var(--ease) both}.gt[aria-checked=true] .fly{animation:flyin 1.7s .3s var(--ease) both}@keyframes sunup{from{transform:translate(-34px,38px)}to{transform:none}}@keyframes flyin{from{transform:translate(-84px,32px);opacity:0}30%{opacity:1}to{transform:none}}
+.gt[aria-checked=false]{background-color:#FEFDFA;color:var(--deep);box-shadow:inset 0 0 0 1.2px rgba(36,75,99,.2);transform:translateY(-54px) scale(.94);z-index:1}
+.gt[aria-checked=false] .gn{display:flex;align-items:baseline;gap:12px;top:11px}.gt[aria-checked=false] b{font-size:20px;line-height:34px}.gt[aria-checked=false] small{color:var(--mute)}.gt[aria-checked=false] small:not(.sh){display:none}.gt[aria-checked=false] .sh{display:block}.gt[aria-checked=false] svg{opacity:0}
+.gt[aria-checked=false] .ck{top:15px;background:none;box-shadow:inset 0 0 0 1.4px rgba(36,75,99,.38)}.gt[aria-checked=false] .ck::after{transform:scale(0)}
+.swap .gt[aria-checked=true]{animation:tofront .62s var(--ease) both}.swap .gt[aria-checked=false]{animation:toback .62s var(--ease) both}@keyframes tofront{from{transform:translateY(-54px) scale(.94)}to{transform:none}}
+@keyframes toback{0%{transform:none;opacity:.9;z-index:3}40%{transform:translateY(46px) scale(.98);opacity:0;z-index:3}41%{transform:translateY(-34px) scale(.94);opacity:0;z-index:1}to{transform:translateY(-54px) scale(.94);opacity:1;z-index:1}}
 #payBody .band>h2{font-size:20px}#payBody .band{padding:28px var(--gut) 32px}#payBody .band p{text-wrap:balance;margin-top:6px;font-size:16px;line-height:2.05;color:var(--soft)}#payBody .sec{margin-top:36px}
 .bill{margin:4px 0 0}.bill>div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--hair)}.bill dt{font:500 16.5px/1.8 var(--f);color:var(--ink)}.bill dt small{display:block;font:400 13.5px/1.9 var(--f);color:var(--mute)}.bill dd{margin:0;font:400 16.5px/1.8 var(--f);color:var(--soft);white-space:nowrap}
 .bill mark{color:inherit;padding:0 .14em;margin:0 -.14em;background:linear-gradient(var(--lemon),var(--lemon)) 0 82%/100% .42em no-repeat}.bill .sum{border-bottom:0;padding-top:16px}.bill .sum :is(dt,dd){font:700 21px/1.7 var(--fh);color:var(--ink)}
@@ -405,8 +420,8 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .svcs{margin-top:12px;gap:9px}.picks .svc{padding:10px 16px 12px 94px}.picks .svc span{line-height:1.7}#v-choose .dock{padding-top:22px}
 }
 @media (max-width:374px){.intro p,.intro li b{font-size:18px}.intro li{--y:13.5px;font-size:13px;gap:9px}}
-@media (max-width:399px){.alert summary{grid-template-columns:38px 1fr 12px;gap:12px;padding:13px 16px 13px 18px}.alert summary i{width:38px;height:38px;font-size:22px}.alert summary small{font-size:14px}.alert>div{margin:0 18px}.recbar:not(.up):not(.last) #recLabel{display:none}.recbar.last #recLabel{font-size:13px}.picks .svc{padding-left:80px}.picks .pic{left:9px;width:66px;height:53.6px}}
-@media (max-width:345px){.chip{padding:8px 12px;gap:8px;font-size:13.5px}.first .intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.picks .svc{padding-left:78px}.picks .pic{width:62px;height:50.4px}.picks .svc:last-child .pic{left:46px}}
+@media (max-width:399px){.gt .gn{top:11px;right:20px}.gt b{font-size:24px}.gt small{font-size:14px}.gt .ck{top:16px;left:20px}.alert summary{grid-template-columns:38px 1fr 12px;gap:12px;padding:13px 16px 13px 18px}.alert summary i{width:38px;height:38px;font-size:22px}.alert summary small{font-size:14px}.alert>div{margin:0 18px}.recbar:not(.up):not(.last) #recLabel{display:none}.recbar.last #recLabel{font-size:13px}.picks .svc{padding-left:80px}.picks .pic{left:9px;width:66px;height:53.6px}}
+@media (max-width:345px){.gt small:not(.sh){display:none}.gt .sh{display:block}.chip{padding:8px 12px;gap:8px;font-size:13.5px}.first .intro{margin-top:15px}.tab{padding:0 8px;font-size:13.5px}.recbar.last #recLabel{font-size:12px}.picks .svc{padding-left:78px}.picks .pic{width:62px;height:50.4px}.picks .svc:last-child .pic{left:46px}}
 @media (max-height:600px) and (max-width:759px){
   .first>.in,.tell>.in{padding-top:calc(66px + env(safe-area-inset-top))}.intro{margin-top:min(4.4svh,38px)}.intro ol{margin-top:min(1.9svh,14px)}.first .btn{margin-top:min(3.8svh,30px)}.tell .lead{font-size:15px;line-height:1.9;margin-top:0}.tell .talk{padding:24px 0 20px}
   .tell .mic{gap:4px}.tell .mic svg{width:26px;height:26px}.tell .mic span:not(.mtime){font-size:11.5px;line-height:1.45;max-width:84px}.tell .mic small{font-size:11px;margin-top:0}
@@ -417,6 +432,8 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .dlg{align-items:center;padding:24px}.dlg>div{border-radius:30px;padding:44px}
   .btn{width:auto;min-width:240px}.btn.sm{min-width:0}.acts2 .btn{width:100%}
   .atitle{font-size:44px;line-height:1.5}.atitle.kind{font-size:36px}.kind~.lead{font-size:18.5px}.atitle br{display:inline}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
+  .gates.open>.in{display:grid;grid-template-columns:1fr 430px;grid-template-rows:auto 1fr;column-gap:40px;padding-top:128px;padding-bottom:46px}.gates.open :is(h1,.lead){grid-column:1}.gates.open h1{align-self:end;margin-top:54px}.gates.open .gts{grid-area:1/2/3/3;margin-top:0}
+  .inv{display:grid;grid-template-columns:1fr 290px;column-gap:34px;align-items:start;padding:34px 36px 30px}.inv .sights{grid-area:1/2/9/3;align-self:center;margin:0}.inv>:not(.sights){grid-column:1}.inv h2{font-size:26px}.inv .priv{justify-content:flex-start}
   .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 30px)}
   .page{padding-top:70px}.chips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.chip:last-child:nth-child(odd){grid-column:auto}.xs{grid-template-columns:1fr 1fr;gap:18px}.xc{padding:28px 28px 0}.xc>b{font-size:27px}.cover.pic>.in{padding-bottom:120px;min-height:420px}.cover.pic .mo{width:290px;height:236px}.cover.pic :is(.eyebrow,.atitle,.lead){max-width:calc(100% - 330px)}
   .cap{font-size:25px}.small{width:64px;height:64px;top:132px}
@@ -541,7 +558,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <div class="cover gates"><div class="in">
     <h1 class="atitle" id="payT">پرداخت</h1>
     <p class="lead" id="payLead"></p>
-    <div class="doors" id="doors" role="radiogroup" aria-label="از کجا پرداخت می‌کنی؟"></div>
+    <div class="gts" id="gates" role="radiogroup" aria-label="از کجا پرداخت می‌کنی؟"></div>
   </div></div>
   <div class="page"><div class="in" id="payBody"></div></div>
 </section>
@@ -1585,7 +1602,7 @@ const region = () => S.region || (/^(Asia\/Tehran|Iran)$/.test(ZONE) ? 'ir' : 'w
 const money = (n, r) => r === 'world' ? fa(n % 100 ? (n / 100).toFixed(2) : n / 100).replace('.', '٫') + ' یورو' : fa(String(n).replace(/\B(?=(\d{3})+$)/g, '٬')) + ' تومان';
 const cost = (parts, r) => PARTS.every(p => parts.includes(p)) ? PAY[r].all : parts.reduce((a, p) => a + PAY[r][p], 0);
 const less = r => PAY[r].analysis + PAY[r].consult + PAY[r].plan - PAY[r].all;
-const REGION = { ir: ['داخلِ ایران', 'به تومان', 'با کارتِ بانکیِ ایرانی، توی درگاهِ زرین‌پال پرداخت می‌کنی.'], world: ['خارج از ایران', 'به یورو', 'با کارتِ بین‌المللی، توی درگاهِ <bdi>Mollie</bdi> پرداخت می‌کنی.'] };
+const REGION = { ir: ['داخلِ ایران', 'به تومان', 'با کارتِ بانکیِ ایرانی، توی درگاهِ زرین‌پال پرداخت می‌کنی.', 'با کارتِ ایرانی'], world: ['خارج از ایران', 'به یورو', 'با کارتِ بین‌المللی، توی درگاهِ <bdi>Mollie</bdi> پرداخت می‌کنی.', 'با کارتِ بین‌المللی'] };
 // which of these parts still have to be paid for: of a story on the server (due), or of the one that is just being told (paid). Where somebody may be in danger, none
 const inDanger = c => c.risk === 'high' || !!c.quiet || !!c.free || RISKY.test(c.story || '') || WORRY.test(c.story || '');
 const toPay = (c, parts) => !PAY || inDanger(c) ? [] : parts.filter(p => !(c.due || c.paid || []).includes(p));
@@ -1646,15 +1663,15 @@ async function askPaid(id, back, no, n) {
   if (S.view === 'pay') { render(); scrollTo(0, 0); }
 }
 let payId = ''; // the order the button «دوباره نگاه کن» asks about
-const DOOR = '<svg viewBox="0 0 200 206" aria-hidden="true"><path class="ar" d="M25 206V100a75 75 0 0 1 150 0v106M15 206V100a85 85 0 0 1 170 0v106M5 206V100a95 95 0 0 1 190 0v106"/><path class="df" d="M35 206V100a65 65 0 0 1 130 0v106z"/><circle class="ds" cx="100" cy="206" r="27"/></svg>';
 function renderPay() {
   const b = payState === 'other' || payState === 'checking' ? null : bill(), r = region(), free = !!b && !b.more && S.draft.free, shop = !!b && !free;
   if (!b && !['other', 'checking', 'open'].includes(payState)) { S.view = S.bill ? 'archive' : storyReady() ? 'choose' : 'tell'; S.bill = null; render(); return; }
   $('#payT').textContent = free ? 'لازم نیست پرداخت کنی' : payState === 'other' ? 'پرداختت رسید' : 'پرداخت';
-  $('#payLead').textContent = payState === 'checking' ? 'دارم پرداختت رو چک می‌کنم. چند لحظه صبر کن.' : shop ? 'درگاهت رو انتخاب کن.' : ''; $('#payLead').hidden = !$('#payLead').textContent;
-  $('#v-pay .cover').classList.toggle('open', shop); $('#doors').hidden = !shop;
-  if (!$('#doors').firstElementChild) $('#doors').innerHTML = ['ir', 'world'].map(k => '<button class="door" type="button" role="radio" data-region="' + k + '">' + DOOR + '<b>' + REGION[k][0] + '</b><span>' + REGION[k][1] + '</span></button>').join('');
-  for (const d of $$('.door')) d.setAttribute('aria-checked', d.dataset.region === r ? 'true' : 'false');
+  $('#payLead').textContent = payState === 'checking' ? 'دارم پرداختت رو چک می‌کنم. چند لحظه صبر کن.' : shop ? 'یه قدم مونده تا جوابت. درگاهت رو انتخاب کن.' : ''; $('#payLead').hidden = !$('#payLead').textContent;
+  const gt = $('#gates'), was = gt.querySelector('[aria-checked=true]'); $('#v-pay .cover').classList.toggle('open', shop); gt.hidden = !shop; if (!shop) gt.classList.remove('swap');
+  if (!gt.firstElementChild) gt.innerHTML = ['ir', 'world'].map(k => '<button class="gt" type="button" role="radio" data-region="' + k + '"><svg viewBox="0 0 354 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + (((window.AZNO_ART || {}).scene || {})[k] || '') + '</svg><span class="gn"><b>' + REGION[k][0] + '</b><small>' + REGION[k][1] + '، ' + REGION[k][3] + '</small><small class="sh">' + REGION[k][1] + '</small></span><i class="ck" aria-hidden="true"></i></button>').join('');
+  if (was && was.dataset.region !== r && gt.offsetWidth) { gt.classList.remove('swap'); void gt.offsetWidth; gt.classList.add('swap'); setTimeout(() => gt.classList.remove('swap'), 700); }
+  for (const d of $$('.gt')) d.setAttribute('aria-checked', d.dataset.region === r ? 'true' : 'false');
   const note = payState === 'dead' ? 'پرداخت انجام نشد. اگه پولی از حسابت کم شده، از طریقِ ' + mailLink() + ' بهمون خبر بده.' : payState === 'open' ? 'پرداختت هنوز تأیید نشده. اگه پول از حسابت کم شده، لازم نیست دوباره پرداخت کنی. <button class="linkish" type="button" data-again="1">دوباره نگاه کن</button>' : '';
   let h = note && '<div class="note">' + note + '</div>';
   if (payState === 'other') h += '<p class="pull">جوابت داره آماده میشه. برگرد به همون گوشی و مرورگری که روایتت رو توش گفتی، و «مسیرِ من» رو باز کن.</p>';
@@ -2072,17 +2089,30 @@ function renderPlan() {
   h += keepLine() + moreOptions(c, 'plan') + pairInvite(c);
   const others = cases.filter(x => x.plan && x.id !== c.id);
   if (others.length) h += '<div class="past"><h3>برنامه‌های دیگه‌ت</h3><div class="rows">' + others.slice(0, 12).map(x => lrow('data-case="' + esc(x.id) + '" data-to="plan"', esc(rowTitle(x)), esc(day(x.createdAt)), mark(x.id))).join('') + '</div></div>';
-  $('#planBody').innerHTML = spread(Object.assign(top, { body: h }));
+  $('#planBody').innerHTML = spread(Object.assign(top, { body: h })); dress($('#planBody'));
 }
+// Two sights of one story: on the right the lines of what this person told (the shape their own words or voice have on this phone), on the left an empty place
+// for the other one, only dots; lemon is what both share. Once the link is made, the dots turn: somebody is awaited
+function sights(id, sent) {
+  const a = shapeOf(id), M = 60, TAU = Math.PI * 2, A = [200, 72], B = [106, 72], R = 24, O = 63, xy = c => P1(c[0]) + ' ' + P1(c[1]), mid = (c, e) => xy([(c[0] + e[0]) / 2, (c[1] + e[1]) / 2]);
+  const q = hills(Array.from({ length: M }, (_, i) => along(a, i / M)), 2), spot = (C, r, g) => [C[0] + Math.cos(g) * r, C[1] + Math.sin(g) * r], reach = [];
+  let d = ''; for (let k = 0; k < 6; k++) { const p = q.map((v, i) => { const g = i / M * TAU - Math.PI / 2, r = Math.min(66, R * 1.06 * lineAt(k / 5, g, v, 0)); if (k === 5) reach[i] = r; return spot(A, r, g); }); d += 'M' + mid(p[0], p[1]); for (let i = 1; i <= M; i++) d += 'Q' + xy(p[i % M]) + ' ' + mid(p[i % M], p[(i + 1) % M]); d += 'Z'; }
+  const far = g => { const u = (((g + Math.PI / 2) / TAU * M) % M + M) % M, i = Math.floor(u); return reach[i % M] * (1 - u + i) + reach[(i + 1) % M] * (u - i); }, all = Array.from({ length: 360 }, (_, i) => i / 360 * TAU);
+  const lens = all.map(g => spot(A, far(g), g)).filter(p => Math.hypot(p[0] - B[0], p[1] - B[1]) <= O).concat(all.map(g => spot(B, O, g)).filter(p => Math.hypot(p[0] - A[0], p[1] - A[1]) <= far(Math.atan2(p[1] - A[1], p[0] - A[0]))));
+  const cx = lens.reduce((t, p) => t + p[0], 0) / lens.length, cy = lens.reduce((t, p) => t + p[1], 0) / lens.length, turn = p => Math.atan2(p[1] - cy, p[0] - cx); lens.sort((p, e) => turn(p) - turn(e));
+  return '<svg class="sights' + (sent ? ' sent' : '') + '" viewBox="0 0 306 144" aria-hidden="true"><g class="oth"><g class="dots">' + [31, 39, 47, 55, O].map(r => '<circle cx="' + B[0] + '" cy="' + B[1] + '" r="' + r + '"/>').join('') + '</g><circle class="gap" cx="' + B[0] + '" cy="' + B[1] + '" r="' + R + '"/><text x="' + B[0] + '" y="' + (B[1] + 6) + '">اون</text></g>'
+    + '<g class="own"><path d="' + d + '"/><circle class="pu" cx="' + A[0] + '" cy="' + A[1] + '" r="' + R + '"/><text x="' + A[0] + '" y="' + (A[1] + 6) + '">تو</text></g>' + (lens.length > 8 ? '<path class="both" d="M' + lens.map(xy).join('L') + 'Z"/>' : '') + '</svg>';
+}
+const PRIVATE = '<p class="priv"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.500 9.500H14.500C15.300 9.500 15.800 10 15.800 10.800V15.700C15.800 16.500 15.300 17 14.500 17H5.500C4.700 17 4.200 16.500 4.200 15.700V10.800C4.200 10 4.700 9.500 5.500 9.500ZM6.800 9.300V6.300A3.200 3.200 0 0 1 13.200 6.300V9.300"/></svg>حرفای همدیگه رو نمی‌بینین.</p>';
 function pairInvite(c) {
   // whom they could send it to, the server knows from the story: somebody they are with, of the family, a friend, a colleague; nobody where there is danger or somebody is under 18
   if (!c || c.couple || c.risk === 'high' || c.quiet || !(c.other === undefined ? c.area === 'rel' : c.other)) return '';
   if (c.pair && c.pair.role === 'a' && !c.pair.done) {
     const link = linkTo(c.pair.code), text = 'این لینک رو باز کن و توی «از نو»، ماجرا رو از نگاهِ خودت هم بگو، تا یه نتیجه‌ی دونفره بگیریم. حرفای همدیگه رو نمی‌بینیم.\n' + link;
-    return '<div class="box"><h2>لینک رو براش بفرست</h2><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><p class="plink" hidden>' + esc(link) + '</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با لینک</button></div>';
+    return '<div class="box inv dark">' + sights(c.id, true) + '<h2>حالا لینک رو براش بفرست</h2><p>وقتی روایتش رو گفت، نتیجه‌ی دونفره‌تون آماده میشه و همین‌جا خبرت می‌کنیم.</p><p class="plink" hidden>' + esc(link) + '</p><button class="btn" type="button" data-copy="' + esc(text) + '">کپیِ پیام با لینک</button>' + PRIVATE + '</div>';
   }
   if (c.pair) return '';
-  return '<div class="box"><h2>روایتِ اون رو هم بشنویم؟</h2><p>یه لینک بساز و برای کسی که این ماجرا رو باهاش داری، بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.' + (PAY ? ' هزینه‌ش رو خودش، موقعِ انتخاب، پرداخت می‌کنه.' : '') + '</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">لینک بساز</button></div>';
+  return '<div class="box inv dark">' + sights(c.id) + '<h2>ماجرا از چشمِ\u00a0اون چه شکلیه؟</h2><p>روایتِ تو رو شنیدیم. لینکِ دعوت رو برای طرفِ مقابلت بفرست تا اون هم از نگاهِ خودش بگه؛ بعد، نتیجه‌ای می‌گیرین که هر دوتون رو می‌بینه.' + (PAY ? ' هزینه‌ش رو خودش، موقعِ انتخاب، پرداخت می‌کنه.' : '') + '</p><button class="btn" type="button" data-pair="' + esc(c.id) + '">لینکِ دعوت بساز</button>' + PRIVATE + '</div>';
 }
 // ---------- archive: everything this person has told and got here ----------
 const chip = (attrs, tone, label) => '<button class="chip" type="button" data-tone="' + tone + '" ' + attrs + '><i aria-hidden="true"></i>' + label + '</button>';
@@ -2198,7 +2228,7 @@ const dress = box => { // what a page needs once it stands: the drawn lines meas
   const way = box.querySelector('.along'); if (way) { alongIt(way.parentNode); if (sized) sized.observe(way.parentNode); }
   box.querySelectorAll('.ring,.fan').forEach(el => { fit1(el); if (sized) sized.observe(el); });
   box.querySelectorAll('.pic .mo *').forEach(el => { if (!el.matches('.sn') && el.getAttribute('stroke') !== 'none') { el.setAttribute('pathLength', 1); el.classList.add('ink'); } });
-  if (sunrise) box.querySelectorAll('.pic,mark').forEach(el => { el.classList.add('wait'); sunrise.observe(el); });
+  if (sunrise) box.querySelectorAll('.pic,mark,.sights').forEach(el => { el.classList.add('wait'); sunrise.observe(el); });
 };
 // the lemon thing of a drawing comes up when the drawing comes into sight
 const sunrise = window.IntersectionObserver && new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); o.unobserve(e.target); } }), { threshold: .5 });

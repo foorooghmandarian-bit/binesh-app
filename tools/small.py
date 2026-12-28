@@ -8,6 +8,10 @@ A drawing is 160 x 130 units, the ground is at about 116. It takes its colours f
 P paper, L line (T thin), B paper with its line, S lemon disc, Y another lemon shape, F filled with the colour of the lines.
 OF says which exercise has which drawing (two exercises of one plan may share one). An exercise without a line in it gets `leaves`.
 They belong to the same hand as the people (tools/people.py): plain lines, round ends, few details, one lemon thing.
+
+SCENE holds the two wide pictures of the page of payment, 354 x 200 units: Damavand for people in Iran, the globe for everybody else. The same sun
+stands at the same place in both, so that it seems to stay while the cards change. Their colours are --m1 (mountain, globe), --m2 (the ground in front),
+--m3 (hills far away), --m4 (trees); what moves has a class of its own (sn, fly).
 """
 import json, math, os, sys
 
@@ -123,6 +127,50 @@ leaves: heal_injury sensate grounding forgive_self
 """
 of = {i: k for k, v in (l.split(': ') for l in OF.strip().split('\n')) for i in v.split()}
 
+# ---------- the two wide pictures ----------
+f = lambda v: f'{v:.1f}'.rstrip('0').rstrip('.')
+q = lambda p: f(p[0]) + ' ' + f(p[1])
+def globe(cx, cy, R, tilt=24, lon0=8, step=20, lats=(-40, -20, 0, 20, 40, 60)):
+    """the wire of a globe seen from a little above; every line is one arc of an ellipse"""
+    t = math.radians(tilt); d = ''
+    for la in lats:
+        a = math.radians(la); rx = R * math.cos(a); ry = rx * math.sin(t); y = cy - R * math.sin(a) * math.cos(t); c = -math.tan(a) * math.tan(t)
+        if c <= -1: d += f'M{f(cx-rx)} {f(y)}A{f(rx)} {f(ry)} 0 1 0 {f(cx+rx)} {f(y)} {f(rx)} {f(ry)} 0 1 0 {f(cx-rx)} {f(y)}'; continue
+        l = math.acos(c); x = rx * math.sin(l); y += ry * math.cos(l); d += f'M{f(cx-x)} {f(y)}A{f(rx)} {f(ry)} 0 {int(l > math.pi/2)} 0 {f(cx+x)} {f(y)}'
+    for k in range(180 // step):
+        l = math.radians(k * step + lon0); n = (math.cos(l), math.sin(l) * math.sin(t), -math.sin(l) * math.cos(t)); s = math.hypot(n[0], n[1]); u = (-n[1] / s, n[0] / s)
+        w = (-n[2] * u[1], n[2] * u[0], n[0] * u[1] - n[1] * u[0]); w = w if w[2] >= 0 else tuple(-v for v in w)
+        a, b = (cx + R * u[0], cy - R * u[1]), (cx - R * u[0], cy + R * u[1]); side = (b[0] - a[0]) * (cy - R * w[1] - a[1]) - (b[1] - a[1]) * (cx + R * w[0] - a[0])
+        d += f'M{q(a)}A{f(R)} {f(max(R * abs(n[2]), .01))} {f(math.degrees(math.atan2(-u[1], u[0])))} 0 {int(side <= 0)} {q(b)}'
+    return d
+def rock(u, s):
+    """a point of the mountain: s = how far down (0 the summit, 1 the foot), u = from its left edge (-1) to its right one (1). Lines of one u run down like its ribs"""
+    wl = 11 + 123 * s ** 1.09; wr = 13 + 132 * s ** 1.05
+    return 118 + 3 * s + u * (wl if u < 0 else wr), 57 + 132 * s + (3.4 * u * u + (2.6 if u > 0 else 0) * u) * (1 - s) ** 3
+SUN = S(198, 120, 25)
+def damavand():
+    top = [rock(u / 4, 0) for u in range(-3, 4)]; p = [rock(-1, s / 12) for s in range(12, -1, -1)] + top + [rock(1, s / 12) for s in range(13)]
+    edge = 'M' + q(p[0]) + ''.join('Q' + q(p[i]) + ' ' + q(((p[i][0] + p[i+1][0]) / 2, (p[i][1] + p[i+1][1]) / 2)) for i in range(1, len(p) - 1)) + 'L' + q(p[-1])
+    # snow: long fingers between the ribs, as on Damavand; short even teeth would make it Fuji
+    tip = [(1, .47), (.86, .27), (.70, .60), (.55, .33), (.41, .50), (.27, .25), (.13, .74), (-.03, .31), (-.17, .55), (-.33, .28), (-.50, .68), (-.65, .31), (-.80, .52), (-.91, .27), (-1, .42)]
+    snow = 'M' + q(rock(-1, .42)) + ''.join('L' + q(v) for v in [rock(-1, s / 20) for s in range(8, -1, -1)] + top + [rock(1, s / 20) for s in range(10)] + [rock(1, .47)])
+    for i in range(len(tip) - 1):
+        (a, s), (b, e) = tip[i], tip[i + 1]; up = i % 2 == 0
+        snow += 'C' + q(rock(a + (b - a) * (.30 if up else .55), s + (e - s) * (.62 if up else -.10))) + ' ' + q(rock(a + (b - a) * (.45 if up else .70), s + (e - s) * (1.10 if up else .38))) + ' ' + q(rock(b, e))
+    ribs = ''.join('M' + q(rock(u, a)) + 'Q' + q(rock(u * 1.03, (a + b) / 2)) + ' ' + q(rock(u, b)) for u, a, b in ((-.72, .66, .86), (-.30, .62, .80), (.30, .64, .84), (.62, .70, .86)))
+    hill = 'M-6 176C26 163 56 167 90 174S152 184 190 174 268 158 300 163 340 172 360 169'
+    fill = lambda k, d: f'<path fill="var(--{k})" stroke="none" d="{d}"/>'
+    tree = lambda x, y, h, w: fill('m4', f'M{f(x)} {f(y)}C{f(x-w)} {f(y-h*.12)} {f(x-w)} {f(y-h*.55)} {f(x)} {f(y-h)} {f(x+w)} {f(y-h*.55)} {f(x+w)} {f(y-h*.12)} {f(x)} {f(y)}Z') + L(f'M{f(x)} {f(y)}V{f(y+5)}', 1.5)
+    return SUN + fill('m3', 'M196 190C214 170 232 158 250 146 256 142 262 142 268 146 278 152 290 150 302 143 310 138 318 138 326 144 338 152 350 156 360 158V206H196Z') + fill('m1', edge + 'Z') + fill('pf', snow + 'Z')\
+        + f'<path stroke-width="1.05" opacity=".5" d="{ribs}"/>' + L(edge, 1.5) + fill('m2', hill + 'V206H-6Z') + L(hill, 1.5) + '<path stroke-width="1.05" opacity=".5" d="M22 188C60 180 96 188 136 189M212 185C244 175 272 173 306 179"/>'\
+        + tree(304, 162, 42, 7.5) + tree(320, 164.5, 32, 6) + tree(290, 161, 27, 5)
+PLANE = 'M0-10C1.700-10 2.300-7 2.300-4L11 2.800V5.200L2.300 2.600V7L5 9.200V10.800L0 9.600-5 10.800V9.200L-2.300 7V2.600L-11 5.200V2.800L-2.300-4C-2.300-7-1.700-10 0-10Z'
+def world(cx=112, cy=158, R=86):
+    return SUN + f'<circle fill="var(--m1)" stroke="none" cx="{cx}" cy="{cy}" r="{R}"/><path stroke-width="1.05" opacity=".5" d="{globe(cx, cy, R)}"/><circle stroke-width="1.5" cx="{cx}" cy="{cy}" r="{R}"/>'\
+        + '<path stroke-width="1.5" stroke-dasharray=".1 5.5" opacity=".8" d="M150 150C186 186 250 184 288 134"/><circle fill="var(--sn)" stroke="none" cx="150" cy="150" r="3.6"/>'\
+        + f'<g class="fly"><path fill="var(--ln)" stroke="none" transform="translate(294 124) rotate(33) scale(1.12)" d="{PLANE}"/></g><path stroke-width="1.05" opacity=".5" d="M262 180H318M284 188H334"/>'
+SCENE = {'ir': damavand(), 'world': world()}
+
 def tidy(s):
     import re
     return re.sub(r'(\.\d*?)0+(?=[^\d]|$)', lambda m: '' if m.group(1) == '.' else m.group(1), s)
@@ -131,7 +179,7 @@ if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__)); known = {x['id'] for x in json.load(open(os.path.join(here, '../model/library.json'), encoding='utf-8'))['exercises']}
     bad = [i for i in of if i not in known] + [k for k in set(of.values()) if k not in M]; assert not bad, bad
     art = {k: tidy(v) for k, v in M.items()}
-    s = '// Small drawings for the exercises and the analysis, written by tools/small.py. Never edit this file by hand.\nwindow.AZNO_ART = ' + json.dumps({'art': art, 'of': of}, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    s = '// Small drawings for the exercises and the analysis, and the two wide ones of the page of payment, written by tools/small.py. Never edit this file by hand.\nwindow.AZNO_ART = ' + json.dumps({'art': art, 'of': of, 'scene': {k: tidy(v) for k, v in SCENE.items()}}, ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(os.path.join(here, '../art/small.js'), 'w', encoding='utf-8').write(s); print(f'art/small.js  {len(art)} drawings for {len(of)} of {len(known)} exercises, {len(s) / 1024:.1f} KB; without one: {sorted(known - set(of))}')
     if len(sys.argv) > 1:
         o = '<!doctype html><meta charset="utf-8"><style>.sn{fill:var(--sn);stroke:none}</style><body style="margin:0;background:#F7F5F0;font:12px sans-serif">'
