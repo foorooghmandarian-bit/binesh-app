@@ -1,7 +1,7 @@
 // Test entry: fakes Claude, ElevenLabs, two payment gateways and a mail server (:8465), exposes test hooks on :8001, then runs the real Binesh API on :8000.
 // BG=1 gives the function a fake EdgeRuntime.waitUntil so the background-job path is exercised.
 import { BREAK, DB, FILES } from "./mock-supabase.ts";
-export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "", books: "ok", picks: "", stands: "", says: "", gate: "ok" };
+export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "", books: "ok", picks: "", stands: "", says: "", gate: "ok", care: "" };
 export const LOG: { prompts: { kind: string; system: string; user: string; model: string; effort: string; version: string }[]; stt: { model: string; lang: string; size: number; type: string }[]; gate: any[] } = { prompts: [], stt: [], gate: [] };
 if (Deno.env.get("BG") === "1") (globalThis as any).EdgeRuntime = { waitUntil(_p: Promise<unknown>) {} };
 const realFetch = globalThis.fetch;
@@ -107,10 +107,11 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     if (FLAGS.effort400 && body.output_config) return err(400, "invalid_request_error", "output_config.effort: Extra inputs are not permitted");
     if (FLAGS.claude === "fail") return err(529, "overloaded_error", "Overloaded");
     const user = body.messages[0].content as string;
-    const kind = user.includes("Task: choose the notes") ? "books" : user.includes("Task: formulate.") ? "fx" : user.includes("Task: write the analysis") ? "analysis" : user.includes("Task: build their plan") ? "plan" : user.includes("Task: lay out the possibilities") ? "consult" : user.includes("Task: name the way") ? "dest" : "?";
+    const kind = user.includes("Task: choose the notes") ? "books" : user.includes("Task: formulate.") ? "fx" : user.includes("Task: write the analysis") ? "analysis" : user.includes("Task: build their plan") ? "plan" : user.includes("Task: lay out the possibilities") ? "consult" : user.includes("Task: name the way") ? "dest" : user.includes("Task: is somebody in danger?") ? "care" : "?";
     LOG.prompts.push({ kind, system: body.system, user, model: body.model, effort: body.output_config?.effort || "", version: h["anthropic-version"] });
+    if (kind === "care") { if (FLAGS.care === "fail") return err(529, "overloaded_error", "Overloaded"); if (FLAGS.care === "slow") await sleep(2500); }
     if (kind === "books" && FLAGS.books === "fail") return err(529, "overloaded_error", "Overloaded");
-    const r = kind === "books" ? { notes: FLAGS.picks ? FLAGS.picks.split(",") : ["attached.3", "fightright.1 | the first sentence", { id: "holdme.2" }, "danceanger.1", "bogus.9", "attached.99", "attached.3"] } : kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? plan(user) : kind === "consult" ? CO : kind === "dest" ? { dest: "«شب‌های آروم‌تر»" } : null;
+    const r = kind === "books" ? { notes: FLAGS.picks ? FLAGS.picks.split(",") : ["attached.3", "fightright.1 | the first sentence", { id: "holdme.2" }, "danceanger.1", "bogus.9", "attached.99", "attached.3"] } : kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? plan(user) : kind === "consult" ? CO : kind === "dest" ? { dest: "«شب‌های آروم‌تر»" } : kind === "care" ? { care: !!FLAGS.care } : null;
     await sleep(+FLAGS.slow + (kind === "plan" ? 250 : 0));
     return new Response(JSON.stringify({ stop_reason: "end_turn", content: [{ type: "thinking", thinking: "", signature: "sig" }, { type: "text", text: "```json\n" + JSON.stringify(r) + "\n```" }] }), { headers: { "content-type": "application/json" } });
   }

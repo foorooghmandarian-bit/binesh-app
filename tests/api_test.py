@@ -446,10 +446,16 @@ ok(call('start', W, parts=ALL3, case={'id': cw, 'story': STORY + ' و باز ه�
 def danger(t): d = tok(); i = new_id(); r = call('start', d, parts=['analysis'], case={'id': i, 'story': t}); return r.get('error') or ('ok' if wait(d, i).get('analysis') else 'no')
 ok([danger(x) for x in ('دیگه نمی‌کشم، گاهی به خودکشی فکر می‌کنم.', 'از واکنشش می‌ترسم، دیشب هم دست بلند کرد.', 'با خواهر بزرگم سرِ ارث دعوام شده و قهریم.')] == ['ok', 'ok', 'unpaid'], 'words of danger: free, at once; «خواهر بزرگم» is none')
 Y = tok(); cy = new_id(); vy = upload(Y); s = len(hook()['LOG']['stt']); yb = {'id': cy, 'story': '', 'voices': [vy]}
-r1, r2 = call('care', Y, case=yb), call('care', Y, case=yb); ok(r1 == r2 == {'care': False} and len(hook()['LOG']['stt']) == s + 1, 'a voice is heard before anybody pays, once; the phone hears nothing of its text')
+n = len(hook()['LOG']['prompts']); r1, r2 = call('care', Y, case=yb), call('care', Y, case=yb); L = hook()['LOG']; cp = L['prompts'][n:]
+ok(r1 == r2 == {'care': False} and len(L['stt']) == s + 1 and [p['kind'] for p in cp] == ['care'] and HEARD in cp[0]['user'] and cp[0]['model'] == 'claude-haiku-5-5' and 'care' not in json.dumps(call('order', Y, parts=['analysis'], region='ir', case=yb, seen=1)), 'a voice is heard and read before anybody pays, once; the phone hears nothing of its text')
 call('order', Y, parts=['analysis'], region='ir', case=yb, seen=111000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref']); call('paid', Y, order=o['id']); c = wait(Y, cy); ok(c.get('analysis') and len(hook()['LOG']['stt']) == s + 1, 'and not a second time afterwards')
 hook('?says=' + urllib.parse.quote('دیگه نمی‌خوام زنده باشم')); Y = tok(); cy = new_id(); yb = {'id': cy, 'story': '', 'voices': [upload(Y)]}; k = len(hook()['DB']['orders']); r = call('care', Y, case=yb); r2 = call('order', Y, parts=['analysis'], region='ir', case=yb, seen=111000)
 ok(r == {'care': True} and 'url' not in r2 and len(hook()['DB']['orders']) == k and wait(Y, cy).get('analysis'), 'somebody says it aloud: the page is told, and asks for no money'); hook('?says=')
+def reads(flag, text): d = tok(); i = new_id(); hook('?care=' + flag); b = {'id': i, 'story': text}; r = call('care', d, case=b); o = call('order', d, parts=['analysis'], region='ir', case=b, seen=111000); return r.get('care'), 'url' in o
+ok([reads('1', 'این روزها همش فکر می‌کنم کاش صبح دیگه چشمام باز نشه.'), reads('', STORY), reads('fail', STORY)] == [(True, False), (False, True), (False, True)], 'said in other words: the quick model reads it, and there is no bill; if it cannot answer, the known words decide')
+import threading
+D3 = tok(); b3 = {'id': new_id(), 'story': 'این روزها همش فکر می‌کنم کاش صبح دیگه چشمام باز نشه.'}; hook('?care=slow'); th = threading.Thread(target=lambda: call('care', D3, case=b3)); th.start(); time.sleep(.4); r = call('order', D3, parts=['analysis'], region='ir', case=b3, seen=111000); th.join(); hook('?care=')
+ok('url' not in r and r['case']['id'] == b3['id'], 'whoever presses at once waits the moment until it has been read')
 # a full day, a gateway that is down, and too many orders
 hook('?fullday=1'); Z = tok(); cz = new_id(); zb = {'id': cz, 'story': STORY}; call('order', Z, parts=['analysis'], region='ir', case=zb, seen=111000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref']); call('paid', Z, order=o['id'])
 ok(wait(Z, cz).get('analysis') and danger('گاهی به خودکشی فکر می‌کنم.') == 'full', 'what has been paid for is made on a full day too'); hook('?newday=1')
@@ -468,7 +474,7 @@ ok(len(left) == len(k) and all(x['device'] == '' and x['case_id'] is None for x 
 r = call('paid', Z, order=k[-1]['id']); ok(r == {'state': 'paid', 'other': True}, 'paid in the same moment: it is seen, and nothing breaks')
 L = call('adminList', '', key='test-admin')['orders']; st = {x['tag']: x['state'] for x in L}
 ok(L and all(set(x) == {'tag', 'at', 'parts', 'region', 'amount', 'gate', 'receipt', 'state'} for x in L) and st[k[-1]['id'].replace('-', '')[:8].upper()] == 'gone' and 'done' in st.values() and call('adminList', '', key='wrong').get('error') == 'admin', 'the owner sees the payments and whether the results are there')
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); two = [[l for l in open(os.path.join(root, f), encoding='utf-8').read().split('\n') if re.match(r'const (RISKY|AFRAID) = ', l)] for f in ('index.html', 'src/api.ts')]
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); two = [[l for l in open(os.path.join(root, f), encoding='utf-8').read().split('\n') if re.match(r'const (RISKY|WORRY) = ', l)] for f in ('index.html', 'src/api.ts')]
 ok(len(two[0]) == 2 and two[0] == two[1], 'the words of danger are the same on the page and on the server')
 hook('?prices=&newday=1'); ok(call('me', tok())['pay'] is None, 'taking the prices away makes it free again')
 

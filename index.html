@@ -735,9 +735,9 @@ const SHOWN = ['analysis', 'consult', 'plan']; // the order in which they are of
 const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل و تمرین', consult: 'احتمالات', therapy: 'کار با درمانگر' };
 const hasAny = c => !!c && PARTS.some(p => c[p]);
 const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'analysis';
-// Words that say somebody may be in danger, from themselves or from someone at home. The numbers are shown then, and nobody is asked for money. The same two lines stand in src/api.ts
+// Words that say somebody may be in danger, from themselves or from someone at home: RISKY says it outright and brings the numbers, WORRY may mean it. Nobody is asked for money then. The same two lines stand in src/api.ts
 const RISKY = /خود[\u200c ]?کشی(?!د)|خودم(?:و| رو| را)? ?بکشم|بکشمش|نمی[\u200c ]?خوام زنده|زنده نباشم|زنده نمونم|بمیرم|مرگم|(?:^|[^\u0600-\u06ff])رگ(?:م| ?زدن)|خود[\u200c ]?زنی|آسیب بزنم|کتکم|کتک می[\u200c ]?زنه|می[\u200c ]?زنتم|تهدیدم می[\u200c ]?کنه|تجاوز|khod ?kosh|khodam(?:o| ro)? bokosham|bemiram|suicid|kill myself/i;
-const AFRAID = /می[\u200c ]?ترسم ازش|ازش می[\u200c ]?ترسم|واکنشش می[\u200c ]?ترسم|گوشیم(?:و| رو| را)? ?چک|خشونت|دست بلند|تهدیدم/;
+const WORRY = /می[\u200c ]?ترسم ازش|ازش می[\u200c ]?ترسم|واکنشش می[\u200c ]?ترسم|گوشیم(?:و| رو| را)? ?چک|خشونت|دست بلند|تهدیدم|اگه (?:من )?نباشم|نباشم (?:بهتر|راحت)|کاش (?:من )?نبودم|بلایی سرِ? خودم|از زندگی(?: کردن)? (?:خسته|سیر|بیزار)|همه[\u200c ]?(?:چی|چیز)(?: رو)? تموم کنم/;
 const FEAR = /می‌?ترسم ازش|ازش می‌?ترسم|واکنشش می‌?ترسم|گوشی‌?(م|مو|م رو) ?چک|خشونت|دست بلند|کتک|تهدید|تجاوز|آزارم/; // words of a form that are better not left on a phone
 const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی توی سرته، یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: توی ایران، <b>۱۲۳</b> یا <b>۱۴۸۰</b>؛ توی آلمان، <b class="ltr">0800 111 0 111</b>؛ و اگه خطر فوریه، <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
 const riskNote = t => RISKY.test(t || '') ? '<div class="note" style="margin-top:18px"><b>قبل از هر چیزی، حالِ خودت مهم‌تره.</b> ' + SAFE + '</div>' : '';
@@ -1468,7 +1468,7 @@ async function submitPicks() {
   if (!needConsent(submitPicks)) return;
   if (S.pending) { msg.textContent = 'یه لحظه؛ قبلی هنوز داره آماده میشه.'; return; }
   const now = draftCase(), pay = ai.length > 0 && toPay(d, ai).length > 0;
-  if (pay) { S.bill = null; payState = ''; go('pay'); hearFirst(now); return; } // the form for a therapist goes along when they pay
+  if (pay) { S.bill = null; payState = ''; go('pay'); careFirst(now); return; } // the form for a therapist goes along when they pay
   const btn = $('#s2next'); btn.disabled = true;
   let started = null, startErr = null, reqOk = false;
   if (ai.length) {
@@ -1525,7 +1525,7 @@ const cost = (parts, r) => PARTS.every(p => parts.includes(p)) ? PAY[r].all : pa
 const less = r => PAY[r].analysis + PAY[r].consult + PAY[r].plan - PAY[r].all;
 const REGION = { ir: ['داخلِ ایران', 'به تومان', 'با کارتِ بانکیِ ایرانی، توی درگاهِ زرین‌پال پرداخت می‌کنی.'], world: ['خارج از ایران', 'به یورو', 'با کارتِ بین‌المللی، توی درگاهِ <bdi>Mollie</bdi> پرداخت می‌کنی.'] };
 // which of these parts still have to be paid for: of a story on the server (due), or of the one that is just being told (paid). Where somebody may be in danger, none
-const inDanger = c => c.risk === 'high' || !!c.quiet || !!c.free || RISKY.test(c.story || '') || AFRAID.test(c.story || '');
+const inDanger = c => c.risk === 'high' || !!c.quiet || !!c.free || RISKY.test(c.story || '') || WORRY.test(c.story || '');
 const toPay = (c, parts) => !PAY || inDanger(c) ? [] : parts.filter(p => !(c.due || c.paid || []).includes(p));
 function setPay(p) { if (JSON.stringify(p || null) === JSON.stringify(PAY)) return; PAY = p || null; LS.set('binesh-pay', PAY); sig = {}; if (['choose', 'pay', 'story', 'analysis', 'consult', 'plan'].includes(S.view)) render(); }
 async function askPrices() { try { setPay((await call('me')).pay); } catch (e) {} }
@@ -1536,9 +1536,8 @@ function bill() {
   const d = S.draft, parts = SHOWN.filter(p => d.picks.includes(p) && !d.paid.includes(p));
   return parts.length && storyReady() ? { parts, body: draftCase(), code: d.pair ? d.pair.code : '', more: false } : null;
 }
-// The voices are heard while they look at the prices: somebody may have said that they are in danger. The server only says so, not what it heard
-async function hearFirst(body) {
-  if (!body.voices.length) return;
+// While they look at the prices the server reads and hears what they told: somebody may be in danger. It only says whether, not why
+async function careFirst(body) {
   try { if ((await call('care', { case: body, pairCode: S.draft.pair ? S.draft.pair.code : '' })).care && S.draft.cid === body.id) { S.draft.free = true; if (S.view === 'pay' && !paying) { render(); scrollTo(0, 0); } saveState(); } } catch (e) {}
 }
 async function checkout() {
