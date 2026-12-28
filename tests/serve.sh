@@ -1,6 +1,6 @@
 #!/bin/bash
 # Starts everything the tests need:
-#   :8000  the real function (supabase/functions/api/index.ts) on a fake database, fake Claude, fake speech-to-text, two fake payment gateways
+#   :8000  the real function (supabase/functions/api/index.ts) on a fake database, fake Claude, fake speech-to-text
 #   :8001  test hooks (flags, logs, reset)
 #   :8465  a mail server that keeps what it gets, with a certificate made on the spot
 #   :8080  the site, served from the repo root

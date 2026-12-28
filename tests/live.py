@@ -52,8 +52,14 @@ with sync_playwright() as p:
         page.click('#s1next'); page.wait_for_selector('#v-choose:not([hidden])')
         page.click('[data-pick="analysis"]'); page.click('[data-pick="therapy"]')
         page.fill('#pName', 'تستِ فنی'); page.fill('#pContact', '@binesh_test'); page.fill('#pTimes', 'تست')
+        priced = page.locator('#v-choose [data-cost]').first.inner_text().strip() # payment is switched on: as far as the card number, and no receipt is sent
+        if priced:
+            page.go_back(); page.wait_for_selector('#v-tell:not([hidden])'); page.fill('#story', STORY); page.click('#s1next'); page.wait_for_selector('#v-choose:not([hidden])')
         page.click('#s2next')
-        DONE = "document.querySelector('#genMsg').textContent.trim() || !document.querySelector('#v-analysis').hidden"
+        if priced:
+            page.wait_for_selector('#v-pay:not([hidden]) #payGo'); shot(page, 'L3-pay', True); page.click('#payGo'); page.wait_for_selector('#slip:not([hidden]) .slip', timeout=30000)
+            ok(len(page.inner_text('.slip .no').strip()) > 8, 'payment is on: the page says where the money goes'); page.click('.brand')
+        DONE = 'true' if priced else "document.querySelector('#genMsg').textContent.trim() || !document.querySelector('#v-analysis').hidden"
         page.wait_for_function(DONE, timeout=240000); page.wait_for_timeout(800)
         msg = page.inner_text('#genMsg').strip()
         if msg and 'راه‌اندازی' not in msg: # the test microphone only beeps, so there is nothing to understand in it
@@ -63,7 +69,8 @@ with sync_playwright() as p:
             page.click('#s2next'); page.wait_for_function("!document.querySelector('#busy').hidden", timeout=20000)
             page.wait_for_function("document.querySelector('#busy').hidden", timeout=240000); page.wait_for_timeout(800)
             msg = page.inner_text('#genMsg').strip()
-        if page.is_visible('#v-analysis'):
+        if priced: pass
+        elif page.is_visible('#v-analysis'):
             text = page.inner_text('#v-analysis')
             ok(page.locator('#v-analysis .sec').count() >= 4 and len(text) > 1200, 'a real analysis came back')
             shot(page, 'L3-analysis', True)

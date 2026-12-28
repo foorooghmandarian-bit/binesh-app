@@ -6,15 +6,16 @@ import fs from 'node:fs';
 const M = new URL('../supabase/migrations/', import.meta.url);
 const db = new PGlite({ extensions: { pgcrypto } });
 let bad = 0; const ok = (c, l) => { console.log((c ? 'PASS ' : 'FAIL ') + l); if (!c) bad++; };
-// what Supabase brings along: its roles, pgcrypto and a stand-in for the Vault
+// what Supabase brings along: its roles, pgcrypto, the list of its buckets and a stand-in for the Vault
 await db.exec(`create role anon; create role authenticated; create role service_role;
 create schema extensions; create extension pgcrypto schema extensions;
 create schema vault; create table vault.secrets (id serial, name text unique, secret text, description text);
 create view vault.decrypted_secrets as select id, name, secret as decrypted_secret from vault.secrets;
 create function vault.create_secret(s text, n text, d text) returns int language sql as $$ insert into vault.secrets(name, secret, description) values (n, s, d) returning id $$;
+create schema storage; create table storage.buckets (id text primary key, name text, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;`);
-for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql', '004_want.sql', '004_want.sql', '005_orders.sql', '005_orders.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
+for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql', '004_want.sql', '004_want.sql', '005_orders.sql', '005_orders.sql', '006_transfer.sql', '006_transfer.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
 const q = async (s, p) => (await db.query(s, p)).rows, one = async (s, p) => Object.values((await q(s, p))[0])[0];
 ok(await one('select count(*)::int from vault.secrets') === 1, 'running it twice makes one key only');
 const a = await one('select mail_print($1)', ['x@example.com']);
@@ -45,7 +46,9 @@ ok(rq.every(r => r.device === to && r.hush === false) && rq[0].voices[0] === to 
 ok((await q('select device, case_id, amount from orders order by id')).map(o => [o.device === to, o.case_id, o.amount].join()).join(' ') === 'true,c1,250000 true,c2,250000 false,keep,250000', 'payments move along, nobody else\'s do');
 let no = []; for (const [n, r, a, f, st] of [[4, 'xx', 5, 'ref4', 'new'], [5, 'ir', 0, 'ref5', 'new'], [6, 'ir', 5, 'ref1', 'new'], [7, 'ir', 5, 'ref7', 'free']]) try { await q("insert into orders(id, device, parts, region, amount, gate, ref, status) values ($1,'d','{plan}',$2,$3,'g',$4,$5)", [oid(n), r, a, f, st]); no.push('in'); } catch { no.push('no'); }
 ok(no.join() === 'no,no,no,no', 'no payment without a region, an amount, a number of its own or a real state');
-ok((await q("select relrowsecurity from pg_class where relname = 'orders'"))[0].relrowsecurity && await one("select count(*)::int from pg_policies where tablename = 'orders'") === 0, 'payments can only be reached through the function');
+ok((await q("select public, file_size_limit::int as max, allowed_mime_types as kinds from storage.buckets where id = 'proofs'")).map(b => [b.public, b.max, b.kinds.join()].join()).join() === 'false,8388608,image/jpeg,image/png,image/webp,application/pdf', 'the receipts have a bucket of their own, closed to everybody, for pictures and PDFs only');
+for (const st of ['sent', 'back', 'dead', 'new']) await q('update orders set status = $1 where id = $2', [st, oid(2)]); await q("update orders set proof = 'x/y.jpg', contact = '0912', note = 'n', open_sum = 'k', open_at = now() where id = $1", [oid(2)]); await q("insert into settings(id, data) values ('pay', '{\"on\": true}')");
+ok((await q("select bool_and(relrowsecurity) as on from pg_class where relname in ('orders', 'settings')"))[0].on && await one("select count(*)::int from pg_policies where tablename in ('orders', 'settings')") === 0, 'payments and settings can only be reached through the function');
 ok(await one('select owner from logins where device = $1', [from]) === to, 'the phone is in the archive');
 await q('select archive_join($1,$2)', [from, to]); ok(await one('select count(*)::int from cases where device = $1', [to]) === 4 && await one('select count(*)::int from logins') === 1, 'joining twice does no harm');
 let e = ''; await q("insert into cases(id, device, data) values ('c9',$1,'{}')", [third]); try { await q('select archive_join($1,$2)', [third, 'nobody']); } catch (x) { e = x.message; }
@@ -63,6 +66,7 @@ await q('select archive_wipe($1,$2)', [to, from]);
 cs = await q('select id from cases'); rq = await q('select name from requests'); ps = await q('select code, b_side from pairs');
 ok(cs.length === 1 && cs[0].id === 'keep' && rq.length === 1 && rq[0].name === 'n3' && ps.length === 1 && ps[0].code === 'BN-2' && ps[0].b_side === null, "wiping takes this person's rows and nobody else's");
 ok((await q('select device, case_id, amount, status, receipt from orders order by id')).map(o => [o.device, o.case_id, o.amount, o.status, o.receipt].join('/')).join(' ') === '//250000/paid/r //250000/new/r someone/keep/250000/paid/r', 'a payment stays for the books, without a person and without a story');
+ok(JSON.stringify(await q('select proof, contact, note, open_sum, open_at from orders where id = $1', [oid(2)])) === JSON.stringify([{ proof: '', contact: '', note: '', open_sum: '', open_at: null }]) && await one('select count(*)::int from settings') === 1, 'nor with a receipt, a number to write to or a link that opens it; what the owner has filled in stays');
 ok(await one('select count(*)::int from accounts') === 0 && await one('select count(*)::int from logins') === 0 && await one('select count(*)::int from codes where device = $1', [from]) === 0, 'and the account, and every phone in it');
 await q("insert into cases(id, device, data) values ('solo',$1,'{}')", [third]); await q('select archive_wipe($1,$1)', [third]); ok(await one("select count(*)::int from cases where id = 'solo'") === 0, 'a phone without an e-mail address wipes the same way');
 for (const f of ['mail_print(text)', 'code_put(text,text,text)', 'code_check(text,text,text)', 'archive_of(text,text)', 'archive_join(text,text)', 'archive_part(text,text)', 'archive_wipe(text,text)']) ok(!(await one(`select has_function_privilege('anon', 'public.${f}', 'execute')`)) && !(await one(`select has_function_privilege('authenticated', 'public.${f}', 'execute')`)) && await one(`select has_function_privilege('service_role', 'public.${f}', 'execute')`), 'only the server may call ' + f);

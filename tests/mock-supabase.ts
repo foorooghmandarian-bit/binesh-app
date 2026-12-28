@@ -1,15 +1,15 @@
 // In-memory stand-in for the parts of supabase-js the Binesh API uses.
 type Row = Record<string, any>;
-export const DB: Record<string, Row[]> = { cases: [], requests: [], pairs: [], usage: [], accounts: [], logins: [], codes: [], orders: [] };
-export const FILES = new Map<string, { bytes: Uint8Array; type: string }>();
+export const DB: Record<string, Row[]> = { cases: [], requests: [], pairs: [], usage: [], accounts: [], logins: [], codes: [], orders: [], settings: [] };
+export const FILES = new Map<string, { bytes: Uint8Array; type: string }>(), PROOFS = new Map<string, { bytes: Uint8Array; type: string }>(); // the two buckets: recordings, receipts
 let clock = Date.now();
 const now = () => new Date(++clock).toISOString();
-const KEYS: Record<string, string> = { cases: "id", requests: "id", pairs: "code", usage: "k", accounts: "mail", logins: "device", codes: "", orders: "id" }; // codes: mail and device together
+const KEYS: Record<string, string> = { cases: "id", requests: "id", pairs: "code", usage: "k", accounts: "mail", logins: "device", codes: "", orders: "id", settings: "id" }; // codes: mail and device together
 function defaults(t: string, r: Row): Row {
   if (t === "requests") return { id: crypto.randomUUID(), status: "new", therapist: "", context: "", risk: "none", problem: "", times: "", want: "", voices: [], case_id: null, hush: false, created_at: now(), ...r };
   if (t === "pairs") return { b_device: null, b_side: null, result: null, created_at: now(), ...r };
   if (t === "cases") return { created_at: now(), updated_at: now(), ...r };
-  if (t === "orders") return { status: "new", receipt: "", paid_at: null, created_at: now(), ...r };
+  if (t === "orders") return { status: "new", receipt: "", paid_at: null, proof: "", proof_sum: "", proof_at: null, note: "", contact: "", open_sum: "", open_at: null, created_at: now(), ...r };
   return { ...r };
 }
 class Q {
@@ -50,14 +50,16 @@ class Q {
   }
   then(res: any, rej: any) { try { return Promise.resolve(this.run()).then(res, rej); } catch (e) { return Promise.reject(e).then(res, rej); } }
 }
+const RECORDINGS = FILES;
 function b64(u: Uint8Array) { let s = ""; for (const x of u) s += String.fromCharCode(x); return btoa(s); }
 const storage = {
   from(bucket: string) {
-    if (bucket !== "voices") throw new Error("unknown bucket " + bucket);
+    if (bucket !== "voices" && bucket !== "proofs") throw new Error("unknown bucket " + bucket);
+    const FILES = bucket === "voices" ? RECORDINGS : PROOFS, good = bucket === "voices" ? /^audio\// : /^(image\/(jpeg|png|webp)|application\/pdf)$/;
     return {
       async upload(path: string, bytes: Uint8Array, o: { contentType?: string } = {}) {
         if (FILES.has(path)) return { data: null, error: { message: "exists" } };
-        if (!(o.contentType || "").startsWith("audio/")) return { data: null, error: { message: "mime not allowed: " + o.contentType } };
+        if (!good.test(o.contentType || "")) return { data: null, error: { message: "mime not allowed: " + o.contentType } };
         FILES.set(path, { bytes, type: o.contentType || "" }); return { data: { path }, error: null };
       },
       async list(prefix: string) { return { data: [...FILES.keys()].filter((k) => k.startsWith(prefix + "/")).map((k) => ({ name: k.slice(prefix.length + 1) })), error: null }; },
@@ -69,7 +71,7 @@ const storage = {
   },
 };
 export const BREAK = { rpc: "", move: 0 }; // what a test wants to go wrong: a database function, or the n-th move of a recording from now
-// the functions of 003_mail.sql and 005_orders.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
+// the functions of 003_mail.sql, 005_orders.sql and 006_transfer.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
 const moved = (v: any, a: string, b: string) => (Array.isArray(v) ? v.map((p: string) => (p.startsWith(a + "/") ? b + p.slice(a.length) : p)) : v);
 const MAIL: Record<string, (a: any) => any> = {
   mail_print: (a) => "print:" + btoa(a.p_mail),
@@ -106,7 +108,7 @@ const MAIL: Record<string, (a: any) => any> = {
     DB.accounts = DB.accounts.filter((x) => x.owner !== a.p_owner); DB.logins = DB.logins.filter((x) => x.owner !== a.p_owner); DB.codes = DB.codes.filter((x) => x.device !== a.p_device);
     DB.cases = DB.cases.filter((x) => x.device !== a.p_owner); DB.requests = DB.requests.filter((x) => x.device !== a.p_owner); DB.pairs = DB.pairs.filter((x) => x.a_device !== a.p_owner);
     for (const p of DB.pairs) if (p.b_device === a.p_owner) p.b_side = null;
-    for (const o of DB.orders) if (o.device === a.p_owner) { o.device = ""; o.case_id = null; }
+    for (const o of DB.orders) if (o.device === a.p_owner) Object.assign(o, { device: "", case_id: null, proof: "", note: "", contact: "", open_sum: "", open_at: null });
   },
 };
 export function createClient(_url: string, _key: string, _o?: unknown) {

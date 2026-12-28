@@ -1,8 +1,8 @@
-// Test entry: fakes Claude, ElevenLabs, two payment gateways and a mail server (:8465), exposes test hooks on :8001, then runs the real Binesh API on :8000.
+// Test entry: fakes Claude, ElevenLabs and a mail server (:8465), exposes test hooks on :8001, then runs the real Binesh API on :8000.
 // BG=1 gives the function a fake EdgeRuntime.waitUntil so the background-job path is exercised.
-import { BREAK, DB, FILES } from "./mock-supabase.ts";
-export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "", books: "ok", picks: "", stands: "", says: "", gate: "ok", care: "", other: "" };
-export const LOG: { prompts: { kind: string; system: string; user: string; model: string; effort: string; version: string }[]; stt: { model: string; lang: string; size: number; type: string }[]; gate: any[] } = { prompts: [], stt: [], gate: [] };
+import { BREAK, DB, FILES, PROOFS } from "./mock-supabase.ts";
+export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "", books: "ok", picks: "", stands: "", says: "", care: "", scant: "", other: "" };
+export const LOG: { prompts: { kind: string; system: string; user: string; model: string; effort: string; version: string }[]; stt: { model: string; lang: string; size: number; type: string }[] } = { prompts: [], stt: [] };
 if (Deno.env.get("BG") === "1") (globalThis as any).EdgeRuntime = { waitUntil(_p: Promise<unknown>) {} };
 const realFetch = globalThis.fetch;
 const HEARD = "دیشب دوباره سرِ دیر اومدن دعوامون شد و من خیلی ناراحت شدم.";
@@ -67,33 +67,6 @@ if (Deno.env.get("TEST_CERT")) {
   Deno.env.set("MAIL_CA", Deno.readTextFileSync(Deno.env.get("TEST_CERT")!));
   (async () => { for (;;) try { mailman(await l.accept()); } catch { /* not a mail client */ } })();
 }
-// The two gateways, the way their documentation describes them. Nobody can pay here with a card: a test says ?pay=<ref> (paid), ?nopay=<ref> (given up)
-export const TILL = new Map<string, any>();
-const MERCHANT = "11111111-2222-4333-8444-555555555555", MOLLIE = "test_" + "k".repeat(30);
-const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
-const code = (n: number, abc = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789") => Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) => abc[x % abc.length]).join("");
-function zarinpal(what: string, b: any) {
-  const no = (c: number, message: string) => answer({ data: [], errors: { code: c, message, validations: [] } }, 422), p = TILL.get(b.authority);
-  if (b.merchant_id !== MERCHANT) return no(-10, "Terminal is not valid, please check merchant_id or ip address.");
-  if (what === "request") {
-    if (FLAGS.gate === "refuse" || !(b.amount >= 10_000) || !b.description || !b.callback_url) return no(-9, "The input params invalid, validation error.");
-    const a = "A" + "0".repeat(27) + code(8); TILL.set(a, { gate: "zarinpal", amount: b.amount, back: b.callback_url, status: "IN_BANK" });
-    return answer({ data: { authority: a, fee: 5000, fee_type: "Merchant", code: 100, message: "Success" }, errors: [] });
-  }
-  if (!p) return no(-54, "Invalid authority.");
-  if (what === "inquiry") return answer({ data: { status: p.status, code: 100, message: "Success" }, errors: [] });
-  if (!["PAID", "VERIFIED"].includes(p.status)) return no(-51, "Session is not valid, session is not active paid try.");
-  if (b.amount !== p.amount) return no(-50, "Session is not valid, amounts values is not the same.");
-  const first = p.status === "PAID"; p.status = "VERIFIED"; p.verified = (p.verified || 0) + 1;
-  return answer({ data: { code: first ? 100 : 101, message: first ? "Paid" : "Verified", card_hash: "x", card_pan: "502229******5995", ref_id: 201_000_000 + [...TILL.keys()].indexOf(b.authority), fee_type: "Merchant", fee: 5000 }, errors: [] });
-}
-function mollie(ref: string, b: any, auth: string) {
-  if (auth !== "Bearer " + MOLLIE) return answer({ status: 401, title: "Unauthorized Request", detail: "Missing authentication, or failed to authenticate" }, 401);
-  if (!b) { const p = TILL.get(ref); return p ? answer(p) : answer({ status: 404, title: "Not Found", detail: "No payment exists with token " + ref + "." }, 404); }
-  if (FLAGS.gate === "refuse" || b.amount?.currency !== "EUR" || !/^\d+\.\d\d$/.test(b.amount?.value) || !b.description || !b.redirectUrl) return answer({ status: 422, title: "Unprocessable Entity", detail: "The amount is not valid" }, 422);
-  const id = "tr_" + code(10); TILL.set(id, { gate: "mollie", resource: "payment", id, mode: "test", status: "open", amount: b.amount, description: b.description, metadata: b.metadata, redirectUrl: b.redirectUrl, back: b.redirectUrl, _links: { checkout: { href: "https://www.mollie.com/checkout/select-method/" + id, type: "text/html" } } });
-  return answer(TILL.get(id), 201);
-}
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 const err = (status: number, type: string, message: string) => new Response(JSON.stringify({ type: "error", error: { type, message } }), { status, headers: { "content-type": "application/json" } });
 globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -111,7 +84,7 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     LOG.prompts.push({ kind, system: body.system, user, model: body.model, effort: body.output_config?.effort || "", version: h["anthropic-version"] });
     if (kind === "care") { if (FLAGS.care === "fail") return err(529, "overloaded_error", "Overloaded"); if (FLAGS.care === "slow") await sleep(2500); }
     if (kind === "books" && FLAGS.books === "fail") return err(529, "overloaded_error", "Overloaded");
-    const r = kind === "books" ? { notes: FLAGS.picks ? FLAGS.picks.split(",") : ["attached.3", "fightright.1 | the first sentence", { id: "holdme.2" }, "danceanger.1", "bogus.9", "attached.99", "attached.3"] } : kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? plan(user) : kind === "consult" ? CO : kind === "dest" ? { dest: "«شب‌های آروم‌تر»" } : kind === "care" ? { care: !!FLAGS.care } : null;
+    const r = kind === "books" ? { notes: FLAGS.picks ? FLAGS.picks.split(",") : ["attached.3", "fightright.1 | the first sentence", { id: "holdme.2" }, "danceanger.1", "bogus.9", "attached.99", "attached.3"] } : kind === "fx" ? FX() : kind === "analysis" ? AN : kind === "plan" ? plan(user) : kind === "consult" ? CO : kind === "dest" ? { dest: "«شب‌های آروم‌تر»" } : kind === "care" ? { care: !!FLAGS.care, thin: !!FLAGS.scant } : null;
     await sleep(+FLAGS.slow + (kind === "plan" ? 250 : 0));
     return new Response(JSON.stringify({ stop_reason: "end_turn", content: [{ type: "thinking", thinking: "", signature: "sig" }, { type: "text", text: "```json\n" + JSON.stringify(r) + "\n```" }] }), { headers: { "content-type": "application/json" } });
   }
@@ -123,13 +96,6 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     if (FLAGS.stt === "old" && fd.get("model_id") !== "scribe_v2") return new Response('{"detail":{"status":"invalid_model_id"}}', { status: 400 });
     await sleep(300);
     return new Response(JSON.stringify({ language_code: "fa", text: FLAGS.says ? FLAGS.says : FLAGS.talk ? HEARD + " حرف".repeat(+FLAGS.talk) + " و این آخرِ حرفمه" : HEARD }), { headers: { "content-type": "application/json" } });
-  }
-  if (url.startsWith("https://payment.zarinpal.com/") || url.startsWith("https://api.mollie.com/")) {
-    const b = init?.body ? JSON.parse(String(init.body)) : null, what = url.replace(/.*\//, "").replace(".json", "");
-    LOG.gate.push({ to: url.includes("mollie") ? "mollie" : "zarinpal", what: url.includes("mollie") ? (b ? "create" : "get") : what, ...(b || { ref: what }) });
-    if (FLAGS.gate === "down") throw new TypeError("connection reset");
-    if (FLAGS.gate === "slow") await sleep(700);
-    return url.includes("mollie") ? mollie(what, b, (init?.headers as Record<string, string>).authorization || "") : zarinpal(what, b);
   }
   return realFetch(input, init);
 };
@@ -151,18 +117,17 @@ Deno.serve({ port: 8001 }, (req) => {
   if (u.searchParams.get("newday")) DB.usage.length = 0; // the day's counts start again
   if (u.searchParams.get("codeage")) for (const c of DB.codes) c.expires -= +u.searchParams.get("codeage")!; // time goes by for the codes
   if (u.searchParams.get("age")) for (const c of DB.cases) if (c.data.job) c.data.job.t -= +u.searchParams.get("age")!;
-  if (u.searchParams.has("prices")) { // on: both gateways and every price are there, so that people have to pay. "one" = the key of one gateway is missing
-    const on = u.searchParams.get("prices")!, put = (k: string, v: string) => v ? Deno.env.set(k, v) : Deno.env.delete(k);
-    put("PRICES", on ? JSON.stringify({ ir: { analysis: on === "dear" ? 121_000 : 111_000, consult: 222_000, plan: 333_000, all: 555_000 }, world: { analysis: 1100, consult: 2200, plan: 3350, all: 5500 } }) : "");
-    put("ZARINPAL_MERCHANT", on ? MERCHANT : ""); put("MOLLIE_KEY", on && on !== "one" ? MOLLIE : "");
+  if (u.searchParams.has("prices")) { // on: everything is filled in on the owner's page and switched on, so that people have to pay. "off" = filled in, but not switched on
+    const on = u.searchParams.get("prices")!; DB.settings.length = 0;
+    if (on) DB.settings.push({ id: "pay", data: { on: on !== "off", card: "1234567812345670", name: "آزمایشِ آزمایشی", link: "https://paypal.me/aznotest", eta: "چند ساعت", ir: { analysis: on === "dear" ? 121_000 : 111_000, consult: 222_000, plan: 333_000, all: 555_000 }, world: { analysis: 1100, consult: 2200, plan: 3350, all: 5500 } } });
   }
-  for (const [k, z, m] of [["pay", "PAID", "paid"], ["nopay", "FAILED", "canceled"]]) { const p = TILL.get(u.searchParams.get(k) || ""); if (p) p.status = p.gate === "mollie" ? m : z; }
-  if (u.searchParams.get("cheat")) TILL.get(u.searchParams.get("cheat")!).amount = { currency: "EUR", value: "0.01" }; // paid, but not what was asked for
+  if (u.searchParams.get("openage")) for (const o of DB.orders) if (o.open_at) o.open_at = new Date(Date.parse(o.open_at) - +u.searchParams.get("openage")!).toISOString();
   if (u.searchParams.get("orderage")) for (const o of DB.orders) o.created_at = new Date(Date.parse(o.created_at) - +u.searchParams.get("orderage")!).toISOString();
-  if (u.searchParams.get("nojob")) for (const c of DB.cases) if (c.id === u.searchParams.get("nojob")) c.data.job = null; // paid, but whoever heard it first broke off before the work began
+  if (u.searchParams.get("nojob")) for (const c of DB.cases) if (c.id === u.searchParams.get("nojob")) c.data.job = null; // accepted, but it broke off before the work began
   if (u.searchParams.get("caseage")) for (const c of DB.cases) c.data.createdAt -= +u.searchParams.get("caseage")!;
   if (u.searchParams.get("fullday")) { DB.usage = DB.usage.filter((x) => x.k !== "ai:all"); DB.usage.push({ k: "ai:all", day: new Date().toISOString().slice(0, 10), n: 100_000 }); }
-  if (u.searchParams.get("reset")) { for (const k of Object.keys(DB)) DB[k].length = 0; FILES.clear(); LOG.prompts.length = 0; LOG.stt.length = 0; LOG.gate.length = 0; TILL.clear(); MAILS.length = 0; }
-  return new Response(JSON.stringify({ DB, files: [...FILES.keys()], LOG, FLAGS, MAILS, TILL: Object.fromEntries(TILL) }), { headers: { "content-type": "application/json" } });
+  if (u.searchParams.get("reset")) { for (const k of Object.keys(DB)) DB[k].length = 0; FILES.clear(); PROOFS.clear(); LOG.prompts.length = 0; LOG.stt.length = 0; MAILS.length = 0; }
+  return new Response(JSON.stringify({ DB, files: [...FILES.keys()], proofs: Object.fromEntries([...PROOFS].map(([k, f]) => [k, [f.type, f.bytes.length]])), LOG, FLAGS, MAILS }), { headers: { "content-type": "application/json" } });
 });
+Deno.env.set("SETTINGS_TTL", "0"); // what the owner changes is there at once
 await import(new URL("../supabase/functions/api/index.ts", import.meta.url).href);

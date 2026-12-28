@@ -100,6 +100,7 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 .msg{font-size:14.5px;line-height:2;margin-top:14px;color:var(--ink)}.msg:empty{display:none}
 .linkish{background:none;border:0;padding:6px 0;font:500 14.5px/1.7 var(--f);color:var(--soft);text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:1px;text-underline-offset:7px}
 .linkish.tiny{font-size:inherit;padding:0 2px;color:var(--soft)}
+.vh{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;opacity:0;clip-path:inset(50%);pointer-events:none}/* there for the finger that taps its label and for screen readers */
 
 /* ---------- controls ---------- */
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--btn);color:var(--btnink);font:500 16px/1.4 var(--f);padding:12px 30px;text-decoration:none;transition:transform .18s var(--ease),opacity .2s}
@@ -215,7 +216,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .small{position:absolute;left:calc(var(--gut) + 6px);top:calc(112px + env(safe-area-inset-top));width:46px;height:46px}
 .svc .tl{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;width:100%;font:inherit;color:inherit}.svc em{font:500 15px/1.8 var(--f);color:var(--text);white-space:nowrap}#pickLess{display:block;text-wrap:balance}.svc em:empty,#pickLess:empty{display:none}#pickZone{margin:14px 0 0}
 .dock{position:sticky;bottom:0;z-index:3;margin:4px calc(-1 * var(--gut)) 0;padding:30px var(--gut) calc(16px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(180deg,rgba(219,230,231,0),rgba(219,230,231,.96) 46%)}.dock .btn{pointer-events:auto}.dock:has(:disabled){display:none}
-@media (max-width:999px){body:is([data-view=choose],[data-view=mail],[data-view=pay]) .tabs{display:none}body.rec .tabs{visibility:hidden}}
+@media (max-width:999px){body:is([data-view=choose],[data-view=mail],[data-view=pay]) .tabs{display:none}body[data-view=pay]:has(#payBody .trail) .tabs{display:flex}body.rec .tabs{visibility:hidden}}
 .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;transition:box-shadow .3s var(--ease),background .3s var(--ease)}
 .ck::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--lemon);transform:scale(0);transition:transform .35s var(--ease)}
 #pickForm{margin-top:34px}
@@ -303,6 +304,16 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 #payBody .band>h2{font-size:20px}#payBody .band{padding:28px var(--gut) 32px}#payBody .band p{text-wrap:balance;margin-top:6px;font-size:16px;line-height:2.05;color:var(--soft)}#payBody .sec{margin-top:36px}
 .bill{margin:4px 0 0}.bill>div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--hair)}.bill dt{font:500 16.5px/1.8 var(--f);color:var(--ink)}.bill dt small{display:block;font:400 13.5px/1.9 var(--f);color:var(--mute)}.bill dd{margin:0;font:400 16.5px/1.8 var(--f);color:var(--soft);white-space:nowrap}
 .bill mark{color:inherit;padding:0 .14em;margin:0 -.14em;background:linear-gradient(var(--lemon),var(--lemon)) 0 82%/100% .42em no-repeat}.bill .sum{border-bottom:0;padding-top:16px}.bill .sum :is(dt,dd){font:700 21px/1.7 var(--fh);color:var(--ink)}
+/* one order: the same card, larger, with the sum and where it goes. The picture looks up from its lower edge; the number can be picked up with one long press */
+.slip{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;margin-top:20px;padding:18px 24px calc(31% - 6px);background:var(--deep);color:#F7F5F0;--ln:#DCE7EA;--pf:var(--paper);--sn:var(--lemon);--m1:#2E5872;--m2:#1F4259;--m3:#2A526B;--m4:#7FA7B1}
+.slip svg{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:auto;aspect-ratio:354/108;fill:none;stroke:var(--ln);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.slip .sn{fill:var(--sn);stroke:none;animation:sunup 1.1s .1s var(--ease) both}
+.slip .sum{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}.slip .sum b{font:700 27px/1.6 var(--fh);color:var(--lemon);white-space:nowrap}.slip .sum small{font:400 14px/1.8 var(--f);opacity:.94;white-space:nowrap}
+.slip .no{margin-top:14px;font:500 min(6.9vw,27px)/1.6 var(--f);text-align:right;white-space:nowrap;user-select:all;-webkit-user-select:all}.slip .no.ltr{font:500 min(5.4vw,21px)/1.9 var(--fe)}.slip .who{margin-top:0;font:400 15.5px/1.9 var(--f);opacity:.94}
+.puts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:12px}.put{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 10px;border:0;border-radius:999px;background:#FEFDFA;box-shadow:inset 0 0 0 1.2px rgba(36,75,99,.2);color:var(--deep);font:500 14.5px/1.5 var(--f);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}.put svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.put:active{background:var(--fill)}@media (max-width:345px){.slip{padding-inline:20px}.slip .sum b{font-size:24px}.puts{gap:8px}.put{padding:8px 6px;gap:5px;font-size:13px}.put svg{width:16px;height:16px}}
+.drop{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;min-height:120px;margin:14px 0 12px;padding:14px 18px 14px 14px;border-radius:24px;border:1.6px dashed rgba(36,75,99,.42);cursor:pointer;-webkit-tap-highlight-color:transparent}.drop.on{border:0;background:#FEFDFA;box-shadow:inset 0 0 0 1.2px rgba(36,75,99,.2);padding:15.6px 19.6px 15.6px 15.6px}
+.drop b{display:block;font:500 16.5px/1.75 var(--f);color:var(--ink);text-wrap:balance}.drop small{display:block;font:400 14px/1.8 var(--f);color:var(--mute)}.drop .pic{width:96px;height:78px}.drop:focus-within{outline:2px solid var(--main);outline-offset:3px}
+.thumb{width:78px;height:92px;margin-inline-start:6px;border-radius:14px;overflow:hidden;background:var(--fill);display:grid;place-items:center;font:600 16px/1 var(--fe);font-style:normal;color:var(--deep)}.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+#v-pay .cover:has(#slip:not([hidden]))+.page{padding-top:30px}#payBody .sec.send{margin-top:0;scroll-margin-top:calc(92px + env(safe-area-inset-top))}#v-pay .lead{text-wrap:balance}#payBody .sec>.hint{text-wrap:pretty}#payBody .sec>h2+.field{margin-top:2px}
 .bill+.tip{margin-top:22px}.tip .linkish{padding:0;font-size:inherit}#payBody>.hint{margin-top:26px}#v-pay .page{padding-bottom:0;min-height:calc(100svh - 170px)}#v-pay .dock{margin-top:0;background:linear-gradient(180deg,rgba(247,245,240,0),rgba(247,245,240,.97) 42%)}#v-pay .dock:has(:disabled){display:block}
 
 /* the possibilities: from where they stand a way leads to each; one is lit, and only that one is told below */
@@ -379,6 +390,10 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .adbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .tags{display:flex;flex-wrap:wrap;gap:6px 14px}.tag{font:500 13.5px/1.8 var(--f);color:var(--mute)}.tag.hot{background:#A5433A;color:#fff;border-radius:999px;padding:1px 12px}
 .heard summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
+#adminBox h2.cap{margin:54px 0 8px}#adminBox h2.cap:first-of-type{margin-top:26px}.fresh{display:grid;grid-template-columns:104px 1fr;gap:0 18px;padding:22px 0;border-top:1px solid var(--hair)}.fresh .see{grid-row:1/4;width:104px;height:140px;border-radius:16px;overflow:hidden;background:var(--fill);display:grid;place-items:center;color:var(--deep);font:500 14px/1.7 var(--f);text-align:center;text-decoration:none}.fresh .see img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.fresh h3{font:700 22px/1.6 var(--fh);color:var(--ink)}.fresh p{font-size:14.5px;line-height:1.95;color:var(--soft)}.fresh .do{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:10px}.fresh .why{grid-column:1/-1;margin-top:18px}.fresh .why .put{white-space:normal;justify-content:flex-start;text-align:right;border-radius:18px;padding:10px 18px;width:100%;margin-top:8px}
+.bill .do{display:flex;flex-wrap:wrap;gap:0 20px}.bill .do .linkish{font-size:14px}.bill .out{padding:4px 0 8px;white-space:normal}.bill .out .puts{grid-auto-columns:auto;justify-content:start}.bill .out .put{padding:8px 18px}.set{display:grid;gap:22px;margin-top:10px}.set .two{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}.set label{font:400 14px/1.8 var(--f);color:var(--mute)}.set h3{grid-column:1/-1;font:600 17px/1.7 var(--fh);color:var(--ink);margin-top:14px}.set .bad{border-bottom-color:#A5433A;box-shadow:0 1px 0 0 #A5433A}.set .bad+small{display:block;font-size:13px;line-height:1.8;color:#A5433A}.set .bad~small:empty,.set small:empty{display:none}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;font:500 16.5px/1.8 var(--f)!important;color:var(--ink)!important;cursor:pointer}.sw input{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:31px;margin:0;border-radius:99px;background:rgba(36,75,99,.2);position:relative;transition:background .2s;cursor:pointer}.sw input::after{content:"";position:absolute;top:3px;right:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}.sw input:checked{background:var(--deep)}.sw input:checked::after{transform:translateX(-21px);background:var(--lemon)}
 
 /* ---------- always at hand: the four pages ---------- */
 .tabs{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center;pointer-events:none}
@@ -432,7 +447,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .dlg{align-items:center;padding:24px}.dlg>div{border-radius:30px;padding:44px}
   .btn{width:auto;min-width:240px}.btn.sm{min-width:0}.acts2 .btn{width:100%}
   .atitle{font-size:44px;line-height:1.5}.atitle.kind{font-size:36px}.kind~.lead{font-size:18.5px}.atitle br{display:inline}.pull{font-size:21px}.sec h2:not(.cap){font-size:24px}.optc h3{font-size:26px}.st{font-size:62px}.lead{font-size:17px}
-  .gates.open>.in{display:grid;grid-template-columns:1fr 430px;grid-template-rows:auto 1fr;column-gap:40px;padding-top:128px;padding-bottom:46px}.gates.open :is(h1,.lead){grid-column:1}.gates.open h1{align-self:end;margin-top:54px}.gates.open .gts{grid-area:1/2/3/3;margin-top:0}
+  .gates.open>.in{display:grid;grid-template-columns:1fr 430px;grid-template-rows:auto 1fr;column-gap:40px;padding-top:128px;padding-bottom:46px}.gates.open :is(h1,.lead){grid-column:1}.gates.open h1{align-self:end;margin-top:54px}.gates.open .gts{grid-area:1/2/3/3;margin-top:0}.gates.open #slip{grid-area:1/2/3/3}.gates.open .slip{margin-top:0}.gates.open.bare>.in{display:block}.gates.open.bare h1{margin-top:0}
   .inv{display:grid;grid-template-columns:1fr 290px;column-gap:34px;align-items:start;padding:34px 36px 30px}.inv .sights{grid-area:1/2/9/3;align-self:center;margin:0}.inv>:not(.sights){grid-column:1}.inv h2{font-size:26px}.inv .priv{justify-content:flex-start}
   .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 30px)}
   .page{padding-top:70px}.chips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.chip:last-child:nth-child(odd){grid-column:auto}.xs{grid-template-columns:1fr 1fr;gap:18px}.xc{padding:28px 28px 0}.xc>b{font-size:27px}.cover.pic>.in{padding-bottom:120px;min-height:420px}.cover.pic .mo{width:290px;height:236px}.cover.pic :is(.eyebrow,.atitle,.lead){max-width:calc(100% - 330px)}
@@ -559,6 +574,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <h1 class="atitle" id="payT">پرداخت</h1>
     <p class="lead" id="payLead"></p>
     <div class="gts" id="gates" role="radiogroup" aria-label="از کجا پرداخت می‌کنی؟"></div>
+    <div id="slip" hidden></div>
   </div></div>
   <div class="page"><div class="in" id="payBody"></div></div>
 </section>
@@ -660,7 +676,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 </section>
 
 <section class="view" id="v-admin" hidden>
-  <div class="cover"><div class="in"><h1 class="atitle">درخواست‌ها</h1><p class="lead">فرم‌ها رو بخون، و درمانگری رو که برای هر کدوم انتخاب می‌کنی، ثبت کن.</p><i class="at" data-iris="whole"></i></div></div>
+  <div class="cover"><div class="in"><h1 class="atitle">درخواست‌ها</h1><p class="lead">فیش‌ها و فرم‌هایی که رسیده، این‌جاست.</p><i class="at" data-iris="whole"></i></div></div>
   <div class="page"><div class="in">
     <form class="form" id="adminForm" hidden>
       <div><label for="adminKey">رمزِ ادمین</label><input class="field ltr" id="adminKey" type="password" autocomplete="current-password" spellcheck="false"></div>
@@ -669,8 +685,10 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     </form>
     <div id="adminBox" hidden>
       <div class="adbar"><button class="linkish" type="button" id="adminReload">تازه کن</button><button class="linkish" type="button" id="adminOut">خروج</button></div>
-      <div id="reqList" style="margin-top:14px"></div>
+      <div id="checkList"></div>
+      <div id="reqList"></div>
       <div id="payList"></div>
+      <div id="paySet"></div>
     </div>
   </div></div>
 </section>
@@ -839,9 +857,9 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 }
 
 // ---------- state ----------
-const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '', paid: [], free: false }); // paid = what has been paid for but could not be made yet; free = nobody asks for money here
+const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '', paid: [], free: false, thin: false }); // paid = what has been paid for but could not be made yet; free = nobody asks for money here; thin = there is too little to go on yet
 const blankForm = () => ({ name: '', contact: '', problem: '', times: '', voices: [], caseId: '', want: '' }); // want = the therapist they chose
-let S = { ver: 2, view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null, region: '', land: '', bill: null, order: null };
+let S = { ver: 2, view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null, region: '', land: '', bill: null, order: null, await: [] }; // order = the one whose page is open; await = answers that are still to come: { cid, parts }
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
 let pairReady = new Set(), navDepth = 0, sig = {};
 const requested = new Set(LS.get('binesh-requested', []));
@@ -854,12 +872,15 @@ const hushed = f => { const c = getCase(f.caseId); return RISKY.test(f.problem) 
 function keepForm(f, id) {
   forms.unshift(Object.assign({ id: id || newId(), at: Date.now() }, hushed(f) ? { caseId: f.caseId, hush: true } : f)); forms = forms.slice(0, 60); LS.set('binesh-forms', forms);
 }
-const holds = c => hasAny(c) || !!(c && (c.due || []).length); // due = paid for, but not there yet
+// orders that are not settled: new = the money is still to come, or its receipt; sent = the receipt is being looked at; back = it could not be accepted. From the server; what is paid stands in `receipts`
+let bills = LS.get('binesh-bills', []); if (!Array.isArray(bills)) bills = [];
+const making = c => !!(c && c.job && c.job.live), mineNow = b => b.state === 'new' && S.draft.cid === b.cid; // what is still being told here is not in the archive yet
+const holds = c => hasAny(c) || !!(c && ((c.due || []).length || making(c) || bills.some(b => b.cid === c.id && !mineNow(b)))); // due = paid for, but not there yet
 const filled = () => cases.some(holds) || forms.length > 0;
 // AC: can codes be sent by e-mail here (`mail`), is this phone in an archive that opens by e-mail (`on`), on how many phones that archive is open, and
 // a hint of the address for its owner (kept on this phone only; the server does not know it)
 let AC = Object.assign({ mail: false, on: false, phones: 0, to: '' }, LS.get('binesh-mail', null));
-const admin = { key: LS.get('binesh-admin', ''), list: null, loading: false, err: '' };
+const admin = { key: LS.get('binesh-admin', ''), list: null, checks: [], orders: [], pay: null, short: false, loading: false, err: '', no: '', send: {} };
 const sortCases = a => a.sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
 const getCase = id => cases.find(c => c.id === id) || null;
 const saveCases = () => LS.set('binesh-cases', cases);
@@ -1220,6 +1241,8 @@ function errText(e) {
     refused: 'این موضوع رو اینجا نمی‌تونم بررسی کنم. بهتره با یه درمانگر درباره‌ش حرف بزنی.',
     too_big: 'این صدا خیلی بزرگه؛ کوتاه‌ترش کن.',
     file: 'این صدا ضبط نشد. دوباره امتحان کن.',
+    picture: 'این فایل باز نشد. یه عکس یا اسکرین‌شات بفرست.',
+    picture_big: 'این فایل خیلی بزرگه. یه اسکرین‌شات بفرست.',
     pair: 'این لینک دیگه کار نمی‌کنه. دوباره بزن، تا همین ماجرا رو برای خودت ادامه بدی.',
     solo: 'نتیجه‌ی دونفره الان در دسترس نیست. دوباره بزن، تا همین ماجرا رو برای خودت ادامه بدی.',
     form: 'فرم کامل نیست.',
@@ -1232,7 +1255,6 @@ function errText(e) {
     wait: 'یه جوابت داره آماده میشه. تموم که شد، دوباره بزن.',
     unpaid: 'این قسمت هنوز پرداخت نشده.',
     price: 'قیمت‌ها تازه عوض شده. یه بارِ دیگه نگاه کن، و بعد پرداخت رو بزن.',
-    gate: 'درگاه الان جواب نمیده. چند دقیقه‌ی دیگه، دوباره امتحان کن.',
     order: 'این پرداخت پیدا نشد.'
   })[c] || 'یه چیزی درست پیش نرفت. دوباره امتحان کن.';
 }
@@ -1352,10 +1374,10 @@ function finishRec(r) {
   sendVoice(v);
 }
 let upAt = 0; // how much of a long recording has gone up, 0 to 1
-function sendFile(fd) { // what fetch cannot say: how far it is
+function sendFile(fd, say) { // what fetch cannot say: how far it is
   return new Promise((yes, no) => {
     const x = new XMLHttpRequest(), h = hdrs(); x.open('POST', API); for (const k in h) x.setRequestHeader(k, h[k]);
-    x.upload.onprogress = e => { if (e.lengthComputable && e.total > 5e5) { upAt = e.loaded / e.total; paintRec(); } };
+    x.upload.onprogress = e => { if (!e.lengthComputable) return; if (say) say(e.loaded / e.total); else if (e.total > 5e5) { upAt = e.loaded / e.total; paintRec(); } };
     x.onload = () => { let j = null; try { j = JSON.parse(x.responseText); } catch (e) {} yes({ ok: x.status >= 200 && x.status < 300, status: x.status, j }); };
     x.onerror = x.onabort = x.ontimeout = () => no({ code: 'offline' });
     x.send(fd);
@@ -1516,6 +1538,7 @@ function finishJob(c, code) {
     } else { render(); toast('نتیجه‌ت آماده شد؛ از «مسیرِ من» بازش کن.'); }
   } else {
     if (code === 'solo' && p.draft && S.draft.cid === p.id) S.draft.pair = null;
+    if (p.paid && !p.draft && c && needsWords(Object.assign({}, c, { due: p.parts }))) { c.due = p.parts; upsert(c); retell(c, true); return; }
     const m = errText({ code: code || 'server' }) + (p.req ? ' فرمِت رسید.' : '') + (p.paid ? ' پرداختت سرِ جاشه؛ دوباره پولی نمیدی.' : '');
     if (p.paid && !p.draft) sync().catch(() => {});
     if (p.draft && S.view === 'choose') $('#genMsg').textContent = m;
@@ -1548,7 +1571,7 @@ async function submitPicks() {
   if (!needConsent(submitPicks)) return;
   if (S.pending) { msg.textContent = 'یه لحظه؛ قبلی هنوز داره آماده میشه.'; return; }
   const now = draftCase(), pay = ai.length > 0 && toPay(d, ai).length > 0;
-  if (pay) { S.bill = null; payState = ''; go('pay'); careFirst(now); return; } // the form for a therapist goes along when they pay
+  if (pay) { S.bill = null; closeSlip(''); go('pay'); careFirst(now); return; } // the form for a therapist goes along with the order
   const btn = $('#s2next'); btn.disabled = true;
   let started = null, startErr = null, reqOk = false;
   if (ai.length) {
@@ -1567,8 +1590,8 @@ async function submitPicks() {
 // The story as it goes to the server. The same words keep their id. So does a story that has been paid for, whatever is added to it: then nobody pays twice
 function draftCase() {
   const d = S.draft, story = d.story.trim(), voices = d.voices.filter(v => v.path).map(v => v.path), now = story + '|' + voices.join(',') + '|' + (d.pair ? d.pair.code : '');
-  if (!d.cid || (d.sig !== now && !d.paid.length)) d.cid = newId();
-  if (d.sig !== now) d.free = false;
+  if (!d.cid || (d.sig !== now && !d.paid.length && !bills.some(b => b.cid === d.cid && b.state === 'new'))) d.cid = newId(); // with an order on its way, or paid already, it stays the same story, whatever they still change in it
+  if (d.sig !== now) d.free = d.thin = false;
   d.sig = now;
   return { id: d.cid, createdAt: Date.now(), story, voices, risk: RISKY.test(story) ? 'watch' : 'none' };
 }
@@ -1583,7 +1606,9 @@ async function sendForm(cid) {
 }
 async function buildMore(cid, part) {
   if (S.pending) { if (S.pending.id === cid) { S.pending.wait = true; showBusy(); } else toast('یه لحظه؛ قبلی هنوز داره آماده میشه.'); return; }
-  const c = getCase(cid), shop = () => { S.bill = { cid, part }; payState = ''; go('pay'); };
+  const c = getCase(cid), shop = () => { S.bill = { cid, part }; closeSlip(''); go('pay'); }, b = c && billFor(c, part);
+  if (b) { openSlip(b); return; }
+  if (c && needsWords(c)) { retell(c); return; }
   if (c && toPay(c, [part]).length) { shop(); return; }
   try { await startJob([part], { id: cid }, '', { more: true, paid: !!c && (c.due || []).includes(part) }); }
   catch (e) { if (e && e.code === 'unpaid') { await askPrices(); if (PAY) { shop(); return; } } const m = errText(e); if (m) toast(m); }
@@ -1594,98 +1619,214 @@ function openPart(c, part) {
 }
 
 // ---------- payment ----------
-// Two regions with their own prices and their own gateway; each of the three has its price, and all three together cost less (his wish, 28 Dec 2026). The prices come
-// from the server. As long as it has none, PAY is null and nothing of this is to be seen. What is paid, and whether it was paid, is never decided here.
-let PAY = LS.get('binesh-pay', null), receipts = LS.get('binesh-receipts', []), payState = '', paying = false; // payState: '' | checking | open | dead | other | lost
+// Two regions with their own prices; each of the three has its price, and all three together cost less (his wish, 28 Dec 2026). There is no gateway: people send the
+// money to a card number (inside Iran) or through PayPal (everywhere else) and upload the receipt. The owner looks at it, and only his yes starts the work. Prices, card
+// and link come from the server; as long as he has not switched it on, PAY is null and nothing of this is to be seen. What is paid is never decided here.
+let PAY = LS.get('binesh-pay', null), receipts = LS.get('binesh-receipts', []), paying = false;
 if (!Array.isArray(receipts)) receipts = [];
 const region = () => S.region || (/^(Asia\/Tehran|Iran)$/.test(ZONE) ? 'ir' : 'world'); // a guess from the clock of the phone, which nobody else hears of; a tap changes it
-const money = (n, r) => r === 'world' ? fa(n % 100 ? (n / 100).toFixed(2) : n / 100).replace('.', '٫') + ' یورو' : fa(String(n).replace(/\B(?=(\d{3})+$)/g, '٬')) + ' تومان';
+const toman = n => fa(String(n).replace(/\B(?=(\d{3})+$)/g, '٬'));
+const money = (n, r) => r === 'world' ? fa(n % 100 ? (n / 100).toFixed(2) : n / 100).replace('.', '٫') + ' یورو' : toman(n) + ' تومان';
 const cost = (parts, r) => PARTS.every(p => parts.includes(p)) ? PAY[r].all : parts.reduce((a, p) => a + PAY[r][p], 0);
 const less = r => PAY[r].analysis + PAY[r].consult + PAY[r].plan - PAY[r].all;
-const REGION = { ir: ['داخلِ ایران', 'به تومان', 'با کارتِ بانکیِ ایرانی، توی درگاهِ زرین‌پال پرداخت می‌کنی.', 'با کارتِ ایرانی'], world: ['خارج از ایران', 'به یورو', 'با کارتِ بین‌المللی، توی درگاهِ <bdi>Mollie</bdi> پرداخت می‌کنی.', 'با کارتِ بین‌المللی'] };
-// which of these parts still have to be paid for: of a story on the server (due), or of the one that is just being told (paid). Where somebody may be in danger, none
+const REGION = { ir: ['داخلِ ایران', 'به تومان', 'مبلغ رو کارت‌به‌کارت می‌کنی، و عکسِ فیشش رو همین‌جا می‌فرستی.', 'کارت‌به‌کارت'], world: ['خارج از ایران', 'به یورو', 'مبلغ رو با پی‌پل می‌فرستی، و عکسِ رسیدش رو همین‌جا می‌ذاری.', 'با پی‌پل'] };
+const howLong = () => PAY && PAY.eta ? ' معمولاً ' + esc(PAY.eta) + ' طول می‌کشه.' : ''; // his own words for how long it takes; nothing is said as long as he has not written any
+const slipOf = b => b.region === 'ir' ? 'فیش' : 'رسید'; // what a bank in Iran gives, and what PayPal shows
+const namesOf = parts => SHOWN.filter(p => (parts || []).includes(p)).map(p => PART_NAME[p]).join('، ');
+// which of these parts still have to be paid for: of a story on the server (due), or of the one that is just being told (paid). Where somebody may be in danger, none;
+// and none for which a receipt is here already
 const inDanger = c => c.risk === 'high' || !!c.quiet || !!c.free || RISKY.test(c.story || '') || WORRY.test(c.story || '');
-const toPay = (c, parts) => !PAY || inDanger(c) ? [] : parts.filter(p => !(c.due || c.paid || []).includes(p));
+const billFor = (c, p) => bills.find(b => b.cid === (c.id || c.cid) && b.parts.includes(p) && (b.state === 'sent' || b.state === 'back'));
+const toPay = (c, parts) => !PAY || inDanger(c) ? [] : parts.filter(p => !(c.due || c.paid || []).includes(p) && !billFor(c, p));
 function setPay(p) { if (JSON.stringify(p || null) === JSON.stringify(PAY)) return; PAY = p || null; LS.set('binesh-pay', PAY); sig = {}; if (['choose', 'pay', 'story', 'analysis', 'consult', 'plan'].includes(S.view)) render(); }
 async function askPrices() { try { setPay((await call('me')).pay); } catch (e) {} }
+function keepBill(b) { bills = bills.filter(x => x.id !== b.id); if (['new', 'sent', 'back'].includes(b.state)) { const { to, ...rest } = b; bills.unshift(rest); } LS.set('binesh-bills', bills); sig = {}; } // where the money goes is never kept here: it may change
 // what lies on the counter: what they picked beside their story, or one more part of a story that is there already
-function bill() {
+function basket() {
   if (!PAY) return null;
   if (S.bill) { const c = getCase(S.bill.cid), parts = c && !c[S.bill.part] ? [S.bill.part] : []; return parts.length ? { parts, body: { id: c.id }, code: '', more: true } : null; }
   const d = S.draft, parts = SHOWN.filter(p => d.picks.includes(p) && !d.paid.includes(p));
   return parts.length && storyReady() ? { parts, body: draftCase(), code: d.pair ? d.pair.code : '', more: false } : null;
 }
-// While they look at the prices the server reads and hears what they told: somebody may be in danger. It only says whether, not why
+// While they look at the prices the server reads and hears what they told: somebody may be in danger, or there may be too little to go on yet. It only says that, not why
 async function careFirst(body) {
-  try { if ((await call('care', { case: body, pairCode: S.draft.pair ? S.draft.pair.code : '' })).care && S.draft.cid === body.id) { S.draft.free = true; if (S.view === 'pay' && !paying) { render(); scrollTo(0, 0); } saveState(); } } catch (e) {}
+  try {
+    const j = await call('care', { case: body, pairCode: S.draft.pair ? S.draft.pair.code : '' });
+    if (S.draft.cid !== body.id || !(j.care || j.thin)) return;
+    if (j.care) S.draft.free = true; else S.draft.thin = true;
+    if (S.view === 'pay' && !S.order && !paying) { render(); scrollTo(0, 0); } saveState();
+  } catch (e) {}
 }
 async function checkout() {
-  const b = bill(); if (!b || paying) return;
-  if (S.draft.free && !b.more) { S.hist = ['tell']; S.view = 'choose'; render(); submitPicks(); return; }
-  const r = region(), say = m => { paying = false; payState = ''; if (S.view === 'pay') { renderPay(); $('#payMsg').textContent = m; } else toast(m); };
-  paying = true; payState = ''; renderPay();
+  const b = basket(); if (!b || paying) return;
+  if (!b.more && S.draft.free) { S.hist = ['tell']; S.view = 'choose'; render(); submitPicks(); return; }
+  if (!b.more && S.draft.thin) { S.hist = []; S.view = 'tell'; render(); scrollTo(0, 0); return; }
+  const r = region(), say = m => { paying = false; if (S.view === 'pay') { renderPay(); $('#payMsg').textContent = m; } else toast(m); };
+  paying = true; renderPay();
   let j; try { j = await call('order', { region: r, parts: b.parts, seen: cost(b.parts, r), case: b.body, pairCode: b.code }); }
   catch (e) {
     if (e && e.code === 'price') await askPrices();
     if (e && e.code === 'pair') S.draft.pair = null;
+    if (e && e.code === 'thin' && !b.more) { paying = false; S.draft.thin = true; render(); scrollTo(0, 0); saveState(); return; }
     say(errText(e)); return;
   }
   let req = false;
-  if (!b.more && S.draft.picks.includes('therapy')) { try { await sendForm(b.body.id); req = true; } catch (e) { if (j.url) { say('فرمِ درمانگر نرفت. یه بارِ دیگه بزن.'); return; } } }
-  if (j.url) { S.order = { id: j.order, cid: b.body.id, req, t0: Date.now() }; saveState(true); location.href = j.url; return; } // the button rests until this page is gone
-  paying = false; arrived(j.case, b.parts, req); // nothing (left) to pay
+  if (!b.more && S.draft.picks.includes('therapy')) { try { await sendForm(b.body.id); req = true; } catch (e) { if (j.bill) { say('فرمِ درمانگر نرفت. یه بارِ دیگه بزن.'); return; } } }
+  paying = false;
+  if (j.bill) openSlip(j.bill, true); else arrived(j.case, b.parts, req); // nothing (left) to pay
 }
-// it is paid, and the work is on its way
+// the work is on its way
 function arrived(c, parts, req) {
-  const draft = S.draft.cid === c.id; S.order = null; S.bill = null; payState = '';
+  const draft = S.draft.cid === c.id; S.order = null; S.bill = null;
   if (draft) S.draft.paid = [...new Set(S.draft.paid.concat(parts))]; else { upsert(Object.assign({}, c, { due: parts.filter(p => !c[p]) })); S.caseId = c.id; }
   S.hist = draft ? ['tell'] : []; S.view = draft ? 'choose' : 'story'; render();
   follow(c, parts, { draft, more: !draft, req: !!req, paid: true, voiced: !!(c.voices || []).length && !hasAny(c) });
 }
-function payIn() { // back from the gateway: which order it is, and whether the gateway says that nothing came of it. The address is clean again at once
-  const q = new URLSearchParams(location.search), id = q.get('pay'); if (!id) return null;
-  try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {}
-  return { id, no: /^NOK$/i.test(q.get('Status') || '') };
+// ---- the page of one order: where the money goes, the receipt, and the waiting ----
+let slip = null, slipSig = '', slipErr = '', sending = false, writeTo = false, payTo = ''; // slip = the order as the server told it, with the card or the link; payTo = where the answer should go
+let shot = null; // the receipt they have picked and not sent yet
+function dropPic() { if (shot && shot.url) URL.revokeObjectURL(shot.url); shot = null; }
+function openSlip(b, shop) { // shop = they come from the prices, and «برگشت» leads back there
+  if (!slip || slip.id !== b.id) { dropPic(); payTo = ''; }
+  slip = b.to || b.state === 'sent' ? b : null; slipErr = ''; writeTo = false; keepBill(b); S.order = { id: b.id, shop: !!shop };
+  if (S.view !== 'pay') go('pay'); else { pushNav(); render(); scrollTo(0, 0); }
+  saveState(true); // they are off to their bank the next moment, and some browsers forget the page meanwhile
+  if (!slip) loadSlip();
 }
-let payAsk = 0;
-// what became of an order. back = they have just come from the gateway: then the page says something in any case
-async function askPaid(id, back, no, n) {
-  const mine = ++payAsk, o = S.order && S.order.id === id ? S.order : null; let j = null, bad = '';
-  try { j = await call('paid', { order: id }); } catch (e) { bad = (e && e.code) || 'server'; }
-  if (mine !== payAsk) return;
-  if (j && j.state === 'paid' && !j.other && j.case) { if (S.pending) { S.order = null; sync().catch(() => {}); return; } arrived(j.case, j.parts, o && o.req); toast('پرداختت رسید.'); return; }
-  const dead = bad === 'order' || (j && (j.state === 'dead' || (no && j.state === 'open')));
-  if (dead) { S.order = null; saveState(); }
-  if (!back) return;
-  if (dead && !bill()) { S.hist = []; S.view = 'home'; payState = ''; render(); toast('پرداخت انجام نشد.'); return; }
-  if (!dead && !(j && j.state === 'paid') && (n || 0) < 4) { setTimeout(() => { if (mine === payAsk) askPaid(id, true, no, (n || 0) + 1); }, 2500); return; } // a bank may take a moment
-  payState = j && j.state === 'paid' ? 'other' : dead ? 'dead' : 'open'; payId = id;
+function closeSlip(view) { S.order = null; slip = null; slipErr = ''; dropPic(); if (view) { S.view = view; render(); scrollTo(0, 0); } }
+async function loadSlip() {
+  const id = S.order && S.order.id; if (!id || sending) return;
+  let j = null, bad = ''; try { j = await call('bill', { order: id }); } catch (e) { bad = (e && e.code) || 'server'; if (bad !== 'order') slipErr = errText(e); }
+  if (!S.order || S.order.id !== id || sending) return;
+  if (bad && bad !== 'order') { if (S.view === 'pay') renderPay(); return; }
+  if (bad || j.bill.state === 'dead' || (!j.bill.to && j.bill.state === 'new')) { bills = bills.filter(b => b.id !== id); LS.set('binesh-bills', bills); sig = {}; closeSlip(S.view === 'pay' ? (storyReady() ? 'choose' : 'archive') : ''); if (!bad) askPrices(); return; } // it is gone, or nothing costs anything any more
+  slipErr = ''; slip = j.bill; keepBill(slip);
+  if (slip.state === 'paid') {
+    if (!receipts.some(x => x.receipt === slip.tag)) { receipts.unshift({ cid: slip.cid, at: Date.now(), parts: slip.parts, region: slip.region, amount: slip.amount, receipt: slip.tag }); LS.set('binesh-receipts', receipts); } // the story shows it right away
+    accepted(j.case, slip.parts); return;
+  }
+  if (S.view === 'pay') renderPay();
+}
+function accepted(c, parts) { // his yes has come while they were looking
+  closeSlip(''); S.hist = ['archive'];
+  if (!c) { S.view = 'archive'; render(); sync().catch(() => {}); return; }
+  upsert(c); S.caseId = c.id;
+  if (parts.some(p => c[p])) { S.view = firstView(c, parts); render(); scrollTo(0, 0); toast('پرداختت تأیید شد؛ اینم جوابت.'); return; }
+  S.view = 'story'; render(); if (making(c)) follow(c, parts, { more: true, paid: true }); else sync().catch(() => {});
+}
+// A picture is made smaller before it goes: it is there sooner, and what a phone writes into a photo (where it was taken) stays behind
+async function pickProof(f) {
+  if (!f || sending) return;
+  const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''), max = 8 * 1024 * 1024; let blob = f, seen = '';
+  if (!isPdf) {
+    try {
+      const u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode();
+      const k = Math.min(1, 2200 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .84)) || f; seen = URL.createObjectURL(blob);
+    } catch (e) { if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { toast(errText({ code: 'picture' })); return; } seen = URL.createObjectURL(f); blob = f; }
+  }
+  if (blob.size > max) { toast(errText({ code: 'picture_big' })); return; }
+  dropPic(); shot = { id: newId(), blob, url: seen, pdf: isPdf }; if (S.view !== 'pay' || !S.order) { dropPic(); return; } renderPay();
+  const e = $('.send'); if (e) e.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); // it lies under the button otherwise, and the question under it is easily missed
+}
+async function sendProof() {
+  if (sending || !slip) return;
+  if (!shot) { $('#proofIn').click(); return; }
+  const id = slip.id, msg = m => { const e = $('#payMsg'); if (e) e.textContent = m; }; sending = true; renderPay(); msg('');
+  try {
+    const fd = new FormData(); fd.append('token', TOKEN); fd.append('order', id); if (payTo.trim() || !slip.told) fd.append('contact', payTo.trim()); fd.append('file', shot.blob, shot.pdf ? 'receipt.pdf' : 'receipt.jpg');
+    const res = await sendFile(fd, u => { const b = $('#proofGo'); if (b) b.textContent = 'داره میره… ' + fa(Math.round(u * 100)) + '٪'; }), j = res.j;
+    if (!res.ok || !j || j.error || !j.bill) throw { code: (j && j.error) || 'http_' + res.status };
+    sending = false; dropPic(); payTo = ''; slip = j.bill; keepBill(slip);
+  } catch (e) { sending = false; if (S.view === 'pay') { renderPay(); msg(errText(e)); } else toast(errText(e)); return; }
+  S.await = S.await.filter(w => w.cid !== slip.cid || !slip.parts.some(p => w.parts.includes(p))).concat({ cid: slip.cid, parts: slip.parts });
+  if (S.draft.cid === slip.cid) { keepShape(slip.cid, draftShape()); S.draft = blankDraft(); } // the story has left this table: it waits in the archive, and the next one starts from nothing
+  S.bill = null; S.hist = []; S.order = { id, shop: false }; saveState(true);
+  if (slip.state === 'paid') { loadSlip(); return; }
   if (S.view === 'pay') { render(); scrollTo(0, 0); }
+  sync().catch(() => {});
 }
-let payId = ''; // the order the button «دوباره نگاه کن» asks about
+async function saveTo() { // where the answer should go, given after the receipt
+  const v = payTo.trim(), b = $('#payToGo'); if (!v || !slip) { const i = $('#payTo'); if (i) i.focus(); return; }
+  b.disabled = true;
+  try { slip = (await call('tell', { order: slip.id, contact: v })).bill; keepBill(slip); writeTo = false; payTo = ''; renderPay(); toast('ثبت شد.'); } catch (e) { b.disabled = false; toast(errText(e)); }
+}
+const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8.500C9 7.700 9.700 7 10.500 7H18.500C19.300 7 20 7.700 20 8.500V18.500C20 19.300 19.300 20 18.500 20H10.500C9.700 20 9 19.300 9 18.500ZM6 16.500H5.500C4.700 16.500 4 15.800 4 15V5C4 4.200 4.700 3.500 5.500 3.500H13.500C14.300 3.500 15 4.200 15 5V5.200"/></svg>', TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+const scene = (r, box) => '<svg viewBox="' + (box || '0 0 354 200') + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + (((window.AZNO_ART || {}).scene || {})[r] || '') + '</svg>';
+const drawn = k => '<svg class="mo" viewBox="0 0 160 130" aria-hidden="true">' + (((window.AZNO_ART || {}).art || {})[k] || '') + '</svg>';
+const toField = go => '<input dir="auto" class="field" id="payTo" autocomplete="off" maxlength="120" placeholder="شماره‌ی واتس‌اپ یا ایمیلت" aria-label="شماره‌ی واتس‌اپ یا ایمیلت" value="' + esc(payTo) + '">' + (go ? '<button class="btn sm" type="button" id="payToGo">ثبت</button>' : '');
+function renderSlip() {
+  const o = slip && slip.id === S.order.id ? slip : null, st = o ? o.state : '', now = JSON.stringify([S.order.id, o, slipErr, shot && shot.id, sending, writeTo, AC.on, PAY && PAY.eta]);
+  if (slipSig === now) return; slipSig = now; // a field that is being filled in stays as it is
+  const ir = !!o && o.region === 'ir', to = (o && o.to) || {}, name = o ? slipOf(o) + 'ت' : '';
+  const card = st === 'new' || st === 'back'; $('#v-pay .cover').classList.add('open'); $('#v-pay .cover').classList.toggle('bare', !card); $('#gates').hidden = true; $('#slip').hidden = !card;
+  $('#payT').textContent = st === 'sent' ? (ir ? 'فیشت رسید' : 'رسیدت رو گرفتیم') : st === 'back' ? name + ' تأیید نشد' : !o ? 'پرداخت' : ir ? 'کارت‌به‌کارت' : 'پرداخت با پی‌پل';
+  $('#payLead').hidden = false;
+  $('#payLead').innerHTML = st === 'sent' ? 'تأیید که شد، جوابت آماده میشه.' + howLong() : st === 'back' ? esc(o.note) : !o ? slipErr || 'یه لحظه…' : ir ? 'این مبلغ رو به کارتِ زیر بزن، بعد فیشش رو بفرست.' : 'این مبلغ رو با پی‌پل بفرست، بعد رسیدش رو بذار اینجا.';
+  if (!o) { $('#payBody').innerHTML = slipErr ? '<div class="dock"><button class="btn" type="button" id="slipAgain">دوباره امتحان کن</button></div>' : ''; return; }
+  if (st === 'sent') {
+    $('#payBody').innerHTML = '<div class="band"><h2>چطور پیش میره؟</h2><ol class="trail"><li><i>' + TICK + '</i>' + (ir ? 'فیشت رسید' : 'گرفتیمش') + '<u></u></li><li><i>' + fa(2) + '</i>چکش می‌کنیم</li><li><i>' + fa(3) + '</i>جوابت میاد</li></ol></div>'
+      + '<div class="sec"><h2>جوابت کجا میاد؟</h2><p>' + (AC.on ? 'توی «مسیرِ من»، روی هر گوشی که با ایمیلت بازش کنی' : 'توی «مسیرِ من»، روی همین گوشی و همین مرورگر') + (o.told ? '. برات هم می‌فرستیمش.' : '. اگه بخوای، برات هم می‌فرستیمش:') + '</p>'
+      + (!o.told || writeTo ? '<div class="prow">' + toField(true) + '</div>' : '<div class="links"><button class="linkish" type="button" id="payToNew">یه جای دیگه بفرستینش</button></div>') + '</div>'
+      + '<div class="sec"><h2>سفارشت</h2><dl class="bill"><div><dt>' + esc(namesOf(o.parts)) + '<small>شماره‌ی سفارش <bdi class="ltr">' + esc(o.tag) + '</bdi></small></dt><dd>' + money(o.amount, o.region) + '</dd></div></dl></div>'
+      + '<p class="hint" style="margin-top:22px">عکسِ اشتباهی فرستادی؟ <button class="linkish tiny" type="button" id="payRe">یکی دیگه بفرست</button><br>سؤالی داشتی، با شماره‌ی سفارشت از طریقِ ' + mailLink() + ' بهمون بگو.</p>'
+      + '<input class="vh" type="file" id="proofIn" accept="image/*,application/pdf" tabindex="-1" aria-hidden="true"><div class="msg" id="payMsg" role="alert"></div><div style="height:calc(120px + env(safe-area-inset-bottom))"></div>';
+    return;
+  }
+  const put = (v, t) => '<button class="put" type="button" data-put="' + esc(v) + '">' + COPY + '<span>' + t + '</span></button>', cents = o.amount / 100;
+  $('#slip').innerHTML = '<div class="slip">' + scene(o.region, '0 47 354 108') + '<p class="sum"><b>' + money(o.amount, o.region) + '</b>' + (ir ? '<small>' + toman(o.amount * 10) + ' ریال</small>' : '<small>با پی‌پل</small>') + '</p>'
+    + (ir ? '<p class="no" dir="ltr">' + fa(String(to.card || '').replace(/(\d{4})(?=\d)/g, '$1 ')) + '</p><p class="who">به نامِ ' + esc(to.name) + '</p>' : '<p class="no ltr" dir="ltr">' + esc(String(to.link || '').replace(/^https:\/\/(www\.)?/, '').replace(/(paypal\.me\/[^/]+).*/i, '$1').slice(0, 34)) + '</p>') + '</div>'
+    + '<div class="puts">' + (ir ? put(to.card, 'کپیِ شماره کارت') + put(o.amount * 10, 'کپیِ مبلغ به ریال') : '<a class="put on" href="' + esc(to.link) + '" target="_blank" rel="noopener">باز کردنِ پی‌پل</a>' + (to.filled ? '' : put(cents, 'کپیِ مبلغ'))) + '</div>';
+  $('#payBody').innerHTML = '<div class="sec send"><h2>' + name + ' رو بفرست</h2><label class="drop' + (shot ? ' on' : '') + '"><input class="vh" type="file" id="proofIn" accept="image/*,application/pdf"' + (sending ? ' disabled' : '') + '>'
+    + (shot ? (shot.pdf ? '<i class="thumb">PDF</i>' : '<i class="thumb"><img alt="" src="' + esc(shot.url) + '"></i>') + '<span><b>آماده‌ی فرستادنه</b><small>برای عوض کردنش، بزن</small></span>' : '<i class="pic">' + drawn('slip') + '</i><span><b>عکس یا اسکرین‌شاتش رو انتخاب کن</b><small>PDF هم میشه</small></span>') + '</label>'
+    + '<p class="hint">فقط ما می‌بینیمش، و بعد از بررسی، پاکش می‌کنیم.' + (st === 'back' ? '<br>فکر می‌کنی اشتباهی شده؟ با شماره‌ی سفارشت، <bdi class="ltr">' + esc(o.tag) + '</bdi>، از طریقِ ' + mailLink() + ' بهمون بگو.' : '') + '</p></div>'
+    + (o.told ? '' : '<div class="sec"><h2>جوابت رو کجا بفرستیم؟</h2>' + toField(false) + '<p class="hint" style="margin-top:12px">اختیاریه. ' + (AC.on ? 'جوابت توی «مسیرِ من» هم میاد.' : 'اگه خالی بذاری، جوابت فقط روی همین گوشی و همین مرورگر، توی «مسیرِ من» میاد.') + '</p></div>')
+    + '<div class="msg" id="payMsg" role="alert"></div><div class="dock"><button class="btn" type="button" id="proofGo"' + (sending ? ' disabled' : '') + '>' + (sending ? 'داره میره…' : shot ? 'فرستادنِ ' + slipOf(o) : 'انتخابِ ' + slipOf(o)) + '</button></div>';
+}
 function renderPay() {
-  const b = payState === 'other' || payState === 'checking' ? null : bill(), r = region(), free = !!b && !b.more && S.draft.free, shop = !!b && !free;
-  if (!b && !['other', 'checking', 'open'].includes(payState)) { S.view = S.bill ? 'archive' : storyReady() ? 'choose' : 'tell'; S.bill = null; render(); return; }
-  $('#payT').textContent = free ? 'لازم نیست پرداخت کنی' : payState === 'other' ? 'پرداختت رسید' : 'پرداخت';
-  $('#payLead').textContent = payState === 'checking' ? 'دارم پرداختت رو چک می‌کنم. چند لحظه صبر کن.' : shop ? 'یه قدم مونده تا جوابت. درگاهت رو انتخاب کن.' : ''; $('#payLead').hidden = !$('#payLead').textContent;
-  const gt = $('#gates'), was = gt.querySelector('[aria-checked=true]'); $('#v-pay .cover').classList.toggle('open', shop); gt.hidden = !shop; if (!shop) gt.classList.remove('swap');
-  if (!gt.firstElementChild) gt.innerHTML = ['ir', 'world'].map(k => '<button class="gt" type="button" role="radio" data-region="' + k + '"><svg viewBox="0 0 354 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + (((window.AZNO_ART || {}).scene || {})[k] || '') + '</svg><span class="gn"><b>' + REGION[k][0] + '</b><small>' + REGION[k][1] + '، ' + REGION[k][3] + '</small><small class="sh">' + REGION[k][1] + '</small></span><i class="ck" aria-hidden="true"></i></button>').join('');
+  if (S.order) { renderSlip(); return; }
+  slipSig = '';
+  const b = basket(), r = region(), free = !!b && !b.more && S.draft.free, thin = !!b && !b.more && !free && S.draft.thin, shop = !!b && !free && !thin;
+  if (!b) { S.view = S.bill ? 'archive' : storyReady() ? 'choose' : 'tell'; S.bill = null; render(); return; }
+  $('#slip').hidden = true;
+  $('#payT').textContent = free ? 'لازم نیست پرداخت کنی' : thin ? 'یه‌کم بیشتر بگو' : 'پرداخت';
+  $('#payLead').textContent = shop ? 'یه قدم مونده تا جوابت. روشِ پرداختت رو انتخاب کن.' : ''; $('#payLead').hidden = !shop;
+  const gt = $('#gates'), was = gt.querySelector('[aria-checked=true]'); $('#v-pay .cover').classList.remove('bare'); $('#v-pay .cover').classList.toggle('open', shop); gt.hidden = !shop; if (!shop) gt.classList.remove('swap');
+  if (!gt.firstElementChild) gt.innerHTML = ['ir', 'world'].map(k => '<button class="gt" type="button" role="radio" data-region="' + k + '">' + scene(k) + '<span class="gn"><b>' + REGION[k][0] + '</b><small>' + REGION[k][1] + '، ' + REGION[k][3] + '</small><small class="sh">' + REGION[k][1] + '</small></span><i class="ck" aria-hidden="true"></i></button>').join('');
   if (was && was.dataset.region !== r && gt.offsetWidth) { gt.classList.remove('swap'); void gt.offsetWidth; gt.classList.add('swap'); setTimeout(() => gt.classList.remove('swap'), 700); }
   for (const d of $$('.gt')) d.setAttribute('aria-checked', d.dataset.region === r ? 'true' : 'false');
-  const note = payState === 'dead' ? 'پرداخت انجام نشد. اگه پولی از حسابت کم شده، از طریقِ ' + mailLink() + ' بهمون خبر بده.' : payState === 'open' ? 'پرداختت هنوز تأیید نشده. اگه پول از حسابت کم شده، لازم نیست دوباره پرداخت کنی. <button class="linkish" type="button" data-again="1">دوباره نگاه کن</button>' : '';
-  let h = note && '<div class="note">' + note + '</div>';
-  if (payState === 'other') h += '<p class="pull">جوابت داره آماده میشه. برگرد به همون گوشی و مرورگری که روایتت رو توش گفتی، و «مسیرِ من» رو باز کن.</p>';
+  let h = '';
   if (free) h += safeNote() + '<p class="pull" style="margin-top:30px">جوابت رو بدونِ پرداخت می‌گیری.</p><div class="dock"><button class="btn" type="button" id="payGo">ادامه</button></div>';
+  if (thin) h += '<p class="pull">برای یه جوابِ درست، هنوز کم گفتی. قبل از پرداخت، چند خطِ دیگه هم بگو: چی شده، از کِی شروع شده، و چه حسی داری؟</p><div class="dock"><button class="btn" type="button" id="payGo">ادامه‌ی روایتم</button></div>';
   if (shop) {
     const total = cost(b.parts, r), all = PARTS.every(p => b.parts.includes(p)), row = (t, v, k) => '<div' + (k ? ' class="' + k + '"' : '') + '><dt>' + t + '</dt><dd>' + v + '</dd></div>', form = !b.more && S.draft.picks.includes('therapy');
     h += '<div class="band"><h2>چرا تعرفه‌ها متفاوته؟</h2><p>می‌دونیم شرایطِ اقتصادی همه‌جا یکی نیست. برای همین، تعرفه‌ها رو با هر منطقه هماهنگ کردیم <bdi>(PPP)</bdi>، تا هر جا که هستی، «از نو» با همین کیفیت کنارت بمونه.</p></div>'
       + '<div class="sec"><h2>انتخابت</h2><dl class="bill">' + b.parts.map(p => row(PART_NAME[p], money(PAY[r][p], r))).join('') + (form ? row(PART_NAME.therapy, 'فرمش رایگانه') : '')
       + (all ? row('<mark>هر سه با هم</mark>', money(less(r), r) + ' کمتر') : '') + (b.parts.length > 1 ? row('جمع', money(total, r), 'sum') : '') + '</dl>'
       + (all || b.more ? '' : '<div class="tip"><i aria-hidden="true"></i><p>اگه هر سه رو با هم انتخاب کنی، از قیمتِ کلی <b>' + money(less(r), r) + '</b> کم میشه. <button class="linkish" type="button" data-all="1">هر سه رو می‌خوام</button></p></div>') + '</div>'
-      + '<p class="hint">' + REGION[r][2] + ' شماره‌ی کارتت به دستِ ما نمی‌رسه. بعدش برمی‌گردی همین‌جا، و جوابت آماده میشه.</p>'
-      + '<div class="msg" id="payMsg" role="alert"></div><div class="dock"><button class="btn" type="button" id="payGo"' + (paying ? ' disabled' : '') + '>' + (paying ? 'میریم به درگاه…' : 'پرداختِ ' + money(total, r)) + '</button></div>';
+      + '<p class="hint">' + REGION[r][2] + ' تأیید که شد، جوابت آماده میشه.' + howLong() + '</p>'
+      + '<div class="msg" id="payMsg" role="alert"></div><div class="dock"><button class="btn" type="button" id="payGo"' + (paying ? ' disabled' : '') + '>' + (paying ? 'یه لحظه…' : 'پرداختِ ' + money(total, r)) + '</button></div>';
   }
   $('#payBody').innerHTML = h;
+}
+const hasCome = w => { const c = getCase(w.cid); return !!c && !making(c) && w.parts.some(p => c[p]); }; // an answer they are waiting for is there
+const billName = b => slipOf(b) + 'ت ' + ({ sent: 'داره چک میشه', back: 'تأیید نشد' }[b.state] || 'رو هنوز نفرستادی');
+// what waits for them, as rows on top of the first page and of the archive
+function billRows(all) {
+  const ready = S.await.filter(hasCome).map(w => lrow('data-case="' + esc(w.cid) + '" data-to="' + firstView(getCase(w.cid), w.parts) + '"', 'جوابت آماده‌ست', 'بزن تا ببینیش', mark(w.cid)));
+  const run = cases.filter(c => making(c) && !(S.pending && S.pending.id === c.id)).map(c => lrow('data-making="' + esc(c.id) + '"', 'جوابت داره آماده میشه', 'بزن تا ببینی کجاست', mark(c.id)));
+  const few = cases.filter(needsWords).map(c => lrow('data-open="' + c.due[0] + '" data-case="' + esc(c.id) + '"', 'یه‌کم بیشتر بگو', 'پرداختت سرِ جاشه؛ بزن تا ادامه بدی', mark(c.id)));
+  return ready.concat(run, few, bills.filter(b => b.state === 'back' || all || mineNow(b)).map(b => lrow('data-bill="' + esc(b.id) + '"', billName(b), { sent: 'تأیید که شد، جوابت میاد', back: 'بزن تا ببینی چرا، و یکی دیگه بفرستی' }[b.state] || money(b.amount, b.region) + '؛ بزن تا ادامه بدی', mark(b.cid)))).join('');
+}
+// Paid, but what they had told was too little, or their voice could not be heard: the story lies on the table once more, and a few words are added without paying again
+const needsWords = c => (c.due || []).length > 0 && !hasAny(c) && !!c.job && ['thin', 'short', 'unheard', 'voice_off'].includes(c.job.code);
+function retell(c, auto) { // auto = nobody tapped: then another story that is just being told stays where it is
+  const say = 'پرداختت سرِ جاشه. ' + errText({ code: c.job.code }), other = begun() && S.draft.cid !== c.id;
+  if (other && auto) { S.caseId = c.id; S.hist = ['archive']; S.view = 'story'; sig = {}; render(); scrollTo(0, 0); toast(say); return; }
+  if (other && !sure('retell', 'روایتی که داری می‌نویسی، پاک میشه. اگه اشکالی نداره، یه بارِ دیگه بزن.')) return;
+  if (S.draft.cid !== c.id) S.draft = Object.assign(blankDraft(), { story: c.story || '', voices: (c.voices || []).map(path => ({ id: newId(), target: 'story', dur: 0, path, state: 'saved', lv: [] })), cid: c.id, picks: c.due.slice(), paid: c.due.slice(), pair: c.pair && c.pair.role === 'b' ? { code: c.pair.code, role: 'b', topic: '', on: true } : null });
+  S.hist = []; S.view = 'tell'; sig = {}; render(); scrollTo(0, 0); toast(say); saveState();
 }
 const mailLink = () => HELP.mail ? '<a class="ltr" href="mailto:' + esc(HELP.mail) + '">' + esc(HELP.mail) + '</a>' : '«ارتباط با ما»';
 
@@ -1716,6 +1857,21 @@ function linkIn() { // the code in the address; '' when it was cut off on the wa
   const m = location.hash.match(/^#BN-?([0-9A-Z]{6})/i), code = m && normCode('BN-' + m[1]);
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
   return code || '';
+}
+// The link that goes out with an answer (…/#AZ-…): it opens the answer in whatever browser it is tapped in. The key behind the # leaves the address bar at once
+let opening = false, linkDead = false;
+function keyIn() {
+  const m = location.hash.match(/^#AZ-?([0-9A-Z]*)/i); if (!m) return null;
+  try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+  return m[1].toUpperCase();
+}
+async function openKey(key) {
+  for (const s of ['#consent', '#wipeSheet', '#askSheet']) $(s).hidden = true;
+  if (S.pending) { S.pending.wait = false; hideBusy(); }
+  opening = true; linkDead = false; S.caseId = null; S.hist = []; S.view = 'story'; render(); scrollTo(0, 0);
+  try { const j = await call('open', { key }); opening = false; upsert(j.case); S.caseId = j.case.id; if (S.view === 'story') { S.hist = ['archive']; S.view = firstView(j.case); } }
+  catch (e) { opening = false; linkDead = e && e.code === 'link'; if (!linkDead) toast(errText(e)); }
+  render(); scrollTo(0, 0);
 }
 function openLink(code, replace) {
   for (const s of ['#consent', '#wipeSheet', '#askSheet']) $(s).hidden = true;
@@ -1797,7 +1953,7 @@ const LEVEL_FA = { self: 'خودیاری کافیه', guided: 'خودیاری + 
 async function adminLoad() {
   if (!admin.key) { sig.admin = ''; renderAdmin(); return; }
   admin.loading = true; admin.err = ''; renderAdmin();
-  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; admin.orders = j.orders || []; }
+  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; admin.checks = j.checks || []; admin.orders = j.orders || []; admin.pay = j.pay || null; admin.short = !!j.short; admin.mail = !!j.mail; }
   catch (e) {
     if (e && e.code === 'admin') { admin.key = ''; LS.del('binesh-admin'); admin.err = 'رمز درست نیست.'; }
     else admin.err = errText(e);
@@ -1819,7 +1975,7 @@ async function wipe() {
 }
 function forget(why) { // this phone starts again as a new one
   recStop(false); raws.clear();
-  clearTimeout(saveT); ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes', 'binesh-mail', 'binesh-receipts'].forEach(k => LS.del(k));
+  clearTimeout(saveT); ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes', 'binesh-mail', 'binesh-receipts', 'binesh-bills'].forEach(k => LS.del(k));
   try { sessionStorage.setItem('binesh-wiped', why); } catch (e) {}
   location.replace(location.pathname + location.search);
 }
@@ -1836,14 +1992,17 @@ function setAC(j) {
 let asked = 0, synced = 0, named = 0;
 async function sync() {
   const n = ++asked, j = await call('cases'); if (n !== asked) return;
-  const before = AC.phones, gone = setAC(j); synced = Date.now();
+  const before = AC.phones, gone = setAC(j), had = S.await.filter(hasCome); synced = Date.now();
+  if (Array.isArray(j.bills)) { bills = j.bills; LS.set('binesh-bills', bills); }
   cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(holds)); saveCases();
   if (Array.isArray(j.receipts)) { receipts = j.receipts; LS.set('binesh-receipts', receipts); }
   if (Array.isArray(j.forms)) { forms = j.forms; LS.set('binesh-forms', forms); for (const f of forms) markRequested(f.caseId); }
-  if (!hasConsent() && filled()) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it
+  if (!hasConsent() && (forms.length || cases.some(c => holds(c) && !/^k[0-9a-f]{22}$/.test(c.id)))) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it, except an answer that came by a link (its id begins with k): somebody else may have opened that one
   if (gone) { toast('مسیرت دیگه روی این گوشی باز نیست؛ با ایمیلت، دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
   if (AC.on && before && AC.phones > before) toast('مسیرت روی یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ «مسیرِ من» بیرونش کن.');
+  const came = S.await.filter(w => !had.includes(w) && hasCome(w)); S.await = S.await.filter(w => getCase(w.cid) || bills.some(b => b.cid === w.cid));
   sig = {}; render();
+  if (came.length && !S.pending && S.view !== 'pay') toast('جوابت آماده‌ست؛ از «مسیرِ من» بازش کن.');
   if (named < 2 && cases.some(c => !c.dest && !c.quiet && c.risk !== 'high')) { named++; setTimeout(() => sync().catch(() => {}), 9000); } // older stories have no name for their way yet; the server is just finding one
 }
 let mailBusy = false, mailT = 0;
@@ -1927,6 +2086,7 @@ function go(view, replace) {
   if (view === 'admin') adminLoad();
 }
 function back() {
+  if (S.view === 'pay' && S.order) { const shop = S.order.shop && !!basket(); closeSlip(''); if (!shop) { S.bill = null; S.view = S.hist.pop() || 'archive'; } render(); scrollTo(0, 0); return; } // from the card number back to the prices
   S.view = S.hist.pop() || ({ choose: 'tell', pay: S.bill ? 'archive' : 'choose' }[S.view] || 'home'); render(); scrollTo(0, 0);
 }
 function toChoose() {
@@ -1951,11 +2111,12 @@ const grow = t => { // as tall as its words; on «روایتِ من» never so t
 };
 function render() {
   if (S.view === 'plan' && !cases.some(c => c.plan)) S.view = 'archive';
-  const v = S.view;
+  const v = S.view; if (v !== 'pay' && S.order) closeSlip('');
+  if (S.await.length && ['analysis', 'consult', 'plan', 'story'].includes(v)) S.await = S.await.filter(w => w.cid !== S.caseId || !hasCome(w) || (v !== 'story' && !w.parts.includes(v))); // they have seen it
   const came = document.body.dataset.view !== v;
   for (const s of $$('.view')) s.hidden = s.id !== 'v-' + v;
   document.body.dataset.view = v; document.body.classList.toggle('night', v === 'session' || v === 'team');
-  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', tell: 'tell', choose: 'tell', pay: S.bill ? 'archive' : 'tell', contact: 'contact', team: 'contact' }[v === 'session' ? S.hist[S.hist.length - 1] : v] || 'home'; // the form belongs to the page it was opened from
+  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', tell: 'tell', choose: 'tell', pay: S.bill || (S.order && !S.order.shop) ? 'archive' : 'tell', contact: 'contact', team: 'contact' }[v === 'session' ? S.hist[S.hist.length - 1] : v] || 'home'; // the form belongs to the page it was opened from
   for (const b of $$('.tab')) { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   $('#backBtn').hidden = !(['choose', 'pay', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'team', 'admin'].includes(v) || (['plan', 'archive', 'contact'].includes(v) && S.hist.length));
   if (v !== 'tell') linkSays = '';
@@ -1985,16 +2146,16 @@ const planCase = () => getCase(S.caseId) && getCase(S.caseId).plan ? getCase(S.c
 const lrow = (attrs, title, sub, mk) => '<button class="lrow' + (mk ? ' m' : '') + '" type="button" ' + attrs + '>' + (mk || '') + '<span class="lt">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>';
 // a page: its title on lapis, its text on paper
 const spread = o => '<div class="cover' + (o.art ? ' drawn' : o.pic ? ' pic' : '') + '"><div class="in">' + (o.eye ? '<p class="eyebrow">' + o.eye + '</p>' : '') + '<h1 class="atitle' + (o.kind ? ' kind' : '') + '">' + o.title + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + (o.art || o.pic || '<i class="at" data-iris="whole"></i>') + '</div></div><div class="page"><div class="in">' + o.body + '</div></div>';
-const lost = t => spread({ title: t, body: '<button class="btn" type="button" data-tab="home">صفحه‌ی اول</button>' });
+const lost = (t, h) => spread({ title: t, body: (h || '') + '<button class="btn" type="button" data-tab="home">صفحه‌ی اول</button>' });
 function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', fetching === id ? 'داره باز میشه…' : 'طرفِ مقابلت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
 }
 const waitRow = () => S.pending ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(S.pending.id)) : '';
 function renderHome() {
-  const p = S.pending, d = S.draft, s = JSON.stringify([[...pairReady], cases.length, p && p.id]);
+  const p = S.pending, d = S.draft, s = JSON.stringify([[...pairReady], cases.length, p && p.id, bills, S.await, cases.filter(making).length]);
   if (sig.home !== s) {
     sig.home = s;
-    const h = readyRows() + waitRow();
+    const h = readyRows() + billRows(true) + waitRow();
     $('#homeExtra').innerHTML = h && '<div class="rows">' + h + '</div>'; $('#homeExtra').hidden = !h; $('#v-home .hero').classList.toggle('again', !!h);
   }
   $('#toTell').textContent = begun() ? 'ادامه‌ی روایتت' : 'روایتت رو بگو';
@@ -2038,7 +2199,11 @@ const ABOUT = {
 };
 const aim = (c, p) => { if (c.risk === 'high' || c.quiet) return ''; const [what, goal] = ABOUT[p](c); return what + '<span class="goal"><i>هدف:</i> ' + goal + '</span>'; };
 const partName = (c, p) => c.couple && p === 'analysis' ? 'تحلیلِ دونفره' : PART_NAME[p];
-const partRow = (c, p) => lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', partName(c, p), c[p] ? PART_READY[p] : (c.due || []).includes(p) ? 'پرداختش انجام شده؛ بزن تا آماده بشه' : PART_WHAT[p] + (toPay(c, [p]).length ? '؛ <b>' + money(PAY[region()][p], region()) + '</b>' : ''));
+const partRow = (c, p) => {
+  const b = !c[p] && billFor(c, p); if (b) return lrow('data-bill="' + esc(b.id) + '"', partName(c, p), billName(b) + (b.state === 'sent' ? '؛ تأیید که شد، آماده میشه' : '؛ بزن تا ببینی چرا'));
+  if (!c[p] && making(c) && c.job.parts.includes(p)) return lrow('data-making="' + esc(c.id) + '"', partName(c, p), 'داره آماده میشه؛ بزن تا ببینی کجاست');
+  return lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', partName(c, p), c[p] ? PART_READY[p] : (c.due || []).includes(p) ? (needsWords(c) ? 'پرداختش انجام شده؛ یه‌کم بیشتر بگو تا آماده بشه' : 'پرداختش انجام شده؛ بزن تا آماده بشه') : PART_WHAT[p] + (toPay(c, [p]).length ? '؛ <b>' + money(PAY[region()][p], region()) + '</b>' : ''));
+};
 const therapyRow = (c, note) => lrow('data-open="therapy" data-case="' + esc(c.id) + '"', PART_NAME.therapy, requested.has(c.id) ? 'فرمِت رسیده؛ برای هماهنگی، بهت پیام میدیم'
   : urgent(c) ? 'برای این موضوع، قدمِ بعدیِ درست، حرف زدن با درمانگره' : esc(note || 'جلسه با درمانگرِ مناسبِ تو'));
 function moreOptions(c, curPart, therapyNote) {
@@ -2119,15 +2284,16 @@ const chip = (attrs, tone, label) => '<button class="chip" type="button" data-to
 function arCase(c) {
   const id = esc(c.id), f = formOf(c.id);
   const chips = SHOWN.filter(p => c[p]).map(p => chip('data-case="' + id + '" data-to="' + p + '"', p, partName(c, p))).join('') + (c.due || []).map(p => chip('data-open="' + p + '" data-case="' + id + '"', p, PART_NAME[p] + '، پرداخت شده')).join('')
+    + bills.filter(b => b.cid === c.id && !mineNow(b)).map(b => chip('data-bill="' + esc(b.id) + '"', b.parts[0], billName(b))).join('') + (making(c) && !(S.pending && S.pending.id === c.id) ? chip('data-making="' + id + '"', c.job.parts[0], 'داره آماده میشه') : '')
     + (f ? chip('data-form="' + esc(f.id) + '"', 'therapy', 'فرمِ درمانگر') : requested.has(c.id) ? chip('data-story="' + id + '"', 'therapy', 'فرمِ درمانگر') : '');
   return '<div class="ar">' + lrow('data-story="' + id + '"', esc(rowTitle(c)), esc(day(c.createdAt)) + (c.couple ? '، نتیجه‌ی دونفره' : ''), mark(c.id)) + '<div class="chips">' + chips + '</div></div>';
 }
 function renderArchive() {
   const p = S.pending, mine = cases.filter(holds), alone = forms.filter(f => !holds(getCase(f.caseId)));
-  const s = JSON.stringify([mine, forms.map(f => f.id), [...pairReady], requested.size, p && p.id, AC]);
+  const s = JSON.stringify([mine, forms.map(f => f.id), [...pairReady], requested.size, p && p.id, AC, bills, S.await]);
   if (sig.ar === s) return; sig.ar = s;
   const list = mine.map(c => ({ t: c.createdAt || 0, h: arCase(c) })).concat(alone.map(f => ({ t: f.at || 0, h: '<div class="ar plain">' + lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', esc(day(f.at)) + '؛ فرستاده شد', mark(f.id)) + '</div>' }))).sort((a, b) => b.t - a.t);
-  const top = readyRows() + waitRow(), pl = mine.find(c => c.plan);
+  const top = readyRows() + billRows(false) + waitRow(), pl = mine.find(c => c.plan);
   let h = top && '<div class="rows">' + top + '</div>';
   if (pl) { const n = pl.plan.exercises.length, k = Object.values(pl.logs || {}).reduce((a, l) => a + l.length, 0); h += '<button class="svc bar" type="button" data-case="' + esc(pl.id) + '" data-to="plan"' + (top ? ' style="margin-top:24px"' : '') + '><b>تمرینام</b><span>' + fa(n) + ' تا تمرینِ مخصوصِ خودت' + (k ? '؛ تا حالا ' + fa(k) + ' بار انجامشون دادی' : '') + '</span>' + CHEV
     + '<span class="way" aria-hidden="true">' + pl.plan.exercises.map(x => '<i' + (((pl.logs || {})[x.id] || []).length ? ' class="on"' : '') + '>' + drawingOf(pl, x) + '</i>').join('') + '</span></button>'; }
@@ -2145,9 +2311,10 @@ function arFoot(has) {
   return '<div class="box"><h2>مسیرت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. به ایمیلت وصلش کن، تا جاهای دیگه هم با یه کد باز بشه.</p><button class="btn ghost" type="button" style="margin-top:16px" data-go="mail">به ایمیلم وصلش کن</button></div><div class="links" style="margin-top:22px">' + erase + '</div>';
 }
 function renderStory() {
-  const c = getCase(S.caseId), bills = receipts.filter(x => x.cid === S.caseId), s = JSON.stringify([c, requested.has(S.caseId), forms.length, bills]);
+  const c = getCase(S.caseId), paid = receipts.filter(x => x.cid === S.caseId), s = JSON.stringify([c, requested.has(S.caseId), forms.length, paid, bills, opening]);
   if (sig.st === s) return; sig.st = s;
-  if (!c) { $('#stBody').innerHTML = lost('این ماجرا پیدا نشد.'); return; }
+  if (opening) { $('#stBody').innerHTML = spread({ title: 'دارم جوابت رو باز می‌کنم…', body: '' }); return; }
+  if (!c) { $('#stBody').innerHTML = lost(linkDead ? 'این لینک دیگه کار نمی‌کنه' : 'این ماجرا پیدا نشد.', linkDead && '<p class="pull" style="margin-bottom:30px">لینکِ جواب، تا ۳۰ روز کار می‌کنه. اگه هنوز لازمش داری، از طریقِ ' + mailLink() + ' بهمون بگو.</p>'); return; }
   const got = SHOWN.filter(p => c[p]), rest = SHOWN.filter(p => !c[p]), f = formOf(c.id), sent = !!f || requested.has(c.id);
   const words = c.quiet ? '' : (c.story ? '<div class="said">' + paras(c.story) + '</div>' : '') + keptBox(c.voices);
   const ther = f ? lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', 'رسیده؛ برای هماهنگی، بهت پیام میدیم') : therapyRow(c);
@@ -2157,7 +2324,7 @@ function renderStory() {
     + (words ? '<div class="sec"' + (c.risk === 'high' ? ' style="margin-top:34px"' : '') + '>' + words + '</div>' : '')
     + (rows.length ? '<div class="sec"><h2>چیزایی که گرفتی</h2><div class="rows">' + rows.join('') + '</div></div>' : '')
     + (more.length ? '<div class="sec"><h2>چیزای دیگه‌ای که می‌تونی بگیری</h2><div class="rows">' + more.join('') + '</div></div>' : '')
-    + (bills.length && !c.quiet ? '<div class="sec"><h2>پرداخت‌هات</h2><dl class="bill">' + bills.map(x => '<div><dt>' + esc(SHOWN.filter(p => (x.parts || []).includes(p)).map(p => PART_NAME[p]).join('، ')) + '<small>' + esc(day(x.at)) + '، شماره‌ی پیگیری <bdi class="ltr">' + esc(x.receipt) + '</bdi></small></dt><dd>' + money(x.amount, x.region) + '</dd></div>').join('') + '</dl></div>' : '') });
+    + (paid.length && !c.quiet ? '<div class="sec"><h2>پرداخت‌هات</h2><dl class="bill">' + paid.map(x => '<div><dt>' + esc(namesOf(x.parts)) + '<small>' + esc(day(x.at)) + '، شماره‌ی سفارش <bdi class="ltr">' + esc(x.receipt) + '</bdi></small></dt><dd>' + money(x.amount, x.region) + '</dd></div>').join('') + '</dl></div>' : '') });
 }
 function renderForm() {
   const f = forms.find(x => x.id === S.formId), c = f && getCase(f.caseId);
@@ -2343,10 +2510,10 @@ function renderAdmin() {
   $('#adminForm').hidden = !!admin.key; $('#adminBox').hidden = !admin.key;
   $('#adminMsg').textContent = admin.key ? '' : admin.err;
   if (!admin.key) return;
-  const s = JSON.stringify([admin.list, admin.orders, admin.loading, admin.err]);
+  const s = JSON.stringify([admin.list, admin.checks, admin.orders, admin.loading, admin.err, admin.no, admin.send]);
   if (sig.admin === s) return; sig.admin = s;
-  const L = admin.list; paintOrders();
-  $('#reqList').innerHTML = admin.loading && !L ? '<p class="mute">دارم فرم‌ها رو میارم…</p>' : admin.err ? '<p class="mute">' + esc(admin.err) + '</p>' : !L || !L.length ? '<p class="mute">هنوز فرمی نیومده.</p>'
+  const L = admin.list; paintChecks(); paintOrders(); paintSet();
+  $('#reqList').innerHTML = admin.loading && !L ? '<p class="mute" style="margin-top:26px">دارم میارمشون…</p>' : admin.err ? '<p class="mute" style="margin-top:26px">' + esc(admin.err) + '</p>' : '<h2 class="cap">فرم‌ها</h2>' + (!L || !L.length ? '<p class="mute">هنوز فرمی نیومده.</p>'
     : L.map(r => {
       const tags = (r.risk === 'high' ? ['<span class="tag hot">فوری</span>'] : r.risk === 'watch' ? ['<span class="tag">نیاز به توجه</span>'] : [])
         .concat(r.level ? ['<span class="tag">' + esc(LEVEL_FA[r.level] || r.level) + '</span>'] : [], (r.flags || []).map(f => '<span class="tag">' + esc(FLAG_FA[f] || f) + '</span>'));
@@ -2356,17 +2523,71 @@ function renderAdmin() {
         + (r.audio || []).map(u => '<audio controls preload="none" src="' + esc(u) + '"></audio>').join('')
         + (r.heard ? '<details class="heard"><summary>متنِ خودکارِ صدا</summary><div class="txt">' + esc(r.heard) + '</div></details>' : '')
         + (r.status === 'matched' ? '<div class="k">درمانگرِ انتخاب‌شده: ' + esc(r.therapist || '') + '</div>' : '<div class="prow"><input dir="auto" class="field" id="m-' + esc(r.id) + '" placeholder="درمانگرِ انتخاب‌شده" aria-label="درمانگرِ انتخاب‌شده" value="' + esc(r.want || '') + '"><button class="btn sm" type="button" data-match="' + esc(r.id) + '">ثبت</button></div>') + '</div>';
-    }).join('');
+    }).join(''));
 }
-const PAID_FA = { done: 'جوابش رسیده', run: 'جوابش داره آماده میشه', due: 'جوابش هنوز نرسیده', gone: 'حرفاش رو پاک کرده' };
-function paintOrders() { // what was paid, so that a question about it can be answered. In the gateway it is found by the same number
-  $('#payList').innerHTML = (admin.orders || []).length ? '<h2 class="cap" style="margin:64px 0 10px">پرداخت‌ها</h2><dl class="bill">' + admin.orders.map(o => '<div><dt>' + esc(SHOWN.filter(p => (o.parts || []).includes(p)).map(p => PART_NAME[p]).join('، ')) + '<small>' + esc(dayTime(o.at)) + '، ' + esc(PAID_FA[o.state] || '') + '</small><small><bdi class="ltr">AZNO ' + esc(o.tag) + '</bdi>' + (o.receipt && o.receipt !== o.tag ? '، پیگیری <bdi class="ltr">' + esc(o.receipt) + '</bdi>' : '') + '</small></dt><dd>' + money(o.amount, o.region) + '</dd></div>').join('') + '</dl>' : '';
+// ---- his page of payments: new receipts, what was paid, and the prices ----
+const NO_FA = ['مبلغی که واریز شده، با مبلغِ سفارشت یکی نیست.', 'این عکس خوانا نیست. یه عکسِ واضح‌تر بفرست.', 'هنوز همچین واریزی به حسابمون نرسیده.'];
+function paintChecks() {
+  const L = admin.checks || [], one = o => '<div class="fresh">' + (o.url ? '<a class="see" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + (o.pdf ? 'PDF<br>بازش کن' : '<img alt="فیش" src="' + esc(o.url) + '">') + '</a>' : '<span class="see">عکسی نیست</span>')
+    + '<h3>' + money(o.amount, o.region) + '</h3><p>' + esc(namesOf(o.parts)) + '<br>' + (o.region === 'ir' ? 'کارت‌به‌کارت' : 'پی‌پل') + '، ' + esc(dayTime(o.at)) + '<br>سفارشِ <bdi class="ltr">' + esc(o.tag) + '</bdi>'
+    + (o.twin ? '<br><b class="ink">همین عکس برای سفارشِ <bdi class="ltr">' + esc(o.twin) + '</bdi> هم اومده.</b>' : '') + (o.gone ? '<br><b class="ink">این کاربر همه‌چیز رو پاک کرده.</b>' : '') + '</p>'
+    + '<div class="do">' + (o.gone ? '<button class="btn sm" type="button" data-pay-gone="' + esc(o.id) + '">از فهرست بردار</button>' : '<button class="btn sm" type="button" data-pay-yes="' + esc(o.id) + '">تأیید</button><button class="linkish" type="button" data-pay-no="' + esc(o.id) + '">تأیید نمی‌کنم</button>') + '</div>'
+    + (admin.no === o.id ? '<div class="why"><p>چرا؟ همین رو کاربر می‌بینه، و می‌تونه یه فیشِ دیگه بفرسته.</p>' + NO_FA.map((t, i) => '<button class="put" type="button" data-pay-why="' + i + '">' + t + '</button>').join('') + '<div class="prow"><input dir="auto" class="field" id="payWhy" maxlength="200" placeholder="یا خودت بنویس" aria-label="دلیلش"><button class="btn sm" type="button" data-pay-why="own">بفرست</button></div></div>' : '') + '</div>';
+  $('#checkList').innerHTML = L.length ? '<h2 class="cap">فیش‌های تازه</h2>' + L.map(one).join('') : admin.pay && admin.pay.on && admin.list ? '<h2 class="cap">فیش‌های تازه</h2><p class="mute">الان فیشِ تازه‌ای نیست.</p>' : '';
+}
+async function adminDo(what, body, said, t) { // one tap of his, then everything anew
+  if (t) t.disabled = true;
+  try { const j = await call(what, Object.assign({ key: admin.key }, body)); if (said) { toast(said); admin.no = ''; await adminLoad(); } return j; }
+  catch (e) { if (t) t.disabled = false; toast(e && e.code === 'late' ? 'این یکی قبلاً مشخص شده.' : errText(e)); if (e && e.code === 'late') adminLoad(); return null; }
+}
+const PAID_FA = { done: 'جوابش آماده‌ست', run: 'جوابش داره آماده میشه', due: 'جوابش هنوز آماده نشده', thin: 'باید یه‌کم بیشتر بگه', gone: 'حرفاش رو پاک کرده' };
+// What he sends them: their number or address stands as they typed it. A number from Iran gets its country in front; from elsewhere only one that has it already
+function sendVia(o, link) {
+  const c = o.contact.trim(), text = 'سلام، جوابت توی «از نو» آماده‌ست. از این لینک بازش کن:\n' + link + '\nاین لینک فقط برای خودته، و تا ۳۰ روز کار می‌کنه.', n = latin(c).replace(/[^\d+]/g, '').replace(/^00/, '+');
+  const wa = /^\+\d{8,15}$/.test(n) ? n.slice(1) : /^09\d{9}$/.test(n) ? '98' + n.slice(1) : /^989\d{9}$/.test(n) ? n : '';
+  const go = /^[^\s@]+@[^\s@]+$/.test(c) ? ['mailto:' + c + '?subject=' + encodeURIComponent('جوابت آماده‌ست') + '&body=' + encodeURIComponent(text), 'باز کردنِ ایمیل'] : wa ? ['https://wa.me/' + wa + '?text=' + encodeURIComponent(text), 'باز کردنِ واتس‌اپ'] : null;
+  return '<div class="out"><div class="puts">' + (go ? '<a class="put" href="' + esc(go[0]) + '" target="_blank" rel="noopener">' + go[1] + '</a>' : '') + '<button class="put" type="button" data-put="' + esc(text) + '">' + COPY + '<span>کپیِ پیام</span></button></div><button class="linkish" type="button" data-pay-sent="' + esc(o.id) + '">فرستادم؛ شماره‌اش رو پاک کن</button></div>';
+}
+function paintOrders() { // what was paid, so that the answer can be sent and a question about it can be answered; people name the same number
+  $('#payList').innerHTML = (admin.orders || []).length ? '<h2 class="cap">پرداخت‌ها</h2><dl class="bill">' + admin.orders.map(o => '<div><dt>' + esc(namesOf(o.parts)) + '<small>' + esc(dayTime(o.at)) + '، سفارشِ <bdi class="ltr">' + esc(o.tag) + '</bdi></small><small>' + esc(PAID_FA[o.state] || '') + (o.contact ? '؛ جوابش بره به <bdi>' + esc(o.contact) + '</bdi>' : '') + '</small>'
+    + (o.state === 'due' ? '<span class="do"><button class="linkish" type="button" data-pay-again="' + esc(o.id) + '">دوباره بساز</button></span>' : '') + (o.contact && o.state === 'done' ? (o.still ? '<small>به خاطرِ امنیتِ خودش، براش چیزی نفرست.</small>' : admin.send[o.id] ? sendVia(o, admin.send[o.id]) : '<span class="do"><button class="linkish" type="button" data-pay-send="' + esc(o.id) + '">جوابش رو بفرست</button></span>') : '')
+    + '</dt><dd>' + money(o.amount, o.region) + '</dd></div>').join('') + '</dl>' : '';
+}
+// The card number, the PayPal link and the prices. He types them in here himself; they are in no file of the site. The form stays as it is while he types
+const SET = { card: 'شماره کارت', name: 'به نامِ', link: 'لینکِ پی‌پل', eta: 'چقدر طول می‌کشه؟' }, PRICE_FA = { analysis: PART_NAME.analysis, consult: PART_NAME.consult, plan: PART_NAME.plan, all: 'هر سه با هم' };
+const setName = k => SET[k] || PRICE_FA[k.split('.')[1]] + (k[0] === 'i' ? ' (تومان)' : ' (یورو)');
+const BAD_FA = { card: 'این شماره درست نیست؛ ۱۶ رقمِ روی کارت رو دوباره ببین.', name: 'اسمِ صاحبِ کارت رو کامل بنویس.', link: 'لینکت باید این شکلی باشه: paypal.me/name', 'ir.all': 'باید کمتر از جمعِ سه‌تا، و بیشتر از هر کدومشون باشه.', 'world.all': 'باید کمتر از جمعِ سه‌تا، و بیشتر از هر کدومشون باشه.' };
+function paintSet(wrong, open) {
+  if (!admin.list) return;
+  const p = admin.pay || {}, s = JSON.stringify([admin.pay, admin.short, admin.mail, wrong, open]); if (sig.set === s && $('#paySet').firstElementChild) return; sig.set = s;
+  const val = k => { const [a, b] = k.split('.'), v = b ? (p[a] || {})[b] : p[a]; return !v ? '' : a === 'ir' ? toman(v) : a === 'world' ? fa(v % 100 ? (v / 100).toFixed(2) : v / 100).replace('.', '٫') : a === 'card' ? fa(v.replace(/(\d{4})(?=\d)/g, '$1 ')) : v; };
+  const f = (k, extra) => '<div><label for="set-' + k + '">' + (k.includes('.') ? PRICE_FA[k.split('.')[1]] : SET[k]) + '</label><input class="field' + (k === 'link' ? ' ltr' : '') + '" id="set-' + k + '" data-set="' + k + '" autocomplete="off" spellcheck="false" ' + (extra || '') + ' value="' + esc(val(k)) + '"><small></small></div>';
+  const four = (r, t, m) => '<div class="two"><h3>' + t + '</h3>' + ['analysis', 'consult', 'plan', 'all'].map(k => f(r + '.' + k, 'inputmode="' + m + '"')).join('') + '</div>';
+  $('#paySet').innerHTML = '<h2 class="cap">تنظیمِ پرداخت</h2><p class="hint">' + (p.on ? 'روشنه؛ کاربرا همین قیمت‌ها رو می‌بینن.' : 'فعلاً خاموشه، و همه‌چیز توی سایت رایگانه.') + (admin.mail ? '' : ' وقتی فیشِ تازه میاد، پیامی برات نمیاد؛ باید همین صفحه رو باز کنی.') + '</p>'
+    + '<form class="set" id="setForm" novalidate>' + f('card', 'inputmode="numeric" dir="ltr" style="text-align:right"') + f('name', 'dir="auto"') + f('link', 'inputmode="url" dir="ltr" autocapitalize="off" placeholder="paypal.me/name"') + f('eta', 'dir="auto" maxlength="60" placeholder="مثلاً: چند ساعت"')
+    + four('ir', 'داخلِ ایران، به تومان', 'numeric') + four('world', 'خارج از ایران، به یورو', 'decimal')
+    + '<label class="sw">پرداخت روشن باشه<input type="checkbox" id="setOn"' + (p.on ? ' checked' : '') + '></label><div class="msg" id="setMsg" role="status"></div><button class="btn" type="submit" id="setGo">ذخیره</button></form>'
+    + (admin.short ? '<p class="hint" style="margin-top:22px">رمزِ این صفحه کوتاهه. هر کی بتونه وارد بشه، می‌تونه شماره‌ی کارت رو هم عوض کنه؛ یه رمزِ بلندتر بذار.</p>' : '');
+}
+async function saveSet() {
+  const v = k => ($('#set-' + CSS.escape(k)) || {}).value || '', b = $('#setGo'), four = r => Object.fromEntries(['analysis', 'consult', 'plan', 'all'].map(k => [k, v(r + '.' + k)])), on = $('#setOn').checked;
+  b.disabled = true; $('#setMsg').textContent = ''; for (const i of $$('[data-set]')) { i.classList.remove('bad'); i.nextElementSibling.textContent = ''; }
+  const j = await adminDo('adminSet', { pay: { on, card: v('card'), name: v('name'), link: v('link'), eta: v('eta'), ir: four('ir'), world: four('world') } });
+  b.disabled = false; if (!j) return;
+  if (j.wrong) {
+    for (const k of j.wrong) { const i = $('#set-' + CSS.escape(k)); if (!i) continue; i.classList.add('bad'); i.nextElementSibling.textContent = BAD_FA[k] || (k[0] === 'i' ? 'فقط عدد، به تومان.' : 'فقط عدد، به یورو.'); }
+    $('#setMsg').textContent = 'ذخیره نشد؛ جاهای قرمز رو درست کن.'; const i = $('.set .bad'); if (i) i.focus(); return;
+  }
+  admin.pay = j.pay; paintSet(); paintChecks();
+  $('#setMsg').textContent = j.pay.on ? 'ذخیره شد. پرداخت روشنه.' : on ? 'ذخیره شد، ولی هنوز روشن نمیشه؛ این‌ها خالیه: ' + (j.open || []).map(setName).join('، ') + '.' : 'ذخیره شد. پرداخت خاموشه.';
+  setPay(j.pay.on ? { ir: j.pay.ir, world: j.pay.world, eta: j.pay.eta } : null);
 }
 let toastT;
 function toast(t) { if (!t) return; const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 4600); }
 
 // ---------- events ----------
 document.addEventListener('change', e => {
+  if (e.target.id === 'proofIn') { const f = e.target.files && e.target.files[0], again = !!slip && slip.state === 'sent'; e.target.value = ''; pickProof(f).then(() => { if (again && shot) sendProof(); }); return; } // the one in place of a wrong picture goes at once
   if (!e.target.matches('[data-land]')) return;
   S.land = e.target.value; saveState(); for (const el of $$('[data-lines]')) el.outerHTML = helpList(el.dataset.lines);
 });
@@ -2392,9 +2613,16 @@ document.addEventListener('click', e => {
   if (ds.detach) { S.form.caseId = ''; renderSession(); saveState(); return; }
   if (ds.open) { const c = getCase(ds.case); if (c) openPart(c, ds.open); return; }
   if (ds.region) { if (paying) return; S.region = ds.region; sig = {}; if (S.view === 'pay') renderPay(); else render(); saveState(); return; }
+  if (ds.bill) { const b = bills.find(x => x.id === ds.bill); if (b) openSlip(b); return; }
+  if (ds.making) { const c = getCase(ds.making); if (c && making(c)) { S.caseId = c.id; follow(c, c.job.parts, { more: true, paid: true }); } return; }
+  if (ds.put) { (navigator.clipboard ? navigator.clipboard.writeText(ds.put) : Promise.reject()).then(() => { const h = t.innerHTML; if (t.dataset.was) return; t.dataset.was = 1; t.innerHTML = TICK + '<span>کپی شد</span>'; setTimeout(() => { t.innerHTML = h; delete t.dataset.was; }, 1600); }, () => toast('کپی نشد؛ خودت بنویسش: ' + ds.put)); return; }
+  if (t.id === 'proofGo') { sendProof(); return; }
+  if (t.id === 'payRe') { $('#proofIn').click(); return; }
+  if (t.id === 'payToGo') { saveTo(); return; }
+  if (t.id === 'payToNew') { writeTo = true; renderPay(); $('#payTo').focus(); return; }
+  if (t.id === 'slipAgain') { slipErr = ''; renderPay(); loadSlip(); return; }
   if (ds.all) { for (const p of PARTS) if (!S.draft.picks.includes(p)) S.draft.picks.push(p); renderPay(); saveState(); return; }
   if (t.id === 'payGo') { checkout(); return; }
-  if (ds.again) { payState = 'checking'; render(); askPaid(payId, true); return; }
   if (ds.resume) { if (S.pending) { S.pending.wait = true; showBusy(); poll(0); } return; }
   if (ds.way) { setWay(+ds.way, !!ds.up); return; }
   if (ds.ex) { S.caseId = ds.case; S.exId = ds.ex; S.logDraft = ''; go('exercise'); return; }
@@ -2407,13 +2635,20 @@ document.addEventListener('click', e => {
   if (t.id === 'logSave') { saveLog(); return; }
   if (ds.match) { adminMatch(ds.match); return; }
   if (t.id === 'adminReload') { adminLoad(); return; }
-  if (t.id === 'adminOut') { admin.key = ''; admin.list = admin.orders = null; LS.del('binesh-admin'); sig.admin = ''; renderAdmin(); return; }
+  if (ds.payYes) { if (sure('yes' + ds.payYes, 'اگه پولش رو توی حسابت دیدی، یه بارِ دیگه بزن.')) adminDo('adminPay', { id: ds.payYes, ok: true }, 'تأیید شد؛ جوابش داره آماده میشه.', t); return; }
+  if (ds.payNo) { admin.no = admin.no === ds.payNo ? '' : ds.payNo; renderAdmin(); return; }
+  if (ds.payWhy) { const note = ds.payWhy === 'own' ? $('#payWhy').value.trim() : NO_FA[+ds.payWhy]; if (!note) { $('#payWhy').focus(); return; } adminDo('adminPay', { id: admin.no, ok: false, note }, 'بهش گفته شد.', t); return; }
+  if (ds.payGone) { adminDo('adminPay', { id: ds.payGone, ok: false, gone: true }, 'برداشته شد.', t); return; }
+  if (ds.payAgain) { adminDo('adminAgain', { id: ds.payAgain }, 'داره دوباره آماده میشه.', t); return; }
+  if (ds.paySend) { adminDo('adminSend', { id: ds.paySend }, '', t).then(j => { if (j) { admin.send[ds.paySend] = j.link; renderAdmin(); } }); return; }
+  if (ds.paySent) { delete admin.send[ds.paySent]; adminDo('adminSent', { id: ds.paySent }, 'ثبت شد.', t); return; }
+  if (t.id === 'adminOut') { admin.key = ''; admin.list = admin.pay = null; admin.checks = []; admin.orders = []; admin.send = {}; admin.no = ''; LS.del('binesh-admin'); sig.admin = sig.set = ''; $('#paySet').innerHTML = ''; renderAdmin(); return; }
   if (t.id === 'busyStop') { if (S.pending) { S.pending.wait = false; hideBusy(); sig = {}; if (S.pending.draft) { S.hist = []; S.view = 'home'; } render(); toast('باشه؛ آماده که شد، همین‌جا خبرت می‌کنم.'); saveState(); } else hideBusy(); return; }
   if (ds.privacy) { $('#consentAsk').hidden = !!hasConsent(); $('#consentInfo').hidden = !hasConsent(); $('#consent').hidden = false; return; }
   if (t.id === 'consentYes') { LS.set('binesh-consent', CONSENT_V); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
   if (t.id === 'consentNo') { $('#consent').hidden = true; afterConsent = null; toast('باشه. بدونِ این، نمی‌تونم حرفات رو نگه دارم.'); return; }
   if (t.id === 'consentOk') { $('#consent').hidden = true; return; }
-  if (ds.wipe) { const stays = receipts.length ? ' فقط این می‌مونه که کِی و چقدر پرداخت شده؛ بدونِ هیچ نشونی از تو و حرفات.' : ''; $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات، از سرور و از همه‌ی گوشی‌هایی که مسیرت روشون بازه، پاک میشه و دیگه برنمی‌گرده.' + stays : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.' + stays; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
+  if (ds.wipe) { const stays = (receipts.length || bills.some(b => b.state === 'sent') ? ' فقط این می‌مونه که کِی و چقدر پرداخت شده؛ بدونِ هیچ نشونی از تو و حرفات.' : '') + (bills.some(b => b.state === 'sent') ? ' یکی از پرداخت‌هات هنوز داره چک میشه؛ اگه الان همه‌چیز رو پاک کنی، جوابش به دستت نمی‌رسه.' : ''); $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات، از سرور و از همه‌ی گوشی‌هایی که مسیرت روشون بازه، پاک میشه و دیگه برنمی‌گرده.' + stays : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.' + stays; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
   if (t.id === 'wipeYes') { wipe(); return; }
   if (t.id === 'wipeNo') { $('#wipeSheet').hidden = true; return; }
   if (ds.ask) { ask(ds.ask); return; }
@@ -2432,6 +2667,7 @@ document.addEventListener('input', e => {
   else if (t.id === 'fContact' || t.id === 'pContact') S.form.contact = t.value;
   else if (t.id === 'fProblem') { S.form.problem = t.value; $('#fRisk').innerHTML = riskNote(t.value); }
   else if (t.id === 'fTimes' || t.id === 'pTimes') S.form.times = t.value;
+  else if (t.id === 'payTo') { payTo = t.value; return; }
   else if (t.id === 'codeNum') { const v = latin(t.value).replace(/\D/g, '').slice(0, 6); if (t.value !== v) t.value = v; $('#codeNote').textContent = ''; if (v.length === 6) mailOpen(); return; }
   else return;
   saveState();
@@ -2475,18 +2711,24 @@ for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0
 $('#sessForm').addEventListener('submit', submitSession);
 $('#mailForm').addEventListener('submit', e => { e.preventDefault(); mailSend($('#mailIn').value); });
 $('#codeMail').addEventListener('submit', e => { e.preventDefault(); mailOpen(); });
+document.addEventListener('submit', e => { if (e.target.id === 'setForm') { e.preventDefault(); saveSet(); } });
 $('#adminForm').addEventListener('submit', e => { e.preventDefault(); const k = $('#adminKey').value.trim(); if (!k) return; admin.key = k; LS.set('binesh-admin', k); $('#adminKey').value = ''; adminLoad(); });
 window.addEventListener('popstate', () => {
-  if (/^#BN/i.test(location.hash)) return; // a partner's link, opened while the site was open in this tab: hashchange takes it
+  if (/^#(BN|AZ)/i.test(location.hash)) return; // a link that was opened while the site was open in this tab: hashchange takes it
   if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; }
   if (navDepth > 0) navDepth--;
   $('#consent').hidden = true; $('#wipeSheet').hidden = true; $('#askSheet').hidden = true; back();
 });
-window.addEventListener('hashchange', () => { if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; } const l = linkIn(); if (l !== null) openLink(l); });
+window.addEventListener('hashchange', () => { if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; } const l = linkIn(), k = keyIn(); if (l !== null) openLink(l); else if (k !== null) openKey(k); });
 window.addEventListener('beforeunload', e => { if (cur || ups || raws.size) { e.preventDefault(); e.returnValue = ''; } }); // a recording that is not on the server yet
-document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (cur) stayAwake(true); checkPairs(); if (S.order && !paying && payState !== 'checking') askPaid(S.order.id); if (S.pending) poll(0); else if (AC.on && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (cur) stayAwake(true); checkPairs(); if (S.pending) poll(0); else checkBills(); if (AC.on && !S.pending && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
 
-window.addEventListener('pageshow', e => { if (!e.persisted || !paying) return; paying = false; if (S.view === 'pay') renderPay(); if (S.order) askPaid(S.order.id); }); // «back» from the gateway: some browsers show this page as they left it
+// Is his yes there? Asked when they come back to the page, and now and then while they look at it
+function checkBills() {
+  if (!API || document.hidden || S.pending || sending || cur || ups) return;
+  if (S.view === 'pay' && S.order) { if (slip && slip.state === 'sent') loadSlip(); }
+  else if (bills.some(b => b.state === 'sent') || cases.some(making)) sync().catch(() => {});
+}
 
 // ---------- start ----------
 function restore() {
@@ -2504,25 +2746,25 @@ function restore() {
   if (!S.mail || !S.mail.to || Date.now() - (S.mail.at || 0) > 15 * 60000) S.mail = null; // someone who went to their mailbox for the code finds this page as they left it
   if (!['ir', 'world'].includes(S.region)) S.region = '';
   if (!S.bill || !PARTS.includes(S.bill.part)) S.bill = null;
-  if (!S.order || !S.order.id || Date.now() - (S.order.t0 || 0) > 3 * 864e5) S.order = null;
+  if (!S.order || !/^[0-9a-f-]{36}$/.test(S.order.id) || S.view !== 'pay') S.order = null;
+  S.await = (Array.isArray(S.await) ? S.await : []).filter(w => w && w.cid && Array.isArray(w.parts));
   if (!['home', 'tell', 'choose', 'pay', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = S.view === 'choose' ? 'tell' : 'home';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
   if (S.view === 'session') fillSession();
 }
 async function boot() {
-  const link = linkIn(), paid = payIn(); restore();
-  if (paid) { S.view = 'pay'; S.hist = S.bill ? ['story'] : ['tell', 'choose']; payState = 'checking'; if (S.bill) S.caseId = S.bill.cid; }
-  if (link !== null) openLink(link, true); else { render(); if (S.draft.pair && !S.draft.pair.on) joinPair(); }
+  const link = linkIn(), key = keyIn(); restore();
+  if (link !== null) openLink(link, true); else if (key !== null) openKey(key); else { render(); if (S.draft.pair && !S.draft.pair.on) joinPair(); }
   if (S.view === 'admin') adminLoad();
   if (S.pending) { if (S.pending.wait) showBusy(); poll(0); }
-  if (paid) askPaid(paid.id, true, paid.no); else if (S.order) askPaid(S.order.id);
+  if (S.order) loadSlip();
   try { const w = sessionStorage.getItem('binesh-wiped'); if (w) { sessionStorage.removeItem('binesh-wiped'); toast(w === 'out' ? 'از این گوشی خارج شدی. مسیرت سرِ جاشه.' : 'همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
   $('#consentMail').hidden = !AC.mail;
   if (!API) return;
   if (!hasConsent() && !AC.on) { try { const n = ++asked, j = await call('me'); if (n === asked) { setAC(j); if (S.view === 'archive') render(); } } catch (e) {} return; }
   try { await sync(); } catch (e) {}
   checkPairs();
-  setInterval(checkPairs, 60000);
+  setInterval(checkPairs, 60000); setInterval(checkBills, 40000);
 }
 boot();
 IR.start(); setTimeout(() => turnPaths(0), 900);

@@ -6,7 +6,7 @@
 A drawing is 160 x 130 units, the ground is at about 116. It takes its colours from the card it stands on:
 --ln the lines, --pf the paper inside them, --sn the one lemon thing that every drawing has, --dim how strong a light is.
 P paper, L line (T thin), B paper with its line, S lemon disc, Y another lemon shape, F filled with the colour of the lines.
-OF says which exercise has which drawing (two exercises of one plan may share one). An exercise without a line in it gets `leaves`.
+OF says which exercise has which drawing (two exercises of one plan may share one). An exercise without a line in it gets `leaves`. `slip` is for the page of payment.
 They belong to the same hand as the people (tools/people.py): plain lines, round ends, few details, one lemon thing.
 
 SCENE holds the two wide pictures of the page of payment, 354 x 200 units: Damavand for people in Iran, the globe for everybody else. The same sun
@@ -100,6 +100,10 @@ M['road']=Y('M81 47A21 21 0 0 1 123 47Z')+L('M6 48C24 43 44 49 62 47.500 74 46.5
  +L('M98 48C90 55 60 58 58 69 56 80 104 80 104 93 104 106 60 108 38 122')+L('M106 48C102 56 88 60 88 68 88 78 140 78 142 91 144 106 126 114 108 122')\
  +T('M97 54C93 58 82 60 77 64')+T('M73 69C74 74 84 77 92 79')+T('M103 81.500C112 84 122 87 123 92')+T('M122 97C119 104 107 109 96 114')\
  +T('M24 78C24 72 22 69 20 66M24 78C25 73 28 70 31 68M24 78V70')+T('M128 66C128 61 126 58 124 56M128 66C129 62 131 59 134 58')
+
+# a receipt, torn off at the foot, with a lemon tick on it: the page of payment
+M['slip']=B('M57 12L111 17C113.500 17.200 114.700 18.500 114.500 21L107 104.500L100.500 99 94 104.500 87.500 98.200 80.800 103.500 74.500 97 67.500 102 61.500 95.800 54.500 101 48 95L53.500 15C53.700 13 55 11.800 57 12Z')\
+ +T('M65 28L99 31.200')+T('M64 39.500L84 41.400')+'<path stroke-width="1.6" stroke-dasharray=".1 5" d="M61.500 53L106 57.200"/>'+T('M60.500 66.500L76 68M88 69.200L101 70.400')+T('M59.500 78L70 79M84 80.300L92 81')+S(112,86,18.500)+L('M103.500 86.500L109.800 92.800 121 79.500',2.4)+L('M28 116H136')
 
 OF = """
 cups: soft_startup after_fight speaker_listener sex_talk i_position follow_up
