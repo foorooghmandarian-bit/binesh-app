@@ -251,7 +251,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .band{margin:46px calc(-1*var(--gut)) 0;padding:38px var(--gut) 44px;background:#D6E2E4}.band.deep{--ink:var(--paper);--soft:rgba(247,245,240,.95);background:var(--deep)}.band.deep .pic{--ln:var(--paper);--pf:var(--deep);--dim:.9}
 /* the loop: its steps are stops on a way that comes back to the first one; a lemon dot goes round */
 .round{position:relative;margin-top:16px;padding:26px 0 30px 24px}.round ol{display:grid;gap:18px;margin:0;padding:0;list-style:none;counter-reset:l}
-.round li{counter-increment:l;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;color:var(--text)}
+.round li{counter-increment:l;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;color:var(--text);text-wrap:balance}
 .round li::before{content:counter(l,persian);position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--deep);display:grid;place-items:center;box-sizing:border-box;padding-bottom:2px;font:700 18px/1 var(--fh)}.round li:first-child::before{background:var(--lemon)}
 .round>small{position:absolute;left:50%;bottom:-.95em;transform:translateX(-50%);padding:0 26px;background:linear-gradient(90deg,rgba(214,226,228,0),#D6E2E4 18px calc(100% - 18px),rgba(214,226,228,0));font:500 14.5px/1.9 var(--f);white-space:nowrap;color:var(--deep)}
 .ring{position:absolute;top:0;right:18px;width:calc(100% - 19px);height:100%;overflow:visible;fill:none;stroke:var(--deep);stroke-linecap:round}
