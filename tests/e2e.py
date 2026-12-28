@@ -112,8 +112,10 @@ with sync_playwright() as p:
     hook('?slow=900')
     ok(A.is_hidden('#busy') and up(A) > sun, 'overlay closes when the result is ready; until then the sun has been rising')
     txt = A.inner_text('#v-analysis')
-    ok(A.locator('#v-analysis .an').count() == 5 and A.locator('#v-analysis .an .pic svg').count() == 5 and A.locator('#v-analysis .sage .pct').count() == 1 and A.locator('#v-analysis .loop li').all_inner_texts() == ['اون دیر میاد و خبر نمیده', 'تو نگران و دلخور میشی', 'با گله شروع می‌کنی', 'اون ساکت میشه'], 'analysis: each part has its drawing, the loop is drawn, the number stands with the first step (his wish)')
-    ok(A.evaluate("(() => { const r = document.querySelector('#v-analysis .ring'), b = r.getBoundingClientRect(), d = [...document.querySelectorAll('#v-analysis .round li')].map(e => e.getBoundingClientRect()), p = parseFloat(getComputedStyle(r).getPropertyValue('--p')); return Math.abs(p - r.querySelector('rect').getTotalLength()) < 3 && d.every(x => Math.abs(x.right - 21 - b.right) < 1 && x.left > b.left + 8); })()"), 'the stops stand on the way round, the words inside it, and the dot knows how long the way is')
+    ok(A.locator('#v-analysis .an').count() == 4 and A.locator('#v-analysis .an .pic svg').count() == 3 and A.locator('#v-analysis .band').count() == 2 and A.locator('#v-analysis .loop li').all_inner_texts() == ['اون دیر میاد و خبر نمیده', 'تو نگران و دلخور میشی', 'با گله شروع می‌کنی', 'اون ساکت میشه'], 'analysis: three small drawings, two bands of colour, and the loop is drawn (his wishes)')
+    COL = "v => { const e = [...document.querySelectorAll(v + ' .page :is(.pull,.sec > p,dd)')].filter(x => x.offsetParent).map(x => x.getBoundingClientRect()); return e.length > 5 && new Set(e.map(r => Math.round(r.left) + ':' + Math.round(r.right))).size === 1; }"
+    ok(A.evaluate(COL, '#v-analysis'), 'analysis: every text stands in the same column (his wish: they were in no order)')
+    ok(A.evaluate("(() => { const r = document.querySelector('#v-analysis .ring'), b = r.getBoundingClientRect(), d = [...document.querySelectorAll('#v-analysis .round li')].map(e => e.getBoundingClientRect()), p = parseFloat(getComputedStyle(r).getPropertyValue('--p')); return Math.abs(p - r.querySelector('rect').getTotalLength()) < 3 && d.every(x => Math.abs(x.right - 18 - b.right) < 1 && x.left > b.left + 8); })()"), 'the stops stand on the way round, the words inside it, and the dot knows how long the way is')
     ok('این قدم چقدر جواب میده؟' in txt and txt.count('٪') == 1 and '۶۷٪' in txt and 'از کسایی که برنامه‌ی کاملش رو رفتن، طبقِ پژوهش‌ها، نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن.' in txt, 'analysis: the first step has one number and one line that says whose it is (his wish)'); ok(A.evaluate("(() => { const p = document.querySelector('#v-analysis .pct'), b = p.querySelector('b'), k = parseFloat(getComputedStyle(b).fontSize) / parseFloat(getComputedStyle(p).fontSize); return k > 1.05 && k < 1.35 && getComputedStyle(b).display === 'inline'; })()"), 'the number opens its sentence and is only a little larger than it (his wish)')
     ok(all(x not in txt for x in ('پژوهش‌هایی که پشتشه', 'Carrère', 'Hawkins', 'بدونش', 'این نباید دیده بشه')) and A.locator('#v-analysis .sec h2').count() >= 5, 'analysis: no list of studies, no comparison, no names')
     ok('حرف زدن بدونِ دعوا' not in txt and 'دیر اومدن و خبر' not in txt, 'a result does not repeat the name of the story, and does not say what is wrong')
@@ -149,6 +151,10 @@ with sync_playwright() as p:
     ok('احتمالاً چی پیش میاد' in co and 'یه قدمِ کوچیک برای این هفته' in co and all(x not in co for x in ('چقدر جواب داده', 'پژوهش ·', 'پشتشه', 'Rusbult', 'Lebow', 'Samuelson', 'Dippel', 'کتابخونه‌مون')) and co.count('٪') == 1 and '۶۲٪' in co and 'از کسایی که این تمرین رو انجام دادن، طبقِ پژوهش‌ها، نتیجه‌ی بهتری' in co, 'possibilities: the paths without numbers and studies; the small step with its one number (his wish)')
     ok([x['kind'] for x in hook()['LOG']['prompts'][n:]] == ['consult'], 'only the new part was written')
     shot(A, 'M4-possibilities', True)
+    n = A.locator('#v-consult .fan [role=tab]').count(); SEEN = "[...document.querySelectorAll('#v-consult [role=tabpanel]')].filter(e => e.offsetParent).map(e => e.id).join()"
+    ok(n == 3 and A.locator('#v-consult .fan .f').count() == n and A.locator('#v-consult .fan .lit').count() == 1 and A.evaluate(SEEN) == 'way0' and A.evaluate(COL, '#v-consult'), 'possibilities: a line leads to each way, one is lit, only that one is told, and every text stands in the same column')
+    A.click('#v-consult .fan [role=tab] >> nth=1'); A.wait_for_timeout(900); one = A.evaluate(SEEN) == 'way1' and A.get_attribute('#wayT1', 'aria-selected') == 'true' and A.evaluate("document.querySelector('#way1').getBoundingClientRect().top < innerHeight * .68")
+    A.click('#way1 .lrow'); A.wait_for_timeout(1200); ok(one and A.evaluate(SEEN) == 'way2' and A.locator('#way2 .lrow').count() == 0 and A.evaluate("Math.abs(document.querySelector('#v-consult .ways').getBoundingClientRect().top - 12) < 3"), 'a tap on a way tells that one; «راهِ بعدی» leads to the next and back up to the lines')
 
     tell(A); ok(A.is_hidden('#tellExtra') and A.input_value('#story') == '' and A.is_visible('#v-tell .lead'), '«روایتِ من» is free for the next story'); A.click('[data-tab=home]'); ok(A.is_hidden('#homeExtra') and A.inner_text('#toTell') == 'روایتت رو بگو', 'and so is the first page')
     shot(A, 'M6-home', True)
@@ -386,6 +392,8 @@ with sync_playwright() as p:
     ok('٪' not in qp, 'fear at home: no success rates')
     ok('حواست به امنیتت باشه' in qp and '116 016' in qp and 'نقشه‌ی امنیتِ بی‌سروصدا' in qp and Q.locator('#v-plan [data-pair]').count() == 0, 'fear at home: safety note and quiet plan, no partner code')
     shot(Q, 'M9-quiet', True)
+    Q.click('#v-plan [data-open="consult"]'); Q.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=30000); ok(Q.locator('#v-consult .fan, #v-consult .pic, #v-consult .band').count() == 0 and Q.locator('#v-consult .optc:visible').count() == 3, 'fear at home: the possibilities stand plainly under each other')
+    Q.go_back(); Q.wait_for_selector('#v-plan:not([hidden]) .xc')
     Q.click('#v-plan .xc >> nth=0'); Q.wait_for_selector('#v-exercise:not([hidden]) .steps li')
     ok('Lundy Bancroft' not in Q.inner_text('#v-exercise') and 'همین حالا پاکش کن' in Q.inner_text('#v-exercise'), 'quiet exercise shows the erase button')
     Q.click('[data-tab=archive]')
