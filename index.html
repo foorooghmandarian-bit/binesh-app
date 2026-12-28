@@ -1599,7 +1599,7 @@ function renderPay() {
   if (free) h += SAFE_NOTE + '<p class="pull" style="margin-top:30px">جوابت رو بدونِ پرداخت می‌گیری.</p><div class="dock"><button class="btn" type="button" id="payGo">ادامه</button></div>';
   if (shop) {
     const total = cost(b.parts, r), all = PARTS.every(p => b.parts.includes(p)), row = (t, v, k) => '<div' + (k ? ' class="' + k + '"' : '') + '><dt>' + t + '</dt><dd>' + v + '</dd></div>', form = !b.more && S.draft.picks.includes('therapy');
-    h += '<div class="band"><h2>چرا تعرفه‌ها متفاوته؟</h2><p>برای تداومِ کیفیت و تطبیقِ استاندارد با شرایطِ اقتصادیِ مناطقِ مختلف <bdi>(PPP)</bdi>، تعرفه‌ها متفاوته.</p></div>'
+    h += '<div class="band"><h2>چرا تعرفه‌ها متفاوته؟</h2><p>می‌دونیم شرایطِ اقتصادی همه‌جا یکی نیست. برای همین، تعرفه‌ها رو با شرایطِ هر منطقه هماهنگ کردیم <bdi>(PPP)</bdi>، تا هر جا که هستی، «از نو» با همین کیفیت کنارت بمونه.</p></div>'
       + '<div class="sec"><h2>انتخابت</h2><dl class="bill">' + b.parts.map(p => row(PART_NAME[p], money(PAY[r][p], r))).join('') + (form ? row(PART_NAME.therapy, 'فرمش رایگانه') : '')
       + (all ? row('<mark>هر سه با هم</mark>', money(less(r), r) + ' کمتر') : '') + (b.parts.length > 1 ? row('جمع', money(total, r), 'sum') : '') + '</dl>'
       + (all || b.more ? '' : '<div class="tip"><i aria-hidden="true"></i><p>اگه هر سه رو با هم انتخاب کنی، از قیمتِ کلی <b>' + money(less(r), r) + '</b> کم میشه. <button class="linkish" type="button" data-all="1">هر سه رو می‌خوام</button></p></div>') + '</div>'
