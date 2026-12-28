@@ -229,7 +229,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .cover .atitle{max-width:15em}.atitle br{display:none}.cover.dark{color:var(--ink)}
 .cover .at{position:absolute;left:calc(var(--gut) + 4px);bottom:-46px;width:92px;height:92px}
 /* the people: on five pages a line drawing stands in the place of the pupil (art/*.svg). --w = how wide it is, --h = its height for a width of 1 */
-#v-home{--h:.436}#v-archive{--h:.449}#v-team{--h:.405}#v-contact{--h:.423}
+#v-home{--h:.436}#v-archive{--h:.449}:is(#v-team,#v-session){--h:.405}#v-contact{--h:.423}
 .drawn{--w:min(100vw,560px)}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + var(--air,18px))}.first{--air:10px}
 .first{min-height:100vh;min-height:100svh}.first>.in{min-height:calc(100svh - 92px - env(safe-area-inset-bottom))} /* the first screen is all cover: the people sit just above the bar, the foot begins under it */
 .folk{position:absolute;left:0;bottom:0;width:var(--w);height:auto;pointer-events:none;-webkit-user-select:none;user-select:none;opacity:0}.folk.on{opacity:1;transition:opacity .6s ease-out}
@@ -257,6 +257,14 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .round>small{position:absolute;left:50%;bottom:-.95em;transform:translateX(-50%);padding:0 26px;background:linear-gradient(90deg,rgba(214,226,228,0),#D6E2E4 18px calc(100% - 18px),rgba(214,226,228,0));font:500 14.5px/1.9 var(--f);white-space:nowrap;color:var(--deep)}
 .ring{position:absolute;top:0;right:18px;width:calc(100% - 19px);height:100%;overflow:visible;fill:none;stroke:var(--deep);stroke-linecap:round}
 .ring .r{stroke-dasharray:.1 7;stroke-width:2.2;opacity:.75}.ring .d{stroke-dasharray:0 var(--p,2000px);animation:round 16s linear infinite}.ring .d.o{stroke-width:15}.ring .d.i{stroke:var(--lemon);stroke-width:12}@keyframes round{to{stroke-dashoffset:calc(var(--p,2000px)*-1)}}@media (prefers-reduced-motion:reduce){.ring .d{display:none}}
+
+/* what happens with a form: three stops on a line; once it is sent a lemon dot is on its way from the first to the second */
+.band>h2{font:700 22px/1.6 var(--fh);color:var(--ink);margin:0}.an>header h3{margin:0}.page>.in>.band:first-child{margin-top:-44px}.band+.form{margin-top:42px}.band+:is(.kv,.note){margin-top:36px}.band+.kv>div:first-child{border-top:0}.trail{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;margin:18px -6px 0;padding:0;list-style:none}
+.trail li{position:relative;display:grid;justify-items:center;align-content:start;gap:12px;font:500 15px/1.75 var(--f);color:var(--ink);text-align:center;text-wrap:balance}
+.trail i{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--deep);display:grid;place-items:center;box-sizing:border-box;padding-bottom:3px;font:700 21px/1 var(--fh)}.trail i svg{width:24px;height:24px;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.trail li:first-child i{background:var(--lemon)}
+.trail li:not(:last-child)::after{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 50px);height:2.4px;background:radial-gradient(circle,var(--deep) 1.15px,transparent 1.35px) 0 50%/7px 100% repeat-x;opacity:.75}
+.trail u{position:absolute;z-index:1;top:15.5px;right:calc(50% + 30px);width:calc(100% - 50px);height:15px;text-decoration:none;animation:carry 5.2s cubic-bezier(.45,.05,.4,1) infinite}.trail u::after{content:"";position:absolute;right:-1px;top:0;width:12px;height:12px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}@keyframes carry{0%{transform:none;opacity:0}12%{opacity:1}78%{opacity:1}92%,to{transform:translateX(calc(-100% + 11px));opacity:0}}@media (prefers-reduced-motion:reduce){.trail u{display:none}}
+:is(#sessForm,#pickForm) label{font:500 16px/1.8 var(--f);color:var(--ink)}
 
 /* the possibilities: from where they stand a way leads to each; one is lit, and only that one is told below */
 .fan{position:relative;display:grid;gap:12px;margin-top:20px;padding-right:76px}.fan>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--deep);stroke-linecap:round;pointer-events:none}
@@ -319,7 +327,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .tph{display:grid;grid-template-columns:68px 1fr 28px;gap:15px;align-items:center;width:100%;padding:18px 0 16px;border:0;background:none;text-align:right;color:var(--ink)}.tph::before{content:"";position:absolute;inset:0;border-radius:26px}
 .tph .mk,.tph img{width:68px;height:68px;display:block;border-radius:50%;object-fit:cover;color:var(--main)}
 .tph b{display:block;font:700 21px/1.6 var(--fh)}.tph small{display:block;font:400 14.5px/1.8 var(--f);color:var(--soft)}
-.tph[aria-pressed=true] .ck{background:var(--deep);box-shadow:none}.tph[aria-pressed=true] .ck::after{transform:scale(1)}.tp .kv{margin-top:0}
+.tph b i{font-style:normal;padding:0 .14em;margin:0 -.14em;background:linear-gradient(var(--lemon),var(--lemon)) 100% 82%/0 .42em no-repeat;transition:background-size .7s var(--ease)}.tph[aria-pressed=true] b i{background-size:100% .42em}.tph[aria-pressed=true] .ck{background:var(--deep);box-shadow:none}.tph[aria-pressed=true] .ck::after{transform:scale(1)}.tp .kv{margin-top:0}
 
 /* ---------- therapist form, requests ---------- */
 .fhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -386,7 +394,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 30px)}
   .page{padding-top:70px}.chips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.chip:last-child:nth-child(odd){grid-column:auto}.xs{grid-template-columns:1fr 1fr;gap:18px}.xc{padding:28px 28px 0}.xc>b{font-size:27px}.cover.pic>.in{padding-bottom:120px;min-height:420px}.cover.pic .mo{width:290px;height:236px}.cover.pic :is(.eyebrow,.atitle,.lead){max-width:calc(100% - 330px)}
   .cap{font-size:25px}.small{width:64px;height:64px;top:132px}
-  :is(#anBody,#coBody) .sec h2:not(.cap){font-size:26px}.an>header{grid-template-columns:1fr 112px}.pic{width:112px;height:91px}.band{margin-top:56px;padding-top:44px;padding-bottom:52px;border-radius:32px}
+  :is(#anBody,#coBody) .sec h2:not(.cap){font-size:26px}.an>header{grid-template-columns:1fr 112px}.pic{width:112px;height:91px}.band{margin-top:56px;padding-top:44px;padding-bottom:52px;border-radius:32px}.page>.in>.band:first-child{margin-top:0}.trail{margin-top:24px}.trail li{font-size:16.5px}
 }
 @media (min-width:1000px){
   :root{--gut:max(56px,5.4vw)}
@@ -489,7 +497,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     </div>
     <div class="form" id="pickForm" hidden>
       <div class="who2">
-        <h3 class="cap">برای قدم بعدی، همراه مناسب خودت را پیدا کن.</h3>
+        <div class="an"><header><h3 class="cap">برای قدم بعدی، همراه مناسب خودت را پیدا کن.</h3><i class="pic" data-pic="cups"></i></header></div>
         <p class="hint">روی درمانگری که می‌خوای، بزن تا انتخابش کنی. اگه مطمئن نیستی، انتخاب نکن؛ آقای فروغمند، درمانگرِ مناسبِ تو رو پیدا می‌کنه.</p>
         <div class="tps" data-team></div>
       </div>
@@ -544,12 +552,13 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 </section>
 
 <section class="view" id="v-session" hidden>
-  <div class="cover dark"><div class="in">
+  <div class="cover dark drawn"><div class="in">
     <h1 class="atitle">ارتباط با درمانگر</h1>
-    <p class="lead">این فرم رو پر کن؛ آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام میدیم.</p>
-    <i class="at" data-iris="whole" data-tone="night"></i>
+    <p class="lead" id="sessLead">این فرم رو پر کن؛ بقیه‌ش با ما.</p>
+    <canvas class="folk" data-art="talk" width="780" height="316" aria-hidden="true"></canvas>
   </div></div>
   <div class="page"><div class="in">
+    <div class="band" id="sessWay"></div>
     <form class="form" id="sessForm" novalidate>
       <div class="attach" id="fWant" hidden><span>درمانگری که انتخاب کردی: <b id="fWantN"></b></span><button type="button" data-rechoose="1">عوض کردن</button></div>
       <div><label for="fName">اسمت</label><input dir="auto" class="field" id="fName" placeholder="یا یه اسمِ مستعار" autocomplete="name"></div>
@@ -566,7 +575,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div class="msg" id="sessMsg" role="status"></div>
       <button class="btn" type="submit" id="sessGo">فرستادن</button>
     </form>
-    <div class="sec" id="sessDone" hidden><h2>فرمِت رسید</h2><p>آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام میدیم.</p><div id="doneRisk"></div></div>
+    <div class="sec an" id="sessDone" hidden><header><h2>فرمِت رسید</h2><i class="pic" data-pic="letter"></i></header><p id="doneSay"></p><div id="doneRisk"></div></div>
   </div></div>
 </section>
 
@@ -1910,8 +1919,8 @@ function renderForm() {
   const f = forms.find(x => x.id === S.formId), c = f && getCase(f.caseId);
   if (!f) { $('#foBody').innerHTML = lost('این فرم پیدا نشد.'); return; }
   const kv = [['اسمت', f.name], ['از کجا بهت پیام بدیم', f.contact], ['وقت‌هایی که برات بهتره', f.times], ['درمانگری که انتخاب کردی', f.want]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p><bdi>' + esc(x[1]) + '</bdi></p></div>').join('');
-  $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: 'آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام میدیم.', body:
-    (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم روی گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">همش رو پاک کن</button></div>' : '')
+  $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: f.hush ? FORM_WAY : '', body: (f.hush ? '' : '<div class="band">' + trail(true) + '</div>')
+    + (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم روی گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">همش رو پاک کن</button></div>' : '')
     + (f.problem || (f.voices || []).length ? '<div class="sec">' + (f.problem ? '<div class="said">' + paras(f.problem) + '</div>' : '') + keptBox(f.voices) + '</div>' : '') + (kv && '<div class="kv"' + (f.problem || (f.voices || []).length ? ' style="margin-top:34px"' : '') + '>' + kv + '</div>')
     + (c && hasAny(c) ? '<div class="sec"><div class="rows">' + lrow('data-story="' + esc(c.id) + '"', esc(rowTitle(c)), 'ماجرایی که همراهِ فرم رفت', mark(c.id)) + '</div></div>' : '') });
 }
@@ -1921,8 +1930,9 @@ const out = (url, html, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' h
 // the therapists, as info.js has them. A tap chooses one, a second tap takes it back; whoever chooses none leaves it to Foroughmand
 const THER = INFO.therapists || [];
 const wanted = () => (THER.find(x => x.id === S.form.want) || { name: '' }).name;
+for (const el of $$('[data-pic]')) el.innerHTML = pic(el.dataset.pic); // drawings that stand in the markup
 function paintTeam() {
-  for (const el of $$('[data-team]')) if (!el.firstElementChild) el.innerHTML = THER.map(x => '<article class="tp"><button class="tph" type="button" aria-pressed="false" data-want="' + esc(x.id) + '">' + (x.photo ? '<img src="' + esc(x.photo) + '" alt="" loading="lazy">' : mark(x.id)) + '<span><b>' + esc(x.name) + '</b><small>' + esc(x.role) + '</small></span><i class="ck" aria-hidden="true"></i></button>'
+  for (const el of $$('[data-team]')) if (!el.firstElementChild) el.innerHTML = THER.map(x => '<article class="tp"><button class="tph" type="button" aria-pressed="false" data-want="' + esc(x.id) + '">' + (x.photo ? '<img src="' + esc(x.photo) + '" alt="" loading="lazy">' : mark(x.id)) + '<span><b><i>' + esc(x.name) + '</i></b><small>' + esc(x.role) + '</small></span><i class="ck" aria-hidden="true"></i></button>'
     + '<div class="kv">' + (x.facts || []).map(f => '<div><small>' + esc(f[0]) + '</small><p>' + esc(f[1]) + '</p></div>').join('') + '</div></article>').join('');
   for (const b of $$('[data-want]')) { const on = b.dataset.want === S.form.want; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.parentNode.classList.toggle('on', on); }
 }
@@ -2051,7 +2061,13 @@ function renderExercise() {
 }
 function fillSession() { const f = S.form; $('#fName').value = f.name; $('#fContact').value = f.contact; $('#fProblem').value = f.problem; $('#fTimes').value = f.times; }
 let sawTeam = false; // they come from the therapists' page, so the form does not show the cards once more
+// What happens with a form, as three stops on a line: before it is sent, and once it is there (then the first one is done, and a dot is on its way). Nobody knows from here whether it was read
+const FORM_WAY = 'آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام میدیم.';
+const trail = sent => '<h2>چطور پیش میره؟</h2><ol class="trail"><li><i>' + (sent ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>فرمِت رسید<u></u>' : fa(1) + '</i>فرم رو می‌فرستی') + '</li><li><i>' + fa(2) + '</i>آقای فروغمند می‌خوندش</li><li><i>' + fa(3) + '</i>برای هماهنگی، بهت پیام میدیم</li></ol>';
 function renderSession() {
+  const danger = S.sent && !!riskNote(sentText); // then the note with the numbers comes first, and nothing is drawn
+  if (sig.way !== S.sent) { sig.way = S.sent; $('#sessWay').innerHTML = trail(S.sent); $('#sessLead').hidden = S.sent; }
+  $('#sessWay').hidden = $('#sessDone .pic').hidden = danger; $('#doneSay').textContent = danger ? FORM_WAY : 'هر وقت خواستی، از «مسیرِ من» پیداش می‌کنی.';
   $('#fWant').hidden = !sawTeam || !wanted(); $('#fWantN').textContent = wanted();
   $('#fRisk').innerHTML = riskNote(S.form.problem); $('#doneRisk').innerHTML = S.sent ? riskNote(sentText) : '';
   $('#sessForm').hidden = S.sent; $('#sessDone').hidden = !S.sent;
