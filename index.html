@@ -326,6 +326,8 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .chip{display:flex;align-items:center;gap:11px;min-height:54px;padding:8px 17px;border:0;border-radius:18px;background:rgba(111,158,170,.15);color:var(--ink);font:500 15px/1.5 var(--f);text-align:right}
 .chip i{flex:none;width:12px;height:12px;border-radius:50%;background:#B9D1D7;box-shadow:0 0 0 1px var(--deep)}.chip[data-tone=plan] i{background:var(--sage)}.chip[data-tone=consult] i{background:var(--lemon)}.chip[data-tone=therapy] i{background:var(--deep)}
 .said>p{font-size:17px;line-height:2.15;color:var(--text)}.said+.clips{margin-top:22px}
+/* a form that was sent: every answer in one size, their own words among them */
+#foBody .kv p{font-size:17px;line-height:2.05;color:var(--text)}#foBody .said>p+p{margin-top:14px}#foBody .kv .clips{margin-top:4px}#foBody .kv .clip:last-child{border-bottom:0;padding-bottom:0}
 .links{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:8px}.linkish:disabled{color:var(--mute);text-decoration:none;cursor:default}
 .field.code{font:600 32px/1.5 var(--fe);letter-spacing:.34em;text-align:center;padding-left:.34em;font-feature-settings:"tnum"}
 
@@ -2069,10 +2071,12 @@ function renderStory() {
 function renderForm() {
   const f = forms.find(x => x.id === S.formId), c = f && getCase(f.caseId);
   if (!f) { $('#foBody').innerHTML = lost('این فرم پیدا نشد.'); return; }
-  const kv = [['اسمت', f.name], ['از کجا بهت پیام بدیم', f.contact], ['وقت‌هایی که برات بهتره', f.times], ['درمانگری که انتخاب کردی', f.want]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p><bdi>' + esc(x[1]) + '</bdi></p></div>').join('');
+  // their own words need a label like the rest: without one, a short «مشکل توی فرم» was taken for a message from the site (28 Dec 2026)
+  const told = (f.problem ? '<div class="said">' + paras(f.problem) + '</div>' : '') + keptBox(f.voices);
+  const kv = (told && '<div><small>مشکلت</small>' + told + '</div>') + [['اسمت', f.name], ['از کجا بهت پیام بدیم', f.contact], ['وقت‌هایی که برات بهتره', f.times], ['درمانگری که انتخاب کردی', f.want]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p><bdi>' + esc(x[1]) + '</bdi></p></div>').join('');
   $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: f.hush ? FORM_WAY : '', body: (f.hush ? '' : '<div class="band">' + trail(true) + '</div>')
     + (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم روی گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">همش رو پاک کن</button></div>' : '')
-    + (f.problem || (f.voices || []).length ? '<div class="sec">' + (f.problem ? '<div class="said">' + paras(f.problem) + '</div>' : '') + keptBox(f.voices) + '</div>' : '') + (kv && '<div class="kv"' + (f.problem || (f.voices || []).length ? ' style="margin-top:34px"' : '') + '>' + kv + '</div>')
+    + (kv && '<div class="kv">' + kv + '</div>')
     + (c && hasAny(c) ? '<div class="sec"><div class="rows">' + lrow('data-story="' + esc(c.id) + '"', esc(rowTitle(c)), 'ماجرایی که همراهِ فرم رفت', mark(c.id)) + '</div></div>' : '') });
 }
 
@@ -2240,7 +2244,7 @@ function renderAdmin() {
         .concat(r.level ? ['<span class="tag">' + esc(LEVEL_FA[r.level] || r.level) + '</span>'] : [], (r.flags || []).map(f => '<span class="tag">' + esc(FLAG_FA[f] || f) + '</span>'));
       return '<div class="req"><h3>' + esc(r.name) + '، ' + esc(r.type) + '</h3>' + (tags.length ? '<div class="tags">' + tags.join('') + '</div>' : '')
         + '<div class="k">' + esc(dayTime(r.at)) + (r.times ? '؛ وقت‌های خوبش: ' + esc(r.times) : '') + '</div><div><span class="k">پیام به: </span><span class="ltr">' + esc(r.contact) + '</span></div>' + (r.want ? '<div><span class="k">خودش انتخاب کرده: </span>' + esc(r.want) + '</div>' : '')
-        + (r.problem ? '<div class="txt">' + esc(r.problem) + '</div>' : '') + (r.context ? '<div class="txt faint">' + esc(r.context) + '</div>' : '')
+        + (r.problem ? '<div class="txt"><span class="k">مشکلش: </span>' + esc(r.problem) + '</div>' : '') + (r.context ? '<div class="txt faint">' + esc(r.context) + '</div>' : '')
         + (r.audio || []).map(u => '<audio controls preload="none" src="' + esc(u) + '"></audio>').join('')
         + (r.heard ? '<details class="heard"><summary>متنِ خودکارِ صدا</summary><div class="txt">' + esc(r.heard) + '</div></details>' : '')
         + (r.status === 'matched' ? '<div class="k">درمانگرِ انتخاب‌شده: ' + esc(r.therapist || '') + '</div>' : '<div class="prow"><input dir="auto" class="field" id="m-' + esc(r.id) + '" placeholder="درمانگرِ انتخاب‌شده" aria-label="درمانگرِ انتخاب‌شده" value="' + esc(r.want || '') + '"><button class="btn sm" type="button" data-match="' + esc(r.id) + '">ثبت</button></div>') + '</div>';

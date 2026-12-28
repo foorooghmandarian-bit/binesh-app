@@ -271,7 +271,7 @@ with sync_playwright() as p:
     ok('خودکشی' not in D.evaluate('JSON.stringify(localStorage)') and 'خودکشی' in hook()['DB']['requests'][-1]['problem'] and hook()['DB']['requests'][-1]['want'] == 'آرین فروغمند', 'words like these reach the therapist and do not stay on the phone')
     D.click('[data-tab=archive]'); D.click('#v-archive [data-form] >> nth=0'); D.wait_for_selector('#v-form:not([hidden]) .note'); ok('برای امنیتِ خودت' in D.inner_text('#v-form') and D.locator('#v-form .trail').count() == 0, 'its page says so, in words only')
     D.go_back(); D.wait_for_selector('#v-archive:not([hidden])'); D.click('#v-archive [data-form] >> nth=1'); D.wait_for_selector('#v-form:not([hidden]) .said')
-    ok(STORY_C in D.inner_text('#v-form .said') and '+49 170 0000000' in D.inner_text('#v-form .kv'), 'a form sent on its own is in the archive too'); ok(D.locator('#v-form .trail li').count() == 3, 'with the three stops')
+    ok(STORY_C in D.inner_text('#v-form .said') and '+49 170 0000000' in D.inner_text('#v-form .kv'), 'a form sent on its own is in the archive too'); ok(D.inner_text('#v-form .kv > div >> nth=0').split('\n')[0] == 'مشکلت', 'what they wrote stands under its label, so that nobody takes it for a message from the site'); ok(D.locator('#v-form .trail li').count() == 3, 'with the three stops')
 
     # ---- R: how much one can tell: 15 minutes, 1500 words. The clock of this phone can jump ahead; its microphone and its screen are watched
     ctxR, R = new_page(browser, 'R')
