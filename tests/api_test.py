@@ -1,6 +1,6 @@
 # Server tests: the real function against a fake database, fake Claude and fake speech-to-text.
 # Run tests/serve.sh first (in "bg" or "inline" mode), then: python3 tests/api_test.py bg|inline
-import json, os, re, subprocess, sys, time, uuid, urllib.request, secrets, email, email.policy
+import json, os, re, subprocess, sys, time, uuid, urllib.request, urllib.parse, secrets, email, email.policy
 if not os.path.exists('/tmp/t.webm'):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-c:a', 'libopus', '-b:a', '32k', '/tmp/t.webm'], check=True)
 API, HOOK = 'http://localhost:8000', 'http://localhost:8001/'
@@ -268,7 +268,7 @@ def ask(t, mail, **k):
     return (r.get('error') or re.search(r'\d{6}', hook()['MAILS'][-1]['subject']).group())
 def rows(st, *tables): return sum(len(st['DB'][k]) for k in tables)
 hook('?reset=1&risk=none&flags=&slow=300'); P1, P2, P3 = tok(), tok(), tok()
-ok(call('me', P1) == {'mail': True, 'on': False, 'phones': 0}, 'e-mail: a phone starts outside, and hears that codes can be sent')
+ok(call('me', P1) == {'mail': True, 'on': False, 'phones': 0, 'pay': None}, 'e-mail: a phone starts outside, and hears that codes can be sent')
 odd = ['', 'ali', 'ali@home', 'a b@example.com', 'ali@example..com', 'علی@example.com', '<ali@example.com>', 'ali@example.com\r\nBcc: other@example.com', 'a@b.de, c@d.de', 'x' * 65 + '@example.com', '@example.com', 'ali@-example.com']
 ok([call('mailCode', tok(), mail=m).get('error') for m in odd] == ['mail'] * len(odd) and not hook()['MAILS'] and not rows(hook(), 'usage'), 'e-mail: what is no address is refused, and nothing is sent')
 v1, v2 = upload(P1), upload(P1); m1 = new_id()
@@ -287,7 +287,7 @@ hook('?codeage=60000'); cd2 = ask(P1, 'ali123@example.com')
 ok(cd2 != cd and call('mailOpen', P1, mail='ali123@example.com', code=cd)['error'] == 'code_bad', 'e-mail: a new code takes the place of the old one')
 r = call('mailOpen', P1, mail='ali123@example.com', code=' ' + ''.join('۰۱۲۳۴۵۶۷۸۹'[int(d)] for d in cd2[:3]) + '-' + cd2[3:]); st = hook()
 own = st['DB']['accounts'][0]['owner']
-ok(r == {'ok': True, 'fresh': True} and call('me', P1) == {'mail': True, 'on': True, 'phones': 1} and call('mailOpen', P1, mail='ali123@example.com', code=cd2)['error'] == 'on', 'e-mail: the right code opens it (Persian digits too)')
+ok(r == {'ok': True, 'fresh': True} and call('me', P1) == {'mail': True, 'on': True, 'phones': 1, 'pay': None} and call('mailOpen', P1, mail='ali123@example.com', code=cd2)['error'] == 'on', 'e-mail: the right code opens it (Persian digits too)')
 ok(own != raw1 and all(x['device'] == own for k in ('cases', 'requests') for x in st['DB'][k]) and st['DB']['pairs'][0]['a_device'] == own and all(f.startswith(own + '/') for f in st['files']) and len(st['files']) == 2, 'e-mail: rows and recordings now belong to the archive, not to the phone')
 ok('ali123' not in json.dumps(st['DB']) and 'example' not in json.dumps(st['DB']), 'e-mail: the address itself is in no table')
 g = call('cases', P1); c1 = g['cases'][0]
@@ -307,7 +307,7 @@ ok(c3.get('analysis') and c3['voices'] == [own + '/' + u2.split('/')[1]] and not
 ok(call('pairJoin', P2, code=pc3)['error'] == 'self', 'e-mail: one person on two phones is not a couple')
 ok(call('mailCode', P2, mail='x@example.com')['error'] == 'on', 'e-mail: a phone is in one archive at a time')
 # leaving
-call('mailOut', P2); ok(call('cases', P2) == {'cases': [], 'forms': [], 'mail': True, 'on': False, 'phones': 0} and len(call('cases', P1)['cases']) == 3 and call('voiceUrls', P2, paths=c3['voices'])['urls'] == {}, 'e-mail: a phone leaves; the archive stays, but not on that phone')
+call('mailOut', P2); ok(call('cases', P2) == {'cases': [], 'forms': [], 'receipts': [], 'mail': True, 'on': False, 'phones': 0, 'pay': None} and len(call('cases', P1)['cases']) == 3 and call('voiceUrls', P2, paths=c3['voices'])['urls'] == {}, 'e-mail: a phone leaves; the archive stays, but not on that phone')
 cd = ask(P2, 'ali123@example.com'); hook('?codeage=900001'); ok(call('mailOpen', P2, mail='ali123@example.com', code=cd)['error'] == 'code_old', 'e-mail: a code is good for a quarter of an hour')
 cd = ask(P2, 'ali123@example.com'); wrong = '%06d' % ((int(cd) + 7) % 1000000)
 tries = [call('mailOpen', P2, mail='ali123@example.com', code=wrong)['error'] for _ in range(5)] + [call('mailOpen', P2, mail='ali123@example.com', code=cd)['error']]
@@ -386,6 +386,91 @@ ok([('error' in x) for x in res] == [False] * 6 + [True] and res[6]['error'] == 
 time.sleep(3); N = tok(); cidn = new_id(); call('start', N, case={'id': cidn, 'story': STORY}, parts=['analysis']); wait(N, cidn); hook('?nodest=1'); n = len(hook()['LOG']['prompts'])
 first = call('cases', N)['cases'][0]['dest']; time.sleep(2.2); again = call('cases', N)['cases'][0]['dest']; time.sleep(1); more = [p['kind'] for p in hook()['LOG']['prompts'][n:]]
 ok((first, again, more) == (('', 'شب‌های آروم‌تر', ['dest']) if mode == 'bg' else ('', '', [])), 'a story from before gets it once, in the background, from the formulation; the phone does not wait for it')
+
+# 11. payment: two regions, two gateways, a price for each part, less for all three (his wish, 28 Dec 2026)
+ALL3 = ['analysis', 'consult', 'plan']; hook('?slow=300&newday=1'); T = tok(); ct = new_id(); body = {'id': ct, 'createdAt': 5, 'story': STORY, 'risk': 'none'}
+r = call('order', T, parts=ALL3, region='ir', case=body, seen=1)
+ok(call('me', T)['pay'] is None and r.get('error') is None and r['case']['id'] == ct and not hook()['DB']['orders'], 'no prices yet: everything is free, and nothing of payment is said'); wait(T, ct)
+hook('?prices=one'); ok(call('me', T)['pay'] is None, 'one gateway is not enough: still free')
+hook('?prices=on'); T = tok(); ct = new_id(); body['id'] = ct; pay = call('me', T)['pay']
+ok(pay['ir'] == {'analysis': 111000, 'consult': 222000, 'plan': 333000, 'all': 555000} and pay['world']['plan'] == 3350, 'with prices and both keys the page hears the prices')
+n = len(hook()['LOG']['prompts']); r = call('start', T, parts=ALL3, case=body)
+ok(r == {'http': 402, 'error': 'unpaid'} and not any(c['id'] == ct for c in hook()['DB']['cases']) and len(hook()['LOG']['prompts']) == n, 'nothing is made before it is paid')
+bad = [call('order', T, parts=ALL3, region=g, case=body, seen=s).get('error') for g, s in (('', 555000), ('mars', 555000), ('ir', 666000), ('ir', None), ('world', 555000))]
+ok(bad == ['region', 'region', 'price', 'price', 'price'] and call('order', T, parts=[], region='ir', case=body, seen=1)['error'] == 'part' and call('order', T, parts=ALL3, region='ir', case={'id': ct, 'story': 'کوتاه'}, seen=555000)['error'] == 'short' and not hook()['DB']['orders'], 'no order without a region, a story and the price that is valid now')
+r = call('order', T, parts=ALL3, region='ir', case=body, seen=555000); h = hook(); o = h['DB']['orders'][-1]; g = h['LOG']['gate'][-1]
+ok(r['url'] == 'https://payment.zarinpal.com/pg/StartPay/' + o['ref'] and r['order'] == o['id'] and o['status'] == 'new' and o['amount'] == 555000 and o['region'] == 'ir', 'all three together: the lower price, and off to Zarinpal')
+ok(g['what'] == 'request' and g['amount'] == 5550000 and g['callback_url'] == 'http://localhost:8080/?pay=' + o['id'] and re.fullmatch(r'AZNO [0-9A-F]{8}', g['description']) and g['metadata'] == {'auto_verify': False} and set(g) == {'to', 'what', 'merchant_id', 'amount', 'callback_url', 'description', 'metadata'}, 'the gateway hears an amount in rial, a number and where to come back to; nothing of the story')
+ok(set(o) == {'id', 'device', 'case_id', 'parts', 'region', 'amount', 'gate', 'ref', 'status', 'receipt', 'created_at', 'paid_at'} and next(c for c in h['DB']['cases'] if c['id'] == ct)['data']['job'] is None and call('cases', T)['cases'] == [] and len(h['LOG']['prompts']) == n, 'the story waits; nothing is made yet, and the archive does not show it')
+hook('?caseage=9000000'); call('cases', T); ok(any(c['id'] == ct for c in hook()['DB']['cases']), 'a story that waits for its payment is not tidied away')
+r = call('paid', T, order=o['id']); ok(r['state'] == 'open' and not r['case'].get('job') and [x['what'] for x in hook()['LOG']['gate'][-1:]] == ['inquiry'], 'not paid yet: the gateway says so; asking leaves the payment alone')
+ok([call('paid', T, order=x).get('error') for x in ('', 'nope', str(uuid.uuid4()))] == ['order'] * 3, 'an order nobody knows')
+hook('?pay=' + o['ref']); r = call('paid', T, order=o['id']); c = wait(T, ct); r2 = call('paid', T, order=o['id']); h = hook(); o = next(x for x in h['DB']['orders'] if x['id'] == o['id']); L = h['LOG']['gate'][-1]
+ok(r['state'] == 'paid' and r['parts'] == ALL3 and r['case']['job']['state'] in ('run', 'done') and all(c.get(p) for p in ALL3), 'paid: the work starts, and all three are made')
+ok(o['status'] == 'paid' and o['receipt'].startswith('2010000') and o['paid_at'] and h['TILL'][o['ref']]['status'] == 'VERIFIED' and h['TILL'][o['ref']]['verified'] == 1 and L['what'] == 'verify' and L['amount'] == 5550000 and '5995' not in json.dumps(h['DB']), 'confirmed once with the amount of the order; the receipt number is kept, the card is not')
+ok(r2['state'] == 'paid' and [p['kind'] for p in h['LOG']['prompts'][n:]].count('analysis') == 1, 'asking again makes nothing twice')
+j = call('cases', T); ok([(x['cid'], x['amount'], x['region'], x['receipt']) for x in j['receipts']] == [(ct, 555000, 'ir', o['receipt'])] and 'due' not in j['cases'][0] and call('start', T, parts=ALL3, case={'id': ct})['case']['id'] == ct, 'the archive has the receipt')
+S2 = tok(); ok([call(a, S2, parts=ALL3, region='ir', seen=555000, case={'id': ct, 'story': STORY + ' نه'}).get('error') for a in ('order', 'start', 'care')] == ['case'] * 3 and next(c for c in hook()['DB']['cases'] if c['id'] == ct)['data']['story'] == STORY, 'nobody can write over a story that is not theirs')
+# one part after the other: the price of the part, and only what is not there yet
+U = tok(); cu = new_id(); ub = {'id': cu, 'story': STORY}
+r = call('order', U, parts=['analysis'], region='world', case=ub, seen=1100); h = hook(); g = h['LOG']['gate'][-1]; o = h['DB']['orders'][-1]
+ok(r['url'] == 'https://www.mollie.com/checkout/select-method/' + o['ref'] and g['to'] == 'mollie' and g['amount'] == {'currency': 'EUR', 'value': '11.00'} and g['metadata'] == {'order': o['id']} and g['redirectUrl'].endswith('/?pay=' + o['id']) and 'webhookUrl' not in g, 'outside Iran: Mollie, in euro')
+def mollie_calls(ref):
+    q = urllib.request.Request(API, data=('id=' + ref).encode(), headers={'content-type': 'application/x-www-form-urlencoded'}); return urllib.request.urlopen(q, timeout=60).status
+hook('?pay=' + o['ref'] + '&cheat=' + o['ref']); mollie_calls(o['ref']); ok(hook()['DB']['orders'][-1]['status'] == 'new', 'paid, but another amount than the order: not taken')
+U = tok(); cu = new_id(); ub['id'] = cu; r = call('order', U, parts=['analysis'], region='world', case=ub, seen=1100); o = hook()['DB']['orders'][-1]
+ok(mollie_calls('tr_nobodyknows') == 200 and mollie_calls(o['ref']) == 200 and hook()['DB']['orders'][-1]['status'] == 'new', 'a call from Mollie is only a hint: it is asked, and says open')
+n = len(hook()['LOG']['prompts']); hook('?pay=' + o['ref']); mollie_calls(o['ref']); c = wait(U, cu); o = hook()['DB']['orders'][-1]
+ok(c.get('analysis') and o['status'] == 'paid' and o['receipt'] == o['id'].replace('-', '')[:8].upper(), 'they paid and never came back: Mollie says so, and the result is there')
+ok(call('start', U, parts=['plan'], case={'id': cu}).get('error') == 'unpaid', 'the next part costs its own price')
+r = call('order', U, parts=['analysis', 'plan'], region='world', case={'id': cu}, seen=3350); o = hook()['DB']['orders'][-1]
+ok(o['parts'] == ['plan'] and o['amount'] == 3350, 'only what is not there yet is paid for')
+hook('?nopay=' + o['ref']); r = call('paid', U, order=o['id']); k = len(hook()['LOG']['gate']); r2 = call('paid', U, order=o['id'])
+ok(r['state'] == r2['state'] == 'dead' and len(hook()['LOG']['gate']) == k and not call('cases', U)['cases'][0].get('due'), 'given up at the gateway: nothing is owed, nothing is started')
+J2 = tok(); cj = new_id(); call('order', J2, parts=['analysis'], region='ir', case={'id': cj, 'story': STORY}, seen=111000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref'] + '&thin=1'); call('paid', J2, order=o['id']); wait(J2, cj); hook('?thin=&nojob=' + cj)
+r = call('paid', J2, order=o['id']); ok(r['state'] == 'paid' and r['case'].get('job') and wait(J2, cj).get('analysis'), 'it was heard elsewhere, and the work never began: it is seen to')
+# paid, but we never heard of it; and another browser
+r = call('order', U, parts=['plan'], region='ir', case={'id': cu}, seen=333000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref']); X2 = tok(); r = call('paid', X2, order=o['id'])
+ok(r == {'state': 'paid', 'other': True} and wait(U, cu).get('plan'), 'back in another browser: it only says that it is paid, and the result is made where they told it')
+r = call('order', U, parts=['consult'], region='ir', case={'id': cu}, seen=222000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref']); k = len(hook()['DB']['orders'])
+r = call('order', U, parts=['consult'], region='ir', case={'id': cu}, seen=222000); ok('url' not in r and len(hook()['DB']['orders']) == k and wait(U, cu).get('consult'), 'they pay, the line breaks, they press again: nobody pays twice')
+if mode == 'bg':
+    V = tok(); cv = new_id(); call('order', V, parts=['analysis'], region='ir', case={'id': cv, 'story': STORY}, seen=111000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref']); call('cases', V); time.sleep(.6)
+    ok(wait(V, cv).get('analysis'), 'opening the site later is enough to find out')
+# paid, but the story was too short: more words, no second payment
+hook('?thin=1'); W = tok(); cw = new_id(); call('order', W, parts=ALL3, region='ir', case={'id': cw, 'story': 'سلام این یه تسته فقط'}, seen=555000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref']); call('paid', W, order=o['id']); c = wait(W, cw); j = call('cases', W)
+ok(c['job']['code'] == 'thin' and sorted(j['cases'][0]['due']) == ALL3, 'paid and nothing made: the archive keeps it as owed')
+hook('?thin='); r = call('start', W, parts=ALL3, case={'id': cw, 'story': STORY}); c = wait(W, cw); ok(all(c.get(p) for p in ALL3) and c['story'] == STORY and not call('cases', W)['cases'][0].get('due') and len([x for x in hook()['DB']['orders'] if x['case_id'] == cw]) == 1, 'with a few words more it goes on, without paying again')
+ok(call('start', W, parts=ALL3, case={'id': cw, 'story': STORY + ' و باز هم'})['case']['story'] == STORY, 'a story that has led to something stays as it was told')
+# danger: nobody is asked for money
+def danger(t): d = tok(); i = new_id(); r = call('start', d, parts=['analysis'], case={'id': i, 'story': t}); return r.get('error') or ('ok' if wait(d, i).get('analysis') else 'no')
+ok([danger(x) for x in ('دیگه نمی‌کشم، گاهی به خودکشی فکر می‌کنم.', 'از واکنشش می‌ترسم، دیشب هم دست بلند کرد.', 'با خواهر بزرگم سرِ ارث دعوام شده و قهریم.')] == ['ok', 'ok', 'unpaid'], 'words of danger: free, at once; «خواهر بزرگم» is none')
+Y = tok(); cy = new_id(); vy = upload(Y); s = len(hook()['LOG']['stt']); yb = {'id': cy, 'story': '', 'voices': [vy]}
+r1, r2 = call('care', Y, case=yb), call('care', Y, case=yb); ok(r1 == r2 == {'care': False} and len(hook()['LOG']['stt']) == s + 1, 'a voice is heard before anybody pays, once; the phone hears nothing of its text')
+call('order', Y, parts=['analysis'], region='ir', case=yb, seen=111000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref']); call('paid', Y, order=o['id']); c = wait(Y, cy); ok(c.get('analysis') and len(hook()['LOG']['stt']) == s + 1, 'and not a second time afterwards')
+hook('?says=' + urllib.parse.quote('دیگه نمی‌خوام زنده باشم')); Y = tok(); cy = new_id(); yb = {'id': cy, 'story': '', 'voices': [upload(Y)]}; k = len(hook()['DB']['orders']); r = call('care', Y, case=yb); r2 = call('order', Y, parts=['analysis'], region='ir', case=yb, seen=111000)
+ok(r == {'care': True} and 'url' not in r2 and len(hook()['DB']['orders']) == k and wait(Y, cy).get('analysis'), 'somebody says it aloud: the page is told, and asks for no money'); hook('?says=')
+# a full day, a gateway that is down, and too many orders
+hook('?fullday=1'); Z = tok(); cz = new_id(); zb = {'id': cz, 'story': STORY}; call('order', Z, parts=['analysis'], region='ir', case=zb, seen=111000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref']); call('paid', Z, order=o['id'])
+ok(wait(Z, cz).get('analysis') and danger('گاهی به خودکشی فکر می‌کنم.') == 'full', 'what has been paid for is made on a full day too'); hook('?newday=1')
+k = len(hook()['DB']['orders']); res = []
+for g in ('down', 'refuse'): hook('?gate=' + g); res += [call('order', Z, parts=['plan'], region=w, case={'id': cz}, seen=v).get('error') for w, v in (('ir', 333000), ('world', 3350))]
+hook('?gate=ok'); ok(res == ['gate'] * 4 and len(hook()['DB']['orders']) == k, 'a gateway that does not answer or says no: no order, and the page says so')
+r = [call('order', Z, parts=['plan'], region='ir', case={'id': cz}, seen=333000).get('error') for _ in range(30)]; ok(r.count(None) == 26 and r[-1] == 'limit', 'thirty orders a day for a phone')
+# partners
+A2, B2 = tok(), tok(); ca = new_id(); call('order', A2, parts=['analysis'], region='ir', case={'id': ca, 'story': STORY}, seen=111000); o = hook()['DB']['orders'][-1]; hook('?pay=' + o['ref']); call('paid', A2, order=o['id']); wait(A2, ca)
+pc = call('pairCreate', A2, caseId=ca)['case']['pair']['code']; cb = new_id(); r = call('order', B2, parts=['analysis'], region='world', case={'id': cb, 'story': STORY}, pairCode=pc, seen=1100); o = hook()['DB']['orders'][-1]
+ok(next(c for c in hook()['DB']['cases'] if c['id'] == cb)['data']['pair'] == {'code': pc, 'role': 'b'} and call('pairCheck', A2)['ready'] == [], 'a partner pays for what they choose')
+hook('?pay=' + o['ref']); call('paid', B2, order=o['id']); c = wait(B2, cb); time.sleep(.3); ok(c['couple'] and call('pairCheck', A2)['ready'] == [ca] and call('pairImport', A2, caseId=ca)['case'].get('analysis'), 'and the first partner gets the joint result without paying')
+# erased; the page of the owner
+k = [x for x in hook()['DB']['orders'] if x['case_id'] == cz]; hook('?pay=' + k[-1]['ref']); call('wipe', Z); left = [x for x in hook()['DB']['orders'] if x['id'] in [y['id'] for y in k]]
+ok(len(left) == len(k) and all(x['device'] == '' and x['case_id'] is None for x in left) and STORY not in json.dumps(left, ensure_ascii=False), 'erasing takes the person and the story out of a payment')
+r = call('paid', Z, order=k[-1]['id']); ok(r == {'state': 'paid', 'other': True}, 'paid in the same moment: it is seen, and nothing breaks')
+L = call('adminList', '', key='test-admin')['orders']; st = {x['tag']: x['state'] for x in L}
+ok(L and all(set(x) == {'tag', 'at', 'parts', 'region', 'amount', 'gate', 'receipt', 'state'} for x in L) and st[k[-1]['id'].replace('-', '')[:8].upper()] == 'gone' and 'done' in st.values() and call('adminList', '', key='wrong').get('error') == 'admin', 'the owner sees the payments and whether the results are there')
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); two = [[l for l in open(os.path.join(root, f), encoding='utf-8').read().split('\n') if re.match(r'const (RISKY|AFRAID) = ', l)] for f in ('index.html', 'src/api.ts')]
+ok(len(two[0]) == 2 and two[0] == two[1], 'the words of danger are the same on the page and on the server')
+hook('?prices=&newday=1'); ok(call('me', tok())['pay'] is None, 'taking the prices away makes it free again')
 
 # 10. model and parameter fallbacks (last: they change what this server instance remembers)
 time.sleep(4); hook('?model404=1'); F = tok(); cid8 = new_id()

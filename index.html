@@ -53,7 +53,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 
 /* the field behind never scrolls; paper slides over it */
 #bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#F7F5F0 0%,#EDF1EF 42%,#D6E3E5 100%)}
-body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body:is([data-view=analysis],[data-view=consult],[data-view=archive],[data-view=story],[data-view=form],[data-view=mail],[data-view=contact]) #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body.night #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
+body[data-view=plan] #bg,body[data-view=exercise] #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D5E0D8 50%,#C3D2C8 100%)}body:is([data-view=analysis],[data-view=consult],[data-view=archive],[data-view=story],[data-view=form],[data-view=mail],[data-view=contact],[data-view=pay]) #bg{background:linear-gradient(180deg,#F7F5F0 0%,#D3E1E4 50%,#C5D8DC 100%)}body.night #bg{background:linear-gradient(180deg,#244B63,#1E4157)}
 main{position:relative;z-index:1;min-height:100vh;min-height:100svh;overflow:hidden;overflow:clip;display:flow-root}
 .view{position:relative;z-index:1;animation:show .55s .12s ease-out both}
 @keyframes show{from{opacity:0}to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
@@ -216,8 +216,9 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .cx{width:40px;height:40px;border:0;background:none;color:var(--faint);padding:0;display:grid;place-items:center;flex:none;margin-inline-end:-10px}.cx svg{width:16px;height:16px}
 /* on the second step the iris is small and stands beside the title */
 .small{position:absolute;left:calc(var(--gut) + 6px);top:calc(112px + env(safe-area-inset-top));width:46px;height:46px}
+.svc .tl{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;width:100%;font:inherit;color:inherit}.svc em{font:500 15px/1.8 var(--f);color:var(--text);white-space:nowrap}#pickLess{display:block;text-wrap:balance}.svc em:empty,#pickLess:empty{display:none}#pickZone{margin:14px 0 0}
 .dock{position:sticky;bottom:0;z-index:3;margin:4px calc(-1 * var(--gut)) 0;padding:30px var(--gut) calc(16px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(180deg,rgba(219,230,231,0),rgba(219,230,231,.96) 46%)}.dock .btn{pointer-events:auto}.dock:has(:disabled){display:none}
-@media (max-width:999px){body:is([data-view=choose],[data-view=mail]) .tabs{display:none}body.rec .tabs{visibility:hidden}}
+@media (max-width:999px){body:is([data-view=choose],[data-view=mail],[data-view=pay]) .tabs{display:none}body.rec .tabs{visibility:hidden}}
 .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;transition:box-shadow .3s var(--ease),background .3s var(--ease)}
 .ck::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--lemon);transform:scale(0);transition:transform .35s var(--ease)}
 #pickForm{margin-top:34px}
@@ -265,6 +266,17 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .trail li:not(:last-child)::after{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 50px);height:2.4px;background:radial-gradient(circle,var(--deep) 1.15px,transparent 1.35px) 0 50%/7px 100% repeat-x;opacity:.75}
 .trail u{position:absolute;z-index:1;top:15.5px;right:calc(50% + 30px);width:calc(100% - 50px);height:15px;text-decoration:none;animation:carry 5.2s cubic-bezier(.45,.05,.4,1) infinite}.trail u::after{content:"";position:absolute;right:-1px;top:0;width:12px;height:12px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 1.5px var(--deep)}@keyframes carry{0%{transform:none;opacity:0}12%{opacity:1}78%{opacity:1}92%,to{transform:translateX(calc(-100% + 11px));opacity:0}}@media (prefers-reduced-motion:reduce){.trail u{display:none}}
 :is(#sessForm,#pickForm) label{font:500 16px/1.8 var(--f);color:var(--ink)}
+
+/* payment: two doorways, one for each region («درگاه» means both), with the lines of the site around them; the sun stands in the one they chose */
+.gates>.in{padding-bottom:44px}.gates.open>.in{padding-bottom:0}.doors{display:flex;justify-content:space-between;gap:6px;max-width:400px;margin:22px auto 0}
+.door{position:relative;flex:0 1 190px;padding:0;border:0;background:none;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent}.door svg{display:block;width:100%;height:auto;overflow:hidden}
+.door .ar{fill:none;stroke:var(--main);stroke-width:1.3;opacity:.34;transition:opacity .5s}.door .df{fill:rgba(255,255,255,.62);stroke:var(--hair2);stroke-width:1.2;transition:fill .45s,stroke .45s}.door .ds{fill:var(--lemon);transform:translateY(30px);transition:transform .8s var(--ease)}
+.door b,.door span{position:absolute;inset-inline:0;transition:color .45s}.door b{top:39%;font:600 min(4.2vw,18px)/1.6 var(--fh)}.door span{top:54%;font:400 min(3.6vw,14.5px)/1.6 var(--f);color:var(--soft)}
+.door[aria-checked=true] .ar{opacity:.95}.door[aria-checked=true] .df{fill:var(--deep);stroke:var(--deep)}.door[aria-checked=true] .ds{transform:none}.door[aria-checked=true] b,.door[aria-checked=true] span{color:var(--paper)}
+#payBody .band>h2{font-size:20px}#payBody .band{padding:28px var(--gut) 32px}#payBody .band p{margin-top:6px;font-size:16px;line-height:2.05;color:var(--soft)}.nb{white-space:nowrap}#payBody .sec{margin-top:36px}
+.bill{margin:4px 0 0}.bill>div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--hair)}.bill dt{font:500 16.5px/1.8 var(--f);color:var(--ink)}.bill dt small{display:block;font:400 13.5px/1.9 var(--f);color:var(--mute)}.bill dd{margin:0;font:400 16.5px/1.8 var(--f);color:var(--soft);white-space:nowrap}
+.bill mark{color:inherit;padding:0 .14em;margin:0 -.14em;background:linear-gradient(var(--lemon),var(--lemon)) 0 82%/100% .42em no-repeat}.bill .sum{border-bottom:0;padding-top:16px}.bill .sum :is(dt,dd){font:700 21px/1.7 var(--fh);color:var(--ink)}
+.bill+.tip{margin-top:22px}.tip .linkish{padding:0;font-size:inherit}#payBody>.hint{margin-top:26px}#v-pay .page{padding-bottom:0;min-height:calc(100svh - 170px)}#v-pay .dock{margin-top:0;background:linear-gradient(180deg,rgba(247,245,240,0),rgba(247,245,240,.97) 42%)}#v-pay .dock:has(:disabled){display:block}
 
 /* the possibilities: from where they stand a way leads to each; one is lit, and only that one is told below */
 .fan{position:relative;display:grid;gap:12px;margin-top:20px;padding-right:76px}.fan>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--deep);stroke-linecap:round;pointer-events:none}
@@ -487,14 +499,15 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <div class="step"><div class="in">
     <i class="small" data-iris="full"></i>
     <h2 class="st">چی می‌خوای؟</h2>
-    <p class="sub">می‌تونی چند تا رو با هم انتخاب کنی.</p>
+    <p class="sub">می‌تونی چند تا رو با هم انتخاب کنی.<span id="pickLess"></span></p>
     <div id="riskBox"></div>
     <div class="svcs picks" role="group" aria-label="چی می‌خوای؟">
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><i class="ck" aria-hidden="true"></i><b>تحلیل</b><span>از روی حرفات می‌بینی چی داره اتفاق می‌افته، و چرا تکرار میشه.</span><span class="goal"><i>هدف:</i> موضوع برات روشن بشه.</span></button>
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="consult"><i class="ck" aria-hidden="true"></i><b>احتمالات</b><span>راه‌هایی که جلوته، کنارِ هم میان: هر کدوم به کجا می‌رسه، و چی ازت می‌گیره.</span><span class="goal"><i>هدف:</i> با چشمِ باز تصمیم بگیری.</span></button>
-      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="plan"><i class="ck" aria-hidden="true"></i><b>راه‌حل و تمرین</b><span>چند تا تمرین برای همین ماجرا می‌گیری، که قدم‌به‌قدم توضیح داده شدن.</span><span class="goal"><i>هدف:</i> از همین هفته، یه چیزی عوض بشه.</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="analysis"><i class="ck" aria-hidden="true"></i><span class="tl"><b>تحلیل</b><em data-cost="analysis"></em></span><span>از روی حرفات می‌بینی چی داره اتفاق می‌افته، و چرا تکرار میشه.</span><span class="goal"><i>هدف:</i> موضوع برات روشن بشه.</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="consult"><i class="ck" aria-hidden="true"></i><span class="tl"><b>احتمالات</b><em data-cost="consult"></em></span><span>راه‌هایی که جلوته، کنارِ هم میان: هر کدوم به کجا می‌رسه، و چی ازت می‌گیره.</span><span class="goal"><i>هدف:</i> با چشمِ باز تصمیم بگیری.</span></button>
+      <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="plan"><i class="ck" aria-hidden="true"></i><span class="tl"><b>راه‌حل و تمرین</b><em data-cost="plan"></em></span><span>چند تا تمرین برای همین ماجرا می‌گیری، که قدم‌به‌قدم توضیح داده شدن.</span><span class="goal"><i>هدف:</i> از همین هفته، یه چیزی عوض بشه.</span></button>
       <button class="svc" type="button" role="checkbox" aria-checked="false" data-pick="therapy" data-tone="night"><i class="ck" aria-hidden="true"></i><b>کار با درمانگر</b><span>جلسه با درمانگرِ مناسبِ تو</span></button>
     </div>
+    <p class="hint" id="pickZone" hidden></p>
     <div class="form" id="pickForm" hidden>
       <div class="who2">
         <div class="an"><header><h3 class="cap">برای قدم بعدی، همراه مناسب خودت را پیدا کن.</h3><i class="pic" data-pic="cups"></i></header></div>
@@ -508,6 +521,15 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <div class="msg" id="genMsg" role="alert"></div>
     <div class="dock"><button class="btn" type="button" id="s2next" disabled>ادامه</button></div>
   </div></div>
+</section>
+
+<section class="view" id="v-pay" hidden>
+  <div class="cover gates"><div class="in">
+    <h1 class="atitle" id="payT">پرداخت</h1>
+    <p class="lead" id="payLead"></p>
+    <div class="doors" id="doors" role="radiogroup" aria-label="از کجا پرداخت می‌کنی؟"></div>
+  </div></div>
+  <div class="page"><div class="in" id="payBody"></div></div>
 </section>
 
 <section class="view" id="v-archive" hidden><div id="arBody"></div></section>
@@ -617,6 +639,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <div id="adminBox" hidden>
       <div class="adbar"><button class="linkish" type="button" id="adminReload">تازه کن</button><button class="linkish" type="button" id="adminOut">خروج</button></div>
       <div id="reqList" style="margin-top:14px"></div>
+      <div id="payList"></div>
     </div>
   </div></div>
 </section>
@@ -712,7 +735,9 @@ const SHOWN = ['analysis', 'consult', 'plan']; // the order in which they are of
 const PART_NAME = { analysis: 'تحلیل', plan: 'راه‌حل و تمرین', consult: 'احتمالات', therapy: 'کار با درمانگر' };
 const hasAny = c => !!c && PARTS.some(p => c[p]);
 const firstView = (c, pref) => (pref || []).concat(PARTS).find(p => c[p]) || 'analysis';
-const RISKY = /خودکشی|خودمو بکشم|خودم رو بکشم|بکشمش|نمی‌?خوام زنده|زنده نباشم|بمیرم|رگم|رگ ?زدن|خودزنی|آسیب بزنم|کتکم|کتک می‌?زنه|می‌?زنتم|تهدیدم می‌?کنه|تجاوز/;
+// Words that say somebody may be in danger, from themselves or from someone at home. The numbers are shown then, and nobody is asked for money. The same two lines stand in src/api.ts
+const RISKY = /خود[\u200c ]?کشی(?!د)|خودم(?:و| رو| را)? ?بکشم|بکشمش|نمی[\u200c ]?خوام زنده|زنده نباشم|زنده نمونم|بمیرم|مرگم|(?:^|[^\u0600-\u06ff])رگ(?:م| ?زدن)|خود[\u200c ]?زنی|آسیب بزنم|کتکم|کتک می[\u200c ]?زنه|می[\u200c ]?زنتم|تهدیدم می[\u200c ]?کنه|تجاوز|khod ?kosh|khodam(?:o| ro)? bokosham|bemiram|suicid|kill myself/i;
+const AFRAID = /می[\u200c ]?ترسم ازش|ازش می[\u200c ]?ترسم|واکنشش می[\u200c ]?ترسم|گوشیم(?:و| رو| را)? ?چک|خشونت|دست بلند|تهدیدم/;
 const FEAR = /می‌?ترسم ازش|ازش می‌?ترسم|واکنشش می‌?ترسم|گوشی‌?(م|مو|م رو) ?چک|خشونت|دست بلند|کتک|تهدید|تجاوز|آزارم/; // words of a form that are better not left on a phone
 const SAFE = 'اگه فکرِ آسیب زدن به خودت یا کسی توی سرته، یا جات امن نیست، همین حالا با یه آدمِ واقعی حرف بزن: توی ایران، <b>۱۲۳</b> یا <b>۱۴۸۰</b>؛ توی آلمان، <b class="ltr">0800 111 0 111</b>؛ و اگه خطر فوریه، <b>۱۱۵</b> یا <b class="ltr">112</b> (یا شماره‌ی اورژانسِ جایی که هستی).';
 const riskNote = t => RISKY.test(t || '') ? '<div class="note" style="margin-top:18px"><b>قبل از هر چیزی، حالِ خودت مهم‌تره.</b> ' + SAFE + '</div>' : '';
@@ -734,9 +759,9 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 }
 
 // ---------- state ----------
-const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '' });
+const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '', paid: [], free: false }); // paid = what has been paid for but could not be made yet; free = nobody asks for money here
 const blankForm = () => ({ name: '', contact: '', problem: '', times: '', voices: [], caseId: '', want: '' }); // want = the therapist they chose
-let S = { ver: 2, view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null };
+let S = { ver: 2, view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null, region: '', bill: null, order: null };
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
 let pairReady = new Set(), navDepth = 0, sig = {};
 const requested = new Set(LS.get('binesh-requested', []));
@@ -749,7 +774,8 @@ const hushed = f => { const c = getCase(f.caseId); return RISKY.test(f.problem) 
 function keepForm(f, id) {
   forms.unshift(Object.assign({ id: id || newId(), at: Date.now() }, hushed(f) ? { caseId: f.caseId, hush: true } : f)); forms = forms.slice(0, 60); LS.set('binesh-forms', forms);
 }
-const filled = () => cases.some(hasAny) || forms.length > 0;
+const holds = c => hasAny(c) || !!(c && (c.due || []).length); // due = paid for, but not there yet
+const filled = () => cases.some(holds) || forms.length > 0;
 // AC: can codes be sent by e-mail here (`mail`), is this phone in an archive that opens by e-mail (`on`), on how many phones that archive is open, and
 // a hint of the address for its owner (kept on this phone only; the server does not know it)
 let AC = Object.assign({ mail: false, on: false, phones: 0, to: '' }, LS.get('binesh-mail', null));
@@ -1123,7 +1149,11 @@ function errText(e) {
     codes: 'امروز زیاد کد خواستی. فردا دوباره امتحان کن.',
     code_bad: 'کد درست نیست. یه بار دیگه نگاش کن.',
     code_old: 'این کد دیگه کار نمی‌کنه. یکی دیگه بگیر.',
-    wait: 'یه جوابت داره آماده میشه. تموم که شد، دوباره بزن.'
+    wait: 'یه جوابت داره آماده میشه. تموم که شد، دوباره بزن.',
+    unpaid: 'این قسمت هنوز پرداخت نشده.',
+    price: 'قیمت‌ها تازه عوض شده. یه بارِ دیگه نگاه کن، و بعد پرداخت رو بزن.',
+    gate: 'درگاه الان جواب نمیده. چند دقیقه‌ی دیگه، دوباره امتحان کن.',
+    order: 'این پرداخت پیدا نشد.'
   })[c] || 'یه چیزی درست پیش نرفت. دوباره امتحان کن.';
 }
 
@@ -1394,9 +1424,10 @@ function finishJob(c, code) {
   const p = S.pending; if (!p) return;
   S.pending = null; clearTimeout(pollT); hideBusy();
   if (hasAny(c) && p.parts.some(x => c[x])) {
+    const failed = (c.job && c.job.failed) || [];
+    if (p.paid && failed.length) c.due = failed; // paid for already: a tap starts it again
     upsert(c); sig = {};
     if (p.draft && S.draft.cid === p.id) S.draft = blankDraft();
-    const failed = (c.job && c.job.failed) || [];
     if (p.wait) {
       S.caseId = c.id;
       if (p.more) go(firstView(c, p.parts)); else { S.hist = []; go(firstView(c, p.parts), true); }
@@ -1405,7 +1436,8 @@ function finishJob(c, code) {
     } else { render(); toast('نتیجه‌ت آماده شد؛ از «مسیرِ من» بازش کن.'); }
   } else {
     if (code === 'solo' && p.draft && S.draft.cid === p.id) S.draft.pair = null;
-    const m = errText({ code: code || 'server' }) + (p.req ? ' فرمِت رسید.' : '');
+    const m = errText({ code: code || 'server' }) + (p.req ? ' فرمِت رسید.' : '') + (p.paid ? ' پرداختت سرِ جاشه؛ دوباره پولی نمیدی.' : '');
+    if (p.paid && !p.draft) sync().catch(() => {});
     if (p.draft && S.view === 'choose') $('#genMsg').textContent = m;
     else toast(m);
     render();
@@ -1414,9 +1446,11 @@ function finishJob(c, code) {
 }
 // asks the server to start (or go on with) the parts of one case
 async function startJob(parts, body, pairCode, opt) {
-  const c = (await call('start', { parts, case: body, pairCode: pairCode || '' })).case;
-  if (opt && opt.draft) keepShape(c.id, draftShape());
-  S.pending = Object.assign({ id: c.id, parts, wait: true, voiced: !!(body.voices && body.voices.length), talk: MAXREC - recLeft('story'), draft: false, req: false, more: false, t0: Date.now(), miss: 0 }, opt || {});
+  return follow((await call('start', { parts, case: body, pairCode: pairCode || '' })).case, parts, Object.assign({ voiced: !!(body.voices && body.voices.length) }, opt));
+}
+function follow(c, parts, opt) { // the server is at it: the waiting page, until it is there
+  if (opt.draft) keepShape(c.id, draftShape());
+  S.pending = Object.assign({ id: c.id, parts, wait: true, voiced: false, talk: MAXREC - recLeft('story'), draft: false, req: false, more: false, t0: Date.now(), miss: 0 }, opt);
   saveState();
   if (!c.job || c.job.state !== 'run') { finishJob(c, c.job && c.job.code); return c; }
   showBusy(); paintBusy(c); poll(1200);
@@ -1433,39 +1467,149 @@ async function submitPicks() {
   if (therapy && (!f.name.trim() || !f.contact.trim())) { msg.textContent = 'برای کار با درمانگر، اسم و راهِ پیام دادن رو بنویس.'; (f.name.trim() ? $('#pContact') : $('#pName')).focus(); return; }
   if (!needConsent(submitPicks)) return;
   if (S.pending) { msg.textContent = 'یه لحظه؛ قبلی هنوز داره آماده میشه.'; return; }
+  const now = draftCase(), pay = ai.length > 0 && toPay(d, ai).length > 0;
+  if (pay) { S.bill = null; payState = ''; go('pay'); hearFirst(now); return; } // the form for a therapist goes along when they pay
   const btn = $('#s2next'); btn.disabled = true;
-  const hint = RISKY.test(story) ? 'watch' : 'none';
   let started = null, startErr = null, reqOk = false;
   if (ai.length) {
-    const now = story + '|' + vs.join(',') + '|' + (d.pair ? d.pair.code : '');
-    if (!d.cid || d.sig !== now) { d.cid = newId(); d.sig = now; }
-    try { started = await startJob(ai, { id: d.cid, createdAt: Date.now(), story, voices: vs, risk: hint }, d.pair && d.pair.code, { draft: true }); }
-    catch (e) { startErr = e; if (e && e.code === 'pair') d.pair = null; }
+    try { started = await startJob(ai, now, d.pair && d.pair.code, { draft: true, paid: d.paid.length > 0 }); }
+    catch (e) { startErr = e; if (e && e.code === 'pair') d.pair = null; if (e && e.code === 'unpaid') { await askPrices(); if (toPay(d, ai).length) { btn.disabled = false; submitPicks(); return; } } }
   }
   if (therapy) {
-    try {
-      await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, caseId: started ? started.id : '', risk: hint, want: wanted() } });
-      reqOk = true; if (started) markRequested(started.id);
-      keepForm({ caseId: started ? started.id : '', name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, want: wanted() });
-      d.picks = d.picks.filter(p => p !== 'therapy');
-      S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact });
-      if (S.pending) S.pending.req = true;
-    } catch (e) { if (!started) { msg.textContent = errText(e); btn.disabled = false; saveState(); return; } toast('فرمِ درمانگر نرسید؛ بعداً، از صفحه‌ی نتیجه، دوباره بفرستش.'); }
+    try { await sendForm(started ? started.id : ''); reqOk = true; if (S.pending) S.pending.req = true; }
+    catch (e) { if (!started) { msg.textContent = errText(e); btn.disabled = false; saveState(); return; } toast('فرمِ درمانگر نرسید؛ بعداً، از صفحه‌ی نتیجه، دوباره بفرستش.'); }
   }
   if (!ai.length) { sentText = story; S.draft = blankDraft(); S.sent = true; S.hist = []; go('session', true); return; }
   if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمِت رسید.' : '')).trim(); renderChoose(); }
   else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِت هم رسید؛ آقای فروغمند می‌خوندش و بعد، بهت پیام میدیم.');
   btn.disabled = !d.picks.length; saveState();
 }
+// The story as it goes to the server. The same words keep their id. So does a story that has been paid for, whatever is added to it: then nobody pays twice
+function draftCase() {
+  const d = S.draft, story = d.story.trim(), voices = d.voices.filter(v => v.path).map(v => v.path), now = story + '|' + voices.join(',') + '|' + (d.pair ? d.pair.code : '');
+  if (!d.cid || (d.sig !== now && !d.paid.length)) d.cid = newId();
+  if (d.sig !== now) d.free = false;
+  d.sig = now;
+  return { id: d.cid, createdAt: Date.now(), story, voices, risk: RISKY.test(story) ? 'watch' : 'none' };
+}
+// the form for a therapist that was filled in beside the choices
+async function sendForm(cid) {
+  const d = S.draft, f = S.form, story = d.story.trim(), vs = d.voices.filter(v => v.path).map(v => v.path);
+  await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, caseId: cid, risk: RISKY.test(story) ? 'watch' : 'none', want: wanted() } });
+  if (cid) markRequested(cid);
+  keepForm({ caseId: cid, name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, want: wanted() });
+  d.picks = d.picks.filter(p => p !== 'therapy');
+  S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact });
+}
 async function buildMore(cid, part) {
   if (S.pending) { if (S.pending.id === cid) { S.pending.wait = true; showBusy(); } else toast('یه لحظه؛ قبلی هنوز داره آماده میشه.'); return; }
-  try { await startJob([part], { id: cid }, '', { more: true, voiced: false }); }
-  catch (e) { const m = errText(e); if (m) toast(m); }
+  const c = getCase(cid), shop = () => { S.bill = { cid, part }; payState = ''; go('pay'); };
+  if (c && toPay(c, [part]).length) { shop(); return; }
+  try { await startJob([part], { id: cid }, '', { more: true, paid: !!c && (c.due || []).includes(part) }); }
+  catch (e) { if (e && e.code === 'unpaid') { await askPrices(); if (PAY) { shop(); return; } } const m = errText(e); if (m) toast(m); }
 }
 function openPart(c, part) {
   if (part === 'therapy') { S.sent = false; sawTeam = false; S.form.caseId = c.id; fillSession(); go('session'); return; }
   if (c[part]) { S.caseId = c.id; go(part); } else buildMore(c.id, part);
 }
+
+// ---------- payment ----------
+// Two regions with their own prices and their own gateway; each of the three has its price, and all three together cost less (his wish, 28 Dec 2026). The prices come
+// from the server. As long as it has none, PAY is null and nothing of this is to be seen. What is paid, and whether it was paid, is never decided here.
+let PAY = LS.get('binesh-pay', null), receipts = LS.get('binesh-receipts', []), payState = '', paying = false; // payState: '' | checking | open | dead | other | lost
+if (!Array.isArray(receipts)) receipts = [];
+const ZONE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+const region = () => S.region || (/^(Asia\/Tehran|Iran)$/.test(ZONE) ? 'ir' : 'world'); // a guess from the clock of the phone, which nobody else hears of; a tap changes it
+const money = (n, r) => r === 'world' ? fa(n % 100 ? (n / 100).toFixed(2) : n / 100).replace('.', '٫') + ' یورو' : fa(String(n).replace(/\B(?=(\d{3})+$)/g, '٬')) + ' تومان';
+const cost = (parts, r) => PARTS.every(p => parts.includes(p)) ? PAY[r].all : parts.reduce((a, p) => a + PAY[r][p], 0);
+const less = r => PAY[r].analysis + PAY[r].consult + PAY[r].plan - PAY[r].all;
+const REGION = { ir: ['داخلِ ایران', 'به تومان', 'با کارتِ بانکیِ ایرانی، توی درگاهِ زرین‌پال پرداخت می‌کنی.'], world: ['خارج از ایران', 'به یورو', 'با کارتِ بین‌المللی، توی درگاهِ <bdi>Mollie</bdi> پرداخت می‌کنی.'] };
+// which of these parts still have to be paid for: of a story on the server (due), or of the one that is just being told (paid). Where somebody may be in danger, none
+const inDanger = c => c.risk === 'high' || !!c.quiet || !!c.free || RISKY.test(c.story || '') || AFRAID.test(c.story || '');
+const toPay = (c, parts) => !PAY || inDanger(c) ? [] : parts.filter(p => !(c.due || c.paid || []).includes(p));
+function setPay(p) { if (JSON.stringify(p || null) === JSON.stringify(PAY)) return; PAY = p || null; LS.set('binesh-pay', PAY); sig = {}; if (['choose', 'pay', 'story', 'analysis', 'consult', 'plan'].includes(S.view)) render(); }
+async function askPrices() { try { setPay((await call('me')).pay); } catch (e) {} }
+// what lies on the counter: what they picked beside their story, or one more part of a story that is there already
+function bill() {
+  if (!PAY) return null;
+  if (S.bill) { const c = getCase(S.bill.cid), parts = c && !c[S.bill.part] ? [S.bill.part] : []; return parts.length ? { parts, body: { id: c.id }, code: '', more: true } : null; }
+  const d = S.draft, parts = SHOWN.filter(p => d.picks.includes(p) && !d.paid.includes(p));
+  return parts.length && storyReady() ? { parts, body: draftCase(), code: d.pair ? d.pair.code : '', more: false } : null;
+}
+// The voices are heard while they look at the prices: somebody may have said that they are in danger. The server only says so, not what it heard
+async function hearFirst(body) {
+  if (!body.voices.length) return;
+  try { if ((await call('care', { case: body, pairCode: S.draft.pair ? S.draft.pair.code : '' })).care && S.draft.cid === body.id) { S.draft.free = true; if (S.view === 'pay' && !paying) { render(); scrollTo(0, 0); } saveState(); } } catch (e) {}
+}
+async function checkout() {
+  const b = bill(); if (!b || paying) return;
+  if (S.draft.free && !b.more) { S.hist = ['tell']; S.view = 'choose'; render(); submitPicks(); return; }
+  const r = region(), say = m => { paying = false; payState = ''; if (S.view === 'pay') { renderPay(); $('#payMsg').textContent = m; } else toast(m); };
+  paying = true; payState = ''; renderPay();
+  let j; try { j = await call('order', { region: r, parts: b.parts, seen: cost(b.parts, r), case: b.body, pairCode: b.code }); }
+  catch (e) {
+    if (e && e.code === 'price') await askPrices();
+    if (e && e.code === 'pair') S.draft.pair = null;
+    say(errText(e)); return;
+  }
+  let req = false;
+  if (!b.more && S.draft.picks.includes('therapy')) { try { await sendForm(b.body.id); req = true; } catch (e) { if (j.url) { say('فرمِ درمانگر نرفت. یه بارِ دیگه بزن.'); return; } } }
+  if (j.url) { S.order = { id: j.order, cid: b.body.id, req, t0: Date.now() }; saveState(true); location.href = j.url; return; } // the button rests until this page is gone
+  paying = false; arrived(j.case, b.parts, req); // nothing (left) to pay
+}
+// it is paid, and the work is on its way
+function arrived(c, parts, req) {
+  const draft = S.draft.cid === c.id; S.order = null; S.bill = null; payState = '';
+  if (draft) S.draft.paid = [...new Set(S.draft.paid.concat(parts))]; else { upsert(Object.assign({}, c, { due: parts.filter(p => !c[p]) })); S.caseId = c.id; }
+  S.hist = draft ? ['tell'] : []; S.view = draft ? 'choose' : 'story'; render();
+  follow(c, parts, { draft, more: !draft, req: !!req, paid: true, voiced: !!(c.voices || []).length && !hasAny(c) });
+}
+function payIn() { // back from the gateway: which order it is, and whether the gateway says that nothing came of it. The address is clean again at once
+  const q = new URLSearchParams(location.search), id = q.get('pay'); if (!id) return null;
+  try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {}
+  return { id, no: /^NOK$/i.test(q.get('Status') || '') };
+}
+let payAsk = 0;
+// what became of an order. back = they have just come from the gateway: then the page says something in any case
+async function askPaid(id, back, no, n) {
+  const mine = ++payAsk, o = S.order && S.order.id === id ? S.order : null; let j = null, bad = '';
+  try { j = await call('paid', { order: id }); } catch (e) { bad = (e && e.code) || 'server'; }
+  if (mine !== payAsk) return;
+  if (j && j.state === 'paid' && !j.other && j.case) { if (S.pending) { S.order = null; sync().catch(() => {}); return; } arrived(j.case, j.parts, o && o.req); toast('پرداختت رسید.'); return; }
+  const dead = bad === 'order' || (j && (j.state === 'dead' || (no && j.state === 'open')));
+  if (dead) { S.order = null; saveState(); }
+  if (!back) return;
+  if (dead && !bill()) { S.hist = []; S.view = 'home'; payState = ''; render(); toast('پرداخت انجام نشد.'); return; }
+  if (!dead && !(j && j.state === 'paid') && (n || 0) < 4) { setTimeout(() => { if (mine === payAsk) askPaid(id, true, no, (n || 0) + 1); }, 2500); return; } // a bank may take a moment
+  payState = j && j.state === 'paid' ? 'other' : dead ? 'dead' : 'open'; payId = id;
+  if (S.view === 'pay') { render(); scrollTo(0, 0); }
+}
+let payId = ''; // the order the button «دوباره نگاه کن» asks about
+const DOOR = '<svg viewBox="0 0 200 206" aria-hidden="true"><path class="ar" d="M25 206V100a75 75 0 0 1 150 0v106M15 206V100a85 85 0 0 1 170 0v106M5 206V100a95 95 0 0 1 190 0v106"/><path class="df" d="M35 206V100a65 65 0 0 1 130 0v106z"/><circle class="ds" cx="100" cy="206" r="27"/></svg>';
+function renderPay() {
+  const b = payState === 'other' || payState === 'checking' ? null : bill(), r = region(), free = !!b && !b.more && S.draft.free, shop = !!b && !free;
+  if (!b && !['other', 'checking', 'open'].includes(payState)) { S.view = S.bill ? 'archive' : storyReady() ? 'choose' : 'tell'; S.bill = null; render(); return; }
+  $('#payT').textContent = free ? 'لازم نیست پرداخت کنی' : payState === 'other' ? 'پرداختت رسید' : 'پرداخت';
+  $('#payLead').textContent = payState === 'checking' ? 'دارم پرداختت رو چک می‌کنم. چند لحظه صبر کن.' : shop ? 'درگاهت رو انتخاب کن.' : ''; $('#payLead').hidden = !$('#payLead').textContent;
+  $('#v-pay .cover').classList.toggle('open', shop); $('#doors').hidden = !shop;
+  if (!$('#doors').firstElementChild) $('#doors').innerHTML = ['ir', 'world'].map(k => '<button class="door" type="button" role="radio" data-region="' + k + '">' + DOOR + '<b>' + REGION[k][0] + '</b><span>' + REGION[k][1] + '</span></button>').join('');
+  for (const d of $$('.door')) d.setAttribute('aria-checked', d.dataset.region === r ? 'true' : 'false');
+  const note = payState === 'dead' ? 'پرداخت انجام نشد. اگه پولی از حسابت کم شده، از طریقِ ' + mailLink() + ' بهمون خبر بده.' : payState === 'open' ? 'پرداختت هنوز تأیید نشده. اگه پول از حسابت کم شده، لازم نیست دوباره پرداخت کنی. <button class="linkish" type="button" data-again="1">دوباره نگاه کن</button>' : '';
+  let h = note && '<div class="note">' + note + '</div>';
+  if (payState === 'other') h += '<p class="pull">جوابت داره آماده میشه. برگرد به همون گوشی و مرورگری که روایتت رو توش گفتی، و «مسیرِ من» رو باز کن.</p>';
+  if (free) h += SAFE_NOTE + '<p class="pull" style="margin-top:30px">جوابت رو بدونِ پرداخت می‌گیری.</p><div class="dock"><button class="btn" type="button" id="payGo">ادامه</button></div>';
+  if (shop) {
+    const total = cost(b.parts, r), all = PARTS.every(p => b.parts.includes(p)), row = (t, v, k) => '<div' + (k ? ' class="' + k + '"' : '') + '><dt>' + t + '</dt><dd>' + v + '</dd></div>', form = !b.more && S.draft.picks.includes('therapy');
+    h += '<div class="band"><h2>چرا تعرفه‌ها متفاوته؟</h2><p>برای تداومِ کیفیتِ خدماتِ روان‌درمانی و تطبیقِ استاندارد با شرایطِ اقتصادیِ مناطقِ مختلف <bdi class="nb">(Purchasing Power Parity)</bdi>، تعرفه‌ها متفاوته.</p></div>'
+      + '<div class="sec"><h2>انتخابت</h2><dl class="bill">' + b.parts.map(p => row(PART_NAME[p], money(PAY[r][p], r))).join('') + (form ? row(PART_NAME.therapy, 'فرمش رایگانه') : '')
+      + (all ? row('<mark>هر سه با هم</mark>', money(less(r), r) + ' کمتر') : '') + (b.parts.length > 1 ? row('جمع', money(total, r), 'sum') : '') + '</dl>'
+      + (all || b.more ? '' : '<div class="tip"><i aria-hidden="true"></i><p>اگه هر سه رو با هم انتخاب کنی، از قیمتِ کلی <b>' + money(less(r), r) + '</b> کم میشه. <button class="linkish" type="button" data-all="1">هر سه رو می‌خوام</button></p></div>') + '</div>'
+      + '<p class="hint">' + REGION[r][2] + ' شماره‌ی کارتت به دستِ ما نمی‌رسه. بعدش برمی‌گردی همین‌جا، و جوابت آماده میشه.</p>'
+      + '<div class="msg" id="payMsg" role="alert"></div><div class="dock"><button class="btn" type="button" id="payGo"' + (paying ? ' disabled' : '') + '>' + (paying ? 'میریم به درگاه…' : 'پرداختِ ' + money(total, r)) + '</button></div>';
+  }
+  $('#payBody').innerHTML = h;
+}
+const mailLink = () => HELP.mail ? '<a class="ltr" href="mailto:' + esc(HELP.mail) + '">' + esc(HELP.mail) + '</a>' : '«ارتباط با ما»';
 
 // ---------- the partner's link ----------
 // The message to a partner carries the address of the site with a code in it (…/#BN-ABC234). Whoever opens it tells the same story from their own side.
@@ -1575,7 +1719,7 @@ const LEVEL_FA = { self: 'خودیاری کافیه', guided: 'خودیاری + 
 async function adminLoad() {
   if (!admin.key) { sig.admin = ''; renderAdmin(); return; }
   admin.loading = true; admin.err = ''; renderAdmin();
-  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; }
+  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; admin.orders = j.orders || []; }
   catch (e) {
     if (e && e.code === 'admin') { admin.key = ''; LS.del('binesh-admin'); admin.err = 'رمز درست نیست.'; }
     else admin.err = errText(e);
@@ -1597,7 +1741,7 @@ async function wipe() {
 }
 function forget(why) { // this phone starts again as a new one
   recStop(false); raws.clear();
-  clearTimeout(saveT); ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes', 'binesh-mail'].forEach(k => LS.del(k));
+  clearTimeout(saveT); ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes', 'binesh-mail', 'binesh-receipts'].forEach(k => LS.del(k));
   try { sessionStorage.setItem('binesh-wiped', why); } catch (e) {}
   location.replace(location.pathname + location.search);
 }
@@ -1605,6 +1749,7 @@ function forget(why) { // this phone starts again as a new one
 // ---------- an archive that opens on every phone: an e-mail address and a six-digit code, for whoever wants that ----------
 const masked = m => { const [a, b] = String(m).split('@'); return a.slice(0, a.length > 2 ? 2 : 1) + '…@' + b; };
 function setAC(j) {
+  if ('pay' in j) setPay(j.pay);
   const was = AC.on; AC = { mail: !!j.mail, on: !!j.on, phones: +j.phones || 0, to: j.on ? AC.to : '' };
   LS.set('binesh-mail', AC); $('#consentMail').hidden = !AC.mail;
   return was && !AC.on; // put out by another phone, or erased there
@@ -1614,7 +1759,8 @@ let asked = 0, synced = 0, named = 0;
 async function sync() {
   const n = ++asked, j = await call('cases'); if (n !== asked) return;
   const before = AC.phones, gone = setAC(j); synced = Date.now();
-  cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(hasAny)); saveCases();
+  cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(holds)); saveCases();
+  if (Array.isArray(j.receipts)) { receipts = j.receipts; LS.set('binesh-receipts', receipts); }
   if (Array.isArray(j.forms)) { forms = j.forms; LS.set('binesh-forms', forms); for (const f of forms) markRequested(f.caseId); }
   if (!hasConsent() && filled()) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it
   if (gone) { toast('مسیرت دیگه روی این گوشی باز نیست؛ با ایمیلت، دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
@@ -1703,7 +1849,7 @@ function go(view, replace) {
   if (view === 'admin') adminLoad();
 }
 function back() {
-  S.view = S.hist.pop() || (S.view === 'choose' ? 'tell' : 'home'); render(); scrollTo(0, 0);
+  S.view = S.hist.pop() || ({ choose: 'tell', pay: S.bill ? 'archive' : 'choose' }[S.view] || 'home'); render(); scrollTo(0, 0);
 }
 function toChoose() {
   if (!whenVoiceDone(toChoose)) return;
@@ -1731,14 +1877,15 @@ function render() {
   const came = document.body.dataset.view !== v;
   for (const s of $$('.view')) s.hidden = s.id !== 'v-' + v;
   document.body.dataset.view = v; document.body.classList.toggle('night', v === 'session' || v === 'team');
-  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', tell: 'tell', choose: 'tell', contact: 'contact', team: 'contact' }[v === 'session' ? S.hist[S.hist.length - 1] : v] || 'home'; // the form belongs to the page it was opened from
+  const tab = { archive: 'archive', story: 'archive', form: 'archive', mail: 'archive', analysis: 'archive', consult: 'archive', plan: 'archive', exercise: 'archive', tell: 'tell', choose: 'tell', pay: S.bill ? 'archive' : 'tell', contact: 'contact', team: 'contact' }[v === 'session' ? S.hist[S.hist.length - 1] : v] || 'home'; // the form belongs to the page it was opened from
   for (const b of $$('.tab')) { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
-  $('#backBtn').hidden = !(['choose', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'team', 'admin'].includes(v) || (['plan', 'archive', 'contact'].includes(v) && S.hist.length));
+  $('#backBtn').hidden = !(['choose', 'pay', 'story', 'form', 'mail', 'analysis', 'consult', 'exercise', 'session', 'team', 'admin'].includes(v) || (['plan', 'archive', 'contact'].includes(v) && S.hist.length));
   if (v !== 'tell') linkSays = '';
   if (v !== 'admin' && location.hash === '#admin') { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} }
   if (v === 'home') renderHome();
   if (v === 'tell') renderTell();
   if (v === 'choose') renderChoose();
+  if (v === 'pay') { renderPay(); if (S.view !== 'pay') return; }
   if (v === 'archive') renderArchive();
   if (v === 'story') renderStory();
   if (v === 'form') renderForm();
@@ -1795,6 +1942,10 @@ function renderChoose() {
   $('#riskBox').innerHTML = riskNote(d.story);
   for (const b of $$('[data-pick]')) b.setAttribute('aria-checked', d.picks.includes(b.dataset.pick) ? 'true' : 'false');
   $('#pickForm').hidden = !therapy;
+  const r = region(), sell = PAY && !inDanger(d); // no price before somebody who may be in danger
+  for (const e of $$('[data-cost]')) { const p = e.dataset.cost; e.textContent = !sell ? '' : d.paid.includes(p) ? 'پرداخت شده' : money(PAY[r][p], r); }
+  $('#pickLess').textContent = sell && !d.paid.length ? 'سه تای اول رو با هم بگیری، ' + money(less(r), r) + ' کمتر میشه.' : '';
+  $('#pickZone').hidden = !sell; if (sell) $('#pickZone').innerHTML = 'این قیمت‌ها برای ' + REGION[r][0] + 'ه. <button class="linkish tiny" type="button" data-region="' + (r === 'ir' ? 'world' : 'ir') + '">' + (r === 'ir' ? 'خارج از ایرانم' : 'داخلِ ایرانم') + '</button>';
   for (const [id, k] of [['pName', 'name'], ['pContact', 'contact'], ['pTimes', 'times']]) { const el = $('#' + id); if (document.activeElement !== el && el.value !== S.form[k]) el.value = S.form[k]; }
   const btn = $('#s2next'); btn.disabled = !d.picks.length; btn.textContent = therapy && d.picks.length === 1 ? 'فرستادن' : 'ادامه';
 }
@@ -1809,7 +1960,7 @@ const ABOUT = {
 };
 const aim = (c, p) => c.risk === 'high' || c.quiet ? '' : ABOUT[p](c);
 const partName = (c, p) => c.couple && p === 'analysis' ? 'تحلیلِ دونفره' : PART_NAME[p];
-const partRow = (c, p) => lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', partName(c, p), c[p] ? PART_READY[p] : PART_WHAT[p]);
+const partRow = (c, p) => lrow('data-open="' + p + '" data-case="' + esc(c.id) + '"', partName(c, p), c[p] ? PART_READY[p] : (c.due || []).includes(p) ? 'پرداختش انجام شده؛ بزن تا آماده بشه' : PART_WHAT[p] + (toPay(c, [p]).length ? '؛ <b>' + money(PAY[region()][p], region()) + '</b>' : ''));
 const therapyRow = (c, note) => lrow('data-open="therapy" data-case="' + esc(c.id) + '"', PART_NAME.therapy, requested.has(c.id) ? 'فرمِت رسیده؛ برای هماهنگی، بهت پیام میدیم'
   : urgent(c) ? 'برای این موضوع، قدمِ بعدیِ درست، حرف زدن با درمانگره' : esc(note || 'جلسه با درمانگرِ مناسبِ تو'));
 function moreOptions(c, curPart, therapyNote) {
@@ -1869,18 +2020,18 @@ function pairInvite(c) {
     return '<div class="box"><h2>لینک رو برای پارتنرت بفرست</h2><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><p class="plink" hidden>' + esc(link) + '</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با لینک</button></div>';
   }
   if (c.pair) return '';
-  return '<div class="box"><h2>پارتنرت هم حرفِ خودش رو بزنه؟</h2><p>یه لینک بساز و براش بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">لینک بساز</button></div>';
+  return '<div class="box"><h2>پارتنرت هم حرفِ خودش رو بزنه؟</h2><p>یه لینک بساز و براش بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.' + (PAY ? ' هزینه‌ش رو پارتنرت، موقعِ انتخاب، پرداخت می‌کنه.' : '') + '</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">لینک بساز</button></div>';
 }
 // ---------- archive: everything this person has told and got here ----------
 const chip = (attrs, tone, label) => '<button class="chip" type="button" data-tone="' + tone + '" ' + attrs + '><i aria-hidden="true"></i>' + label + '</button>';
 function arCase(c) {
   const id = esc(c.id), f = formOf(c.id);
-  const chips = SHOWN.filter(p => c[p]).map(p => chip('data-case="' + id + '" data-to="' + p + '"', p, partName(c, p))).join('')
+  const chips = SHOWN.filter(p => c[p]).map(p => chip('data-case="' + id + '" data-to="' + p + '"', p, partName(c, p))).join('') + (c.due || []).map(p => chip('data-open="' + p + '" data-case="' + id + '"', p, PART_NAME[p] + '، پرداخت شده')).join('')
     + (f ? chip('data-form="' + esc(f.id) + '"', 'therapy', 'فرمِ درمانگر') : requested.has(c.id) ? chip('data-story="' + id + '"', 'therapy', 'فرمِ درمانگر') : '');
   return '<div class="ar">' + lrow('data-story="' + id + '"', esc(rowTitle(c)), esc(day(c.createdAt)) + (c.couple ? '، نتیجه‌ی دونفره' : ''), mark(c.id)) + '<div class="chips">' + chips + '</div></div>';
 }
 function renderArchive() {
-  const p = S.pending, mine = cases.filter(hasAny), alone = forms.filter(f => !hasAny(getCase(f.caseId)));
+  const p = S.pending, mine = cases.filter(holds), alone = forms.filter(f => !holds(getCase(f.caseId)));
   const s = JSON.stringify([mine, forms.map(f => f.id), [...pairReady], requested.size, p && p.id, AC]);
   if (sig.ar === s) return; sig.ar = s;
   const list = mine.map(c => ({ t: c.createdAt || 0, h: arCase(c) })).concat(alone.map(f => ({ t: f.at || 0, h: '<div class="ar plain">' + lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', esc(day(f.at)) + '؛ فرستاده شد', mark(f.id)) + '</div>' }))).sort((a, b) => b.t - a.t);
@@ -1902,7 +2053,7 @@ function arFoot(has) {
   return '<div class="box"><h2>مسیرت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. به ایمیلت وصلش کن، تا جاهای دیگه هم با یه کد باز بشه.</p><button class="btn ghost" type="button" style="margin-top:16px" data-go="mail">به ایمیلم وصلش کن</button></div><div class="links" style="margin-top:22px">' + erase + '</div>';
 }
 function renderStory() {
-  const c = getCase(S.caseId), s = JSON.stringify([c, requested.has(S.caseId), forms.length]);
+  const c = getCase(S.caseId), bills = receipts.filter(x => x.cid === S.caseId), s = JSON.stringify([c, requested.has(S.caseId), forms.length, bills]);
   if (sig.st === s) return; sig.st = s;
   if (!c) { $('#stBody').innerHTML = lost('این ماجرا پیدا نشد.'); return; }
   const got = SHOWN.filter(p => c[p]), rest = SHOWN.filter(p => !c[p]), f = formOf(c.id), sent = !!f || requested.has(c.id);
@@ -1912,8 +2063,9 @@ function renderStory() {
   if (sent) rows.push(ther); else if (urgent(c)) more.unshift(ther); else more.push(ther);
   $('#stBody').innerHTML = spread({ eye: (words ? 'حرفای خودت، ' : '') + esc(day(c.createdAt)), title: c.couple ? 'نتیجه‌ی دونفره‌تون' : 'روایتِ تو', kind: 1, body: (c.risk === 'high' ? SAFE_NOTE : '') + (c.quiet ? QUIET_NOTE : '')
     + (words ? '<div class="sec"' + (c.risk === 'high' ? ' style="margin-top:34px"' : '') + '>' + words + '</div>' : '')
-    + '<div class="sec"><h2>چیزایی که گرفتی</h2><div class="rows">' + rows.join('') + '</div></div>'
-    + (more.length ? '<div class="sec"><h2>چیزای دیگه‌ای که می‌تونی بگیری</h2><div class="rows">' + more.join('') + '</div></div>' : '') });
+    + (rows.length ? '<div class="sec"><h2>چیزایی که گرفتی</h2><div class="rows">' + rows.join('') + '</div></div>' : '')
+    + (more.length ? '<div class="sec"><h2>چیزای دیگه‌ای که می‌تونی بگیری</h2><div class="rows">' + more.join('') + '</div></div>' : '')
+    + (bills.length && !c.quiet ? '<div class="sec"><h2>پرداخت‌هات</h2><dl class="bill">' + bills.map(x => '<div><dt>' + esc(SHOWN.filter(p => (x.parts || []).includes(p)).map(p => PART_NAME[p]).join('، ')) + '<small>' + esc(day(x.at)) + '، شماره‌ی پیگیری <bdi class="ltr">' + esc(x.receipt) + '</bdi></small></dt><dd>' + money(x.amount, x.region) + '</dd></div>').join('') + '</dl></div>' : '') });
 }
 function renderForm() {
   const f = forms.find(x => x.id === S.formId), c = f && getCase(f.caseId);
@@ -2080,9 +2232,9 @@ function renderAdmin() {
   $('#adminForm').hidden = !!admin.key; $('#adminBox').hidden = !admin.key;
   $('#adminMsg').textContent = admin.key ? '' : admin.err;
   if (!admin.key) return;
-  const s = JSON.stringify([admin.list, admin.loading, admin.err]);
+  const s = JSON.stringify([admin.list, admin.orders, admin.loading, admin.err]);
   if (sig.admin === s) return; sig.admin = s;
-  const L = admin.list;
+  const L = admin.list; paintOrders();
   $('#reqList').innerHTML = admin.loading && !L ? '<p class="mute">دارم فرم‌ها رو میارم…</p>' : admin.err ? '<p class="mute">' + esc(admin.err) + '</p>' : !L || !L.length ? '<p class="mute">هنوز فرمی نیومده.</p>'
     : L.map(r => {
       const tags = (r.risk === 'high' ? ['<span class="tag hot">فوری</span>'] : r.risk === 'watch' ? ['<span class="tag">نیاز به توجه</span>'] : [])
@@ -2094,6 +2246,10 @@ function renderAdmin() {
         + (r.heard ? '<details class="heard"><summary>متنِ خودکارِ صدا</summary><div class="txt">' + esc(r.heard) + '</div></details>' : '')
         + (r.status === 'matched' ? '<div class="k">درمانگرِ انتخاب‌شده: ' + esc(r.therapist || '') + '</div>' : '<div class="prow"><input dir="auto" class="field" id="m-' + esc(r.id) + '" placeholder="درمانگرِ انتخاب‌شده" aria-label="درمانگرِ انتخاب‌شده" value="' + esc(r.want || '') + '"><button class="btn sm" type="button" data-match="' + esc(r.id) + '">ثبت</button></div>') + '</div>';
     }).join('');
+}
+const PAID_FA = { done: 'جوابش رسیده', run: 'جوابش داره آماده میشه', due: 'جوابش هنوز نرسیده', gone: 'حرفاش رو پاک کرده' };
+function paintOrders() { // what was paid, so that a question about it can be answered. In the gateway it is found by the same number
+  $('#payList').innerHTML = (admin.orders || []).length ? '<h2 class="cap" style="margin:64px 0 10px">پرداخت‌ها</h2><dl class="bill">' + admin.orders.map(o => '<div><dt>' + esc(SHOWN.filter(p => (o.parts || []).includes(p)).map(p => PART_NAME[p]).join('، ')) + '<small>' + esc(dayTime(o.at)) + '، ' + esc(PAID_FA[o.state] || '') + '</small><small><bdi class="ltr">AZNO ' + esc(o.tag) + '</bdi>' + (o.receipt && o.receipt !== o.tag ? '، پیگیری <bdi class="ltr">' + esc(o.receipt) + '</bdi>' : '') + '</small></dt><dd>' + money(o.amount, o.region) + '</dd></div>').join('') + '</dl>' : '';
 }
 let toastT;
 function toast(t) { if (!t) return; const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 4600); }
@@ -2120,6 +2276,10 @@ document.addEventListener('click', e => {
   if (t.id === 's2next') { submitPicks(); return; }
   if (ds.detach) { S.form.caseId = ''; renderSession(); saveState(); return; }
   if (ds.open) { const c = getCase(ds.case); if (c) openPart(c, ds.open); return; }
+  if (ds.region) { if (paying) return; S.region = ds.region; sig = {}; if (S.view === 'pay') renderPay(); else render(); saveState(); return; }
+  if (ds.all) { for (const p of PARTS) if (!S.draft.picks.includes(p)) S.draft.picks.push(p); renderPay(); saveState(); return; }
+  if (t.id === 'payGo') { checkout(); return; }
+  if (ds.again) { payState = 'checking'; render(); askPaid(payId, true); return; }
   if (ds.resume) { if (S.pending) { S.pending.wait = true; showBusy(); poll(0); } return; }
   if (ds.way) { setWay(+ds.way, !!ds.up); return; }
   if (ds.ex) { S.caseId = ds.case; S.exId = ds.ex; S.logDraft = ''; go('exercise'); return; }
@@ -2132,13 +2292,13 @@ document.addEventListener('click', e => {
   if (t.id === 'logSave') { saveLog(); return; }
   if (ds.match) { adminMatch(ds.match); return; }
   if (t.id === 'adminReload') { adminLoad(); return; }
-  if (t.id === 'adminOut') { admin.key = ''; admin.list = null; LS.del('binesh-admin'); sig.admin = ''; renderAdmin(); return; }
+  if (t.id === 'adminOut') { admin.key = ''; admin.list = admin.orders = null; LS.del('binesh-admin'); sig.admin = ''; renderAdmin(); return; }
   if (t.id === 'busyStop') { if (S.pending) { S.pending.wait = false; hideBusy(); sig = {}; if (S.pending.draft) { S.hist = []; S.view = 'home'; } render(); toast('باشه؛ آماده که شد، همین‌جا خبرت می‌کنم.'); saveState(); } else hideBusy(); return; }
   if (ds.privacy) { $('#consentAsk').hidden = !!hasConsent(); $('#consentInfo').hidden = !hasConsent(); $('#consent').hidden = false; return; }
   if (t.id === 'consentYes') { LS.set('binesh-consent', CONSENT_V); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
   if (t.id === 'consentNo') { $('#consent').hidden = true; afterConsent = null; toast('باشه. بدونِ این، نمی‌تونم حرفات رو نگه دارم.'); return; }
   if (t.id === 'consentOk') { $('#consent').hidden = true; return; }
-  if (ds.wipe) { $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات، از سرور و از همه‌ی گوشی‌هایی که مسیرت روشون بازه، پاک میشه و دیگه برنمی‌گرده.' : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.'; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
+  if (ds.wipe) { const stays = receipts.length ? ' فقط این می‌مونه که کِی و چقدر پرداخت شده؛ بدونِ هیچ نشونی از تو و حرفات.' : ''; $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات، از سرور و از همه‌ی گوشی‌هایی که مسیرت روشون بازه، پاک میشه و دیگه برنمی‌گرده.' + stays : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.' + stays; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
   if (t.id === 'wipeYes') { wipe(); return; }
   if (t.id === 'wipeNo') { $('#wipeSheet').hidden = true; return; }
   if (ds.ask) { ask(ds.ask); return; }
@@ -2209,14 +2369,16 @@ window.addEventListener('popstate', () => {
 });
 window.addEventListener('hashchange', () => { if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; } const l = linkIn(); if (l !== null) openLink(l); });
 window.addEventListener('beforeunload', e => { if (cur || ups || raws.size) { e.preventDefault(); e.returnValue = ''; } }); // a recording that is not on the server yet
-document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (cur) stayAwake(true); checkPairs(); if (S.pending) poll(0); else if (AC.on && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (cur) stayAwake(true); checkPairs(); if (S.order && !paying && payState !== 'checking') askPaid(S.order.id); if (S.pending) poll(0); else if (AC.on && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
+
+window.addEventListener('pageshow', e => { if (!e.persisted || !paying) return; paying = false; if (S.view === 'pay') renderPay(); if (S.order) askPaid(S.order.id); }); // «back» from the gateway: some browsers show this page as they left it
 
 // ---------- start ----------
 function restore() {
   const d = LS.get('binesh-state', null);
   if (d && typeof d === 'object') {
     const dr = d.draft || {};
-    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: plain(dr.story), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || '') }), form: Object.assign(blankForm(), d.form || {}) });
+    S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: plain(dr.story), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || ''), paid: Array.isArray(dr.paid) ? dr.paid.filter(p => PARTS.includes(p)) : [], free: !!dr.free }), form: Object.assign(blankForm(), d.form || {}) });
     for (const list of [S.draft.voices, S.form.voices]) for (let i = list.length - 1; i >= 0; i--) if (!list[i] || !list[i].path) list.splice(i, 1); else if (list[i].state !== 'saved') list[i].state = 'saved';
     const p = d.pending;
     S.pending = p && p.id && Array.isArray(p.parts) && Date.now() - (p.t0 || 0) < 30 * 60000 ? Object.assign({}, p, { miss: 0, ts: 0 }) : null;
@@ -2225,15 +2387,20 @@ function restore() {
   if (d && !d.ver && S.view === 'home' && begun()) S.view = 'tell'; // saved before 27 Dec 2026, when people told it on the first page
   delete S.step; delete S.fromTab;
   if (!S.mail || !S.mail.to || Date.now() - (S.mail.at || 0) > 15 * 60000) S.mail = null; // someone who went to their mailbox for the code finds this page as they left it
-  if (!['home', 'tell', 'choose', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = S.view === 'choose' ? 'tell' : 'home';
+  if (!['ir', 'world'].includes(S.region)) S.region = '';
+  if (!S.bill || !PARTS.includes(S.bill.part)) S.bill = null;
+  if (!S.order || !S.order.id || Date.now() - (S.order.t0 || 0) > 3 * 864e5) S.order = null;
+  if (!['home', 'tell', 'choose', 'pay', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = S.view === 'choose' ? 'tell' : 'home';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
   if (S.view === 'session') fillSession();
 }
 async function boot() {
-  const link = linkIn(); restore();
+  const link = linkIn(), paid = payIn(); restore();
+  if (paid) { S.view = 'pay'; S.hist = S.bill ? ['story'] : ['tell', 'choose']; payState = 'checking'; if (S.bill) S.caseId = S.bill.cid; }
   if (link !== null) openLink(link, true); else { render(); if (S.draft.pair && !S.draft.pair.on) joinPair(); }
   if (S.view === 'admin') adminLoad();
   if (S.pending) { if (S.pending.wait) showBusy(); poll(0); }
+  if (paid) askPaid(paid.id, true, paid.no); else if (S.order) askPaid(S.order.id);
   try { const w = sessionStorage.getItem('binesh-wiped'); if (w) { sessionStorage.removeItem('binesh-wiped'); toast(w === 'out' ? 'از این گوشی خارج شدی. مسیرت سرِ جاشه.' : 'همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
   $('#consentMail').hidden = !AC.mail;
   if (!API) return;

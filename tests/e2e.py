@@ -1,6 +1,6 @@
 # Browser tests: the real page (served from the repo) with a fake microphone, against tests/serve.sh.
 # Run tests/serve.sh bg first, then: python3 tests/e2e.py    (SHOTS=/some/dir keeps screenshots)
-import json, os, re, sys, urllib.request
+import json, os, re, sys, urllib.parse, urllib.request
 from playwright.sync_api import sync_playwright
 
 BASE = 'http://localhost:8080/'
@@ -16,12 +16,12 @@ def hook(q=''):
 def ok(cond, label):
     checks.append(('PASS' if cond else 'FAIL') + ' ' + label)
     if not cond: print('FAIL', label, file=sys.stderr)
-def new_page(browser, tag):
-    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale='fa-IR')
+def new_page(browser, tag, zone='Europe/Berlin'):
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale='fa-IR', timezone_id=zone)
     ctx.grant_permissions(['microphone'], origin='http://localhost:8080')
     ctx.route('**/config.js', lambda route: route.fulfill(content_type='application/javascript', body=TEST_CONFIG))
     page = ctx.new_page()
-    page.on('console', lambda m: m.type == 'error' and not re.search(r'status of (400|401|404|422|429|502|503)', m.text) and errors.append(tag + ': ' + m.text))
+    page.on('console', lambda m: m.type == 'error' and not re.search(r'status of (400|401|402|404|409|422|429|502|503)', m.text) and errors.append(tag + ': ' + m.text))
     page.on('pageerror', lambda e: errors.append(tag + ' uncaught: ' + str(e)))
     page.goto(BASE); page.wait_for_load_state('networkidle')
     return ctx, page
@@ -474,6 +474,63 @@ with sync_playwright() as p:
     A.click('[data-tab=archive]'); A.click('#v-archive [data-wipe]'); ok('از همه‌ی گوشی‌هایی که مسیرت روشون بازه' in A.inner_text('#wipeSheet'), 'e-mail: erasing says that it is for every phone'); A.click('#wipeYes'); A.wait_for_selector('#toast:has-text("پاک شد")', timeout=8000)
     G.reload(); G.wait_for_selector('#toast:has-text("دیگه روی این گوشی باز نیست")', timeout=8000); st = hook(); ok('هنوز چیزی اینجا نیست' in G.inner_text('#v-archive') and not st['DB']['accounts'] and not st['DB']['logins'], 'e-mail: erased here, gone there')
     hook('?maillogin='); ctxH, H = new_page(browser, 'H'); H.click('[data-tab=archive]'); H.wait_for_timeout(600); ok(H.locator('[data-go=mail]').count() == 0, 'e-mail: as long as the site has no mailbox, nothing of this is shown')
+
+    # ---- payment: two gateways, a price for each part, less for all three (his wish, 28 Dec 2026)
+    def gateway(route): # what stands at the address of a gateway: one link that pays and one that gives up; both lead back
+        ref = route.request.url.split('/')[-1]; t = hook()['TILL'][ref]; end = lambda s: t['back'] + (f'&Authority={ref}&Status={s}' if t['gate'] == 'zarinpal' else '')
+        route.fulfill(content_type='text/html', body=f'<title>gateway</title><p id="ref">{ref}</p><a id="yes" href="{end("OK")}">pay</a> <a id="no" href="{end("NOK")}">give up</a>')
+    def shopper(tag, zone):
+        c, p = new_page(browser, tag, zone); c.route('https://payment.zarinpal.com/**', gateway); c.route('https://www.mollie.com/**', gateway); return c, p
+    def told(p, text, *picks): # tells it, and picks
+        tell(p); p.fill('#story', text); p.click('#s1next')
+        if p.is_visible('#consentYes'): p.click('#consentYes')
+        p.wait_for_selector('#v-choose:not([hidden])')
+        for x in picks: p.click(f'[data-pick="{x}"]')
+    def pays(p, good=True): # at the gateway
+        p.wait_for_selector('#ref', timeout=10000); hook(('?pay=' if good else '?nopay=') + p.inner_text('#ref')); p.click('#yes' if good else '#no')
+    PRICES = lambda p: p.locator('#v-choose [data-cost]').all_inner_texts()
+    hook('?newday=1&slow=900&prices='); ctxK, K = shopper('K', 'Asia/Tehran'); told(K, STORY_C, 'analysis'); ok(PRICES(K) == ['', '', ''] and K.inner_text('#pickLess') == '' and K.is_hidden('#pickZone') and 'تومان' not in body_text(K), 'as long as nothing has a price, nothing of payment is to be seen')
+    K.wait_for_timeout(500); hook('?prices=on'); K.reload(); K.wait_for_selector('[data-cost=plan]:has-text("تومان")'); shot(K, 'M20-choose', True)
+    ok(PRICES(K) == ['۱۱۱٬۰۰۰ تومان', '۲۲۲٬۰۰۰ تومان', '۳۳۳٬۰۰۰ تومان'] and K.inner_text('#pickLess') == 'سه تای اول رو با هم بگیری، ۱۱۱٬۰۰۰ تومان کمتر میشه.' and 'داخلِ ایرانه' in K.inner_text('#pickZone') and K.locator('[data-pick=therapy] em').count() == 0, 'each of the three has its price, and it says that all three together cost less')
+    K.click('#pickZone [data-region]'); w = PRICES(K); K.click('#pickZone [data-region]'); ok(w == ['۱۱ یورو', '۲۲ یورو', '۳۳٫۵۰ یورو'] and PRICES(K)[0] == '۱۱۱٬۰۰۰ تومان', 'the region is a guess from the clock of the phone, and a tap changes it')
+    K.click('#s2next'); K.wait_for_selector('#v-pay:not([hidden])'); K.wait_for_timeout(700); t = K.inner_text('#payBody'); shot(K, 'M21-pay', True)
+    ok(K.locator('.door b').all_inner_texts() == ['داخلِ ایران', 'خارج از ایران'] and K.get_attribute('.door[data-region=ir]', 'aria-checked') == 'true' and 'تطبیقِ استاندارد با شرایطِ اقتصادیِ مناطقِ مختلف (Purchasing Power Parity)، تعرفه‌ها متفاوته' in t and 'زرین‌پال' in t, 'before the gateway: two doors, and why the prices are different')
+    ok(K.evaluate("(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return r('#payBody .band').bottom < r('#payGo').top && r('.doors').bottom <= r('#payBody .band').top + 1 && document.documentElement.scrollWidth <= innerWidth; })()"), 'the doors, the reason and the button are on the first screen')
+    ok(K.inner_text('#payGo') == 'پرداختِ ۱۱۱٬۰۰۰ تومان' and 'اگه هر سه رو با هم انتخاب کنی، از قیمتِ کلی ۱۱۱٬۰۰۰ تومان کم میشه' in t and not hook()['DB']['orders'], 'the button says how much; nothing has happened yet')
+    K.click('[data-all]'); t = K.inner_text('.bill'); ok(K.inner_text('#payGo') == 'پرداختِ ۵۵۵٬۰۰۰ تومان' and 'هر سه با هم' in t and '۱۱۱٬۰۰۰ تومان کمتر' in t and K.locator('.bill .sum').inner_text().split() == ['جمع', '۵۵۵٬۰۰۰', 'تومان'] and K.locator('#payBody .tip').count() == 0, 'all three with one tap: the lower price')
+    K.click('.door[data-region=world]'); ok(K.inner_text('#payGo') == 'پرداختِ ۵۵ یورو' and 'Mollie' in K.inner_text('#payBody'), 'through the other door: euro, and the other gateway'); K.click('.door[data-region=ir]')
+    K.click('#payGo'); K.wait_for_selector('#ref'); ok(K.url.startswith('https://payment.zarinpal.com/pg/StartPay/') and hook()['DB']['orders'][-1]['amount'] == 555000 and not hook()['DB']['cases'][-1]['data']['job'], 'off to Zarinpal; nothing is made yet')
+    K.go_back(); K.wait_for_selector('#payGo:not([disabled])', timeout=10000); ok(K.inner_text('#payGo') == 'پرداختِ ۵۵۵٬۰۰۰ تومان', '«back» in the browser: everything is as it was'); K.click('#payGo')
+    pays(K, False); K.wait_for_selector('#payBody .note', timeout=15000); shot(K, 'M22-not-paid'); ok('پرداخت انجام نشد' in K.inner_text('#payBody .note') and K.inner_text('#payGo') == 'پرداختِ ۵۵۵٬۰۰۰ تومان' and K.url == BASE and K.evaluate("JSON.parse(localStorage.getItem('binesh-state')).order") is None, 'given up: it says so, the choice is still there, and the address is clean')
+    n = len(hook()['LOG']['prompts']); K.click('#payGo'); pays(K); K.wait_for_selector('#busy:not([hidden])', timeout=15000); shot(K, 'M23-paid'); K.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000)
+    ok(K.url == BASE and [p['kind'] for p in hook()['LOG']['prompts'][n:]].count('fx') == 1 and 'تومان' not in K.inner_text('#v-analysis') and K.locator('#v-analysis [data-open=plan]').inner_text().endswith('ببینش'), 'paid: back on the site, the waiting page, then the result')
+    K.wait_for_timeout(500); ok(K.is_hidden('#v-pay') and K.input_value('#story') == '' and not K.evaluate("JSON.parse(localStorage.getItem('binesh-state')).draft.paid.length"), 'the next story starts from nothing')
+    K.reload(); K.wait_for_load_state('networkidle'); K.click('[data-tab=archive]'); K.click('#v-archive .lrow[data-story]'); t = K.inner_text('#v-story .bill'); o = hook()['DB']['orders'][-1]; ok('تحلیل، احتمالات، راه‌حل و تمرین' in t and o['receipt'] in t and '۵۵۵٬۰۰۰ تومان' in t, '«مسیرِ من»: what was paid, when, and its number'); shot(K, 'M24-receipt', True)
+    # with a therapist: the form is free and goes along; and one more part later on, for its own price
+    ctxL, L = shopper('L', 'Europe/Berlin'); told(L, STORY_B, 'analysis', 'therapy'); L.fill('#pName', 'سارا'); L.fill('#pContact', '@sara_test'); L.click('#s2next'); L.wait_for_selector('#v-pay:not([hidden])')
+    ok(L.get_attribute('.door[data-region=world]', 'aria-checked') == 'true' and 'فرمش رایگانه' in L.inner_text('.bill') and L.inner_text('#payGo') == 'پرداختِ ۱۱ یورو', 'outside Iran; the form for a therapist costs nothing'); L.click('#payGo'); L.wait_for_selector('#ref'); r = hook()['DB']['requests'][-1]
+    ok(L.url.startswith('https://www.mollie.com/checkout/') and r['name'] == 'سارا' and r['case_id'] == hook()['DB']['cases'][-1]['id'], 'the form is with the therapist, whatever happens at the gateway'); pays(L); L.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000)
+    row = L.locator('#v-analysis [data-open=plan]'); ok('۳۳٫۵۰ یورو' in row.inner_text() and 'فرمِت رسیده' in L.inner_text('#v-analysis [data-open=therapy]'), 'under a result: what the other parts cost'); row.click(); L.wait_for_selector('#v-pay:not([hidden])')
+    ok(L.locator('.bill > div').count() == 1 and L.locator('#payBody .tip').count() == 0 and L.inner_text('#payGo') == 'پرداختِ ۳۳٫۵۰ یورو', 'one more part: only that one'); L.click('#backBtn'); ok(L.is_visible('#v-analysis'), '«برگشت» leads back to the result')
+    hook('?gate=down'); L.locator('#v-analysis [data-open=plan]').click(); L.click('#payGo'); L.wait_for_selector('#payMsg:has-text("درگاه الان جواب نمیده")', timeout=10000); ok(L.is_enabled('#payGo'), 'a gateway that is down: the page says so, and the button is there again'); hook('?gate=ok')
+    L.click('#payGo'); pays(L); L.wait_for_selector('#v-plan:not([hidden]) .xc', timeout=40000); ok(len([x for x in hook()['DB']['orders'] if x['status'] == 'paid']) == 3, 'and it is made')
+    L.click('#v-plan [data-open=consult]'); L.wait_for_selector('#v-pay:not([hidden])'); hook('?prices='); L.click('#payGo'); L.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=40000); ok(True, 'it has become free meanwhile: it is made at once'); hook('?prices=on')
+    # paid, but the story was too short; and prices that change under their eyes
+    ctxM, M = shopper('M', 'Asia/Tehran'); told(M, 'این روزها با برادرم سرد شدیم.', 'consult'); M.wait_for_timeout(300); hook('?thin=1'); M.click('#s2next'); M.click('#payGo'); pays(M); M.wait_for_selector('#genMsg:has-text("پرداختت سرِ جاشه")', timeout=40000)
+    ok(PRICES(M) == ['۱۱۱٬۰۰۰ تومان', 'پرداخت شده', '۳۳۳٬۰۰۰ تومان'], 'paid, and too little to go on: what was paid for stays paid'); hook('?thin='); M.click('#backBtn'); M.fill('#story', 'این روزها با برادرم سرد شدیم. ' + STORY_C); M.click('#s1next'); M.click('#s2next'); M.wait_for_selector('#v-consult:not([hidden]) .optc', timeout=40000)
+    ok(len([x for x in hook()['DB']['orders'] if x['case_id'] == hook()['DB']['cases'][-1]['id']]) == 1, 'a few words more, and it goes on without paying again')
+    told(M, STORY_B, 'analysis'); M.click('#s2next'); M.wait_for_selector('#v-pay:not([hidden])'); hook('?prices=dear'); M.click('#payGo'); M.wait_for_selector('#payMsg:has-text("قیمت‌ها تازه عوض شده")', timeout=10000); ok(M.inner_text('#payGo') == 'پرداختِ ۱۲۱٬۰۰۰ تومان', 'a new price is shown before anybody pays it'); hook('?prices=on')
+    # another browser: it is paid, and the result waits where they told it
+    M.wait_for_timeout(500); M.reload(); M.wait_for_load_state('networkidle'); M.wait_for_selector('#payGo:has-text("۱۱۱")'); M.click('#payGo'); M.wait_for_selector('#ref'); back = M.get_attribute('#yes', 'href'); hook('?pay=' + M.inner_text('#ref')); ctxN, N = shopper('N', 'Asia/Tehran'); N.goto(back); N.wait_for_selector('#payT:has-text("پرداختت رسید")', timeout=15000); shot(N, 'M25-other')
+    ok('همون گوشی و مرورگری' in N.inner_text('#payBody') and N.locator('#payGo').count() == 0 and N.url == BASE, 'back in another browser: it says where the result is'); M.goto(BASE); M.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000); ok(True, 'and there it opens by itself')
+    # somebody may be in danger: no price, no gateway, the numbers first
+    ctxO, O = shopper('O', 'Asia/Tehran'); O.wait_for_timeout(500); told(O, 'دیگه نمی‌کشم، گاهی به خودکشی فکر می‌کنم.', 'analysis'); ok(PRICES(O) == ['', '', ''] and '۱۴۸۰' in O.inner_text('#riskBox') and O.is_hidden('#pickZone'), 'words of danger: the numbers, and no price'); k = len(hook()['DB']['orders']); O.click('#s2next'); O.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000); ok(len(hook()['DB']['orders']) == k, 'and nobody asks for money')
+    hook('?says=' + urllib.parse.quote('دیگه نمی‌خوام زنده باشم')); tell(O); record(O, '#bigMic', 1300); O.wait_for_selector('[data-clips="story"] .cst:text("ذخیره شد")', timeout=15000); O.click('#s1next'); O.click('[data-pick="analysis"]'); O.click('#s2next'); O.wait_for_selector('#payT:has-text("لازم نیست پرداخت کنی")', timeout=15000); shot(O, 'M26-care', True)
+    ok('۱۴۸۰' in O.inner_text('#payBody') and O.is_hidden('#doors') and 'تومان' not in O.inner_text('#v-pay') and O.inner_text('#payGo') == 'ادامه', 'said aloud: the page of payment gives way to the numbers'); O.click('#payGo'); O.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000); ok(len(hook()['DB']['orders']) == k, 'and the answer comes without paying'); hook('?says=')
+    # the owner sees what was paid; erasing says what stays
+    O.goto(BASE + '#admin'); O.wait_for_selector('#adminForm:not([hidden])'); O.fill('#adminKey', 'test-admin'); O.click('#adminForm .btn'); O.wait_for_selector('#payList .bill'); t = O.inner_text('#payList'); shot(O, 'M27-admin', True); ok(t.count('AZNO ') == len([x for x in hook()['DB']['orders'] if x['status'] == 'paid']) and 'جوابش رسیده' in t and '۵۵۵٬۰۰۰ تومان' in t, 'the owner sees the payments, with the number each has at the gateway')
+    K.reload(); K.wait_for_load_state('networkidle'); K.click('[data-tab=archive]'); K.click('#v-archive [data-wipe]'); ok('کِی و چقدر پرداخت شده' in K.inner_text('#wipeSheet'), 'erasing says that the payment itself stays, without them'); K.click('#wipeYes'); K.wait_for_selector('#toast:has-text("پاک شد")', timeout=8000); ok(any(x['device'] == '' and x['case_id'] is None and x['amount'] == 555000 for x in hook()['DB']['orders']), 'and so it is')
+    hook('?prices=')
     browser.close()
 
 print('\n'.join(checks))

@@ -1,20 +1,21 @@
 // In-memory stand-in for the parts of supabase-js the Binesh API uses.
 type Row = Record<string, any>;
-export const DB: Record<string, Row[]> = { cases: [], requests: [], pairs: [], usage: [], accounts: [], logins: [], codes: [] };
+export const DB: Record<string, Row[]> = { cases: [], requests: [], pairs: [], usage: [], accounts: [], logins: [], codes: [], orders: [] };
 export const FILES = new Map<string, { bytes: Uint8Array; type: string }>();
 let clock = Date.now();
 const now = () => new Date(++clock).toISOString();
-const KEYS: Record<string, string> = { cases: "id", requests: "id", pairs: "code", usage: "k", accounts: "mail", logins: "device", codes: "" }; // codes: mail and device together
+const KEYS: Record<string, string> = { cases: "id", requests: "id", pairs: "code", usage: "k", accounts: "mail", logins: "device", codes: "", orders: "id" }; // codes: mail and device together
 function defaults(t: string, r: Row): Row {
   if (t === "requests") return { id: crypto.randomUUID(), status: "new", therapist: "", context: "", risk: "none", problem: "", times: "", want: "", voices: [], case_id: null, hush: false, created_at: now(), ...r };
   if (t === "pairs") return { b_device: null, b_side: null, result: null, created_at: now(), ...r };
   if (t === "cases") return { created_at: now(), updated_at: now(), ...r };
+  if (t === "orders") return { status: "new", receipt: "", paid_at: null, created_at: now(), ...r };
   return { ...r };
 }
 class Q {
-  op = "select"; cols = "*"; filters: ((r: Row) => boolean)[] = []; ord: [string, boolean] | null = null; lim = 0; single = false; payload: any = null;
+  op = "select"; cols = "*"; back = false; filters: ((r: Row) => boolean)[] = []; ord: [string, boolean] | null = null; lim = 0; single = false; payload: any = null;
   constructor(public t: string) {}
-  select(c = "*") { this.cols = c; return this; }
+  select(c = "*") { this.cols = c; this.back = true; return this; }
   insert(p: any) { this.op = "insert"; this.payload = p; return this; }
   upsert(p: any) { this.op = "upsert"; this.payload = p; return this; }
   update(p: any) { this.op = "update"; this.payload = p; return this; }
@@ -30,7 +31,7 @@ class Q {
     const T = DB[this.t]; const key = KEYS[this.t];
     if (this.op === "insert") {
       const rows = (Array.isArray(this.payload) ? this.payload : [this.payload]).map((r: Row) => defaults(this.t, r));
-      for (const r of rows) if (T.some((x) => x[key] === r[key])) return { data: null, error: { code: "23505", message: "duplicate key" } };
+      for (const r of rows) if (T.some((x) => x[key] === r[key] || (this.t === "orders" && x.ref === r.ref))) return { data: null, error: { code: "23505", message: "duplicate key" } };
       T.push(...rows.map((r: Row) => structuredClone(r))); return { data: null, error: null };
     }
     if (this.op === "upsert") {
@@ -39,7 +40,7 @@ class Q {
       return { data: null, error: null };
     }
     let rows = T.filter((r) => this.filters.every((f) => f(r)));
-    if (this.op === "update") { for (const r of rows) Object.assign(r, structuredClone(this.payload)); return { data: null, error: null }; }
+    if (this.op === "update") { for (const r of rows) Object.assign(r, structuredClone(this.payload)); return { data: this.back ? rows.map((r) => structuredClone(r)) : null, error: null }; }
     if (this.op === "delete") { DB[this.t] = T.filter((r) => !rows.includes(r)); return { data: null, error: null }; }
     if (this.ord) { const [c, asc] = this.ord; rows = rows.slice().sort((a, b) => (a[c] < b[c] ? -1 : a[c] > b[c] ? 1 : 0) * (asc ? 1 : -1)); }
     if (this.lim) rows = rows.slice(0, this.lim);
@@ -68,7 +69,7 @@ const storage = {
   },
 };
 export const BREAK = { rpc: "", move: 0 }; // what a test wants to go wrong: a database function, or the n-th move of a recording from now
-// the functions of 003_mail.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
+// the functions of 003_mail.sql and 005_orders.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
 const moved = (v: any, a: string, b: string) => (Array.isArray(v) ? v.map((p: string) => (p.startsWith(a + "/") ? b + p.slice(a.length) : p)) : v);
 const MAIL: Record<string, (a: any) => any> = {
   mail_print: (a) => "print:" + btoa(a.p_mail),
@@ -90,6 +91,7 @@ const MAIL: Record<string, (a: any) => any> = {
     for (const c of DB.cases) if (c.device === a) { c.device = b; c.data = { ...c.data, voices: moved(c.data.voices, a, b) }; }
     for (const r of DB.requests) if (r.device === a) { r.device = b; r.voices = moved(r.voices, a, b); }
     for (const p of DB.pairs) { if (p.a_device === a) p.a_device = b; if (p.b_device === a) p.b_device = b; }
+    for (const o of DB.orders) if (o.device === a) o.device = b;
   },
   archive_join(a) {
     if (!DB.accounts.some((x) => x.owner === a.p_owner)) throw new Error("foreign key");
@@ -104,6 +106,7 @@ const MAIL: Record<string, (a: any) => any> = {
     DB.accounts = DB.accounts.filter((x) => x.owner !== a.p_owner); DB.logins = DB.logins.filter((x) => x.owner !== a.p_owner); DB.codes = DB.codes.filter((x) => x.device !== a.p_device);
     DB.cases = DB.cases.filter((x) => x.device !== a.p_owner); DB.requests = DB.requests.filter((x) => x.device !== a.p_owner); DB.pairs = DB.pairs.filter((x) => x.a_device !== a.p_owner);
     for (const p of DB.pairs) if (p.b_device === a.p_owner) p.b_side = null;
+    for (const o of DB.orders) if (o.device === a.p_owner) { o.device = ""; o.case_id = null; }
   },
 };
 export function createClient(_url: string, _key: string, _o?: unknown) {
