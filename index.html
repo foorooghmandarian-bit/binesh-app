@@ -2075,7 +2075,7 @@ function pairInvite(c) {
     return '<div class="box"><h2>لینک رو براش بفرست</h2><p>وقتی ماجرا رو از نگاهِ خودش گفت، نتیجه‌ی دونفره ساخته میشه و همین‌جا خبرت می‌کنیم. حرفای تو رو نمی‌بینه.</p><p class="plink" hidden>' + esc(link) + '</p><button class="btn" type="button" style="margin-top:16px" data-copy="' + esc(text) + '">کپیِ پیام با لینک</button></div>';
   }
   if (c.pair) return '';
-  return '<div class="box"><h2>روایتِ اون رو هم بشنویم؟</h2><p>یه لینک بساز و برای کسی که این ماجرا رو باهاش داری بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.' + (PAY ? ' هزینه‌ش رو خودش، موقعِ انتخاب، پرداخت می‌کنه.' : '') + '</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">لینک بساز</button></div>';
+  return '<div class="box"><h2>روایتِ اون رو هم بشنویم؟</h2><p>یه لینک بساز و برای کسی که این ماجرا رو باهاش داری، بفرست. وقتی همین ماجرا رو از نگاهِ خودش گفت، حرفای هر دوتون با هم در نظر گرفته میشه و یه نتیجه‌ی دونفره می‌گیرین.' + (PAY ? ' هزینه‌ش رو خودش، موقعِ انتخاب، پرداخت می‌کنه.' : '') + '</p><button class="btn ghost" type="button" style="margin-top:16px" data-pair="' + esc(c.id) + '">لینک بساز</button></div>';
 }
 // ---------- archive: everything this person has told and got here ----------
 const chip = (attrs, tone, label) => '<button class="chip" type="button" data-tone="' + tone + '" ' + attrs + '><i aria-hidden="true"></i>' + label + '</button>';
