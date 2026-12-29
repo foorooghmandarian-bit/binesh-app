@@ -1953,7 +1953,7 @@ const LEVEL_FA = { self: 'خودیاری کافیه', guided: 'خودیاری + 
 async function adminLoad() {
   if (!admin.key) { sig.admin = ''; renderAdmin(); return; }
   admin.loading = true; admin.err = ''; renderAdmin();
-  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; admin.checks = j.checks || []; admin.orders = j.orders || []; admin.pay = j.pay || null; admin.short = !!j.short; admin.mail = !!j.mail; }
+  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; admin.checks = j.checks || []; admin.orders = j.orders || []; admin.pay = j.pay || null; admin.short = !!j.short; }
   catch (e) {
     if (e && e.code === 'admin') { admin.key = ''; LS.del('binesh-admin'); admin.err = 'رمز درست نیست.'; }
     else admin.err = errText(e);
@@ -2559,11 +2559,11 @@ const setName = k => SET[k] || PRICE_FA[k.split('.')[1]] + (k[0] === 'i' ? ' (ت
 const BAD_FA = { card: 'این شماره درست نیست؛ ۱۶ رقمِ روی کارت رو دوباره ببین.', name: 'اسمِ صاحبِ کارت رو کامل بنویس.', link: 'لینکت باید این شکلی باشه: paypal.me/name', 'ir.all': 'باید کمتر از جمعِ سه‌تا، و بیشتر از هر کدومشون باشه.', 'world.all': 'باید کمتر از جمعِ سه‌تا، و بیشتر از هر کدومشون باشه.' };
 function paintSet(wrong, open) {
   if (!admin.list) return;
-  const p = admin.pay || {}, s = JSON.stringify([admin.pay, admin.short, admin.mail, wrong, open]); if (sig.set === s && $('#paySet').firstElementChild) return; sig.set = s;
+  const p = admin.pay || {}, s = JSON.stringify([admin.pay, admin.short, wrong, open]); if (sig.set === s && $('#paySet').firstElementChild) return; sig.set = s;
   const val = k => { const [a, b] = k.split('.'), v = b ? (p[a] || {})[b] : p[a]; return !v ? '' : a === 'ir' ? toman(v) : a === 'world' ? fa(v % 100 ? (v / 100).toFixed(2) : v / 100).replace('.', '٫') : a === 'card' ? fa(v.replace(/(\d{4})(?=\d)/g, '$1 ')) : v; };
   const f = (k, extra) => '<div><label for="set-' + k + '">' + (k.includes('.') ? PRICE_FA[k.split('.')[1]] : SET[k]) + '</label><input class="field' + (k === 'link' ? ' ltr' : '') + '" id="set-' + k + '" data-set="' + k + '" autocomplete="off" spellcheck="false" ' + (extra || '') + ' value="' + esc(val(k)) + '"><small></small></div>';
   const four = (r, t, m) => '<div class="two"><h3>' + t + '</h3>' + ['analysis', 'consult', 'plan', 'all'].map(k => f(r + '.' + k, 'inputmode="' + m + '"')).join('') + '</div>';
-  $('#paySet').innerHTML = '<h2 class="cap">تنظیمِ پرداخت</h2><p class="hint">' + (p.on ? 'روشنه؛ کاربرا همین قیمت‌ها رو می‌بینن.' : 'فعلاً خاموشه، و همه‌چیز توی سایت رایگانه.') + (admin.mail ? '' : ' وقتی فیشِ تازه میاد، پیامی برات نمیاد؛ باید همین صفحه رو باز کنی.') + '</p>'
+  $('#paySet').innerHTML = '<h2 class="cap">تنظیمِ پرداخت</h2><p class="hint">' + (p.on ? 'روشنه؛ کاربرا همین قیمت‌ها رو می‌بینن.' : 'فعلاً خاموشه، و همه‌چیز توی سایت رایگانه.') + '</p>'
     + '<form class="set" id="setForm" novalidate>' + f('card', 'inputmode="numeric" dir="ltr" style="text-align:right"') + f('name', 'dir="auto"') + f('link', 'inputmode="url" dir="ltr" autocapitalize="off" placeholder="paypal.me/name"') + f('eta', 'dir="auto" maxlength="60" placeholder="مثلاً: چند ساعت"')
     + four('ir', 'داخلِ ایران، به تومان', 'numeric') + four('world', 'خارج از ایران، به یورو', 'decimal')
     + '<label class="sw">پرداخت روشن باشه<input type="checkbox" id="setOn"' + (p.on ? ' checked' : '') + '></label><div class="msg" id="setMsg" role="status"></div><button class="btn" type="submit" id="setGo">ذخیره</button></form>'

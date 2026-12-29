@@ -15,7 +15,7 @@ create function vault.create_secret(s text, n text, d text) returns int language
 create schema storage; create table storage.buckets (id text primary key, name text, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;`);
-for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql', '004_want.sql', '004_want.sql', '005_orders.sql', '005_orders.sql', '006_transfer.sql', '006_transfer.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
+for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql', '004_want.sql', '004_want.sql', '005_orders.sql', '005_orders.sql', '006_transfer.sql', '006_transfer.sql', '007_watch.sql', '007_watch.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
 const q = async (s, p) => (await db.query(s, p)).rows, one = async (s, p) => Object.values((await q(s, p))[0])[0];
 ok(await one('select count(*)::int from vault.secrets') === 1, 'running it twice makes one key only');
 const a = await one('select mail_print($1)', ['x@example.com']);
@@ -72,5 +72,13 @@ await q("insert into cases(id, device, data) values ('solo',$1,'{}')", [third]);
 for (const f of ['mail_print(text)', 'code_put(text,text,text)', 'code_check(text,text,text)', 'archive_of(text,text)', 'archive_join(text,text)', 'archive_part(text,text)', 'archive_wipe(text,text)']) ok(!(await one(`select has_function_privilege('anon', 'public.${f}', 'execute')`)) && !(await one(`select has_function_privilege('authenticated', 'public.${f}', 'execute')`)) && await one(`select has_function_privilege('service_role', 'public.${f}', 'execute')`), 'only the server may call ' + f);
 ok(!(await one("select has_function_privilege('anon', 'public.archive_move(text,text)', 'execute')")) && !(await one("select has_function_privilege('authenticated', 'public.archive_move(text,text)', 'execute')")), 'and nobody from outside may move rows');
 ok((await q("select relname from pg_class where relname in ('accounts','logins','codes') and relrowsecurity")).length === 3, 'row level security is on');
+// new receipts, for the task that tells him
+const news = async () => await one('select fresh_receipts()'), slip = (n, region, amount, st, dev) => q("insert into orders(id, device, parts, region, amount, gate, ref, status, proof_at) values ($1,$2,'{plan}',$3,$4,'g',$5,$6, now() - interval '1 minute')", [oid(n), dev, region, amount, 'w' + n, st]);
+await slip(6, 'ir', 555000, 'sent', 'd6'); await slip(7, 'world', 3350, 'sent', 'd7'); await slip(8, 'world', 5500, 'new', 'd8'); await slip(9, 'ir', 111000, 'sent', ''); // the last one has erased everything
+let w = await news(); ok(w.new.map(x => x.order + ' ' + x.sum).sort().join('|') === '00000000 ۳۳٫۵۰ یورو|00000000 ۵۵۵٬۰۰۰ تومان' && w.waiting === 2 && typeof w.morning === 'boolean', 'new receipts: sum and order number; nothing of an order without one, nor of somebody who has erased everything');
+w = await news(); ok(w.new.length === 0 && w.waiting === 2, 'the second time nothing is new, but two are still waiting');
+await q("update orders set status = 'back' where id = $1", [oid(7)]); w = await news(); await q("update orders set status = 'sent', proof_at = now() + interval '1 second' where id = $1", [oid(7)]); const v = await news();
+ok(w.new.length === 0 && w.waiting === 1 && v.new.length === 1 && v.new[0].sum === '۳۳٫۵۰ یورو', 'another receipt in the place of a refused one is news again'); await q("update orders set amount = 5500, known_at = null where id = $1", [oid(7)]); ok((await news()).new[0].sum === '۵۵ یورو', 'whole euros without cents');
+ok(!(await one("select has_function_privilege('anon', 'public.fresh_receipts()', 'execute')")) && !(await one("select has_function_privilege('authenticated', 'public.fresh_receipts()', 'execute')")), 'nobody from outside may ask');
 console.log(bad ? 'FAILED ' + bad : 'ALL PASS');
 Deno.exit(bad ? 1 : 0);
