@@ -88,7 +88,7 @@ with sync_playwright() as p:
     A.click('#bigMic'); A.wait_for_selector('#consent:not([hidden])')
     consent = A.inner_text('#consent')
     ok('۱۸ سال' in consent, 'consent names the 18+ rule')
-    ok('حرفات رو سرویس‌های خودکار پردازش می‌کنن، نه آدم‌ها.' in consent and 'هوش مصنوعی' not in consent and 'جای درمانگر رو نمی‌گیره' in consent and A.locator('#consent li').count() == 7 and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that no person but automatic services process what they say, without naming them')
+    ok('و راه‌حل و تمرین، حرفات پردازش میشه.' in consent and 'جواب‌ها رو سرویس‌های خودکار می‌نویسن، نه آدم‌ها' in consent and 'هوش مصنوعی' not in consent and 'جای درمانگر رو نمی‌گیره' in consent and A.locator('#consent li').count() == 7 and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that what they say is processed, and that automatic services write the answers and not people, without naming them')
     A.click('#consentYes')
     A.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000); A.wait_for_timeout(2200)
     ok(A.evaluate("document.querySelector('#bigMic').getBoundingClientRect().bottom + 40 < document.querySelector('#recBar > div').getBoundingClientRect().top"), 'while someone speaks, the whole pupil is to be seen'); shot(A, 'M0-speaking'); A.click('#recDone')
