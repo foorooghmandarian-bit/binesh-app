@@ -52,6 +52,9 @@ def walks(page, view): # her feet move, and the path goes by (how much of the pi
 
 def door(page): # the therapists' own page: nothing leads to it since 27 Dec 2026, so the test makes itself a way in from «ارتباط با ما»
     page.evaluate("(() => { const b = document.createElement('button'); b.dataset.go = 'team'; document.querySelector('#v-contact .page .in').append(b); b.click(); b.remove(); })()")
+def WA(page, sel): # where the button leads, and what is written in the message
+    u = urllib.parse.urlsplit(page.get_attribute(sel, 'href')); return u.scheme + '://' + u.netloc + u.path, urllib.parse.parse_qs(u.query)['text'][0]
+HIS = lambda page: page.evaluate("AZNO.contact.find(x => x.icon === 'bubble').url") # his number, from info.js
 def free(page): # the recorder at the bottom: its words don't run into the cross
     return page.evaluate("(() => { const g = document.createRange(), x = document.querySelector('#recCancel svg').getBoundingClientRect(); g.selectNodeContents(document.querySelector('#recBar .rtext')); return [...g.getClientRects()].every(r => !r.width || r.left >= x.right + 4); })()")
 WORDS = '\u200eامروز با خواهرم سرِ مهمونی بحثم شد. بهش گفتم: «تو هیچ‌وقت به حرفِ من گوش نمیدی.»\nگفت: «من از صبح دارم غذا درست می‌کنم، باز هم ایراد می‌گیری؟»\n' # invented; the mark in front is one that comes along from other apps
@@ -95,19 +98,19 @@ with sync_playwright() as p:
     A.click('.tab[data-tab=home]'); ok(A.inner_text('#toTell') == 'ادامه‌ی روایتت', 'the first page knows that something has been told and leads back to it'); A.click('#toTell')
     A.click('#s1next'); A.wait_for_selector('#v-choose:not([hidden])'); A.wait_for_timeout(200); shot(A, 'M0-choose')
     ok(A.locator('[data-pick] b').all_inner_texts() == ['تحلیل', 'احتمالات', 'راه‌حل و تمرین', 'کار با درمانگر'] and A.locator('#v-choose .goal').count() == 3, 'then the four choices, in his order; each says what is done and what it is for')
-    ok(A.is_hidden('#pickForm'), 'the therapists are not shown to someone who did not ask for one')
+    ok(A.is_hidden('#pickForm'), 'the form is not shown to someone who did not ask for a therapist')
     A.click('[data-pick="analysis"]'); A.click('[data-pick="plan"]'); A.click('[data-pick="therapy"]')
-    intro = A.inner_text('#pickForm'); ok(A.locator('#pickForm .tp').count() == A.evaluate('AZNO.therapists.length') and 'آرین فروغمند' in intro and 'میلانو-بیکوکا' in intro and 'همراه مناسب خودت را پیدا کن' in intro, '«کار با درمانگر»: the therapists are introduced right there')
-    A.wait_for_timeout(700); ok(A.evaluate("document.activeElement.tagName !== 'INPUT' && document.querySelector('[data-pick=therapy]').getBoundingClientRect().bottom > 0 && document.querySelector('#pickForm h3').getBoundingClientRect().bottom < innerHeight * .6"), 'they come into view, no keyboard in front of them')
-    W = '#pickForm [data-want] >> nth=0'; A.click(W); on = A.get_attribute(W, 'aria-pressed'); A.click(W); off = A.get_attribute(W, 'aria-pressed'); A.click(W); ok((on, off, A.get_attribute(W, 'aria-pressed')) == ('true', 'false', 'true'), 'a tap chooses a therapist, a second one takes it back'); shot(A, 'M0-therapist')
+    intro = A.inner_text('#pickForm'); ok(A.is_hidden('#pickTeam') and 'آقای فروغمند فرمِت رو می‌خونه، و درمانگرِ مناسبِ تو رو انتخاب می‌کنه.' in intro and 'همراه مناسب' not in intro, '«کار با درمانگر»: for now nobody chooses a therapist, Foroughmand does (his wish)')
+    A.wait_for_timeout(700); ok(A.evaluate("document.activeElement.tagName !== 'INPUT' && document.querySelector('[data-pick=therapy]').getBoundingClientRect().bottom > 0 && document.querySelector('#pName').getBoundingClientRect().bottom < innerHeight * .8"), 'the form comes into view, no keyboard in front of it'); shot(A, 'M0-therapist')
     A.fill('#pName', 'آرین تست'); A.fill('#pContact', '@test_user'); A.fill('#pTimes', 'عصرها')
-    hook('?slow=3000')
+    hook('?slow=4000')
     A.click('#s2next')
     A.wait_for_selector('#busy:not([hidden])', timeout=5000)
     A.wait_for_selector('#busySteps li[data-s="think"].on', timeout=8000)
     up = lambda pg: float(pg.evaluate("getComputedStyle(document.querySelector('#busy')).getPropertyValue('--up')")); sun = up(A); ok(people(A, '#busy', 'wait') and 0 < sun < 1, 'waiting screen: someone is waiting there too')
-    ok(A.is_visible('#busySteps li[data-s="hear"].done') and 'می‌تونی صفحه رو ببندی' in A.inner_text('#busy'), 'waiting screen shows real steps and says leaving is fine')
-    shot(A, 'M1-working')
+    ok(A.is_visible('#busySteps li[data-s="hear"].done') and 'تا یکی دو روز طول می‌کشه. می‌تونی صفحه رو ببندی' in A.inner_text('#busy'), 'waiting screen shows real steps, says how long at the most, and that leaving is fine')
+    ok(A.locator('#busyWa a').count() == 0, 'no way to WhatsApp before the story has been understood: there may be danger in it'); shot(A, 'M1-working')
+    A.wait_for_selector('#busyWa a', timeout=30000); to, said = WA(A, '#busyWa a'); ok(to == HIS(A) and all(x in said for x in ('آرین تست', '@test_user', 'عصرها', 'مشکلم رو با صدای خودم گفتم')) and 'فرمِ درمانگر رسید' in A.inner_text('#busyWa') and A.evaluate("document.documentElement.scrollHeight <= innerHeight"), 'the form that went along with other choices can go to his WhatsApp from the waiting page (his wish)'); shot(A, 'M1-whatsapp')
     A.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=30000)
     hook('?slow=900')
     ok(A.is_hidden('#busy') and up(A) > sun, 'overlay closes when the result is ready; until then the sun has been rising')
@@ -124,7 +127,7 @@ with sync_playwright() as p:
     ok('حرف زدن بدونِ دعوا' not in txt and 'دیر اومدن و خبر' not in txt, 'a result does not repeat the name of the story, and does not say what is wrong')
     ok('هوش مصنوعی' not in txt, 'no line about AI under a result (his wish); the consent sheet says it before anyone speaks')
     rq = hook()['DB']['requests'][0]
-    ok(rq['case_id'] and len(rq['voices']) == 1 and rq['type'] == 'درمان' and rq['want'] == 'آرین فروغمند', 'therapy form went out linked to the case, with the therapist they chose')
+    ok(rq['case_id'] and len(rq['voices']) == 1 and rq['type'] == 'درمان' and rq['want'] == '', 'therapy form went out linked to the case; an old choice of a therapist does not go along')
     ok('فرمِت رسیده' in A.inner_text('#v-analysis [data-open="therapy"]') and 'آماده‌ست' in A.inner_text('#v-analysis [data-open="plan"]'), 'other choices: plan ready, therapy sent')
     ls = A.evaluate("localStorage.getItem('binesh-cases')")
     ok('"fx"' not in ls and 'heard' not in ls and HEARD not in ls, 'nothing private stored on the phone')
@@ -174,7 +177,7 @@ with sync_playwright() as p:
     ok(A.locator('#v-story .rows >> nth=0').locator('.lrow').count() == 4 and A.locator('#v-story .sec h2').all_inner_texts() == ['چیزایی که گرفتی'], 'story page: all that was given, nothing left to offer')
     shot(A, 'M10-story', True)
     A.click('#v-story [data-form]'); A.wait_for_selector('#v-form:not([hidden]) .kv'); fo = A.inner_text('#v-form')
-    ok('آرین تست' in fo and '@test_user' in fo and 'عصرها' in fo and 'درمانگری که انتخاب کردی' in fo and 'آرین فروغمند' in fo and A.locator('#v-form [data-kept] .cplay').count() == 1, 'the form that was sent can be read again, with its voice and the therapist')
+    ok('آرین تست' in fo and '@test_user' in fo and 'عصرها' in fo and 'درمانگری که انتخاب کردی' not in fo and A.locator('#v-form [data-kept] .cplay').count() == 1, 'the form that was sent can be read again, with its voice'); to, said = WA(A, '#v-form .wa a'); ok(to == HIS(A) and '@test_user' in said and 'جوابی که از سایت گرفتم هم همراهِ فرمه' in said, 'and from its page it can still go to his WhatsApp')
     A.go_back(); A.wait_for_selector('#v-story:not([hidden])'); A.go_back(); A.wait_for_selector('#v-archive:not([hidden])'); A.wait_for_timeout(400)
     A.reload(); A.wait_for_load_state('networkidle'); A.wait_for_selector('#v-archive .ar'); ok(A.locator('#v-archive .chip').count() == 4, 'the archive is still there after a reload')
     A.click('#v-archive .svc.bar'); A.wait_for_selector('#v-plan:not([hidden]) .xc'); A.click('#v-plan .xc >> nth=0'); A.wait_for_selector('#v-exercise:not([hidden]) .steps li')
@@ -273,16 +276,36 @@ with sync_playwright() as p:
     D.click('#sessGo'); D.wait_for_selector('#consent:not([hidden])'); D.click('#consentYes'); D.wait_for_selector('#sessDone:not([hidden])', timeout=10000)
     ok(len(hook()['LOG']['prompts']) == n and len(hook()['DB']['requests']) == had + 1 and hook()['DB']['requests'][-1]['want'] == '', 'the form went out, no AI used')
     ok(D.evaluate(WAY)[0] == 'فرمِت رسید' and D.locator('#sessWay u').count() == 1 and D.is_visible('#sessDone .pic svg') and D.is_hidden('#sessForm'), 'after sending: the first stop is done, and a dot is on its way'); shot(D, 'M12-form-sent', True)
+    to, said = WA(D, '#doneWa a'); ok(to == HIS(D) and said.startswith('سلام، فرمِ «کار با درمانگر»') and all(x in said for x in ('اسمم: سارا', '+49 170 0000000', 'مشکلم:\n' + STORY_C)) and 'undefined' not in said and D.get_attribute('#doneWa a', 'target') == '_blank', 'after sending: one tap opens his WhatsApp with the whole form written out (his wish)')
+    D.evaluate("AZNO.choose = true") # choosing a therapist is switched off for now (info.js); this is how it works once he wants it back
     D.go_back(); D.wait_for_selector('#v-team:not([hidden])'); D.click('#v-team [data-want] >> nth=0'); D.click('#v-team [data-go="session"]')
     line = D.inner_text('#fWant'); D.click('[data-rechoose]'); ok('آرین فروغمند' in line and D.get_attribute('#v-team [data-want] >> nth=0', 'aria-pressed') == 'true', 'chosen on their page: the form says who, and it can still be changed'); D.click('#v-team [data-go="session"]')
     D.fill('#fProblem', 'دیگه نمی‌کشم، گاهی به خودکشی فکر می‌کنم.')
     ok('۱۴۸۰' in D.inner_text('#fRisk'), 'therapist form: signs of danger bring the crisis note at once')
     D.click('#sessGo'); D.wait_for_selector('#sessDone:not([hidden])', timeout=10000); D.wait_for_timeout(400)
-    ok(D.is_hidden('#sessWay') and D.is_hidden('#sessDone .pic') and '۱۴۸۰' in D.inner_text('#sessDone') and 'بهت پیام میدیم' in D.inner_text('#sessDone'), 'signs of danger: after sending there are only words, with the numbers')
+    ok(D.is_hidden('#sessWay') and D.is_hidden('#sessDone .pic') and '۱۴۸۰' in D.inner_text('#sessDone') and 'بهت پیام میدیم' in D.inner_text('#sessDone'), 'signs of danger: after sending there are only words, with the numbers'); ok(D.locator('#doneWa a').count() == 0, 'and no way to WhatsApp')
     ok('خودکشی' not in D.evaluate('JSON.stringify(localStorage)') and 'خودکشی' in hook()['DB']['requests'][-1]['problem'] and hook()['DB']['requests'][-1]['want'] == 'آرین فروغمند', 'words like these reach the therapist and do not stay on the phone')
-    D.click('[data-tab=archive]'); D.click('#v-archive [data-form] >> nth=0'); D.wait_for_selector('#v-form:not([hidden]) .note'); ok('برای امنیتِ خودت' in D.inner_text('#v-form') and D.locator('#v-form .trail').count() == 0, 'its page says so, in words only')
+    D.click('[data-tab=archive]'); D.click('#v-archive [data-form] >> nth=0'); D.wait_for_selector('#v-form:not([hidden]) .note'); ok('برای امنیتِ خودت' in D.inner_text('#v-form') and D.locator('#v-form :is(.trail,.wa)').count() == 0, 'its page says so, in words only')
     D.go_back(); D.wait_for_selector('#v-archive:not([hidden])'); D.click('#v-archive [data-form] >> nth=1'); D.wait_for_selector('#v-form:not([hidden]) .said')
     ok(STORY_C in D.inner_text('#v-form .said') and '+49 170 0000000' in D.inner_text('#v-form .kv'), 'a form sent on its own is in the archive too'); ok(D.inner_text('#v-form .kv > div >> nth=0').split('\n')[0] == 'مشکلت', 'what they wrote stands under its label, so that nobody takes it for a message from the site'); ok(D.locator('#v-form .trail li').count() == 3, 'with the three stops')
+
+    # ---- W: the form in his WhatsApp (his wish, 30 Dec 2026), and choosing a therapist, which is switched off for now. On a small phone
+    ctxW, W = new_page(browser, 'W', 'Asia/Tehran'); W.set_viewport_size({'width': 375, 'height': 553})
+    SEEN = "(() => { const b = document.querySelector('#doneWa .btn').getBoundingClientRect(), t = document.querySelector('.capn').getBoundingClientRect(); return b.top > 0 && b.bottom < t.top; })()"
+    def write(text):
+        tell(W); W.fill('#story', text); W.click('#s1next')
+        if W.is_visible('#consentYes'): W.click('#consentYes')
+        W.wait_for_selector('#v-choose:not([hidden])'); W.click('[data-pick=therapy]')
+    def off(): W.fill('#pName', 'نیما'); W.fill('#pContact', '@nima_test'); W.click('#s2next'); W.wait_for_selector('#sessDone:not([hidden])', timeout=10000); W.wait_for_timeout(300); return hook()['DB']['requests'][-1]
+    write(STORY_B); W.wait_for_timeout(400); W.evaluate("(() => { const s = JSON.parse(localStorage.getItem('binesh-state')); s.form.want = AZNO.therapists[0].id; localStorage.setItem('binesh-state', JSON.stringify(s)); })()"); W.reload(); W.wait_for_load_state('networkidle')
+    r = off(); ok(r['problem'] == STORY_B and r['want'] == '', 'a therapist somebody had chosen before the choice was taken away does not go along'); shot(W, 'M12-whatsapp')
+    to, said = WA(W, '#doneWa a'); ok(to == HIS(W) and STORY_B in said and '@nima_test' in said and W.evaluate(SEEN), 'only «کار با درمانگر»: the way to his WhatsApp, with its button in sight on a small phone')
+    W.set_viewport_size({'width': 402, 'height': 714}); W.evaluate('scrollTo(0, 0)'); W.wait_for_timeout(200); ok(W.evaluate(SEEN), 'and on his phone without scrolling')
+    write('کلمه‌ای که تکرار میشه ' * 300); r = off(); u = W.get_attribute('#doneWa a', 'href'); ok(len(r['problem']) > 6000 and len(u) < 8000 and re.search(r'(کلمه‌ای|که|تکرار|میشه)… \(بقیه‌ش توی سایت هست\.\)$', WA(W, '#doneWa a')[1]), 'a long story goes with its beginning, so that the link stays short; the server has all of it')
+    write('با همکارم مشکل دارم و ازش می‌ترسم.'); off(); ok(W.locator('#doneWa a').count() == 0 and W.is_visible('#sessWay') and 'فرمِت رسید' in W.inner_text('#sessDone'), 'words of fear never go into a chat that stays on their phone')
+    write('این روزها همش با خودم میگم کاش نبودم.'); off(); W.click('[data-tab=archive]'); W.click('#v-archive [data-form] >> nth=0'); W.wait_for_selector('#v-form:not([hidden]) .said'); ok(W.locator('#doneWa a').count() == 0 and W.locator('#v-form .wa').count() == 0, 'nor do words of despair')
+    W.evaluate('AZNO.choose = true'); write(STORY_B); ok(W.is_visible('#pickTeam') and W.is_hidden('#pickWho') and W.locator('#pickForm .tp').count() == W.evaluate('AZNO.therapists.length') and 'همراه مناسب خودت را پیدا کن' in W.inner_text('#pickForm'), 'one word in info.js brings the therapists back, for when he wants that')
+    P = '#pickForm [data-want] >> nth=0'; W.click(P); on = W.get_attribute(P, 'aria-pressed'); W.click(P); no = W.get_attribute(P, 'aria-pressed'); W.click(P); ok((on, no) == ('true', 'false') and off()['want'] == 'آرین فروغمند', 'then a tap chooses one, a second one takes it back, and the name goes along')
 
     # ---- R: how much one can tell: 15 minutes, 1500 words. The clock of this phone can jump ahead; its microphone and its screen are watched
     ctxR, R = new_page(browser, 'R')
@@ -395,7 +418,7 @@ with sync_playwright() as p:
     ok(rows.nth(0).get_attribute('data-open') == 'therapy' and 'قدمِ بعدیِ درست' in rows.nth(0).inner_text() and E.locator('#v-analysis [data-pair]').count() == 0, 'high risk: therapy offered first, no partner invite')
     E.click('#v-analysis [data-open="therapy"]'); E.wait_for_selector('#v-session:not([hidden])'); ok(E.locator('#v-session .tp').count() == 0 and E.is_visible('#fName'), 'from a result: the form, and no choice of a therapist in it (his wish)')
     E.fill('#fName', 'مهسا'); E.fill('#fContact', '@m'); E.click('#sessGo'); E.wait_for_selector('#sessDone:not([hidden])', timeout=10000)
-    hook('?risk=none')
+    ok(E.locator('#doneWa a').count() == 0, 'high risk: no way to WhatsApp under the form'); hook('?risk=none')
     shot(E, 'M7-sent')
 
     # ---- Q: someone they fear may look at the phone
@@ -403,7 +426,7 @@ with sync_playwright() as p:
     ctxQ, Q = new_page(browser, 'Q')
     tell(Q); Q.fill('#story', 'از واکنشش می‌ترسم. گوشیم رو چک می‌کنه و نمی‌ذاره دوستام رو ببینم.'); Q.click('#s1next'); Q.wait_for_selector('#consent:not([hidden])'); Q.click('#consentYes')
     Q.click('[data-pick="plan"]'); Q.click('[data-pick="therapy"]'); Q.fill('#pName', 'ن'); Q.fill('#pContact', '@n_test'); Q.click('#s2next'); Q.wait_for_selector('#v-plan:not([hidden]) .xc', timeout=30000)
-    ok(Q.evaluate("JSON.parse(localStorage.getItem('binesh-forms')).every(f => f.hush && !f.problem && !f.contact)"), 'fear at home: the form that went along keeps no words on the phone')
+    ok(Q.evaluate("JSON.parse(localStorage.getItem('binesh-forms')).every(f => f.hush && !f.problem && !f.contact)"), 'fear at home: the form that went along keeps no words on the phone'); ok(Q.locator('#busyWa a').count() == 0, 'fear at home: nothing of it goes to WhatsApp')
     qp = Q.inner_text('#v-plan')
     ok('٪' not in qp, 'fear at home: no success rates')
     box = lambda s: Q.evaluate("s => { const b = document.querySelector(s).getBoundingClientRect(); return [b.top, b.bottom, b.height]; }", s)
@@ -435,8 +458,8 @@ with sync_playwright() as p:
     A.fill('#adminKey', 'test-admin'); A.click('#adminForm button[type=submit]')
     A.wait_for_selector('#reqList .req', timeout=8000)
     urgent = A.inner_text('#reqList .req:has-text("مهسا")')
-    ok(A.locator('#reqList .req').count() == 5 and 'فوری' in urgent and 'نیاز به درمان' in urgent and 'فکرِ آسیب به خود' in urgent, 'admin: the urgent form is flagged')
-    mine = A.locator('#reqList .req:has-text("آرین تست")'); ok('خودش انتخاب کرده: آرین فروغمند' in mine.inner_text() and mine.locator('.field').input_value() == 'آرین فروغمند' and 'خودش انتخاب کرده' not in urgent, 'admin: whom they chose stands on the form')
+    ok(A.locator('#reqList .req').count() == len(hook()['DB']['requests']) and 'فوری' in urgent and 'نیاز به درمان' in urgent and 'فکرِ آسیب به خود' in urgent, 'admin: the urgent form is flagged')
+    mine = A.locator('#reqList .req:has-text("آرین تست")'); own = A.locator('#reqList .req:has-text("خودش انتخاب کرده: آرین فروغمند")'); ok(own.count() == 2 and own.nth(0).locator('.field').input_value() == 'آرین فروغمند' and 'خودش انتخاب کرده' not in mine.inner_text() + urgent and mine.locator('.field').input_value() == '', 'admin: whom somebody chose stands on the form; where nobody did, the field waits for him')
     ok(A.locator('#reqList audio').count() == 1 and A.locator('#reqList details.heard').count() == 1, 'admin: voice and its automatic text on the linked form')
     shot(A, 'M8-admin', True)
 
@@ -599,7 +622,7 @@ with sync_playwright() as p:
     ctxL, L = shopper('L', 'Europe/Berlin'); told(L, STORY_B, 'analysis', 'therapy'); L.fill('#pName', 'سارا'); L.fill('#pContact', '@sara_test'); L.click('#s2next'); L.wait_for_selector('#v-pay:not([hidden])')
     ok(L.get_attribute('.gt[data-region=world]', 'aria-checked') == 'true' and 'فرمش رایگانه' in L.inner_text('#payBody .bill') and L.inner_text('#payGo') == 'پرداختِ ۱۱ یورو', 'outside Iran; the form for a therapist costs nothing'); slip(L); L.wait_for_timeout(500); shot(L, 'M29-paypal'); r = hook()['DB']['requests'][-1]
     ok(L.get_attribute('.puts a', 'href') == 'https://paypal.me/aznotest/11EUR' and L.get_attribute('.puts a', 'target') == '_blank' and 'paypal.me/aznotest' in L.inner_text('#slip') and '۱۲۳۴' not in L.inner_text('#slip') and ORDER()['gate'] == 'paypal', 'PayPal opens with the sum in it; no card number here')
-    ok(r['name'] == 'سارا' and r['case_id'] == hook()['DB']['cases'][-1]['id'], 'the form is with the therapist, whether they pay or not'); send(L, f'{TMP}/slip.pdf'); ok('رسیدت رو گرفتیم' in L.inner_text('#payT') and [x[0] for x in hook()['proofs'].values()] == ['application/pdf'], 'a PDF is fine as well')
+    ok(r['name'] == 'سارا' and r['case_id'] == hook()['DB']['cases'][-1]['id'], 'the form is with the therapist, whether they pay or not'); send(L, f'{TMP}/slip.pdf'); to, said = WA(L, '#payBody .wa a'); ok(to == HIS(L) and '@sara_test' in said and STORY_B in said, 'while the receipt is looked at, the form can go to his WhatsApp'); ok('رسیدت رو گرفتیم' in L.inner_text('#payT') and [x[0] for x in hook()['proofs'].values()] == ['application/pdf'], 'a PDF is fine as well')
     fresh(OW, 1); ok('PDF' in OW.inner_text('.fresh .see') and '۱۱ یورو' in OW.inner_text('.fresh'), 'his page offers the PDF'); yes(OW, TAG()); OW.wait_for_selector('.fresh', state='detached'); look(L); L.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000)
     row = L.locator('#v-analysis [data-open=plan]'); ok('۳۳٫۵۰ یورو' in row.inner_text() and 'فرمِت رسیده' in L.inner_text('#v-analysis [data-open=therapy]'), 'under a result: what the other parts cost'); row.click(); L.wait_for_selector('#v-pay:not([hidden])')
     ok(L.locator('#payBody .bill > div').count() == 1 and L.locator('#payBody .tip').count() == 0 and L.inner_text('#payGo') == 'پرداختِ ۳۳٫۵۰ یورو', 'one more part: only that one'); L.click('#backBtn'); ok(L.is_visible('#v-analysis'), '«برگشت» leads back to the result')
@@ -618,7 +641,7 @@ with sync_playwright() as p:
     M.click('.brand'); tell(M); M.fill('#story', STORY_B + ' فرداش هم حرف نزدیم.'); M.click('#s1next'); M.click('#s2next'); M.wait_for_selector('#payGo:has-text("۱۱۱")'); slip(M); o = ORDER(); ok(len(hook()['DB']['orders']) == n and o['case_id'] == c and 'فرداش' in [x for x in hook()['DB']['cases'] if x['id'] == c][0]['data']['story'], 'they correct their text before they pay: it stays one story and one order')
 
     # somebody may be in danger: no price, no card number, the numbers for help first
-    ctxO, O = shopper('O', 'Asia/Tehran'); O.wait_for_timeout(500); told(O, 'دیگه نمی‌کشم، گاهی به خودکشی فکر می‌کنم.', 'analysis'); ok(PRICES(O) == ['', '', ''] and '۱۴۸۰' in O.inner_text('#riskBox') and O.is_hidden('#pickZone'), 'words of danger: the numbers, and no price'); k = len(hook()['DB']['orders']); O.click('#s2next'); O.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000); ok(len(hook()['DB']['orders']) == k and 'تومان' not in O.inner_text('#v-analysis'), 'and the answer comes without paying')
+    ctxO, O = shopper('O', 'Asia/Tehran'); O.wait_for_timeout(500); told(O, 'دیگه نمی‌کشم، گاهی به خودکشی فکر می‌کنم.', 'analysis'); ok(PRICES(O) == ['', '', ''] and '۱۴۸۰' in O.inner_text('#riskBox') and O.is_hidden('#pickZone'), 'words of danger: the numbers, and no price'); k = len(hook()['DB']['orders']); O.click('#s2next'); O.wait_for_selector('#busy:not([hidden])'); ok('معمولاً یکی دو دقیقه' in O.inner_text('#busy') and 'روز' not in O.inner_text('#busyHint'), 'nobody who may be in danger is told to wait for days'); O.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000); ok(len(hook()['DB']['orders']) == k and 'تومان' not in O.inner_text('#v-analysis'), 'and the answer comes without paying')
     hook('?says=' + urllib.parse.quote('دیگه نمی‌خوام زنده باشم')); tell(O); record(O, '#bigMic', 1300); O.wait_for_selector('[data-clips="story"] .cst:text("ذخیره شد")', timeout=15000); O.click('#s1next'); O.click('[data-pick="analysis"]'); O.click('#s2next'); O.wait_for_selector('#payT:has-text("لازم نیست پرداخت کنی")', timeout=15000); O.wait_for_timeout(400); shot(O, 'M32-care', True)
     ok('۱۴۸۰' in O.inner_text('#payBody') and O.is_hidden('#gates') and 'تومان' not in O.inner_text('#v-pay') and O.inner_text('#payGo') == 'ادامه', 'said aloud: the page of payment gives way to the numbers'); O.click('#payGo'); O.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000); ok(len(hook()['DB']['orders']) == k, 'nobody pays there'); hook('?says=')
     hook('?care=1'); told(O, 'این روزها همش فکر می‌کنم کاش صبح دیگه چشمام باز نشه.', 'plan'); O.click('#s2next'); O.wait_for_selector('#payT:has-text("لازم نیست پرداخت کنی")', timeout=15000); ok('۱۴۸۰' in O.inner_text('#payBody'), 'written in other words: it is read by the quick model'); hook('?care=')

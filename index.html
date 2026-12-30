@@ -219,7 +219,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 @media (max-width:999px){body:is([data-view=choose],[data-view=mail],[data-view=pay]) .tabs{display:none}body[data-view=pay]:has(#payBody .trail) .tabs{display:flex}body.rec .tabs{visibility:hidden}}
 .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;transition:box-shadow .3s var(--ease),background .3s var(--ease)}
 .ck::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--lemon);transform:scale(0);transition:transform .35s var(--ease)}
-#pickForm{margin-top:34px}
+#pickForm{margin-top:34px}#pickWho{font-size:17px;text-wrap:pretty}.wa .btn{margin-top:18px}.wa p{text-wrap:pretty}#doneWa:not(:empty)+p{margin-top:16px;font-size:15px;color:var(--mute)}.kv+.wa{margin-top:16px}#busyWa p{max-width:23em;margin:22px auto 0;font-size:15.5px;line-height:2}#busyWa .btn{width:fit-content;min-height:50px;margin:12px auto 0}
 
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
@@ -279,7 +279,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .ring .r{stroke-dasharray:.1 7;stroke-width:2.2;opacity:.75}.ring .d{stroke-dasharray:0 var(--p,2000px);animation:round 16s linear infinite}.ring .d.o{stroke-width:15}.ring .d.i{stroke:var(--lemon);stroke-width:12}@keyframes round{to{stroke-dashoffset:calc(var(--p,2000px)*-1)}}@media (prefers-reduced-motion:reduce){.ring .d{display:none}}
 
 /* what happens with a form: three stops on a line; once it is sent a lemon dot is on its way from the first to the second */
-.band>h2{font:700 22px/1.6 var(--fh);color:var(--ink);margin:0}.an>header h3{margin:0}.page>.in>.band:first-child{margin-top:-45px}.band+.form{margin-top:42px}.band+:is(.kv,.note){margin-top:36px}.band+.kv>div:first-child{border-top:0}.trail{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;margin:18px -6px 0;padding:0;list-style:none}
+.band>h2{font:700 22px/1.6 var(--fh);color:var(--ink);margin:0}.an>header h3{margin:0}.page>.in>.band:first-child,#sessDone[hidden]+.band{margin-top:-45px}.band+.form{margin-top:42px}.band+:is(.kv,.note){margin-top:36px}.band+.kv>div:first-child{border-top:0}.trail{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;margin:18px -6px 0;padding:0;list-style:none}
 .trail li{position:relative;display:grid;justify-items:center;align-content:start;gap:12px;font:500 15px/1.75 var(--f);color:var(--ink);text-align:center;text-wrap:balance}
 .trail i{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--deep);display:grid;place-items:center;box-sizing:border-box;padding-bottom:3px;font:700 21px/1 var(--fh)}.trail i svg{width:24px;height:24px;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.trail li:first-child i{background:var(--lemon)}
 .trail li:not(:last-child)::after{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 50px);height:2.4px;background:radial-gradient(circle,var(--deep) 1.15px,transparent 1.35px) 0 50%/7px 100% repeat-x;opacity:.75}
@@ -452,7 +452,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   .cover>.in{padding-top:150px;padding-bottom:170px}.cover .at{width:132px;height:132px;bottom:-62px}.drawn>.in{padding-bottom:calc(var(--w) * var(--h) + 30px)}
   .page{padding-top:70px}.chips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.chip:last-child:nth-child(odd){grid-column:auto}.xs{grid-template-columns:1fr 1fr;gap:18px}.xc{padding:28px 28px 0}.xc>b{font-size:27px}.cover.pic>.in{padding-bottom:120px;min-height:420px}.cover.pic .mo{width:290px;height:236px}.cover.pic :is(.eyebrow,.atitle,.lead){max-width:calc(100% - 330px)}
   .cap{font-size:25px}.small{width:64px;height:64px;top:132px}
-  :is(#anBody,#coBody) .sec h2:not(.cap){font-size:26px}.an>header{grid-template-columns:1fr 112px}.pic{width:112px;height:91px}.band{margin-top:56px;padding-top:44px;padding-bottom:52px;border-radius:32px}.page>.in>.band:first-child{margin-top:0}.trail{margin-top:24px}.trail li{font-size:16.5px}
+  :is(#anBody,#coBody) .sec h2:not(.cap){font-size:26px}.an>header{grid-template-columns:1fr 112px}.pic{width:112px;height:91px}.band{margin-top:56px;padding-top:44px;padding-bottom:52px;border-radius:32px}.page>.in>.band:first-child,#sessDone[hidden]+.band{margin-top:0}.wa .btn{width:fit-content}.trail{margin-top:24px}.trail li{font-size:16.5px}
 }
 @media (min-width:1000px){
   :root{--gut:max(56px,5.4vw)}
@@ -555,7 +555,8 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     </div>
     <p class="hint" id="pickZone" hidden></p>
     <div class="form" id="pickForm" hidden>
-      <div class="who2">
+      <p class="hint" id="pickWho">آقای فروغمند فرمِت رو می‌خونه، و درمانگرِ مناسبِ تو رو انتخاب می‌کنه.</p>
+      <div class="who2" id="pickTeam" hidden>
         <div class="an"><header><h3 class="cap">برای قدم بعدی، همراه مناسب خودت را پیدا کن.</h3><i class="pic" data-pic="cups"></i></header></div>
         <p class="hint">روی درمانگری که می‌خوای، بزن تا انتخابش کنی. اگه مطمئن نیستی، انتخاب نکن؛ آقای فروغمند، درمانگرِ مناسبِ تو رو پیدا می‌کنه.</p>
         <div class="tps" data-team></div>
@@ -627,6 +628,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <canvas class="folk" data-art="talk" width="780" height="316" aria-hidden="true"></canvas>
   </div></div>
   <div class="page"><div class="in">
+    <div class="sec an" id="sessDone" hidden><header><h2>فرمِت رسید</h2><i class="pic" data-pic="letter"></i></header><div class="wa" id="doneWa"></div><p id="doneSay"></p><div id="doneRisk"></div></div>
     <div class="band" id="sessWay"></div>
     <form class="form" id="sessForm" novalidate>
       <div class="attach" id="fWant" hidden><span>درمانگری که انتخاب کردی: <b id="fWantN"></b></span><button type="button" data-rechoose="1">عوض کردن</button></div>
@@ -644,7 +646,6 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div class="msg" id="sessMsg" role="status"></div>
       <button class="btn" type="submit" id="sessGo">فرستادن</button>
     </form>
-    <div class="sec an" id="sessDone" hidden><header><h2>فرمِت رسید</h2><i class="pic" data-pic="letter"></i></header><p id="doneSay"></p><div id="doneRisk"></div></div>
   </div></div>
 </section>
 
@@ -702,7 +703,8 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <li data-s="think">ماجرا رو می‌فهمم</li>
       <li data-s="write">جوابت رو آماده می‌کنم</li>
     </ol>
-    <p class="hint">معمولاً یکی دو دقیقه طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.</p>
+    <p class="hint" id="busyHint">تا یکی دو روز طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.</p>
+    <div class="wa" id="busyWa"></div>
     <button class="linkish" type="button" id="busyStop" style="margin-top:14px">منتظر نمی‌مونم</button>
   </div>
 </div>
@@ -1494,6 +1496,11 @@ function paintBusy(c) {
     li.hidden = li.dataset.s === 'hear' && !p.voiced;
     li.className = i < at ? 'done' : i === at ? 'on' : '';
   }
+  // «a day or two» is his wish (30 Dec 2026). «تا», because an answer is mostly there much sooner; and whoever may be in danger reads how long it really takes
+  const soon = [c, S.draft.cid === p.id ? S.draft : getCase(p.id)].some(x => x && inDanger(x)), hint = (soon ? 'معمولاً یکی دو دقیقه' : 'تا یکی دو روز') + ' طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.';
+  if ($('#busyHint').textContent !== hint) $('#busyHint').textContent = hint;
+  if (c && step === 'write') p.calm = !soon; // the story has been understood by now, so it is known whether there is any danger in it
+  putWa('#busyWa', p.req && p.calm && formOf(p.id), true); // the form that went along with the other choices
   const ready = c ? PARTS.filter(x => p.parts.includes(x) && c[x]).length : 0;
   const base = [4, 28, 52][at], span = [24, 24, 44][at], secs = [15 + (p.talk || 0) / 20, 25, 60][at];
   const f = 1 - Math.exp(-(Date.now() - (p.ts || Date.now())) / (secs * 500));
@@ -1582,7 +1589,7 @@ async function submitPicks() {
     try { await sendForm(started ? started.id : ''); reqOk = true; if (S.pending) S.pending.req = true; }
     catch (e) { if (!started) { msg.textContent = errText(e); btn.disabled = false; saveState(); return; } toast('فرمِ درمانگر نرسید؛ بعداً، از صفحه‌ی نتیجه، دوباره بفرستش.'); }
   }
-  if (!ai.length) { sentText = story; S.draft = blankDraft(); S.sent = true; S.hist = []; go('session', true); return; }
+  if (!ai.length) { sentText = story; S.draft = blankDraft(); S.sent = true; S.hist = []; go('session', true); seeWa(); return; }
   if (startErr) { msg.textContent = (errText(startErr) + (reqOk ? ' فرمِت رسید.' : '')).trim(); renderChoose(); }
   else if (!S.pending && reqOk && hasAny(getCase(d.cid || ''))) toast('فرمِت هم رسید؛ آقای فروغمند می‌خوندش و بعد، بهت پیام میدیم.');
   btn.disabled = !d.picks.length; saveState();
@@ -1598,9 +1605,9 @@ function draftCase() {
 // the form for a therapist that was filled in beside the choices
 async function sendForm(cid) {
   const d = S.draft, f = S.form, story = d.story.trim(), vs = d.voices.filter(v => v.path).map(v => v.path);
-  await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, caseId: cid, risk: RISKY.test(story) ? 'watch' : 'none', want: wanted() } });
+  const j = await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, caseId: cid, risk: RISKY.test(story) ? 'watch' : 'none', want: wanted() } });
   if (cid) markRequested(cid);
-  keepForm({ caseId: cid, name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, want: wanted() });
+  keepForm({ caseId: cid, name: f.name.trim(), contact: f.contact.trim(), problem: story, times: f.times.trim(), voices: vs, want: wanted() }, j.id);
   d.picks = d.picks.filter(p => p !== 'therapy');
   S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact });
 }
@@ -1769,6 +1776,7 @@ function renderSlip() {
     $('#payBody').innerHTML = '<div class="band"><h2>چطور پیش میره؟</h2><ol class="trail"><li><i>' + TICK + '</i>' + (ir ? 'فیشت رسید' : 'گرفتیمش') + '<u></u></li><li><i>' + fa(2) + '</i>چکش می‌کنیم</li><li><i>' + fa(3) + '</i>جوابت میاد</li></ol></div>'
       + '<div class="sec"><h2>جوابت کجا میاد؟</h2><p>' + (AC.on ? 'توی «مسیرِ من»، روی هر گوشی که با ایمیلت بازش کنی' : 'توی «مسیرِ من»، روی همین گوشی و همین مرورگر') + (o.told ? '. برات هم می‌فرستیمش.' : '. اگه بخوای، برات هم می‌فرستیمش:') + '</p>'
       + (!o.told || writeTo ? '<div class="prow">' + toField(true) + '</div>' : '<div class="links"><button class="linkish" type="button" id="payToNew">یه جای دیگه بفرستینش</button></div>') + '</div>'
+      + (waOf(formOf(o.cid)) && '<div class="sec wa"><h2>فرمِ درمانگر هم رسید</h2><p>' + WA_WHY + '</p>' + waBtn(waOf(formOf(o.cid)), true) + '</div>')
       + '<div class="sec"><h2>سفارشت</h2><dl class="bill"><div><dt>' + esc(namesOf(o.parts)) + '<small>شماره‌ی سفارش <bdi class="ltr">' + esc(o.tag) + '</bdi></small></dt><dd>' + money(o.amount, o.region) + '</dd></div></dl></div>'
       + '<p class="hint" style="margin-top:22px">عکسِ اشتباهی فرستادی؟ <button class="linkish tiny" type="button" id="payRe">یکی دیگه بفرست</button><br>سؤالی داشتی، با شماره‌ی سفارشت از طریقِ ' + mailLink() + ' بهمون بگو.</p>'
       + '<input class="vh" type="file" id="proofIn" accept="image/*,application/pdf" tabindex="-1" aria-hidden="true"><div class="msg" id="payMsg" role="alert"></div><div style="height:calc(120px + env(safe-area-inset-bottom))"></div>';
@@ -1929,7 +1937,7 @@ async function submitSession(e) {
     const j = await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '', risk: RISKY.test(f.problem) ? 'watch' : 'none', hush: hushed(f), want: wanted() } });
     markRequested(f.caseId); sentText = f.problem;
     keepForm({ caseId: f.caseId || '', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, want: wanted() }, j.id);
-    S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact }); S.sent = true; msg.textContent = ''; fillSession(); sig = {}; render(); saveState();
+    S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact }); S.sent = true; msg.textContent = ''; fillSession(); sig = {}; render(); scrollTo(0, 0); seeWa(); saveState();
   } catch (err) { msg.textContent = errText(err); }
   btn.disabled = false;
 }
@@ -2180,7 +2188,7 @@ function renderChoose() {
   const d = S.draft, therapy = d.picks.includes('therapy');
   $('#riskBox').innerHTML = riskNote(d.story);
   for (const b of $$('[data-pick]')) b.setAttribute('aria-checked', d.picks.includes(b.dataset.pick) ? 'true' : 'false');
-  $('#pickForm').hidden = !therapy;
+  $('#pickForm').hidden = !therapy; $('#pickTeam').hidden = !INFO.choose; $('#pickWho').hidden = !!INFO.choose;
   const r = region(), sell = PAY && !inDanger(d); // no price before somebody who may be in danger
   for (const e of $$('[data-cost]')) { const p = e.dataset.cost; e.textContent = !sell ? '' : d.paid.includes(p) ? 'پرداخت شده' : money(PAY[r][p], r); }
   $('#pickLess').textContent = sell && !d.paid.length ? 'سه تای اول رو با هم بگیری، ' + money(less(r), r) + ' کمتر میشه.' : '';
@@ -2334,15 +2342,15 @@ function renderForm() {
   const kv = (told && '<div><small>مشکلت</small>' + told + '</div>') + [['اسمت', f.name], ['از کجا بهت پیام بدیم', f.contact], ['وقت‌هایی که برات بهتره', f.times], ['درمانگری که انتخاب کردی', f.want]].filter(x => x[1]).map(x => '<div><small>' + x[0] + '</small><p><bdi>' + esc(x[1]) + '</bdi></p></div>').join('');
   $('#foBody').innerHTML = spread({ eye: 'فرمِ درمانگر، ' + esc(day(f.at)), title: 'فرمی که فرستادی', lead: f.hush ? FORM_WAY : '', body: (f.hush ? '' : '<div class="band">' + trail(true) + '</div>')
     + (f.hush ? '<div class="note">برای امنیتِ خودت، نوشته‌های این فرم روی گوشیت نمونده. <button class="linkish" type="button" data-wipe="1">همش رو پاک کن</button></div>' : '')
-    + (kv && '<div class="kv">' + kv + '</div>')
+    + (kv && '<div class="kv">' + kv + '</div>') + (waOf(f) && '<div class="wa">' + waBtn(waOf(f), true) + '</div>')
     + (c && hasAny(c) ? '<div class="sec"><div class="rows">' + lrow('data-story="' + esc(c.id) + '"', esc(rowTitle(c)), 'ماجرایی که همراهِ فرم رفت', mark(c.id)) + '</div></div>' : '') });
 }
 
 // ---------- therapists and contact: written from info.js ----------
 const out = (url, html, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(url) + '" target="_blank" rel="noopener">' + html + '</a>';
-// the therapists, as info.js has them. A tap chooses one, a second tap takes it back; whoever chooses none leaves it to Foroughmand
+// the therapists, as info.js has them. For now nobody chooses (`choose` in info.js): Foroughmand does, when he has read the form. Where people may, a tap chooses one and a second tap takes it back
 const THER = INFO.therapists || [];
-const wanted = () => (THER.find(x => x.id === S.form.want) || { name: '' }).name;
+const wanted = () => (INFO.choose && THER.find(x => x.id === S.form.want) || { name: '' }).name;
 for (const el of $$('[data-pic]')) el.innerHTML = pic(el.dataset.pic); // drawings that stand in the markup
 function paintTeam() {
   for (const el of $$('[data-team]')) if (!el.firstElementChild) el.innerHTML = THER.map(x => '<article class="tp"><button class="tph" type="button" aria-pressed="false" data-want="' + esc(x.id) + '">' + (x.photo ? '<img src="' + esc(x.photo) + '" alt="" loading="lazy">' : mark(x.id)) + '<span><b><i>' + esc(x.name) + '</i></b><small>' + esc(x.role) + '</small></span><i class="ck" aria-hidden="true"></i></button>'
@@ -2494,10 +2502,32 @@ let sawTeam = false; // they come from the therapists' page, so the form does no
 // What happens with a form, as three stops on a line: before it is sent, and once it is there (then the first one is done, and a dot is on its way). Nobody knows from here whether it was read
 const FORM_WAY = 'آقای فروغمند می‌خوندش و بعد، برای هماهنگی، بهت پیام میدیم.';
 const trail = sent => '<h2>چطور پیش میره؟</h2><ol class="trail"><li><i>' + (sent ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>فرمِت رسید<u></u>' : fa(1) + '</i>فرم رو می‌فرستی') + '</li><li><i>' + fa(2) + '</i>آقای فروغمند می‌خوندش</li><li><i>' + fa(3) + '</i>برای هماهنگی، بهت پیام میدیم</li></ol>';
+// ---- the form in WhatsApp (his wish, 30 Dec 2026) ----
+// No site can send a message in somebody's WhatsApp by itself. So the link opens the chat with his number (info.js), the form is written out there, and they press send. It is on the server
+// before that: nothing is lost if they don't. Never where there are signs of danger: the words would stay in a chat on their phone, and the numbers for help come first.
+const WA = ((INFO.contact || []).find(x => /^https:\/\/wa\.me\/\d+$/.test(x.url)) || { url: '' }).url, WA_MAX = 1000; // a longer story goes with its beginning; a link must not get too long
+function waOf(f) {
+  const t = f ? String(f.problem || '').trim() : '', c = f && getCase(f.caseId), says = !!f && (f.voices || []).length > 0;
+  if (!WA || !f || f.hush || !f.name || RISKY.test(t) || WORRY.test(t) || FEAR.test(t) || (c && inDanger(c))) return '';
+  const told = t.length > WA_MAX ? t.slice(0, WA_MAX).replace(/\s+\S*$/, '') + '… (بقیه‌ش توی سایت هست.)' : t, voice = 'با صدای خودم گفتم؛ همراهِ فرم، توی سایت هست.';
+  return WA + '?text=' + encodeURIComponent(['سلام، فرمِ «کار با درمانگر» رو توی سایتِ «از نو» پر کردم.', ['اسمم: ' + f.name, 'از کجا بهم پیام بدین: ' + f.contact, f.times && 'وقت‌هایی که برام بهتره: ' + f.times].filter(Boolean).join('\n'),
+    told && 'مشکلم:\n' + told, says && (told ? 'بقیه‌ش رو ' : 'مشکلم رو ') + voice, c && hasAny(c) && 'جوابی که از سایت گرفتم هم همراهِ فرمه.'].filter(Boolean).join('\n\n'));
+}
+const waBtn = (to, quiet) => to && out(to, 'فرستادن توی واتساپ', 'btn' + (quiet ? ' ghost' : '')), WA_WHY = 'توی واتساپ هم بفرستش، تا زودتر به دستِ آقای فروغمند برسه.';
+function putWa(sel, f, quiet) { // the sentence and the button, or nothing
+  const to = waOf(f), el = $(sel); if (el.dataset.to === to) return; el.dataset.to = to;
+  el.innerHTML = to && '<p>' + (quiet ? 'فرمِ درمانگر رسید؛ ' + WA_WHY : WA_WHY + ' متنش آماده‌ست؛ فقط ارسالش کن.') + '</p>' + waBtn(to, quiet);
+}
+function seeWa() { // after sending: on a small phone the button would lie under the tabs
+  const b = $('#doneWa .btn'); if (!b) return;
+  let y = b.offsetHeight + 96 - innerHeight; for (let e = b; e; e = e.offsetParent) y += e.offsetTop;
+  if (y > 0) scrollTo(0, y);
+}
 function renderSession() {
   const danger = S.sent && !!riskNote(sentText); // then the note with the numbers comes first, and nothing is drawn
   if (sig.way !== S.sent) { sig.way = S.sent; $('#sessWay').innerHTML = trail(S.sent); $('#sessLead').hidden = S.sent; }
   $('#sessWay').hidden = $('#sessDone .pic').hidden = danger; $('#doneSay').textContent = danger ? FORM_WAY : 'هر وقت خواستی، از «مسیرِ من» پیداش می‌کنی.';
+  putWa('#doneWa', S.sent && !danger && forms[0]); // the newest form is the one that was just sent
   $('#fWant').hidden = !sawTeam || !wanted(); $('#fWantN').textContent = wanted();
   $('#fRisk').innerHTML = riskNote(S.form.problem); $('#doneRisk').innerHTML = S.sent ? riskNote(sentText) : '';
   $('#sessForm').hidden = S.sent; $('#sessDone').hidden = !S.sent;
@@ -2608,7 +2638,7 @@ document.addEventListener('click', e => {
   if (ds.form) { S.formId = ds.form; go('form'); return; }
   if (t.id === 'backBtn') { if (navDepth > 0) history.back(); else back(); return; }
   if (t.id === 's1next') { toChoose(); return; }
-  if (ds.pick) { const p = S.draft.picks, i = p.indexOf(ds.pick); if (i < 0) p.push(ds.pick); else p.splice(i, 1); $('#genMsg').textContent = ''; renderChoose(); saveState(); if (ds.pick === 'therapy' && i < 0) scrollBy({ top: Math.max(0, $('#pickForm').getBoundingClientRect().top - innerHeight * .4), behavior: 'smooth' }); return; } // the therapists come into view, the tile stays
+  if (ds.pick) { const p = S.draft.picks, i = p.indexOf(ds.pick); if (i < 0) p.push(ds.pick); else p.splice(i, 1); $('#genMsg').textContent = ''; renderChoose(); saveState(); if (ds.pick === 'therapy' && i < 0) scrollBy({ top: Math.max(0, $('#pickForm').getBoundingClientRect().top - innerHeight * .4), behavior: 'smooth' }); return; } // the form comes into view, the tile stays
   if (t.id === 's2next') { submitPicks(); return; }
   if (ds.detach) { S.form.caseId = ''; renderSession(); saveState(); return; }
   if (ds.open) { const c = getCase(ds.case); if (c) openPart(c, ds.open); return; }
