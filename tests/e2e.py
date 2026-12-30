@@ -88,7 +88,7 @@ with sync_playwright() as p:
     A.click('#bigMic'); A.wait_for_selector('#consent:not([hidden])')
     consent = A.inner_text('#consent')
     ok('۱۸ سال' in consent, 'consent names the 18+ rule')
-    ok('و راه‌حل و تمرین، حرفات پردازش میشه.' in consent and 'جواب‌ها رو سرویس‌های خودکار می‌نویسن، نه آدم‌ها' in consent and 'هوش مصنوعی' not in consent and 'جای درمانگر رو نمی‌گیره' in consent and A.locator('#consent li').count() == 7 and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that what they say is processed, and that automatic services write the answers and not people, without naming them')
+    ok('سرویس‌های هوش مصنوعی پردازش میشه' in consent and 'جای درمانگر رو نمی‌گیره' in consent and A.locator('#consent li').count() == 7 and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that AI processes what they say, without naming the services')
     A.click('#consentYes')
     A.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000); A.wait_for_timeout(2200)
     ok(A.evaluate("document.querySelector('#bigMic').getBoundingClientRect().bottom + 40 < document.querySelector('#recBar > div').getBoundingClientRect().top"), 'while someone speaks, the whole pupil is to be seen'); shot(A, 'M0-speaking'); A.click('#recDone')
@@ -125,7 +125,7 @@ with sync_playwright() as p:
     ok('این قدم چقدر جواب میده؟' in txt and txt.count('٪') == 1 and '۶۷٪' in txt and 'از کسایی که برنامه‌ی کاملش رو رفتن، طبقِ پژوهش‌ها، نتیجه‌ی بهتری از حدِ وسطِ بقیه گرفتن.' in txt, 'analysis: the first step has one number and one line that says whose it is (his wish)'); ok(A.evaluate("(() => { const p = document.querySelector('#v-analysis .pct'), b = p.querySelector('b'), k = parseFloat(getComputedStyle(b).fontSize) / parseFloat(getComputedStyle(p).fontSize); return k > 1.05 && k < 1.35 && getComputedStyle(b).display === 'inline'; })()"), 'the number opens its sentence and is only a little larger than it (his wish)')
     ok(all(x not in txt for x in ('پژوهش‌هایی که پشتشه', 'Carrère', 'Hawkins', 'بدونش', 'این نباید دیده بشه')) and A.locator('#v-analysis .sec h2').count() >= 5, 'analysis: no list of studies, no comparison, no names')
     ok('حرف زدن بدونِ دعوا' not in txt and 'دیر اومدن و خبر' not in txt, 'a result does not repeat the name of the story, and does not say what is wrong')
-    ok('هوش مصنوعی' not in txt, 'no line about AI under a result (his wish); that no person writes the answers is said in the consent sheet, before anyone speaks')
+    ok('هوش مصنوعی' not in txt, 'no line about AI under a result (his wish); the consent sheet says it before anyone speaks')
     rq = hook()['DB']['requests'][0]
     ok(rq['case_id'] and len(rq['voices']) == 1 and rq['type'] == 'درمان' and rq['want'] == '', 'therapy form went out linked to the case; an old choice of a therapist does not go along')
     ok('فرمِت رسیده' in A.inner_text('#v-analysis [data-open="therapy"]') and 'آماده‌ست' in A.inner_text('#v-analysis [data-open="plan"]'), 'other choices: plan ready, therapy sent')
