@@ -123,6 +123,7 @@ Deno.serve({ port: 8001 }, (req) => {
   }
   if (u.searchParams.get("openage")) for (const o of DB.orders) if (o.open_at) o.open_at = new Date(Date.parse(o.open_at) - +u.searchParams.get("openage")!).toISOString();
   if (u.searchParams.get("orderage")) for (const o of DB.orders) o.created_at = new Date(Date.parse(o.created_at) - +u.searchParams.get("orderage")!).toISOString();
+  if (u.searchParams.get("dead")) for (const c of DB.cases) if (c.id === u.searchParams.get("dead")) { c.data.analysis = c.data.plan = c.data.consult = null; Object.assign(c.data.job, { state: "run", step: "write" }); } // the platform stopped the run in the middle
   if (u.searchParams.get("nojob")) for (const c of DB.cases) if (c.id === u.searchParams.get("nojob")) c.data.job = null; // accepted, but it broke off before the work began
   if (u.searchParams.get("caseage")) for (const c of DB.cases) c.data.createdAt -= +u.searchParams.get("caseage")!;
   if (u.searchParams.get("fullday")) { DB.usage = DB.usage.filter((x) => x.k !== "ai:all"); DB.usage.push({ k: "ai:all", day: new Date().toISOString().slice(0, 10), n: 100_000 }); }

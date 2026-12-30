@@ -307,6 +307,19 @@ with sync_playwright() as p:
     W.evaluate('AZNO.choose = true'); write(STORY_B); ok(W.is_visible('#pickTeam') and W.is_hidden('#pickWho') and W.locator('#pickForm .tp').count() == W.evaluate('AZNO.therapists.length') and 'همراه مناسب خودت را پیدا کن' in W.inner_text('#pickForm'), 'one word in info.js brings the therapists back, for when he wants that')
     P = '#pickForm [data-want] >> nth=0'; W.click(P); on = W.get_attribute(P, 'aria-pressed'); W.click(P); no = W.get_attribute(P, 'aria-pressed'); W.click(P); ok((on, no) == ('true', 'false') and off()['want'] == 'آرین فروغمند', 'then a tap chooses one, a second one takes it back, and the name goes along')
 
+    # ---- V: «up to a day or two»: they close the page and come back after a day (31 Dec 2026)
+    ctxV, V = new_page(browser, 'V', 'Asia/Tehran')
+    def yesterday(): V.wait_for_timeout(400); V.evaluate("(() => { const s = JSON.parse(localStorage.getItem('binesh-state')); s.pending.t0 -= 26 * 3600000; localStorage.setItem('binesh-state', JSON.stringify(s)); })()"); V.goto('about:blank')
+    def ask(text):
+        tell(V); V.fill('#story', text); V.click('#s1next')
+        if V.is_visible('#consentYes'): V.click('#consentYes')
+        V.wait_for_selector('#v-choose:not([hidden])'); V.click('[data-pick=analysis]'); V.click('#s2next'); V.wait_for_selector('#busy:not([hidden])')
+    hook('?slow=300'); ask(STORY_B); yesterday(); V.wait_for_timeout(3000); V.goto(BASE); V.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=15000)
+    ok(V.is_hidden('#busy') and V.evaluate("JSON.parse(localStorage.getItem('binesh-state')).draft.story") in ('', STORY_B), 'back after a day: the answer opens by itself'); V.wait_for_timeout(400); V.click('[data-tab=home]'); ok('ادامه' not in V.inner_text('#v-home .btn'), 'and the story no longer waits on the table')
+    hook('?claude=fail'); ask(STORY_C); V.wait_for_timeout(500); yesterday(); V.wait_for_timeout(6000); n = len(hook()['DB']['cases']); hook('?age=93600000&caseage=93600000&claude=ok&slow=2500'); V.goto(BASE); V.wait_for_selector('#busy:not([hidden])', timeout=8000)
+    V.wait_for_timeout(1500); ok('دیگه چیزی نمونده' in V.inner_text('#busyHint') and 'یکی دو روز' not in V.inner_text('#busyHint'), 'it broke off while nobody looked: back after a day it is made without a tap, and nobody is sent away for another day'); shot(V, 'M1-back')
+    V.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=40000); ok(len(hook()['DB']['cases']) == n and STORY_C in [c['data']['story'] for c in hook()['DB']['cases']], 'and the story was there all the time'); hook('?slow=900')
+
     # ---- R: how much one can tell: 15 minutes, 1500 words. The clock of this phone can jump ahead; its microphone and its screen are watched
     ctxR, R = new_page(browser, 'R')
     ctxR.add_init_script('''{ const n = Date.now; window.skew = 0; Date.now = () => n() + window.skew;

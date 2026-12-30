@@ -1497,7 +1497,7 @@ function paintBusy(c) {
     li.className = i < at ? 'done' : i === at ? 'on' : '';
   }
   // «a day or two» is his wish (30 Dec 2026). «تا», because an answer is mostly there much sooner; and whoever may be in danger reads how long it really takes
-  const soon = [c, S.draft.cid === p.id ? S.draft : getCase(p.id)].some(x => x && inDanger(x)), hint = (soon ? 'معمولاً یکی دو دقیقه' : 'تا یکی دو روز') + ' طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.';
+  const soon = [c, S.draft.cid === p.id ? S.draft : getCase(p.id)].some(x => x && inDanger(x)), late = Date.now() - (p.t0 || 0) > 3600000, hint = !soon && late ? 'دیگه چیزی نمونده؛ یکی دو دقیقه‌ی دیگه آماده‌ست.' : (soon ? 'معمولاً یکی دو دقیقه' : 'تا یکی دو روز') + ' طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.'; // late = they are back, and it is being made once more
   if ($('#busyHint').textContent !== hint) $('#busyHint').textContent = hint;
   if (c && step === 'write') p.calm = !soon; // the story has been understood by now, so it is known whether there is any danger in it
   putWa('#busyWa', p.req && p.calm && formOf(p.id), true); // the form that went along with the other choices
@@ -2768,7 +2768,7 @@ function restore() {
     S = Object.assign(S, d, { hist: [], draft: Object.assign(blankDraft(), { story: plain(dr.story), voices: Array.isArray(dr.voices) ? dr.voices : [], pair: dr.pair || null, picks: Array.isArray(dr.picks) ? dr.picks.filter(p => PARTS.includes(p) || p === 'therapy') : [], cid: String(dr.cid || ''), sig: String(dr.sig || ''), paid: Array.isArray(dr.paid) ? dr.paid.filter(p => PARTS.includes(p)) : [], free: !!dr.free }), form: Object.assign(blankForm(), d.form || {}) });
     for (const list of [S.draft.voices, S.form.voices]) for (let i = list.length - 1; i >= 0; i--) if (!list[i] || !list[i].path) list.splice(i, 1); else if (list[i].state !== 'saved') list[i].state = 'saved';
     const p = d.pending;
-    S.pending = p && p.id && Array.isArray(p.parts) && Date.now() - (p.t0 || 0) < 30 * 60000 ? Object.assign({}, p, { miss: 0, ts: 0 }) : null;
+    S.pending = p && p.id && Array.isArray(p.parts) && Date.now() - (p.t0 || 0) < 30 * 86400000 ? Object.assign({}, p, { miss: 0, ts: 0 }) : null; // they were told that they may close the page and come back in a day or two
   }
   if (S.view === 'problem') S.view = S.step === 2 ? 'choose' : 'tell'; // saved before 26 Dec 2026, when telling and choosing were two steps of one page
   if (d && !d.ver && S.view === 'home' && begun()) S.view = 'tell'; // saved before 27 Dec 2026, when people told it on the first page

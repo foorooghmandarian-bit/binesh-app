@@ -1093,7 +1093,7 @@ async function caseFor(dev: string, b: Body, raw: string) {
 }
 // puts the work for these parts on its way and answers at once; the phone then asks `status`
 async function begin(dev: string, c: Any, parts: Part[]) {
-  const now = Date.now(), n = c.job && (c.job.state === "fail" || arr(c.job.failed).length) ? (c.job.n || 1) + 1 : 1; // n = how often it has been tried
+  const now = Date.now(), n = c.job && (c.job.state !== "done" || arr(c.job.failed).length) ? (c.job.n || 1) + 1 : 1; // n = how often it has been tried
   c.job = { k: crypto.randomUUID(), n, parts, state: "run", step: arr(c.voices).length && !c.heard ? "hear" : c.fx ? "write" : "think", at: now, t: now };
   await putCase(dev, c);
   const w = bg(runA(dev, c.id, c.job.k));
@@ -1105,8 +1105,11 @@ async function begin(dev: string, c: Any, parts: Part[]) {
 const jointOf = (c: Any): string => c?.couple && c.pair?.role === "a" ? String(c.pair.code || "") : "";
 const usedBy = (c: Any) => Object.values(c.logs || {}).reduce((n: number, l) => n + arr(l).length, 0) * 10 + PARTS.filter((p) => c[p]).length;
 // may it be tried again without asking anybody? Not where a few words more are needed, and not for ever
-const again = (c: Any) => (c.job?.n || 0) < 4 && !["thin", "short", "unheard", "voice_off", "refused"].includes(c.job?.code);
+const again = (c: Any) => (c.job?.n || 0) < 4 && !["thin", "short", "unheard", "voice_off", "refused", "solo"].includes(c.job?.code);
 const running = (c: Any) => c?.job?.state === "run" && Date.now() - (c.job.t || c.job.at || 0) < STALE;
+// Asked for, broken off, and for ten minutes nobody has pressed again: the page says «up to a day or two», so nobody sits there. As soon as the phone looks again, it is made from here
+const left = (c: Any): Part[] => arr(c.job?.parts).filter(isPart).filter((p) => !c[p]);
+const lost = (c: Any) => !!c.job && !running(c) && left(c).length > 0 && again(c) && Date.now() - (c.job.t || c.job.at || 0) > 600_000;
 // Stories from before 27 Dec 2026 have no «dest». It is made once, from the formulation that is there already, after the phone has got its answer.
 const destless = (c: Any) => !!c.fx && hasPart(c) && !running(c) && !c.fx.dest && !c.dest && !(c.destTry >= 3) && c.risk !== "high" && !unsafe(c.fx);
 async function fillDest(dev: string, list: Any[]) {
@@ -1133,9 +1136,11 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
       const k = jointOf(r.data);
       if (k && joint.get(k) !== r.data) continue;
       let c = r.data, due = running(c) ? [] : dueOf(c);
-      if (due.length && BG && again(c)) { c = await begin(dev, c, due); due = []; } // nobody sat there when it failed, so it is tried again from here
+      if (BG && (due.length ? again(c) : lost(c))) { c = await begin(dev, c, due.length ? due : left(c)); due = []; } // nobody sat there when it failed, so it is tried again from here
       if (hasPart(c) || running(c) || waits.has(c.id)) keep.push({ ...strip(c), ...(due.length ? { due } : {}) });
-      else if ( Date.now() - (Number(c.createdAt) || 0) > 3_600_000) junk.push(c.id);
+      // A story that was sent for an answer is never deleted here (31 Dec 2026; until then it went after an hour when nothing had come of it). What goes is only what never got that far:
+      // somebody looked at the prices and left. It is still on their phone
+      else if (!c.job && Date.now() - (Number(c.createdAt) || 0) > 3_600_000) junk.push(c.id);
     }
     if (junk.length) await SB.from("cases").delete().eq("device", dev).in("id", junk);
     const old = (data || []).map((r: Any) => r.data).filter(destless).slice(0, 8);
@@ -1297,6 +1302,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
   async status(dev, b) {
     let c = await getCase(dev, str(b.caseId, 40));
     if (!c) throw new Fail("case", 404);
+    if (BG && lost(c)) return out({ case: strip(await begin(dev, c, left(c))) });
     if (c.job?.state === "run" && !running(c)) {
       const missing = arr(c.job.parts).filter((p: Part) => !c[p]);
       const none = missing.length >= arr(c.job.parts).length;

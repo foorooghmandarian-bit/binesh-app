@@ -129,6 +129,23 @@ hook('?thin=')
 ids = [x['id'] for x in call('cases', A)['cases']]
 ok(cid in ids and cid2 in ids and cid3 not in ids, 'list shows only cases with something in them')
 
+# 3a. «up to a day or two»: they close the page and come back. Nothing that was sent for an answer is ever deleted, and what broke off is made without asking them (31 Dec 2026)
+DAY = str(26 * 3600 * 1000); inDB = lambda i: next((x['data'] for x in hook()['DB']['cases'] if x['id'] == i), None); H = tok(); ch = new_id(); hook('?claude=fail')
+call('start', H, case={'id': ch, 'createdAt': int(time.time() * 1000), 'story': STORY}, parts=['analysis', 'plan']); c = wait(H, ch, 40); n0 = c['job']['n'] if 'n' in c['job'] else inDB(ch)['job']['n']
+ok(c['job']['state'] == 'fail' and n0 == 1 and call('cases', H)['cases'] == [] and inDB(ch)['job']['state'] == 'fail', 'the model was down: whoever is still looking presses again, nothing starts by itself')
+hook('?age=' + DAY + '&caseage=' + DAY)
+if mode == 'bg':
+    call('status', H, caseId=ch); c = wait(H, ch, 40); ok(c['job']['state'] == 'fail' and inDB(ch)['job']['n'] == 2, 'back after a day: it is tried again without a tap')
+    hook('?claude=ok&age=' + DAY); j = call('cases', H); ok(j['cases'][0]['job']['state'] == 'run' and inDB(ch)['story'] == STORY and all(wait(H, ch).get(p) for p in ('analysis', 'plan')), 'the archive is opened after a day: the story is still there, and its answer is made')
+    hook('?claude=fail'); cl = new_id(); call('start', H, case={'id': cl, 'createdAt': int(time.time() * 1000), 'story': STORY}, parts=['analysis']); wait(H, cl, 40)
+    for _ in range(5): hook('?age=' + DAY + '&caseage=' + DAY); call('cases', H); time.sleep(.6)
+    k = len(hook()['LOG']['prompts']); hook('?claude=ok&age=' + DAY); r = call('cases', H); ok(inDB(cl)['job']['n'] == 4 and inDB(cl)['story'] == STORY and len(r['cases']) == 1 and len(hook()['LOG']['prompts']) == k, 'four times and no more; the story stays all the same')
+    call('start', H, case={'id': cl}, parts=['analysis']); ok(wait(H, cl).get('analysis'), 'and a tap still makes it')
+    cd = new_id(); hook('?slow=0'); call('start', H, case={'id': cd, 'story': STORY}, parts=['analysis']); wait(H, cd); hook('?dead=' + cd + '&age=' + DAY); call('status', H, caseId=cd); ok(wait(H, cd).get('analysis') and inDB(cd)['job']['n'] == 2, 'the run died on its way: it is made again as well')
+    call('wipe', H); ok(inDB(ch) is None and inDB(cl) is None and inDB(cd) is None, 'only the person themselves erases')
+hook('?thin=1&claude=ok'); ct0 = new_id(); call('start', H, case={'id': ct0, 'createdAt': int(time.time() * 1000), 'story': 'سلام این یه تسته فقط'}, parts=['analysis']); wait(H, ct0); hook('?thin=&age=' + DAY + '&caseage=' + DAY); k = len(hook()['LOG']['prompts']); r = call('cases', H)
+ok(ct0 not in [x['id'] for x in r['cases']] and inDB(ct0)['job']['code'] == 'thin' and len(hook()['LOG']['prompts']) == k, 'where a few words more are needed it is not tried in vain, and the story is not deleted')
+
 # 3b. the voice cannot be heard: with typed words the result says it is from those alone; with a voice only, nothing is invented
 hook('?stt=fail'); G = tok(); cg = new_id(); pv = upload(G)
 call('start', G, case={'id': cg, 'story': STORY, 'voices': [pv]}, parts=['analysis']); c = wait(G, cg)
