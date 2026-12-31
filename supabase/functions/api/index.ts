@@ -91,7 +91,7 @@ async function deviceOf(token: unknown) {
   if (typeof token !== "string" || token.length < 32 || token.length > 200) throw new Fail("token", 401);
   return (await sha("binesh:" + token)).slice(0, 40);
 }
-// The id a person's rows carry: their phone's own, or, once the phone has opened an archive by e-mail, that of the archive.
+// The id a person's rows carry: their phone's own, or, once the phone has opened an archive by e-mail or by its link, that of the archive.
 async function ownerOf(raw: string): Promise<string> {
   const { data, error } = await SB.from("logins").select("owner").eq("device", raw).maybeSingle();
   if (error) throw error;
@@ -871,6 +871,22 @@ async function linkOf(o: Order): Promise<string> {
 const keySum = (key: string) => sha("azno-key:" + key);
 // nothing goes out to a phone where somebody they fear might read it, nor where they need a person now and not a link
 const maySend = (c: Any) => !!c && !unsafe(c.fx) && c.risk !== "high";
+// ---- a link to one's own archive (31 Dec 2026, 010_link.sql): …/#MY- and 26 letters and digits, about 128 bits. Only their fingerprint is kept ----
+const myKey = (v: unknown) => { const s = latin(v).toUpperCase().replace(/[^A-Z0-9]/g, ""); return s.length === 26 && [...s].every((c) => ALPHA.includes(c)) ? s : ""; };
+const mySum = (key: string) => sha("azno-my:" + key);
+async function behind(key: string): Promise<string> { // whose archive it opens; "" = none
+  const { data, error } = await SB.from("links").select("owner").eq("link", await mySum(key)).maybeSingle();
+  if (error) throw error;
+  return data?.owner || "";
+}
+// Not where somebody may be in danger: whoever finds the link reads everything, from anywhere and for as long as they like. Asked when a link is made and every time one is opened
+async function linkable(dev: string): Promise<boolean> {
+  const { data, error } = await SB.from("cases").select("data").eq("device", dev).limit(1000);
+  if (error) throw error;
+  const { data: sent, error: e2 } = await SB.from("requests").select("risk,hush").eq("device", dev).limit(1000);
+  if (e2) throw e2;
+  return (data || []).length + (sent || []).length > 0 && (data || []).every(({ data: c }: Any) => c.fx ? maySend(c) : !inDanger(c)) && (sent || []).every((r: Any) => !r.hush && (r.risk || "none") === "none");
+}
 const isMail = (s: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,24}$/i.test(s);
 // Once the site has a mailbox, whoever left an e-mail address gets the answer the moment it is there. Everybody else the owner writes to from his page
 async function sendAnswer(dev: string, c: Any): Promise<string[]> { // to whom it went
@@ -1023,13 +1039,18 @@ async function postOf() {
 }
 const codeHash = (print: string, code: string) => sha("binesh-code:" + print + ":" + code);
 const randomId = async () => (await sha("binesh-archive:" + crypto.randomUUID() + crypto.randomUUID())).slice(0, 40);
-// what a phone needs to know: can codes be sent, is it in an archive that opens by e-mail, on how many phones that archive is open, and what things cost
-async function mailState(dev: string, raw: string) {
-  const all = { mail: !!await mailbox(), pay: onPage(await till()), ...(await gate() ? { gate: true } : {}) };
-  if (dev === raw) return { ...all, on: false, phones: 0 };
-  const { data, error } = await SB.from("logins").select("device").eq("owner", dev).limit(50);
+type Archive = { named: boolean; home: boolean; phones: number; link: boolean }; // named = it has an e-mail address; home, phones: see 010_link.sql; link = there is a link to it
+async function archive(dev: string): Promise<Archive> {
+  const { data, error } = await SB.rpc("archive_state", { p_owner: dev });
   if (error) throw error;
-  return { ...all, on: true, phones: (data || []).length };
+  return data;
+}
+// what a phone needs to know: can codes be sent, is it in an archive that is open elsewhere too or has an address, on how many phones that archive is open, and what things cost
+async function mailState(dev: string, raw: string) {
+  const all = { mail: !!await mailbox(), pay: onPage(await till()), ...(await gate() ? { gate: true } : {}) }, a = await archive(dev);
+  if (dev === raw && a.phones && !a.home) { a.home = true; await SB.from("accounts").update({ home: true }).eq("owner", dev); } // it had said goodbye, but its page never heard the answer
+  const phones = a.phones + (a.home ? 1 : 0), on = a.named || dev !== raw || phones > 1;
+  return { ...all, on, phones: on ? phones : 0, named: a.named, link: a.link };
 }
 async function filesOf(id: string): Promise<string[]> {
   const { data, error } = await SB.storage.from("voices").list(id, { limit: 1000 });
@@ -1244,14 +1265,14 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     return out({ cases: keep, forms, receipts, bills: live.filter((o, i) => o.case_id && !quiet.has(o.case_id) && (o.status !== "new" || live.findIndex((x) => x.status === "new" && x.case_id === o.case_id) === i)).map((o) => billOf(o)), ...(await mailState(dev, raw)) });
   },
 
-  // only that: can codes be sent here, and is this phone in an archive that opens by e-mail?
+  // only that: can codes be sent here, and is this phone in an archive that opens elsewhere too?
   async me(dev, _b, _ip, raw) { return out(await mailState(dev, raw)); },
 
   // sends a code; the answer is the same whether the address has an archive or not
   async mailCode(dev, b, ip, raw) {
     const mail = mailOf(b.mail);
     if (!await mailbox()) throw new Fail("mail_off", 503);
-    if (dev !== raw) throw new Fail("on");
+    if ((await archive(dev)).named) throw new Fail("on");
     const print = await printOf(mail);
     if ((await bump("mail:" + raw)) > 8 || (ip && (await bump("mail:" + ip)) > 40) || (await bump("mail:" + print.slice(0, 40))) > 10) throw new Fail("codes", 429);
     if ((await bump("mail:all")) > LIM_MAIL_ALL) throw new Fail("full", 429);
@@ -1267,12 +1288,13 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     return out({ ok: true, to: mail });
   },
 
-  // the right code opens the archive of that address on this phone (a new one if there is none yet); what the phone already had joins it
+  // the right code opens the archive of that address on this phone (a new one if there is none yet); what the phone already had joins it, and so does every other phone that had come
+  // in by its link
   async mailOpen(dev, b, _ip, raw) {
     const mail = mailOf(b.mail), code = latin(str(b.code, 40)).replace(/\D/g, "");
     if (code.length !== 6) throw new Fail("code_bad");
-    if (dev !== raw) throw new Fail("on");
-    await idle(raw);
+    if ((await archive(dev)).named) throw new Fail("on");
+    await idle(dev);
     const print = await printOf(mail);
     const { data: ok, error: e1 } = await SB.rpc("code_check", { p_mail: print, p_device: raw, p_code: await codeHash(print, code) });
     if (e1) throw e1;
@@ -1280,21 +1302,51 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     const mint = await randomId();
     const { data: owner, error: e2 } = await SB.rpc("archive_of", { p_mail: print, p_new: mint });
     if (e2 || !owner) throw e2 || new Error("archive_of");
-    await carry(raw, String(owner), "archive_join", { p_device: raw, p_owner: owner });
+    await carry(dev, String(owner), "archive_join", { p_device: dev, p_owner: owner });
     const { data: mine, error: e3 } = await SB.from("cases").select("data").eq("device", String(owner)).order("created_at", { ascending: false }).limit(100);
     if (e3) console.error(e3);
     let told = false;
     for (const { data: c } of mine || []) if (PARTS.some((p) => shut(c, p)) && maySend(c)) told = !!await patch(String(owner), c.id, { tell: mail }) || told;
-    return out({ ok: true, fresh: owner === mint, ...(told ? { told: true } : {}) });
+    return out({ ok: true, fresh: owner === mint, from: dev, to: owner, ...(told ? { told: true } : {}) });
   },
 
-  // this phone leaves the archive, or all the others do; the archive itself stays
-  async mailOut(dev, b, _ip, raw) {
-    if (dev === raw) return out({ ok: true });
-    const q = SB.from("logins").delete().eq("owner", dev);
-    const { error } = await (b.others ? q.neq("device", raw) : q.eq("device", raw));
-    if (error) throw error;
+  // this phone leaves the archive, or all the others do; the archive itself stays. With the others the links go too, or whoever still has one could come in again
+  async mailOut(dev, b, ip, raw) {
+    const done = async (q: PromiseLike<{ error: Any }>) => { const { error } = await q; if (error) throw error; };
+    if (!b.others) { // the phone whose own id the archive carries is not in the list: it only says goodbye, and its page forgets its key
+      await done(dev === raw ? SB.from("accounts").update({ home: false }).eq("owner", dev) : SB.from("logins").delete().eq("owner", dev).eq("device", raw));
+      return out({ ok: true });
+    }
+    if (dev !== raw && !(await archive(dev)).named) return await actions.mailPart(dev, b, ip, raw); // it lives under the id of another phone, which can only be put out by taking it here
+    await done(SB.from("links").delete().eq("owner", dev));
+    await done(SB.from("logins").delete().eq("owner", dev).neq("device", raw));
     return out({ ok: true });
+  },
+
+  // The link to one's own archive: the same one again if this phone still knows it and it still works, otherwise a new one
+  async linkMake(dev, b) {
+    if (!await linkable(dev)) throw new Fail("nolink", 403);
+    const had = myKey(b.key);
+    if (had && await behind(had) === dev) return out({ key: had });
+    if ((await bump("link:new:" + dev)) > 20) throw new Fail("limit", 429);
+    const key = Array.from(crypto.getRandomValues(new Uint8Array(26)), (x) => ALPHA[x % ALPHA.length]).join("");
+    const { error } = await SB.rpc("link_put", { p_link: await mySum(key), p_owner: dev });
+    if (error) throw error;
+    return out({ key });
+  },
+
+  // Somebody has opened such a link. `look` = only whether it works and whether this phone is in there already. The page asks before it goes on: a link that somebody else has sent leads
+  // into their archive, and they would read whatever is told there from then on. The archive itself does not move, so an answer in the making is not held up
+  async linkOpen(dev, b, _ip, raw) {
+    if ((await bump("link:" + raw)) > 100) throw new Fail("limit", 429);
+    const key = myKey(b.key), to = key ? await behind(key) : "";
+    if (to && to === dev) return out({ here: true, ...(await mailState(dev, raw)) });
+    if (!to || !await linkable(to)) throw new Fail("mylink", 404);
+    if (dev !== raw) throw new Fail("on", 409); // another archive is open here
+    if (b.look) return out({ ok: true });
+    await idle(raw);
+    await carry(raw, to, "link_join", { p_device: raw, p_owner: to });
+    return out({ ok: true, from: raw, to, ...(await mailState(to, raw)) });
   },
 
   // the archive leaves its address and belongs to this phone alone again: for someone who finds a stranger's address there, or wants another one

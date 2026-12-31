@@ -59,7 +59,7 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100svh;overflow:hid
 @keyframes show{from{opacity:0}to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
 .in{width:100%;max-width:calc(660px + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
 .page{position:relative;background:var(--paper);color:var(--ink);padding:44px 0 calc(136px + env(safe-area-inset-bottom));min-height:max(58svh,100svh - 312px)}
-.page+.page{min-height:0}
+.page+.page{min-height:0}.page:has([data-door]){padding-top:26px}
 body.arrive .page{animation:rise .95s var(--ease) both}@keyframes rise{from{transform:translateY(88px)}to{transform:none}}
 
 /* ---------- the lines around the pupil: one drawing that travels from page to page ---------- */
@@ -219,7 +219,7 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 @media (max-width:999px){body:is([data-view=choose],[data-view=mail],[data-view=pay]) .tabs{display:none}body[data-view=pay]:has(#payBody .trail) .tabs{display:flex}body.rec .tabs{visibility:hidden}}
 .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;transition:box-shadow .3s var(--ease),background .3s var(--ease)}
 .ck::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--lemon);transform:scale(0);transition:transform .35s var(--ease)}
-#pickForm{margin-top:34px}#pickWho{font-size:17px;text-wrap:pretty}.wa .btn{margin-top:18px}.wa p{text-wrap:pretty}#doneWa:not(:empty)+p{margin-top:16px;font-size:15px;color:var(--mute)}.kv+.wa{margin-top:16px}:is(#busyMail,#busyWa) p{max-width:23em;margin:22px auto 0;font-size:15.5px;line-height:2}:is(#busyMail,#busyWa) .btn{width:fit-content;min-height:50px;margin:12px auto 0}
+#pickForm{margin-top:34px}#pickWho{font-size:17px;text-wrap:pretty}.wa .btn{margin-top:18px}.wa p{text-wrap:pretty}#doneWa:not(:empty)+p{margin-top:16px;font-size:15px;color:var(--mute)}.kv+.wa{margin-top:16px}:is(#busyMail,#busyWa) p{max-width:23em;margin:22px auto 0;font-size:15.5px;line-height:2}:is(#busyMail,#busyWa) .btn{width:fit-content;min-height:50px;margin:12px auto 0}#busyMail .linkish{display:block;margin:10px auto 0}
 
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
@@ -247,14 +247,14 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 .lines dt{font:400 15.5px/1.8 var(--f);color:var(--text)}.lines dt small{display:block;font:400 13.5px/1.8 var(--f);color:var(--mute)}.lines dd{margin:0}.lines dd a.go{font:500 16px/1.6 var(--f)}.lines dd a{display:block;padding:4px 0;font:600 18px/1.5 var(--fe);color:var(--deep);text-decoration:underline;text-decoration-color:var(--main);text-decoration-thickness:1px;text-underline-offset:6px;white-space:nowrap}
 .lines label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:10px;font:400 14px/1.9 var(--f);color:var(--mute)}.lines select{-webkit-appearance:none;appearance:none;border:0;border-bottom:1px solid var(--main);border-radius:0;padding:3px 0 3px 20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23244B63' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") 3px 55%/10px 6px no-repeat;font:500 16px/1.6 var(--f);color:var(--ink)}
 .page .note:first-child{margin-top:0}.step .note{background:rgba(255,255,255,.62);margin-top:22px}
-.box{margin-top:52px;padding:26px 24px 28px;border-radius:24px;background:var(--fill)}.box h2{font-size:19px;margin-bottom:6px}.box p{color:var(--soft);font-size:15.5px;line-height:2.05}
+.box{margin-top:52px;padding:26px 24px 28px;border-radius:24px;background:var(--fill)}.box h2{font-size:19px;margin-bottom:6px}.box p{color:var(--soft);font-size:15.5px;line-height:2.05}.box>.btn{margin-top:16px}.box>.linkish{display:block;margin:10px auto 0}
 /* the box for the other side of a story */
 .inv{padding:20px 24px 20px;border-radius:30px;background:var(--deep);color:var(--paper)}.inv h2{font:700 23px/1.6 var(--fh);color:var(--lemon);margin-bottom:4px;text-wrap:balance}.inv p{font-size:16px;line-height:2;text-wrap:pretty}.inv .btn{width:100%;margin-top:18px}
 .inv .priv{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;font-size:14.5px;line-height:1.9;color:var(--mute)}.priv svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .sights{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 10px;overflow:visible;fill:none;stroke:var(--paper);stroke-linecap:round}.sights text{font:600 16px var(--fh);text-anchor:middle;fill:var(--paper);stroke:none}.sights .own path{stroke-width:1.15;opacity:.82}.sights .pu{fill:var(--paper);stroke:none}.sights .own text{fill:var(--deep)}.sights .both{fill:var(--lemon);stroke:none}
 .dots{stroke-width:1.5;stroke-dasharray:.1 5.200;opacity:.62;transform-origin:106px 72px;animation:spin 150s linear infinite}.gap{stroke-width:1.5;stroke-dasharray:3 4}.sent .dots{animation-duration:44s}.sent .gap{animation:await 3.4s ease-in-out infinite}@keyframes await{50%{opacity:.35}}
 .sights :is(.own,.oth){transition:transform 1.3s var(--ease) .1s}.sights .both{transform-box:fill-box;transform-origin:center;transition:transform .8s var(--ease) .75s,opacity .4s .75s}.sights.wait .own{transform:translateX(24px)}.sights.wait .oth{transform:translateX(-24px)}.sights.wait .both{transform:scaleX(0);opacity:0}
-.box .plink{direction:ltr;text-align:left;margin-top:14px;font:500 15px/1.7 var(--fe);color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+:is(.box,.dlg) .plink{direction:ltr;text-align:left;margin-top:14px;font:500 15px/1.7 var(--fe);color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .pct{color:var(--soft)}.pct b{font:600 1.2em/1 var(--fh);color:var(--ink);white-space:nowrap}
 
 
@@ -414,7 +414,7 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 
 .busy{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:calc(76px + env(safe-area-inset-top)) var(--gut) calc(40px + env(safe-area-inset-bottom));text-align:center}
 body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
-.dawn{position:relative;width:min(88vw,350px);margin:0 auto 34px}.dawn .folk{position:static;display:block;width:100%}
+.dawn{position:relative;width:min(88vw,350px);margin:0 auto 34px;transition:width .7s var(--ease),margin .7s var(--ease)}.busy:has(#busyMail:not([hidden])):has(#busyWa .btn) .dawn{width:min(60vw,240px);margin-bottom:20px}.dawn .folk{position:static;display:block;width:100%}
 /* behind her the sun comes up while the answer is being made: --up goes from 0 to 1 */
 .dawn i{position:absolute;inset:0 0 5%;overflow:hidden}.dawn i::before{content:"";position:absolute;left:12%;bottom:0;width:9.7%;aspect-ratio:1;border-radius:50%;background:var(--lemon);transform:translateY(calc(66% - var(--up,0) * 84%));transition:transform 1s linear}
 .busy h2{font:700 25px/1.7 var(--fh)}
@@ -430,7 +430,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 .dlg>div{width:min(560px,100%);max-height:92svh;overflow:auto;padding:28px var(--gut) calc(20px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;background:var(--paper);color:var(--ink);animation:rise .55s var(--ease) both}
 .dlg h2{font:700 26px/1.7 var(--fh)}
 .dlg ul{margin:10px 0 0;padding:0;list-style:none;border-top:1px solid var(--hair)}.dlg li{padding:8px 0;border-bottom:1px solid var(--hair);color:var(--soft);font-size:14.5px;line-height:1.95}
-.dlg p{color:var(--soft);line-height:2;margin-top:10px}.acts2{display:grid;gap:10px;margin-top:20px}
+.dlg p{color:var(--soft);line-height:2;margin-top:10px}.acts2{display:grid;gap:10px;margin-top:20px}.acts2 .linkish{justify-self:center}.btn.off{opacity:.45;pointer-events:none}#linkSheet p{text-wrap:pretty}#linkSheet .hint{margin-top:12px;font-size:14px;text-align:center;color:var(--mute)}
 #consent .acts2{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:0 calc(-1 * var(--gut)) calc(-20px - env(safe-area-inset-bottom));padding:24px var(--gut) calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,245,240,0),var(--paper) 22px)}#consent .acts2[hidden]{display:none}#consent .acts2::before{content:"";position:absolute;inset:-46px 0 auto;height:46px;pointer-events:none;background:linear-gradient(180deg,rgba(247,245,240,0),var(--paper));opacity:0;transition:opacity .25s}#consent .more .acts2::before{opacity:1}
 
 /* ---------- short phones: the microphone and the first line to write on, or all four choices and the button, on one screen ---------- */
@@ -713,7 +713,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <li data-s="read" hidden>آقای فروغمند جوابت رو می‌خونه</li>
     </ol>
     <p class="hint" id="busyHint">تا یکی دو روز طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.</p>
-    <div id="busyMail" hidden><p></p><button class="btn" type="button" data-go="mail">به ایمیلم وصلش کن</button></div>
+    <div id="busyMail" hidden><p></p><button class="btn" type="button" id="busyKeep" data-keep="1">لینکش رو نگه دار</button><button class="btn" type="button" id="busyTie" data-go="mail">به ایمیلم وصلش کن</button></div>
     <div class="wa" id="busyWa"></div>
     <button class="linkish" type="button" id="busyStop" style="margin-top:14px">منتظر نمی‌مونم</button>
   </div>
@@ -741,6 +741,8 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     <li>برای تحلیل، احتمالات، و راه‌حل و تمرین، حرفات با سرویس‌های هوش مصنوعی پردازش میشه.</li>
     <li id="consentRead" hidden>قبل از اینکه جوابت بهت برسه، آقای فروغمند حرفات و جوابت رو می‌خونه و تأیید می‌کنه.</li>
     <li id="consentMail" hidden>اگه خودت «مسیرِ من» رو به ایمیلت وصل کنی، با کدی که به همون ایمیل میاد، روی گوشی‌ها و مرورگرهای دیگه هم باز میشه.</li>
+    <li>اگه لینکِ «مسیرِ من» رو برای خودت نگه داری، جاهای دیگه هم باز میشه؛ و هر کی اون لینک رو داشته باشه، می‌بیندش.</li>
+    <li id="consentVia" hidden>مسیری که روی این گوشی بازه، با لینک باز شده؛ هر چی اینجا بگی، هر جای دیگه‌ای که همین مسیر بازه هم دیده میشه.</li>
     <li>اگه درمانگر بخوای، آقای فروغمند حرف‌ها و صداهایی رو که می‌فرستی، می‌بینه تا درمانگرِ مناسبِ تو مشخص بشه.</li>
     <li>هر وقت خواستی، از پایینِ صفحه‌ی اول، همش رو پاک کن.</li>
     <li>«از نو» جای درمانگر رو نمی‌گیره، و برای شرایطِ اضطراری نیست.</li>
@@ -763,6 +765,20 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <h2 id="askT"></h2>
   <p id="askP"></p>
   <div class="acts2"><button class="btn" type="button" id="askYes"></button><button class="btn ghost" type="button" id="askNo">نه</button></div>
+</div></div>
+
+<div class="dlg" id="linkSheet" hidden><div role="dialog" aria-modal="true" aria-labelledby="linkT">
+  <h2 id="linkT">لینکِ مسیرت</h2>
+  <p>با این لینک، مسیرت و جواب‌هات روی هر گوشی و مرورگری باز میشه. توی واتساپ برای خودت بفرستش؛ اسمِ خودت هم توی فهرستِ مخاطب‌هاش هست.</p>
+  <p>هر کی این لینک رو داشته باشه، مسیرت رو می‌بینه؛ به کسی نده.</p>
+  <p class="plink" id="linkAt" hidden></p>
+  <div class="msg" id="linkMsg" role="status"></div>
+  <div class="acts2">
+    <a class="btn" id="linkWa" target="_blank" rel="noopener">توی واتساپ برای خودم بفرست</a>
+    <button class="btn ghost" type="button" id="linkCopy">کپیِ لینک</button>
+    <button class="linkish" type="button" id="linkNo">بستن</button>
+  </div>
+  <p class="hint" id="linkOld" hidden>دستِ کسِ دیگه‌ای افتاده؟ <button class="linkish tiny" type="button" data-ask="only">باطلش کن</button></p>
 </div></div>
 
 <div class="toast" id="toast" hidden role="status"></div>
@@ -872,7 +888,7 @@ if (typeof TOKEN !== 'string' || TOKEN.length < 32) {
 // ---------- state ----------
 const blankDraft = () => ({ story: '', voices: [], pair: null, picks: [], cid: '', sig: '', paid: [], free: false, thin: false }); // paid = what has been paid for but could not be made yet; free = nobody asks for money here; thin = there is too little to go on yet
 const blankForm = () => ({ name: '', contact: '', problem: '', times: '', voices: [], caseId: '', want: '' }); // want = the therapist they chose
-let S = { ver: 2, view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null, region: '', land: '', bill: null, order: null, await: [] }; // order = the one whose page is open; await = answers that are still to come: { cid, parts }
+let S = { ver: 2, view: 'home', draft: blankDraft(), form: blankForm(), caseId: null, exId: null, formId: null, hist: [], logDraft: '', sent: false, pending: null, mail: null, region: '', land: '', bill: null, order: null, await: [], door: '' }; // order = the one whose page is open; await = answers that are still to come: { cid, parts }; door = the key of a link to an archive that is just being opened
 let cases = LS.get('binesh-cases', []); if (!Array.isArray(cases)) cases = [];
 let pairReady = new Set(), navDepth = 0, sig = {};
 const requested = new Set(LS.get('binesh-requested', []));
@@ -890,9 +906,13 @@ let bills = LS.get('binesh-bills', []); if (!Array.isArray(bills)) bills = [];
 const making = c => !!(c && c.job && c.job.live), mineNow = b => b.state === 'new' && S.draft.cid === b.cid; // what is still being told here is not in the archive yet
 const holds = c => hasAny(c) || !!(c && ((c.due || []).length || making(c) || bills.some(b => b.cid === c.id && !mineNow(b)))); // due = paid for, but not there yet
 const filled = () => cases.some(holds) || forms.length > 0;
-// AC: can codes be sent by e-mail here (`mail`), is this phone in an archive that opens by e-mail (`on`), on how many phones that archive is open, and
-// a hint of the address for its owner (kept on this phone only; the server does not know it)
-let AC = Object.assign({ mail: false, on: false, phones: 0, to: '', gate: false }, LS.get('binesh-mail', null)); // gate = Mr. Foroughmand reads every answer before it goes out
+// AC: can codes be sent by e-mail here (`mail`), is this phone in an archive that is open elsewhere too or has an address (`on`), has it an address (`named`), is there a link to it (`link`),
+// on how many phones it is open, and a hint of the address for its owner (kept on this phone only; the server does not know it)
+let AC = Object.assign({ mail: false, on: false, named: false, link: false, phones: 0, to: '', gate: false }, LS.get('binesh-mail', null)); // gate = Mr. Foroughmand reads every answer before it goes out
+// The link to one's own archive (31 Dec 2026), as this phone knows it: { k: the key, kept: they have sent it to themselves or copied it, via: this phone came in by it, said: and has been told who
+// sees what is told here }. The server has only a fingerprint of the key
+let MY = LS.get('binesh-link', null); if (!MY || !/^[2-9A-Z]{26}$/.test(MY.k)) MY = null;
+const keepMy = m => { MY = m; if (m) LS.set('binesh-link', m); else LS.del('binesh-link'); };
 const admin = { key: LS.get('binesh-admin', ''), list: null, checks: [], orders: [], pay: null, short: false, loading: false, err: '', no: '', send: {}, gate: false, waits: [], rev: '' };
 const sortCases = a => a.sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
 const getCase = id => cases.find(c => c.id === id) || null;
@@ -1263,6 +1283,7 @@ function errText(e) {
     mail_off: 'ورود با ایمیل، الان کار نمی‌کنه. یه‌کم دیگه، دوباره سر بزن.',
     mail_failed: 'ایمیل نرفت. چند دقیقه‌ی دیگه، دوباره امتحان کن.',
     codes: 'امروز زیاد کد خواستی. فردا دوباره امتحان کن.',
+    nolink: 'الان نمیشه برای این مسیر لینک ساخت.',
     code_bad: 'کد درست نیست. یه بار دیگه نگاش کن.',
     code_old: 'این کد دیگه کار نمی‌کنه. یکی دیگه بگیر.',
     wait: 'یه جوابت داره آماده میشه. تموم که شد، دوباره بزن.',
@@ -1279,16 +1300,17 @@ function errText(e) {
 const CONSENT_V = 1, READ_V = 2; // 2 = they have also read that Mr. Foroughmand reads what they say, which he does while he has switched that on (31 Dec 2026)
 const agreed = () => +LS.get('binesh-consent', 0) || 0, mayRead = () => agreed() >= READ_V;
 let afterConsent = null;
-const hasConsent = () => agreed() >= (AC.gate ? READ_V : CONSENT_V);
+const told = () => !(MY && MY.via && AC.on) || !!MY.said; // on a phone that came in by a link: before anything is told here, they read once more who will see it. Somebody else may have sent them that link
+const hasConsent = () => agreed() >= (AC.gate ? READ_V : CONSENT_V) && told();
 const mustRead = fn => { AC.gate = true; setAC(AC); needConsent(fn); }; // it was switched on after this page was opened: the server says so before anything is made
 function needConsent(fn, basic) { // basic = a form for him: that he reads it is what it is for
-  if (basic ? agreed() : hasConsent()) return true;
+  if (basic ? agreed() && told() : hasConsent()) return true;
   afterConsent = fn; $('#consentAsk').hidden = false; $('#consentInfo').hidden = true; openConsent();
   return false;
 }
 // On a small phone the list is longer than the sheet: the buttons stay in sight, and as long as there is more to read the last line above them fades
 const moreConsent = () => { const d = $('#consent>div'); d.classList.toggle('more', d.scrollTop < d.scrollHeight - d.clientHeight - 6); };
-function openConsent() { $('#consent').hidden = false; $('#consent>div').scrollTop = 0; moreConsent(); }
+function openConsent() { $('#consentVia').hidden = !(MY && MY.via && AC.on); $('#consent').hidden = false; $('#consent>div').scrollTop = 0; moreConsent(); }
 
 // ---------- voice: record and save ----------
 const MAXREC = 15 * 60; // seconds for one story, all its recordings together; it stands under the microphone
@@ -1515,12 +1537,14 @@ function paintBusy(c) {
     li.className = i < at ? 'done' : i === at ? 'on' : '';
   }
   // «a day or two» is his wish (30 Dec 2026). «تا», because an answer is mostly there much sooner; and whoever may be in danger reads how long it really takes
-  const soon = p.soon = !!p.soon || [c, S.draft.cid === p.id ? S.draft : getCase(p.id)].some(x => x && inDanger(x)), gate = !soon && (AC.gate || step === 'read'), late = !gate && Date.now() - (p.t0 || 0) > 3600000, hint = !soon && late ? 'دیگه چیزی نمونده؛ یکی دو دقیقه‌ی دیگه آماده‌ست.' : (soon ? 'معمولاً یکی دو دقیقه' : 'تا یکی دو روز') + ' طول می‌کشه. می‌تونی صفحه رو ببندی؛ ' + (AC.on && !soon ? 'با ایمیلت، از هر گوشی و مرورگری می‌بینیش.' : 'وقتی برگردی، همین‌جاست.'); // late = they are back, and it is being made once more
+  const soon = p.soon = !!p.soon || [c, S.draft.cid === p.id ? S.draft : getCase(p.id)].some(x => x && inDanger(x)), gate = !soon && (AC.gate || step === 'read'), late = !gate && Date.now() - (p.t0 || 0) > 3600000, hint = !soon && late ? 'دیگه چیزی نمونده؛ یکی دو دقیقه‌ی دیگه آماده‌ست.' : (soon ? 'معمولاً یکی دو دقیقه' : 'تا یکی دو روز') + ' طول می‌کشه. می‌تونی صفحه رو ببندی؛ ' + (AC.named && !soon ? 'با ایمیلت، از هر گوشی و مرورگری می‌بینیش.' : hasLink() && !soon ? 'با لینکت، از هر گوشی و مرورگری می‌بینیش.' : 'وقتی برگردی، همین‌جاست.'); // late = they are back, and it is being made once more
   const put = (el, t) => { if (el.textContent !== t) el.textContent = t; }; put($('#busyHint'), hint);
   $('#busySteps [data-s=hear]').hidden = !p.voiced; $('#busySteps [data-s=read]').hidden = !gate;
   if (step === 'read') put($('#busyTitle'), withHim);
-  put($('#busyMail p'), gate ? 'می‌خوای وقتی آماده شد، با ایمیل خبرت کنیم؟' : 'می‌خوای جوابت رو از هر گوشی و مرورگری ببینی؟');
-  $('#busyMail').hidden = soon || !offer(); // whoever closes this page may come back in another browser: that is where the answer would be missing (31 Dec 2026)
+  // whoever closes this page may come back in another browser: that is where the answer would be missing. So the one lemon button here is the link to keep (31 Dec 2026); once it is kept, it rests
+  const link = !soon && canLink(), tie = !soon && canMail(), kept = hasLink(), bK = $('#busyKeep'), bT = $('#busyTie');
+  $('#busyMail').hidden = !link && !tie; $('#busyMail p').hidden = link && kept; bK.hidden = !link; bT.hidden = !tie; bK.className = kept ? 'linkish' : 'btn'; bT.className = link ? 'linkish' : 'btn';
+  put($('#busyMail p'), !link && gate ? 'می‌خوای وقتی آماده شد، با ایمیل خبرت کنیم؟' : 'می‌خوای جوابت رو از هر گوشی و مرورگری ببینی؟'); put(bK, kept ? 'لینک رو دوباره نشونم بده' : 'لینکش رو نگه دار'); put(bT, link && gate ? 'با ایمیل خبرم کن' : 'به ایمیلم وصلش کن');
   if (c && step === 'write') p.calm = !soon; // the story has been understood by now, so it is known whether there is any danger in it
   putWa('#busyWa', p.req && p.calm && formOf(p.id), true); // the form that went along with the other choices
   const ready = c ? PARTS.filter(x => p.parts.includes(x) && c[x]).length : 0;
@@ -1801,7 +1825,7 @@ const scene = (r, box) => '<svg viewBox="' + (box || '0 0 354 200') + '" preserv
 const drawn = k => '<svg class="mo" viewBox="0 0 160 130" aria-hidden="true">' + (((window.AZNO_ART || {}).art || {})[k] || '') + '</svg>';
 const toField = go => '<input dir="auto" class="field" id="payTo" autocomplete="off" maxlength="120" placeholder="شماره‌ی واتس‌اپ یا ایمیلت" aria-label="شماره‌ی واتس‌اپ یا ایمیلت" value="' + esc(payTo) + '">' + (go ? '<button class="btn sm" type="button" id="payToGo">ثبت</button>' : '');
 function renderSlip() {
-  const o = slip && slip.id === S.order.id ? slip : null, st = o ? o.state : '', now = JSON.stringify([S.order.id, o, slipErr, shot && shot.id, sending, writeTo, AC.on, PAY && PAY.eta]);
+  const o = slip && slip.id === S.order.id ? slip : null, st = o ? o.state : '', now = JSON.stringify([S.order.id, o, slipErr, shot && shot.id, sending, writeTo, AC, MY, PAY && PAY.eta]);
   if (slipSig === now) return; slipSig = now; // a field that is being filled in stays as it is
   const ir = !!o && o.region === 'ir', to = (o && o.to) || {}, name = o ? slipOf(o) + 'ت' : '';
   const card = st === 'new' || st === 'back'; $('#v-pay .cover').classList.add('open'); $('#v-pay .cover').classList.toggle('bare', !card); $('#gates').hidden = true; $('#slip').hidden = !card;
@@ -1811,8 +1835,8 @@ function renderSlip() {
   if (!o) { $('#payBody').innerHTML = slipErr ? '<div class="dock"><button class="btn" type="button" id="slipAgain">دوباره امتحان کن</button></div>' : ''; return; }
   if (st === 'sent') {
     $('#payBody').innerHTML = '<div class="band"><h2>چطور پیش میره؟</h2><ol class="trail"><li><i>' + TICK + '</i>' + (ir ? 'فیشت رسید' : 'گرفتیمش') + '<u></u></li><li><i>' + fa(2) + '</i>چکش می‌کنیم</li><li><i>' + fa(3) + '</i>جوابت میاد</li></ol></div>'
-      + '<div class="sec"><h2>جوابت کجا میاد؟</h2><p>' + (AC.on ? 'توی «مسیرِ من»، روی هر گوشی که با ایمیلت بازش کنی' : 'توی «مسیرِ من»، روی همین گوشی و همین مرورگر') + (o.told ? '. برات هم می‌فرستیمش.' : '. اگه بخوای، برات هم می‌فرستیمش:') + '</p>'
-      + (!o.told || writeTo ? '<div class="prow">' + toField(true) + '</div>' : '<div class="links"><button class="linkish" type="button" id="payToNew">یه جای دیگه بفرستینش</button></div>') + '</div>'
+      + '<div class="sec"><h2>جوابت کجا میاد؟</h2><p>' + (AC.named ? 'توی «مسیرِ من»، روی هر گوشی که با ایمیلت بازش کنی' : hasLink() ? 'توی «مسیرِ من»، روی هر گوشی و مرورگری که با لینکت بازش کنی' : 'توی «مسیرِ من»، روی همین گوشی و همین مرورگر') + (o.told ? '. برات هم می‌فرستیمش.' : '. اگه بخوای، برات هم می‌فرستیمش:') + '</p>'
+      + (!o.told || writeTo ? '<div class="prow">' + toField(true) + '</div>' : '<div class="links"><button class="linkish" type="button" id="payToNew">یه جای دیگه بفرستینش</button></div>') + (canLink() ? '<div class="links">' + keepBtn(hasLink() ? 'لینک رو دوباره نشونم بده' : 'لینکِ مسیرت رو نگه دار', 'linkish') + '</div>' : '') + '</div>'
       + (waOf(formOf(o.cid)) && '<div class="sec wa"><h2>فرمِ درمانگر هم رسید</h2><p>' + WA_WHY + '</p>' + waBtn(waOf(formOf(o.cid)), true) + '</div>')
       + '<div class="sec"><h2>سفارشت</h2><dl class="bill"><div><dt>' + esc(namesOf(o.parts)) + '<small>شماره‌ی سفارش <bdi class="ltr">' + esc(o.tag) + '</bdi></small></dt><dd>' + money(o.amount, o.region) + '</dd></div></dl></div>'
       + '<p class="hint" style="margin-top:22px">عکسِ اشتباهی فرستادی؟ <button class="linkish tiny" type="button" id="payRe">یکی دیگه بفرست</button><br>سؤالی داشتی، با شماره‌ی سفارشت از طریقِ ' + mailLink() + ' بهمون بگو.</p>'
@@ -1910,8 +1934,9 @@ function keyIn() {
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
   return m[1].toUpperCase();
 }
+const shutSheets = () => { for (const s of ['#consent', '#wipeSheet', '#askSheet', '#linkSheet']) $(s).hidden = true; };
 async function openKey(key) {
-  for (const s of ['#consent', '#wipeSheet', '#askSheet']) $(s).hidden = true;
+  shutSheets();
   if (S.pending) { S.pending.wait = false; hideBusy(); }
   opening = true; linkDead = false; S.caseId = null; S.hist = []; S.view = 'story'; render(); scrollTo(0, 0);
   try { const j = await call('open', { key }); opening = false; upsert(j.case); S.caseId = j.case.id; if (S.view === 'story') { S.hist = ['archive']; S.view = firstView(j.case); } }
@@ -1919,7 +1944,7 @@ async function openKey(key) {
   render(); scrollTo(0, 0);
 }
 function openLink(code, replace) {
-  for (const s of ['#consent', '#wipeSheet', '#askSheet']) $(s).hidden = true;
+  shutSheets();
   if (S.pending) { S.pending.wait = false; hideBusy(); }
   const c = code && (cases.find(x => x.couple && x.pair && x.pair.code === code) || cases.find(x => x.pair && x.pair.code === code));
   if (c) { // their side is told already, or it is their own link: what belongs to it is on this phone
@@ -2020,7 +2045,7 @@ async function wipe() {
 }
 function forget(why) { // this phone starts again as a new one
   recStop(false); raws.clear();
-  clearTimeout(saveT); ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes', 'binesh-mail', 'binesh-receipts', 'binesh-bills'].forEach(k => LS.del(k));
+  clearTimeout(saveT); ['binesh-cases', 'binesh-state', 'binesh-token', 'binesh-consent', 'binesh-requested', 'binesh-forms', 'binesh-shapes', 'binesh-mail', 'binesh-receipts', 'binesh-bills', 'binesh-link'].forEach(k => LS.del(k));
   try { sessionStorage.setItem('binesh-wiped', why); } catch (e) {}
   location.replace(location.pathname + location.search);
 }
@@ -2029,22 +2054,23 @@ function forget(why) { // this phone starts again as a new one
 const masked = m => { const [a, b] = String(m).split('@'); return a.slice(0, a.length > 2 ? 2 : 1) + '…@' + b; };
 function setAC(j) {
   if ('pay' in j) setPay(j.pay);
-  const was = AC.on; AC = { mail: !!j.mail, on: !!j.on, phones: +j.phones || 0, to: j.on ? AC.to : '', gate: 'pay' in j || 'gate' in j ? !!j.gate : AC.gate };
+  const was = AC.on; AC = { mail: !!j.mail, on: !!j.on, named: !!j.named, link: !!j.link, phones: +j.phones || 0, to: j.named ? AC.to : '', gate: 'pay' in j || 'gate' in j ? !!j.gate : AC.gate };
   LS.set('binesh-mail', AC); $('#consentMail').hidden = !AC.mail; $('#consentRead').hidden = !AC.gate;
   return was && !AC.on; // put out by another phone, or erased there
 }
 // everything this person has, as the server knows it; an answer that was overtaken by a later question is dropped
 let asked = 0, synced = 0, named = 0;
 async function sync() {
-  const n = ++asked, j = await call('cases'); if (n !== asked) return;
-  const before = AC.phones, gone = setAC(j), had = S.await.filter(hasCome); synced = Date.now();
+  const n = ++asked, my = MY, j = await call('cases'); if (n !== asked) return;
+  const { on: wasOn, named: wasNamed, phones: before } = AC, some = cases.some(holds), had = S.await.filter(hasCome); let gone = setAC(j); synced = Date.now();
+  if (my && MY === my && !j.link) { keepMy(null); gone = gone || (some && !AC.on && !(j.cases || []).length); } // somebody has put an end to it on another phone, and may have taken the archive there
   if (Array.isArray(j.bills)) { bills = j.bills; LS.set('binesh-bills', bills); }
   cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(holds)); saveCases();
   if (Array.isArray(j.receipts)) { receipts = j.receipts; LS.set('binesh-receipts', receipts); }
   if (Array.isArray(j.forms)) { forms = j.forms; LS.set('binesh-forms', forms); for (const f of forms) markRequested(f.caseId); }
   if (!agreed() && (forms.length || cases.some(c => holds(c) && !/^k[0-9a-f]{22}$/.test(c.id)))) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it, except an answer that came by a link (its id begins with k): somebody else may have opened that one
-  if (gone) { toast('مسیرت دیگه روی این گوشی باز نیست؛ با ایمیلت، دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
-  if (AC.on && before && AC.phones > before) toast('مسیرت روی یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ «مسیرِ من» بیرونش کن.');
+  if (gone) { toast(wasNamed ? 'مسیرت دیگه روی این گوشی باز نیست؛ با ایمیلت، دوباره بازش کن.' : 'مسیرت دیگه روی این گوشی باز نیست.'); if (!['home', 'tell', 'choose', 'session', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
+  if (AC.on && (wasOn ? before && AC.phones > before : AC.phones > 1)) toast('مسیرت روی یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ «مسیرِ من» ' + (AC.named ? 'بیرونش کن.' : 'ببندش.'));
   const came = S.await.filter(w => !had.includes(w) && hasCome(w)); S.await = S.await.filter(w => getCase(w.cid) || bills.some(b => b.cid === w.cid));
   sig = {}; render();
   if (came.length && !S.pending && S.view !== 'pay') toast('جوابت آماده‌ست؛ از «مسیرِ من» بازش کن.');
@@ -2055,7 +2081,7 @@ const tells = () => AC.gate && (!!S.pending || cases.some(making)); // an answer
 const waitLeft = () => S.mail ? Math.ceil((S.mail.at + 60000 - Date.now()) / 1000) : 0;
 function paintAgain() { const n = waitLeft(), b = $('#codeAgain'); b.disabled = n > 0 || mailBusy; b.textContent = n > 0 ? fa(n) + ' ثانیه‌ی دیگه می‌تونی دوباره بفرستی' : 'دوباره بفرست'; if (n <= 0 || S.view !== 'mail') { clearInterval(mailT); mailT = 0; } }
 function renderMail() {
-  if (AC.on) { S.view = 'archive'; render(); return; }
+  if (AC.named) { S.view = 'archive'; render(); return; }
   if (S.mail && Date.now() - S.mail.at > 15 * 60000) S.mail = null;
   const m = S.mail, wait = !!S.pending, own = filled() || wait;
   $('#mailForm').hidden = !!m; $('#codeMail').hidden = !m;
@@ -2092,19 +2118,22 @@ async function mailOpen() {
     else if (e && e.code === 'wait' && i < 45) { msg.textContent = 'کدت درسته؛ یه لحظه صبر کن تا وصل بشه…'; await new Promise(f => setTimeout(f, 4000)); } // a story cannot move while something is being written into it; that takes a minute or two, and the code is still good
     else { mailBusy = false; renderMail(); msg.textContent = errText(e); if (e && ['code_bad', 'code_old'].includes(e.code)) { inp.value = ''; inp.focus(); } return; }
   }
-  mailBusy = false; msg.textContent = ''; inp.value = ''; $('#mailIn').value = ''; S.mail = null; setAC({ mail: true, on: true }); AC.to = masked(to); LS.set('binesh-mail', AC); saveState(true); // the address itself does not stay here
+  mailBusy = false; msg.textContent = ''; inp.value = ''; $('#mailIn').value = ''; S.mail = null; repath(j); setAC({ mail: true, on: true, named: true, link: AC.link }); AC.to = masked(to); LS.set('binesh-mail', AC); saveState(true); // the address itself does not stay here
   const here = S.view === 'mail'; await sync().catch(() => {}); checkPairs(); // here = they have not gone to another page meanwhile
   if (here) { S.hist = []; S.view = S.pending && S.pending.mail ? 'home' : 'archive'; } sig = {};
   if (here && S.pending && S.pending.mail) { waitOn(); toast(j.told ? 'وصل شد. جوابت که آماده شد، به همین ایمیل خبر میدیم.' : 'وصل شد. جوابت رو با همین ایمیل، از هر گوشی و مرورگری می‌بینی.'); return; } // they came from the waiting page
   render(); if (here) scrollTo(0, 0);
   toast(j.told ? 'مسیرت به ایمیلت وصل شد. جوابت که آماده شد، به همین ایمیل خبر میدیم.' : j.fresh === false ? 'مسیرت باز شد.' : own ? 'مسیرت به ایمیلت وصل شد.' : 'به این ایمیل هنوز چیزی وصل نبود. از این به بعد، هرچی بگی، بهش وصله.');
 }
+const repath = j => { if (j && j.from && j.to) for (const v of S.draft.voices.concat(S.form.voices)) if (v.path && v.path.startsWith(j.from + '/')) v.path = j.to + v.path.slice(j.from.length); }; // a recording that was not sent yet has moved with the archive
 const ASK = {
   leave: ['از این گوشی خارج بشی؟', 'مسیرت از این گوشی برداشته میشه، ولی پاک نمیشه؛ هر وقت خواستی، با همون ایمیل دوباره بازش کن.', 'خارج شو', () => mailLeave()],
+  out: ['از این گوشی خارج بشی؟', () => canLink() ? 'مسیرت از این گوشی برداشته میشه، ولی پاک نمیشه. فقط با لینکش دوباره باز میشه؛ اول مطمئن شو که یه جا نگهش داشتی.' : 'مسیرت از این گوشی برداشته میشه، ولی هر جای دیگه‌ای که بازه، می‌مونه.', 'خارج شو', () => mailLeave()],
+  only: ['فقط همین‌جا باز بمونه؟', () => 'لینکی که نگه داشتی دیگه کار نمی‌کنه، و مسیرت هر جای دیگه‌ای که بازه، بسته میشه.' + (AC.named ? ' با ایمیلت، هر وقت خواستی، دوباره بازش کن.' : canLink() ? ' بعدش، می‌تونی یه لینکِ تازه بگیری.' : ''), 'آره', () => mailOthers($('#askYes'))],
   part: ['از این ایمیل جدا بشه؟', 'مسیرت فقط روی همین گوشی می‌مونه، و دیگه با این ایمیل جایی باز نمیشه. بعدش، می‌تونی به یه ایمیلِ دیگه وصلش کنی.', 'جداش کن', () => mailPart()]
 };
 let asking = '';
-function ask(k) { asking = k; const a = ASK[k], b = $('#askYes'); $('#askT').textContent = a[0]; $('#askP').textContent = a[1]; b.textContent = a[2]; b.disabled = false; $('#askSheet').hidden = false; }
+function ask(k) { asking = k; const a = ASK[k], b = $('#askYes'); $('#askT').textContent = a[0]; $('#askP').textContent = typeof a[1] === 'string' ? a[1] : a[1](); b.textContent = a[2]; b.disabled = false; $('#askSheet').hidden = false; }
 async function mailLeave() {
   const b = $('#askYes'); b.disabled = true; if (!whenVoiceDone(mailLeave)) return;
   for (const v of S.draft.voices.concat(S.form.voices)) if (v.path) await call('voiceDel', { path: v.path }).catch(() => {}); // recorded here, never sent
@@ -2115,18 +2144,68 @@ async function mailLeave() {
 async function mailPart() {
   const b = $('#askYes'); b.disabled = true; if (!whenVoiceDone(mailPart)) return; let j = null;
   try { j = await call('mailPart'); } catch (e) { b.disabled = false; toast(errText(e)); return; }
-  for (const v of S.draft.voices.concat(S.form.voices)) if (v.path && j.from && v.path.startsWith(j.from + '/')) v.path = j.to + v.path.slice(j.from.length);
+  repath(j); keepMy(null);
   $('#askSheet').hidden = true; setAC({ mail: AC.mail, on: false }); await sync().catch(() => {}); sig = {}; render(); toast('مسیرت از اون ایمیل جدا شد. الان، فقط روی همین گوشیه.');
 }
-async function mailOthers(b) {
-  b.disabled = true;
-  try { await call('mailOut', { others: true }); setAC(Object.assign({}, AC, { phones: 1 })); renderArchive(); toast('مسیرت الان فقط روی همین گوشی بازه.'); }
-  catch (e) { b.disabled = false; toast(errText(e)); }
+async function mailOthers(b) { // every other phone is put out, and no link opens it any more
+  b.disabled = true; if (!whenVoiceDone(() => mailOthers(b))) return; let j = null;
+  try { j = await call('mailOut', { others: true }); } catch (e) { b.disabled = false; toast(errText(e)); return; }
+  repath(j); keepMy(null); $('#askSheet').hidden = true; setAC(Object.assign({}, AC, AC.named ? { phones: 1 } : { on: false, phones: 0 }, { link: false })); sig = {}; render(); if (!$('#busy').hidden) paintBusy(null); toast('مسیرت الان فقط روی همین گوشی بازه.');
+  sync().catch(() => {});
 }
-// under a result, for someone who has not tied their archive to an address: where this answer is kept, and how to keep it for good
-// Not offered where someone at home is to be feared: whoever holds the phone could tie the archive to an address of their own
-const offer = () => AC.mail && !AC.on && !cases.some(c => c.quiet);
-const keepLine = () => offer() ? '<p class="hint" style="margin-top:36px">این جواب، فعلاً فقط روی همین گوشی می‌مونه. <button class="linkish tiny" type="button" data-go="mail">به ایمیلت وصلش کن</button></p>' : '';
+// ---- the link to one's own archive (his yes, 31 Dec 2026; a mailbox for the codes had turned out to be a lot of trouble) ----
+// It opens the archive on any phone and in any browser, without an address and without a code: …/#MY- and the key. No web server gets to see what stands behind the #; here it leaves the
+// address bar at once. Whoever finds the link reads everything, so there is none where somebody may be in danger, and one from before opens nothing any more (the server sees to both). An
+// address is not offered to somebody who is afraid at home either: whoever holds the phone could tie the archive to one of their own
+const canLink = () => !AC.named && !cases.some(c => c.quiet || c.risk === 'high') && !forms.some(f => f.hush), hasLink = () => !!(MY && MY.kept) && canLink(), canMail = () => AC.mail && !AC.named && !cases.some(c => c.quiet);
+const keepBtn = (w, cls) => '<button class="' + (cls || 'linkish tiny') + '" type="button" data-keep="1">' + w + '</button>', tieBtn = (w, cls) => '<button class="' + (cls || 'linkish tiny') + '" type="button" data-go="mail">' + w + '</button>';
+// under a result: where this answer is kept, and how to keep it for good
+const keepLine = () => AC.on || hasLink() || !(canLink() || canMail()) ? '' : '<p class="hint" style="margin-top:36px">این جواب، فعلاً فقط روی همین گوشی می‌مونه. ' + [canLink() && keepBtn('لینکش رو نگه دار'), canMail() && tieBtn('به ایمیلت وصلش کن')].filter(Boolean).join('، یا ') + '</p>';
+let keeping = 0; // the call for the link that is on its way
+function paintKeep(ready) {
+  const w = $('#linkWa'), url = MY && ready ? linkTo('MY-' + MY.k) : '';
+  if (url) w.href = 'https://wa.me/?text=' + encodeURIComponent('مسیرِ من توی «از نو»؛ فقط برای خودمه:\n' + url); else w.removeAttribute('href');
+  for (const b of [w, $('#linkCopy')]) b.classList.toggle('off', !url); $('#linkCopy').disabled = !url; $('#linkAt').textContent = url;
+}
+async function openKeep() { // the same link again, if it still works
+  const n = ++keeping; $('#linkAt').hidden = true; $('#linkMsg').textContent = ''; $('#linkCopy').textContent = 'کپیِ لینک'; $('#linkOld').hidden = !(hasLink() || AC.on); paintKeep(false); $('#linkSheet').hidden = false;
+  try { const j = await call('linkMake', { key: MY ? MY.k : '' }); if (n !== keeping) return; if (!MY || MY.k !== j.key) keepMy({ k: j.key }); AC.link = true; paintKeep(true); }
+  catch (e) { if (n !== keeping) return; $('#linkMsg').innerHTML = esc(errText(e)) + (e && e.code === 'nolink' ? '' : ' ' + keepBtn('دوباره امتحان کن')); }
+}
+const wasKept = () => { if (MY) keepMy(Object.assign({}, MY, { kept: true })); };
+function shutKeep() { keeping++; $('#linkSheet').hidden = true; sig = {}; render(); if (!$('#busy').hidden) { document.body.classList.add('wait'); paintBusy(null); } }
+// Somebody opens such a link. The page asks before it goes on: if somebody else has sent it, it leads into their archive, and they would read whatever is told there from then on
+let door = '', doorSay = ''; // busy, ask, other (this phone is in another archive), dead, off (no connection); it stands in the place of «مسیرِ من»
+function mineIn() {
+  const m = location.hash.match(/^#MY-?([0-9A-Z]*)/i); if (!m) return null;
+  try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+  return m[1].length === 26 ? m[1].toUpperCase() : '';
+}
+function atDoor(d, say) { door = d; doorSay = say || ''; if (d !== 'busy' && d !== 'ask' && d !== 'off') S.door = ''; sig.ar = ''; render(); saveState(true); }
+async function openMine(k, yes) {
+  if (yes && !whenVoiceDone(() => openMine(k, yes))) return; // a recording on its way belongs into the archive as well
+  shutSheets(); if (S.pending) { S.pending.wait = false; hideBusy(); }
+  S.hist = []; S.view = 'archive'; S.door = k; atDoor(k ? 'busy' : 'dead', k ? '' : 'cut'); scrollTo(0, 0); if (!k) return;
+  let j = null; const left = () => S.door !== k;
+  try {
+    if (!yes) { j = await call('linkOpen', { key: k, look: true }); if (left()) return; if (!j.here) { atDoor('ask'); return; } }
+    for (let i = 0; !j; i++) try { j = await call('linkOpen', { key: k }); }
+    catch (e) { if (!e || e.code !== 'wait' || i >= 45) throw e; if (!i) atDoor('busy', 'یه جوابت روی همین گوشی داره آماده میشه؛ تموم که شد، خودش باز میشه.'); await new Promise(f => setTimeout(f, 4000)); if (left()) return; } // what is being made on this phone has to find its story where it left it
+    repath(j); keepMy({ k, kept: true, via: !j.here || !!(MY && MY.via), said: !!(j.here && MY && MY.said) }); setAC(j); await sync();
+  } catch (e) { if (!left()) atDoor({ mylink: 'dead', on: 'other' }[e && e.code] || 'off', errText(e)); return; }
+  if (left()) return;
+  for (const c of cases) if (making(c) && !(S.pending && S.pending.id === c.id) && !S.await.some(w => w.cid === c.id)) S.await.push({ cid: c.id, parts: c.job.parts.slice() }); // so that this phone says as well when it is there
+  atDoor(''); if (!j.here) toast('مسیرت باز شد.');
+}
+function renderDoor() {
+  const go = (k, w, cls) => '<button class="btn' + (cls || '') + '" type="button" data-door="' + k + '">' + w + '</button>', on = filled() ? go('ok', 'مسیرِ من') : '<button class="btn" type="button" data-tab="tell">روایتت رو بگو</button>';
+  const d = { busy: ['دارم مسیرت رو باز می‌کنم…', doorSay, ''],
+    ask: ['مسیرت اینجا باز بشه؟', 'اگه این لینک رو خودت برای خودت نگه داشتی، بازش کن.', '<div class="note">اگه کسِ دیگه‌ای برات فرستاده، بازش نکن: هر چی توی اون مسیر بگی، اون هم می‌بینه.</div>' + (filled() || S.pending ? '<p class="hint" style="margin-top:16px">هر چی روی همین گوشی گفتی هم، میره توی همون مسیر.</p>' : '') + '<div class="acts2">' + go('yes', 'مالِ خودمه؛ بازش کن') + go('no', 'نه', ' ghost') + '</div>'],
+    other: ['این گوشی به یه مسیرِ دیگه وصله', 'اول، از پایینِ «مسیرِ من»، ازش خارج شو؛ بعد، این لینک رو دوباره باز کن.', go('ok', 'مسیرِ من')],
+    dead: doorSay === 'cut' ? ['این لینک کامل نرسیده', 'از همون‌جایی که نگهش داشتی، دوباره بازش کن.', on] : ['این لینک دیگه کار نمی‌کنه', 'اگه مسیرت هنوز جای دیگه‌ای بازه، مثلاً توی همون مرورگری که روایتت رو گفتی، همون‌جا می‌بینیش.', on],
+    off: ['باز نشد', esc(doorSay), go('again', 'دوباره امتحان کن')] }[door];
+  $('#arBody').innerHTML = spread({ title: d[0], lead: d[1], body: d[2] });
+}
 
 // ---------- navigation ----------
 function pushNav() { try { history.pushState({ binesh: 1 }, ''); navDepth++; } catch (e) {} }
@@ -2162,6 +2241,7 @@ const grow = t => { // as tall as its words; on «روایتِ من» never so t
   if (own && h > 132 && page.scrollHeight > page.clientHeight) { t.style.height = Math.max(132, h - page.scrollHeight + page.clientHeight) + 'px'; t.scrollTop = at; }
 };
 function render() {
+  if (door && door !== 'busy' && S.view !== 'archive') { door = ''; S.door = ''; } // they have gone on
   if (S.view === 'plan' && !cases.some(c => c.plan)) S.view = 'archive';
   const v = S.view; if (v !== 'pay' && S.order) closeSlip('');
   if (S.await.length && ['analysis', 'consult', 'plan', 'story'].includes(v)) S.await = S.await.filter(w => w.cid !== S.caseId || !hasCome(w) || (v !== 'story' && !w.parts.includes(v))); // they have seen it
@@ -2342,8 +2422,9 @@ function arCase(c) {
   return '<div class="ar">' + lrow('data-story="' + id + '"', esc(rowTitle(c)), esc(day(c.createdAt)) + (c.couple ? '، نتیجه‌ی دونفره' : ''), mark(c.id)) + '<div class="chips">' + chips + '</div></div>';
 }
 function renderArchive() {
+  if (door) { const s = JSON.stringify([door, doorSay, filled(), !!S.pending]); if (sig.ar !== s) { sig.ar = s; renderDoor(); } return; }
   const p = S.pending, mine = cases.filter(holds), alone = forms.filter(f => !holds(getCase(f.caseId)));
-  const s = JSON.stringify([mine, forms.map(f => f.id), [...pairReady], requested.size, p && p.id, AC, bills, S.await]);
+  const s = JSON.stringify([mine, forms.map(f => f.id), [...pairReady], requested.size, p && p.id, AC, MY, bills, S.await]);
   if (sig.ar === s) return; sig.ar = s;
   const list = mine.map(c => ({ t: c.createdAt || 0, h: arCase(c) })).concat(alone.map(f => ({ t: f.at || 0, h: '<div class="ar plain">' + lrow('data-form="' + esc(f.id) + '"', 'فرمِ درمانگر', esc(day(f.at)) + '؛ فرستاده شد', mark(f.id)) + '</div>' }))).sort((a, b) => b.t - a.t);
   const top = readyRows() + billRows(false) + waitRow(), pl = mine.find(c => c.plan);
@@ -2357,11 +2438,16 @@ function renderArchive() {
 // where the archive opens, and how to leave or erase it
 function arFoot(has) {
   const erase = '<button class="linkish" type="button" data-wipe="1">پاک کردنِ همش</button>';
-  if (AC.on) return '<div style="margin-top:34px"><p class="hint">مسیرت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله، و روی هر گوشی و مرورگری، با همین ایمیل، باز میشه.' + (AC.phones > 1 ? ' الان روی ' + (AC.phones > 2 ? fa(AC.phones - 1) : 'یه') + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" data-others="1">از ' + (AC.phones > 2 ? 'اونا' : 'اون') + ' خارج شو</button>' : '') + '</p>'
+  if (AC.named) return '<div style="margin-top:34px"><p class="hint">مسیرت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله، و روی هر گوشی و مرورگری، با همین ایمیل، باز میشه.' + (AC.phones > 1 ? ' الان روی ' + (AC.phones > 2 ? fa(AC.phones - 1) : 'یه') + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" ' + (AC.link ? 'data-ask="only"' : 'data-others="1"') + '>از ' + (AC.phones > 2 ? 'اونا' : 'اون') + ' خارج شو</button>' : '') + '</p>'
     + '<div class="links"><button class="linkish" type="button" data-ask="leave">خروج از این گوشی</button><button class="linkish" type="button" data-ask="part">جدا کردن از این ایمیل</button>' + (has ? erase : '') + '</div></div>';
-  if (!has) return AC.mail ? '<p class="hint" style="margin-top:24px;font-size:15.5px">قبلاً مسیرت رو به ایمیلت وصل کردی؟ <button class="linkish tiny" type="button" data-go="mail">با ایمیلت بازش کن</button></p>' : '';
-  if (!offer()) return '<p class="hint" style="margin-top:34px">مسیرت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>';
-  return '<div class="box"><h2>مسیرت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. به ایمیلت وصلش کن، تا جاهای دیگه هم با یه کد باز بشه.</p><button class="btn ghost" type="button" style="margin-top:16px" data-go="mail">به ایمیلم وصلش کن</button></div><div class="links" style="margin-top:22px">' + erase + '</div>';
+  const link = canLink(), tie = canMail(), show = link ? keepBtn('لینک رو دوباره نشونم بده', 'linkish') : '', mail = tie ? tieBtn('به ایمیلم وصلش کن', 'linkish') : '';
+  if (AC.on) return '<div style="margin-top:34px"><p class="hint">' + (link ? 'مسیرت با لینکش، روی هر گوشی و مرورگری باز میشه.' : 'مسیرت روی این گوشی بازه؛ لینکش دیگه کار نمی‌کنه.') + (AC.phones > 1 ? ' الان ' + (AC.phones > 2 ? fa(AC.phones - 1) : 'یه') + ' جای دیگه هم بازه. <button class="linkish tiny" type="button" data-ask="only">فقط همین‌جا باز بمونه</button>' : '') + '</p>'
+    + '<div class="links">' + show + mail + '<button class="linkish" type="button" data-ask="out">خروج از این گوشی</button>' + (has ? erase : '') + '</div></div>';
+  if (!has) return '<p class="hint" style="margin-top:24px;font-size:15.5px">قبلاً چیزی گفتی و اینجا نیست؟ توی همون مرورگری می‌بینیش که اونجا گفتی؛ یا با لینکی که نگه داشتی' + (AC.mail ? '، یا ' + tieBtn('با ایمیلت') : '.') + '</p>';
+  if (link && hasLink()) return '<div style="margin-top:34px"><p class="hint">مسیرت روی همین گوشیه، و هر جایی که لینکش رو باز کنی.</p><div class="links">' + show + mail + erase + '</div></div>';
+  if (!link && !tie) return '<p class="hint" style="margin-top:34px">مسیرت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>';
+  return '<div class="box"><h2>مسیرت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. ' + (link ? 'لینکش رو نگه دار، تا هر جای دیگه‌ای هم باز بشه.' : 'به ایمیلت وصلش کن، تا جاهای دیگه هم با یه کد باز بشه.') + '</p>'
+    + (link ? keepBtn('لینکش رو نگه دار', 'btn ghost') : tieBtn('به ایمیلم وصلش کن', 'btn ghost')) + (link ? mail : '') + '</div><div class="links" style="margin-top:22px">' + erase + '</div>';
 }
 function renderStory() {
   const c = getCase(S.caseId), paid = receipts.filter(x => x.cid === S.caseId), s = JSON.stringify([c, requested.has(S.caseId), forms.length, paid, bills, opening]);
@@ -2669,9 +2755,9 @@ const BOX_FA = { mail: 'این آدرس درست به نظر نمیاد.', pass:
 function paintBox() {
   const m = admin.mail; if (!admin.list || !m) return;
   const s = JSON.stringify([m, admin.box]); if (sig.box === s && $('#mailSet').firstElementChild) return; sig.box = s;
-  const at = '<bdi class="ltr">' + esc(m.user) + '</bdi>', form = !m.user || m.bad || admin.box; $('#mailSet').classList.toggle('now', !m.user || !!m.bad); // while it needs him, it stands on top
+  const at = '<bdi class="ltr">' + esc(m.user) + '</bdi>', form = !m.user || m.bad || admin.box; $('#mailSet').classList.toggle('now', !!m.bad); // when it needs him, it stands on top. Not having one is fine: since 31 Dec 2026 there is the link
   $('#mailSet').innerHTML = '<h2 class="cap">ورود با ایمیل</h2><p class="hint">' + (m.bad ? '<b class="ink">از ' + esc(dayTime(m.bad)) + '، ' + at + ' دیگه رمز رو قبول نمی‌کنه، و کسی نمی‌تونه با ایمیل وارد بشه.</b> یه رمزِ برنامه‌ی تازه بساز و اینجا بذار.'
-      : m.user ? 'روشنه؛ کدهای ورود از ' + at + ' فرستاده میشه.' : 'هنوز خاموشه. کدهای ورود باید از یه ایمیل فرستاده بشن؛ آدرسش رو با «رمزِ برنامه»‌ش بذار. همون لحظه امتحان میشه.') + '</p>'
+      : m.user ? 'روشنه؛ کدهای ورود از ' + at + ' فرستاده میشه.' : 'اختیاریه: مسیرِ هر کسی، با لینکش هم همه‌جا باز میشه. اگه خواستی ورود با ایمیل هم باشه، کدهاش باید از یه ایمیل فرستاده بشن؛ آدرسش رو با «رمزِ برنامه»‌ش بذار. همون لحظه امتحان میشه.') + '</p>'
     + (form ? '<form class="set" id="boxForm" novalidate><div><label for="boxMail">ایمیل</label><input class="field ltr" id="boxMail" type="email" inputmode="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="' + esc(m.user || (INFO.help || {}).mail || '') + '"></div>'
       + '<div><label for="boxPass">رمزِ برنامه (۱۶ حرف)</label><input class="field ltr veil" id="boxPass" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><p class="hint" style="margin-top:10px">از ' + out('https://myaccount.google.com/apppasswords', 'صفحه‌ی رمزهای برنامه‌ی گوگل', 'linkish tiny') + ' بسازش. اول باید تأییدِ دومرحله‌ایِ گوگل روشن باشه. (' + out('https://support.google.com/accounts/answer/185833', 'راهنمای گوگل', 'linkish tiny') + ')</p></div>'
       + '<div class="msg" id="boxMsg" role="status"></div><button class="btn" type="submit" id="boxGo">وصلش کن</button></form>' : '<div class="links"><button class="linkish" type="button" id="boxNew">عوضش کن</button><button class="linkish" type="button" id="boxOff">جداش کن</button></div>');
@@ -2760,7 +2846,12 @@ document.addEventListener('click', e => {
   if (ds.play) { playClip(ds.play); return; }
   if (ds.unclip) { unclip(ds.unclip); return; }
   if (ds.retry) { const v = S.draft.voices.concat(S.form.voices).find(x => x.id === ds.retry); if (v) sendVoice(v); return; }
-  if (ds.tab) { S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
+  if (ds.tab) { S.hist = []; S.view = ds.tab; if (door && door !== 'busy') { door = ''; S.door = ''; } render(); scrollTo(0, 0); return; }
+  if (ds.keep) { openKeep(); return; }
+  if (t.id === 'linkWa') { if (t.hasAttribute('href')) { wasKept(); paintKeep(true); } return; }
+  if (t.id === 'linkCopy') { const u = $('#linkAt'); (navigator.clipboard ? navigator.clipboard.writeText(u.textContent) : Promise.reject()).then(() => { wasKept(); paintKeep(true); t.textContent = 'کپی شد'; toast('کپی شد. یه جا نگهش دار که گمش نکنی.'); }, () => { u.hidden = false; toast('کپی نشد؛ دستت رو روی لینک نگه دار و خودت کپیش کن.'); }); return; }
+  if (t.id === 'linkNo') { shutKeep(); return; }
+  if (ds.door) { const k = S.door; if (ds.door === 'yes') openMine(k, true); else if (ds.door === 'again') openMine(k); else { door = S.door = ''; sig.ar = ''; if (ds.door === 'no') S.view = 'home'; render(); saveState(true); scrollTo(0, 0); } return; }
   if (ds.go === 'mail' && S.pending) { S.pending.mail = !$('#busy').hidden; if (S.pending.mail) { S.pending.wait = false; hideBusy(); } } // from the waiting page: back() and mailOpen() bring them there again
   if (ds.go) { if (ds.go === 'session') { S.sent = false; sawTeam = S.view === 'team'; fillSession(); } go(ds.go); return; }
   if (ds.rechoose) { go('team'); return; }
@@ -2811,13 +2902,13 @@ document.addEventListener('click', e => {
   if (t.id === 'adminOut') { admin.key = ''; admin.list = admin.pay = null; admin.checks = []; admin.orders = []; admin.send = {}; admin.no = ''; admin.mail = null; admin.box = false; admin.waits = []; admin.rev = ''; LS.del('binesh-admin'); sig.admin = sig.set = sig.box = ''; $('#paySet').innerHTML = $('#mailSet').innerHTML = $('#gateSet').innerHTML = $('#waitList').innerHTML = ''; renderAdmin(); return; }
   if (t.id === 'busyStop') { if (S.pending) { const p = S.pending; p.wait = false; hideBusy(); sig = {}; if (p.held) { S.pending = null; clearTimeout(pollT); } if (p.draft) { S.hist = []; S.view = 'home'; } render(); toast('باشه؛ آماده که شد، همین‌جا خبرت می‌کنم.'); saveState(); } else hideBusy(); return; }
   if (ds.privacy) { $('#consentAsk').hidden = !!hasConsent(); $('#consentInfo').hidden = !hasConsent(); openConsent(); return; }
-  if (t.id === 'consentYes') { LS.set('binesh-consent', AC.gate ? READ_V : Math.max(CONSENT_V, agreed())); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
+  if (t.id === 'consentYes') { LS.set('binesh-consent', AC.gate ? READ_V : Math.max(CONSENT_V, agreed())); if (MY && MY.via) keepMy(Object.assign({}, MY, { said: true })); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
   if (t.id === 'consentNo') { $('#consent').hidden = true; afterConsent = null; toast('باشه. بدونِ این، نمی‌تونم حرفات رو نگه دارم.'); return; }
   if (t.id === 'consentOk') { $('#consent').hidden = true; return; }
   if (ds.wipe) { const stays = (receipts.length || bills.some(b => b.state === 'sent') ? ' فقط این می‌مونه که کِی و چقدر پرداخت شده؛ بدونِ هیچ نشونی از تو و حرفات.' : '') + (bills.some(b => b.state === 'sent') ? ' یکی از پرداخت‌هات هنوز داره چک میشه؛ اگه الان همه‌چیز رو پاک کنی، جوابش به دستت نمی‌رسه.' : ''); $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات، از سرور و از همه‌ی گوشی‌هایی که مسیرت روشون بازه، پاک میشه و دیگه برنمی‌گرده.' + stays : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.' + stays; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
   if (t.id === 'wipeYes') { wipe(); return; }
   if (t.id === 'wipeNo') { $('#wipeSheet').hidden = true; return; }
-  if (ds.ask) { ask(ds.ask); return; }
+  if (ds.ask) { $('#linkSheet').hidden = true; ask(ds.ask); return; }
   if (t.id === 'askYes') { ASK[asking][3](); return; }
   if (t.id === 'askNo') { $('#askSheet').hidden = true; return; }
   if (ds.others) { mailOthers(t); return; }
@@ -2883,14 +2974,14 @@ $('#codeMail').addEventListener('submit', e => { e.preventDefault(); mailOpen();
 document.addEventListener('submit', e => { const f = { setForm: saveSet, boxForm: saveBox }[e.target.id]; if (f) { e.preventDefault(); f(); } });
 $('#adminForm').addEventListener('submit', e => { e.preventDefault(); const k = $('#adminKey').value.trim(); if (!k) return; admin.key = k; LS.set('binesh-admin', k); $('#adminKey').value = ''; adminLoad(); });
 window.addEventListener('popstate', () => {
-  if (/^#(BN|AZ|path)/i.test(location.hash)) return; // a link that was opened while the site was open in this tab: hashchange takes it
+  if (/^#(BN|AZ|MY|path)/i.test(location.hash)) return; // a link that was opened while the site was open in this tab: hashchange takes it
   if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; }
   if (navDepth > 0) navDepth--;
-  $('#consent').hidden = true; $('#wipeSheet').hidden = true; $('#askSheet').hidden = true; back();
+  shutSheets(); back();
 });
-window.addEventListener('hashchange', () => { if (location.hash === '#path') { if (S.pending) { S.pending.wait = false; hideBusy(); } toPath(); sig = {}; render(); scrollTo(0, 0); sync().catch(() => {}); return; } if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; } const l = linkIn(), k = keyIn(); if (l !== null) openLink(l); else if (k !== null) openKey(k); });
+window.addEventListener('hashchange', () => { if (location.hash === '#path') { if (S.pending) { S.pending.wait = false; hideBusy(); } toPath(); sig = {}; render(); scrollTo(0, 0); sync().catch(() => {}); return; } if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; } const l = linkIn(), k = keyIn(), m = mineIn(); if (l !== null) openLink(l); else if (k !== null) openKey(k); else if (m !== null) openMine(m); });
 window.addEventListener('beforeunload', e => { if (cur || ups || raws.size) { e.preventDefault(); e.returnValue = ''; } }); // a recording that is not on the server yet
-document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (cur) stayAwake(true); checkPairs(); if (S.pending) poll(0); else checkBills(); if (AC.on && !S.pending && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (cur) stayAwake(true); checkPairs(); if (S.pending) poll(0); else checkBills(); if ((AC.on || MY) && !S.pending && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
 
 // Is his yes there? Asked when they come back to the page, and now and then while they look at it
 function checkBills() {
@@ -2917,6 +3008,7 @@ function restore() {
   if (!S.bill || !PARTS.includes(S.bill.part)) S.bill = null;
   if (!S.order || !/^[0-9a-f-]{36}$/.test(S.order.id) || S.view !== 'pay') S.order = null;
   S.await = (Array.isArray(S.await) ? S.await : []).filter(w => w && w.cid && Array.isArray(w.parts));
+  if (!/^[2-9A-Z]{26}$/.test(S.door)) S.door = '';
   if (!['home', 'tell', 'choose', 'pay', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = S.view === 'choose' ? 'tell' : 'home';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
   if (location.hash === '#path') toPath();
@@ -2928,18 +3020,18 @@ function toPath() {
   S.hist = []; S.view = AC.on || LS.get('binesh-cases', []).length ? 'archive' : 'mail';
 }
 async function boot() {
-  const link = linkIn(), key = keyIn(); restore();
-  if (link !== null) openLink(link, true); else if (key !== null) openKey(key); else { render(); if (S.draft.pair && !S.draft.pair.on) joinPair(); }
+  const link = linkIn(), key = keyIn(), mine = mineIn(); restore();
+  if (link !== null) openLink(link, true); else if (key !== null) openKey(key); else if (mine !== null || S.door) openMine(mine !== null ? mine : S.door); else { render(); if (S.draft.pair && !S.draft.pair.on) joinPair(); }
   if (S.view === 'admin') adminLoad();
   if (S.pending) { if (S.pending.wait) showBusy(); poll(0); }
   if (S.order) loadSlip();
   try { const w = sessionStorage.getItem('binesh-wiped'); if (w) { sessionStorage.removeItem('binesh-wiped'); toast(w === 'out' ? 'از این گوشی خارج شدی. مسیرت سرِ جاشه.' : 'همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
   $('#consentMail').hidden = !AC.mail; $('#consentRead').hidden = !AC.gate;
   if (!API) return;
+  setInterval(checkPairs, 60000); setInterval(checkBills, 40000);
   if (!agreed() && !AC.on) { try { const n = ++asked, j = await call('me'); if (n === asked) { setAC(j); if (S.view === 'archive') render(); } } catch (e) {} return; }
   try { await sync(); } catch (e) {}
   checkPairs();
-  setInterval(checkPairs, 60000); setInterval(checkBills, 40000);
 }
 boot();
 IR.start(); setTimeout(() => turnPaths(0), 900);

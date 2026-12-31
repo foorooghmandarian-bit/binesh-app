@@ -297,8 +297,10 @@ def ask(t, mail, **k):
     r = call('mailCode', t, mail=mail, **k)
     return (r.get('error') or re.search(r'\d{6}', hook()['MAILS'][-1]['subject']).group())
 def rows(st, *tables): return sum(len(st['DB'][k]) for k in tables)
+def net(r): return {k: v for k, v in r.items() if k not in ('from', 'to')} # without the two ids the page needs for a recording that was not sent yet
+OUT = {'on': False, 'named': False, 'phones': 0, 'link': False, 'pay': None}
 hook('?reset=1&risk=none&flags=&slow=300'); P1, P2, P3 = tok(), tok(), tok()
-ok(call('me', P1) == {'mail': True, 'on': False, 'phones': 0, 'pay': None}, 'e-mail: a phone starts outside, and hears that codes can be sent')
+ok(call('me', P1) == {'mail': True, **OUT}, 'e-mail: a phone starts outside, and hears that codes can be sent')
 odd = ['', 'ali', 'ali@home', 'a b@example.com', 'ali@example..com', 'علی@example.com', '<ali@example.com>', 'ali@example.com\r\nBcc: other@example.com', 'a@b.de, c@d.de', 'x' * 65 + '@example.com', '@example.com', 'ali@-example.com']
 ok([call('mailCode', tok(), mail=m).get('error') for m in odd] == ['mail'] * len(odd) and not hook()['MAILS'] and not rows(hook(), 'usage'), 'e-mail: what is no address is refused, and nothing is sent')
 v1, v2 = upload(P1), upload(P1); m1 = new_id()
@@ -317,7 +319,7 @@ hook('?codeage=60000'); cd2 = ask(P1, 'ali123@example.com')
 ok(cd2 != cd and call('mailOpen', P1, mail='ali123@example.com', code=cd)['error'] == 'code_bad', 'e-mail: a new code takes the place of the old one')
 r = call('mailOpen', P1, mail='ali123@example.com', code=' ' + ''.join('۰۱۲۳۴۵۶۷۸۹'[int(d)] for d in cd2[:3]) + '-' + cd2[3:]); st = hook()
 own = st['DB']['accounts'][0]['owner']
-ok(r == {'ok': True, 'fresh': True} and call('me', P1) == {'mail': True, 'on': True, 'phones': 1, 'pay': None} and call('mailOpen', P1, mail='ali123@example.com', code=cd2)['error'] == 'on', 'e-mail: the right code opens it (Persian digits too)')
+ok(net(r) == {'ok': True, 'fresh': True} and r['from'] == raw1 and r['to'] == own and call('me', P1) == {'mail': True, **OUT, 'on': True, 'named': True, 'phones': 1} and call('mailOpen', P1, mail='ali123@example.com', code=cd2)['error'] == 'on', 'e-mail: the right code opens it (Persian digits too)')
 ok(own != raw1 and all(x['device'] == own for k in ('cases', 'requests') for x in st['DB'][k]) and st['DB']['pairs'][0]['a_device'] == own and all(f.startswith(own + '/') for f in st['files']) and len(st['files']) == 2, 'e-mail: rows and recordings now belong to the archive, not to the phone')
 ok('ali123' not in json.dumps(st['DB']) and 'example' not in json.dumps(st['DB']), 'e-mail: the address itself is in no table')
 g = call('cases', P1); c1 = g['cases'][0]
@@ -331,13 +333,13 @@ u1, u2 = upload(P2), upload(P2); m2 = new_id(); hook('?slow=1500' if mode == 'bg
 call('start', P2, case={'id': m2, 'createdAt': 20, 'story': STORY + ' دو', 'voices': [u1]}, parts=['analysis']); cd = ask(P2, 'ali123@example.com')
 if mode == 'bg': ok(call('mailOpen', P2, mail='ali123@example.com', code=cd)['error'] == 'wait', 'e-mail: not while an answer is being made')
 wait(P2, m2); hook('?slow=300'); r = call('mailOpen', P2, mail='ali123@example.com', code=cd)
-ok(r == {'ok': True, 'fresh': False} and [c['id'] for c in call('cases', P2)['cases']] == [m2, m1] == [c['id'] for c in call('cases', P1)['cases']] and call('me', P1)['phones'] == 2 and len(call('cases', P2)['forms']) == 1, 'e-mail: a second phone opens the same archive, and what it had joins it')
+ok(net(r) == {'ok': True, 'fresh': False} and [c['id'] for c in call('cases', P2)['cases']] == [m2, m1] == [c['id'] for c in call('cases', P1)['cases']] and call('me', P1)['phones'] == 2 and len(call('cases', P2)['forms']) == 1, 'e-mail: a second phone opens the same archive, and what it had joins it')
 m3 = new_id(); call('start', P2, case={'id': m3, 'createdAt': 30, 'story': '', 'voices': [u2]}, parts=['analysis']); c3 = wait(P2, m3)
 ok(c3.get('analysis') and c3['voices'] == [own + '/' + u2.split('/')[1]] and not c3.get('deaf'), 'e-mail: a recording made before signing in is still heard afterwards')
 ok(call('pairJoin', P2, code=pc3)['error'] == 'self', 'e-mail: one person on two phones is not a couple')
 ok(call('mailCode', P2, mail='x@example.com')['error'] == 'on', 'e-mail: a phone is in one archive at a time')
 # leaving
-call('mailOut', P2); ok(call('cases', P2) == {'cases': [], 'forms': [], 'receipts': [], 'bills': [], 'mail': True, 'on': False, 'phones': 0, 'pay': None} and len(call('cases', P1)['cases']) == 3 and call('voiceUrls', P2, paths=c3['voices'])['urls'] == {}, 'e-mail: a phone leaves; the archive stays, but not on that phone')
+call('mailOut', P2); ok(call('cases', P2) == {'cases': [], 'forms': [], 'receipts': [], 'bills': [], 'mail': True, **OUT} and len(call('cases', P1)['cases']) == 3 and call('voiceUrls', P2, paths=c3['voices'])['urls'] == {}, 'e-mail: a phone leaves; the archive stays, but not on that phone')
 cd = ask(P2, 'ali123@example.com'); hook('?codeage=900001'); ok(call('mailOpen', P2, mail='ali123@example.com', code=cd)['error'] == 'code_old', 'e-mail: a code is good for a quarter of an hour')
 cd = ask(P2, 'ali123@example.com'); wrong = '%06d' % ((int(cd) + 7) % 1000000)
 tries = [call('mailOpen', P2, mail='ali123@example.com', code=wrong)['error'] for _ in range(5)] + [call('mailOpen', P2, mail='ali123@example.com', code=cd)['error']]
@@ -357,8 +359,8 @@ if mode == 'bg':
 r = call('mailPart', P1); st = hook(); g = call('cases', P1)
 ok(r['ok'] and r['from'] == own and r['to'] == raw1 and v9.replace(r['from'], r['to']) in st['files'] and not any(f.startswith(own) for f in st['files']) and not st['DB']['accounts'] and [c['id'] for c in g['cases']] == before and g['on'] is False and len(call('voiceUrls', P1, paths=g['cases'][-1]['voices'] or g['cases'][-2]['voices'])['urls']) == 1, 'e-mail: an archive leaves its address and stays on this phone, whole')
 ok(call('me', P2)['on'] is False and call('cases', P2)['cases'] == [], 'e-mail: and on no other')
-hook('?codeage=60000'); r = call('mailOpen', P2, mail='ali123@example.com', code=ask(P2, 'ali123@example.com')); ok(r == {'ok': True, 'fresh': True} and call('cases', P2)['cases'] == [], 'e-mail: the old address opens nothing of it any more'); call('wipe', P2)
-r = call('mailOpen', P1, mail='new@example.com', code=ask(P1, 'new@example.com')); own = hook()['DB']['accounts'][0]['owner']; ok(r == {'ok': True, 'fresh': True} and [c['id'] for c in call('cases', P1)['cases']] == before, 'e-mail: it can be tied to another address')
+hook('?codeage=60000'); r = call('mailOpen', P2, mail='ali123@example.com', code=ask(P2, 'ali123@example.com')); ok(net(r) == {'ok': True, 'fresh': True} and call('cases', P2)['cases'] == [], 'e-mail: the old address opens nothing of it any more'); call('wipe', P2)
+r = call('mailOpen', P1, mail='new@example.com', code=ask(P1, 'new@example.com')); own = hook()['DB']['accounts'][0]['owner']; ok(net(r) == {'ok': True, 'fresh': True} and [c['id'] for c in call('cases', P1)['cases']] == before, 'e-mail: it can be tied to another address')
 # words that could put someone in danger do not come back to a phone
 call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'ازش می‌ترسم.', 'want': 'آرین فروغمند', 'hush': True}); hook('?flags=violence&risk=watch'); m4 = new_id()
 call('start', P1, case={'id': m4, 'createdAt': 40, 'story': STORY}, parts=['analysis']); wait(P1, m4); call('request', P1, form={'name': 'سارا', 'contact': '@sara', 'problem': 'همین ماجرا', 'caseId': m4}); hook('?flags=&risk=none')
@@ -368,9 +370,9 @@ hook('?newday=1')
 cd = ask(P2, 'NEW@example.com'); call('mailOpen', P2, mail='new@example.com', code=cd); other = tok(); vo = upload(other); call('request', other, form={'name': 'رضا', 'contact': '@reza', 'problem': 'یه نفرِ دیگه', 'voices': [vo]})
 ok(call('wipe', P2) == {'ok': True}, 'e-mail: erasing answers'); st = hook()
 ok(rows(st, 'accounts', 'logins', 'codes', 'pairs') == 0 and [c['id'] for c in st['DB']['cases']] == [m6] and [x['name'] for x in st['DB']['requests']] == ['رضا'] and len(st['files']) == 3 and vo in st['files'] and call('me', P1)['on'] is False and call('cases', P1)['cases'] == [], 'e-mail: erased for every phone, and nothing of anyone else')
-cd = ask(P1, 'new@example.com'); ok(call('mailOpen', P1, mail='new@example.com', code=cd) == {'ok': True, 'fresh': True} and call('cases', P1)['cases'] == [], 'e-mail: the same address can start again, from nothing')
+cd = ask(P1, 'new@example.com'); ok(net(call('mailOpen', P1, mail='new@example.com', code=cd)) == {'ok': True, 'fresh': True} and call('cases', P1)['cases'] == [], 'e-mail: the same address can start again, from nothing')
 # spellings, limits, and a mailbox that fails
-G1, G2 = tok(), tok(); call('mailOpen', G1, mail='sara.k@gmail.com', code=ask(G1, 'sara.k@gmail.com')); r = call('mailOpen', G2, mail='sarak@gmail.com', code=ask(G2, 'Sara.K+az@googlemail.com')); ok(r == {'ok': True, 'fresh': False}, 'e-mail: the spellings of one Gmail box are one address')
+G1, G2 = tok(), tok(); call('mailOpen', G1, mail='sara.k@gmail.com', code=ask(G1, 'sara.k@gmail.com')); r = call('mailOpen', G2, mail='sarak@gmail.com', code=ask(G2, 'Sara.K+az@googlemail.com')); ok(net(r) == {'ok': True, 'fresh': False}, 'e-mail: the spellings of one Gmail box are one address')
 L = tok(); res = []
 for i in range(9): res.append(call('mailCode', L, mail=f'l{i}@example.com', ip='198.51.100.1').get('error')); hook('?codeage=60000')
 ok(res == [None] * 8 + ['codes'], 'e-mail: eight codes a day for one phone')
@@ -618,7 +620,7 @@ if mode == 'bg':
 hook('?gate=1')
 # by e-mail: whoever ties the story to an address while it waits hears when it is there, once, and the address goes
 P = tok(); cp = new_id(); call('start', P, case={'id': cp, 'createdAt': 7, 'story': STORY}, parts=['analysis'], read=True); held(P, cp); r = call('mailOpen', P, mail='mina@example.com', code=ask(P, 'mina@example.com')); st = hook()
-ok(r == {'ok': True, 'fresh': True, 'told': True} and raw(cp)['tell'] == 'mina@example.com' and json.dumps(st['DB']).count('mina@example.com') == 1 and 'mina@' not in json.dumps(call('cases', P)) and call('status', P, caseId=cp)['case']['job']['held'], 'approval: the address is kept with the story that waits, and nowhere else')
+ok(net(r) == {'ok': True, 'fresh': True, 'told': True} and raw(cp)['tell'] == 'mina@example.com' and json.dumps(st['DB']).count('mina@example.com') == 1 and 'mina@' not in json.dumps(call('cases', P)) and call('status', P, caseId=cp)['case']['job']['held'], 'approval: the address is kept with the story that waits, and nowhere else')
 n = len(st['MAILS']); own('adminLet', id=cp, parts=['analysis']); m = post(n); ok([x['to'] for x in m] == ['<mina@example.com>'] and m[0]['subject'] == 'جوابت آماده‌ست' and 'http://localhost:8080/#path' in m[0]['text'] and not re.search('روان|درمان|تحلیل', m[0]['text']) and 'mina@example.com' not in json.dumps(hook()['DB']) and call('status', P, caseId=cp)['case']['analysis'], 'approval: his yes: they hear of it, and the address is gone')
 hook('?codeage=60000'); P2 = tok(); cp = new_id(); call('start', P2, case={'id': cp, 'createdAt': 7, 'story': STORY}, parts=['analysis'], read=True); held(P2, cp); call('mailOpen', P2, mail='mina@example.com', code=ask(P2, 'mina@example.com')); a = raw(cp)['tell']; call('mailPart', P2); ok(a and raw(cp)['tell'] is None, 'approval: leaving the address takes it out of the story'); own('adminLet', id=cp, parts=['analysis'])
 # two people: the joint result waits too, and nobody else can use the link meanwhile
@@ -632,6 +634,68 @@ hook('?prices=on'); K = tok(); ck = new_id(); kb = {'id': ck, 'createdAt': 7, 's
 ok(e1 == 'read' and o['state'] == 'hold' and own('adminSend', id=bl['id'])['error'] == 'order' and not any('sara@' in x['to'] for x in hook()['MAILS']), 'approval: paid for, and still nothing goes out before his yes to the answer')
 own('adminLet', id=ck, parts=['analysis']); m = [x for x in post(n + 1) if 'sara@' in x['to']]; ok(len(m) == 1 and '#AZ-' in m[0]['text'] and own('adminList')['orders'][0]['state'] == 'done', 'approval: then the link goes to them by itself')
 hook('?prices=&gate='); hook('?reset=1&slow=500')
+
+# 13. a link to one's own archive (his yes, 31 Dec 2026): it opens it on any phone, without an address and without a code
+hook('?prices=&gate=&slow=300&risk=none&flags=&other=&reset=1'); H, G, W3 = tok(), tok(), tok() # H = the phone where it was told
+def opened(t, key, **k): return call('linkOpen', t, key=key, **k)
+def ids(t): return [c['id'] for c in call('cases', t)['cases']]
+ok(call('linkMake', H).get('error') == 'nolink' and rows(hook(), 'links') == 0, 'link: none for an archive with nothing in it')
+hv = upload(H); homeid = hv.split('/')[0]; l1 = new_id()
+hook('?slow=1500' if mode == 'bg' else ''); call('start', H, case={'id': l1, 'createdAt': 10, 'story': STORY, 'voices': [hv]}, parts=['analysis']); r = call('linkMake', H); K = r['key']; st = hook()
+ok(re.fullmatch('[2-9A-HJKMNP-Z]{26}', K) and rows(st, 'links') == 1 and st['DB']['links'][0]['owner'] == homeid and K not in json.dumps(st) and not any(x in json.dumps(st) for x in (K[:9], K[-9:])), 'link: the phone gets the key, the database only its fingerprint')
+ok(call('linkMake', H, key=K) == {'key': K} and rows(hook(), 'links') == 1 and call('me', H) == {'mail': True, **OUT, 'link': True}, 'link: asked again it is the same link, and this phone is still on its own')
+e = [opened(G, x).get('error') for x in ('', 'ABC', K[:-1], K[:-1] + ('2' if K[-1] != '2' else '3'), K + 'A', None)] + [opened(G, 'O' * 26).get('error')]
+ok(e == ['mylink'] * 7 and call('me', G)['on'] is False, 'link: anything that is not a whole, living key opens nothing')
+ok(opened(G, K, look=True) == {'ok': True} and call('me', G)['on'] is False and opened(H, K, look=True)['here'] is True and rows(hook(), 'accounts', 'logins') == 0, 'link: a look changes nothing, and says when it is the same phone')
+r = opened(G, ' ' + K.lower() + ' '); g = call('cases', G); st = hook()
+ok(r['ok'] and r['on'] and r['phones'] == 2 and not r['named'] and [c['id'] for c in g['cases']] == [l1] and (mode != 'bg' or g['cases'][0]['job']['live']), 'link: it opens on a second phone, also while the answer is being made')
+c = wait(G, l1); hook('?slow=300'); ok(c.get('analysis') and wait(H, l1).get('analysis') and st['DB']['cases'][0]['device'] == homeid and st['files'] == [hv] and st['DB']['accounts'] == [{'mail': 'link:' + homeid, 'owner': homeid, 'home': True}], 'link: nothing moves for it, and the answer comes to both')
+ok(len(call('voiceUrls', G, paths=c['voices'])['urls']) == 1 and call('voiceUrls', W3, paths=c['voices'])['urls'] == {} and call('me', H) == {'mail': True, **OUT, 'on': True, 'phones': 2, 'link': True}, 'link: recordings play there too, nowhere else; and the first phone hears that there is a second')
+call('start', G, case={'id': l1}, parts=['plan']); wait(G, l1); call('logAdd', G, caseId=l1, exId='e0', text='انجام شد'); gv = upload(G); l2 = new_id()
+call('start', G, case={'id': l2, 'createdAt': 20, 'story': '', 'voices': [gv]}, parts=['analysis']); c = wait(G, l2); a = call('cases', H)['cases']
+ok([x['id'] for x in a] == [l2, l1] and a[1]['logs']['e0'][0]['text'] == 'انجام شد' and a[1]['plan'] and gv.startswith(homeid + '/') and c['analysis'] and not c.get('deaf'), 'link: whatever is done or told on one of them is there on the other')
+ok(opened(G, K).get('here') is True and call('me', G)['phones'] == 2 and rows(hook(), 'logins') == 1, 'link: opened once more it does no harm')
+# a phone with something of its own
+wv, w2 = upload(W3), upload(W3); l3 = new_id(); hook('?slow=1500' if mode == 'bg' else ''); call('start', W3, case={'id': l3, 'createdAt': 5, 'story': STORY + ' سه', 'voices': [wv]}, parts=['analysis'])
+if mode == 'bg': ok(opened(W3, K)['error'] == 'wait' and opened(W3, K, look=True) == {'ok': True}, 'link: not while an answer of that phone itself is being made')
+wait(W3, l3); hook('?slow=300'); r = opened(W3, K); st = hook(); ok(r['phones'] == 3 and r['from'] == wv.split('/')[0] and r['to'] == homeid and ids(H) == [l3, l2, l1] == ids(W3) and all(x['device'] == homeid for x in st['DB']['cases']) and all(f.startswith(homeid + '/') for f in st['files']), 'link: what a phone had joins the archive, with its recordings')
+l4 = new_id(); call('start', W3, case={'id': l4, 'createdAt': 30, 'story': '', 'voices': [w2]}, parts=['analysis']); ok(not wait(W3, l4).get('deaf') and ids(G)[0] == l4, 'link: a recording from before it came in is still heard afterwards')
+# another archive with a link of its own
+O, O2 = tok(), tok(); lo = new_id(); call('start', O, case={'id': lo, 'createdAt': 7, 'story': STORY}, parts=['analysis']); wait(O, lo); KO = call('linkMake', O)['key']; opened(O2, KO)
+ok(opened(G, KO)['error'] == 'on' and opened(G, KO, look=True)['error'] == 'on' and ids(G)[0] == l4, 'link: a phone is in one archive at a time')
+# leaving, and the first phone leaving
+call('mailOut', W3); ok(call('cases', W3)['cases'] == [] and call('me', W3)['on'] is False and call('me', H)['phones'] == 2 and len(ids(H)) == 4, 'link: a phone leaves, the archive stays'); opened(W3, K)
+call('mailOut', H); ok(call('me', G)['phones'] == 2 and hook()['DB']['accounts'][0]['home'] is False and len(ids(G)) == 4, 'link: the phone where it began leaves, and everything is still there for the others')
+ok(call('me', H)['phones'] == 3 and hook()['DB']['accounts'][0]['home'] is True, 'link: if it comes back with the same key after all, it is in again')
+# putting the others out: from the first phone, and from another one
+call('mailOut', H, others=True); st = hook(); ok([call('me', p)['on'] for p in (H, G, W3)] == [False] * 3 and len(ids(H)) == 4 and ids(G) == [] and opened(G, K)['error'] == 'mylink' and not [x for x in st['DB']['links'] if x['owner'] == homeid] and rows(st, 'links') == 1, 'link: the first phone puts all the others out, and the link is dead')
+K2 = call('linkMake', H, key=K)['key']; ok(K2 != K, 'link: a dead one is not given again'); opened(G, K2); opened(W3, K2)
+if mode == 'bg': hook('?slow=1500'); l5 = new_id(); call('start', H, case={'id': l5, 'createdAt': 1, 'story': STORY}, parts=['analysis']); ok(call('mailOut', G, others=True)['error'] == 'wait', 'link: not in the middle of an answer'); wait(H, l5); hook('?slow=300')
+was = ids(H); r = call('mailOut', G, others=True); st = hook(); mine = [x for x in st['DB']['cases'] if x['id'] in was]
+ok(r['ok'] and r['from'] == homeid and r['to'] != homeid and ids(G) == was and ids(H) == [] == ids(W3) and [call('me', p)['on'] for p in (H, G, W3)] == [False] * 3 and opened(H, K2)['error'] == 'mylink', 'link: another phone can do that as well: the archive is on it alone, even the first phone is out')
+ok(all(x['device'] == r['to'] for x in mine) and len(st['files']) == 4 and all(f.startswith(r['to'] + '/') for f in st['files']) and len(call('voiceUrls', G, paths=[v for c in call('cases', G)['cases'] for v in c['voices']])['urls']) == 4, 'link: with all its recordings')
+ok(ids(O2) == [lo] == ids(O), "link: and nobody else's archive notices")
+# danger: no link is made, and one that is there does not open
+KG = call('linkMake', G)['key']
+for how, flag in (('risk', 'high'), ('flags', 'violence')):
+    hook(f'?{how}={flag}'); D = tok(); cd = new_id(); call('start', D, case={'id': cd, 'createdAt': 7, 'story': STORY}, parts=['analysis']); wait(D, cd); hook('?risk=none&flags='); ok(call('linkMake', D)['error'] == 'nolink', 'link: none where somebody may be in danger: ' + flag)
+D = tok(); cd = new_id(); call('start', D, case={'id': cd, 'createdAt': 7, 'story': STORY}, parts=['analysis']); wait(D, cd); KD = call('linkMake', D)['key']; hook('?flags=violence&risk=watch'); c2 = new_id(); call('start', D, case={'id': c2, 'createdAt': 8, 'story': STORY}, parts=['analysis']); wait(D, c2); hook('?flags=&risk=none')
+ok(opened(tok(), KD)['error'] == 'mylink' and opened(tok(), KD, look=True)['error'] == 'mylink' and len(ids(D)) == 2 and opened(D, KD, look=True)['here'] and call('linkMake', D, key=KD)['error'] == 'nolink', 'link: a story of fear at home comes later: from then on the older link is dead too, except where the archive is open anyway')
+D = tok(); call('request', D, form={'name': 'سارا', 'contact': '@sara', 'problem': 'ازش می‌ترسم.', 'hush': True}); D2 = tok(); call('request', D2, form={'name': 'سارا', 'contact': '@sara', 'problem': 'می‌خوام با درمانگر حرف بزنم.'})
+ok(call('linkMake', D)['error'] == 'nolink' and call('linkMake', D2).get('key'), 'link: a form counts as well')
+if mode == 'bg': hook('?slow=1500'); D = tok(); cd = new_id(); call('start', D, case={'id': cd, 'createdAt': 7, 'story': 'دیگه نمی‌خوام زنده باشم. همه‌چیز سخت شده.'}, parts=['analysis']); ok(call('linkMake', D)['error'] == 'nolink', 'link: nor while a story with clear words of danger is still being read'); wait(D, cd); hook('?slow=300')
+# later an address comes to it: from a phone that came in by the link, and into an archive that is there already
+opened(O2, KO); hook('?codeage=60000'); rv = upload(O2); r = call('mailOpen', O2, mail='nika@example.com', code=ask(O2, 'nika@example.com')); st = hook()
+ok(net(r) == {'ok': True, 'fresh': True} and r['from'] == rv.split('/')[0] and rv.replace(r['from'], r['to']) in st['files'] and [call('me', p) for p in (O, O2)] == [{'mail': True, **OUT, 'on': True, 'named': True, 'phones': 2, 'link': True}] * 2 and ids(O) == [lo] == ids(O2) and call('mailCode', O, mail='nika@example.com')['error'] == 'on', 'link: it gets an address, and every phone stays in')
+N = tok(); r = opened(N, KO); ok(r['named'] and r['phones'] == 3 and ids(N) == [lo], 'link: the link still opens it then')
+S1, S2 = tok(), tok(); ls = new_id(); call('start', S1, case={'id': ls, 'createdAt': 9, 'story': STORY}, parts=['analysis']); wait(S1, ls); opened(S2, call('linkMake', S1)['key']); hook('?codeage=60000'); r = call('mailOpen', S1, mail='nika@example.com', code=ask(S1, 'nika@example.com'))
+ok(net(r) == {'ok': True, 'fresh': False} and ids(S2) == [ls, lo] == ids(O) and call('me', S2)['phones'] == 5 and rows(hook(), 'accounts') == 1, 'link: two archives of one person become one, with every phone that was in them')
+r = call('mailPart', N); ok(ids(N) == [ls, lo] and [ids(p) for p in (O, O2, S1, S2)] == [[]] * 4 and opened(O, KO)['error'] == 'mylink' and [x for x in hook()['DB']['links'] if x['owner'] in (r['from'], r['to'])] == [], 'link: when the archive leaves its address, its links go too')
+# erasing, from a phone that came in by the link; and how many links there can be
+KN = call('linkMake', N)['key']; E2 = tok(); opened(E2, KN); ok(call('wipe', E2) == {'ok': True} and ids(N) == [] and opened(tok(), KN)['error'] == 'mylink' and call('me', N) == {'mail': True, **OUT} and not [x for x in hook()['DB']['cases'] if x['id'] in (ls, lo)], 'link: erased from there it is gone everywhere')
+hook('?newday=1'); keys = [KG] + [call('linkMake', G)['key'] for _ in range(11)]; live = [opened(G, k, look=True).get('here', False) for k in keys]; ok(live == [False] * 2 + [True] * 10, 'link: ten at the most, then the oldest one goes')
+L = [call('linkMake', G).get('error') for _ in range(10)]; ok(L == [None] * 9 + ['limit'], 'link: twenty new ones a day')
+hook('?reset=1&slow=500')
 
 # 10. model and parameter fallbacks (last: they change what this server instance remembers)
 time.sleep(4); hook('?model404=1'); F = tok(); cid8 = new_id()

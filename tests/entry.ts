@@ -108,6 +108,7 @@ Deno.serve({ port: 8001 }, (req) => {
   if (u.searchParams.has("breakrpc")) BREAK.rpc = u.searchParams.get("breakrpc")!;
   if (u.searchParams.has("breakmove")) BREAK.move = +u.searchParams.get("breakmove")!;
   if (u.searchParams.has("maillogin")) Deno.env.set("MAIL_LOGIN", u.searchParams.get("maillogin")!); // "" = the site has no mailbox yet
+  if (u.searchParams.get("nobox")) delete VAULT.mailbox; // the one the owner had connected on his page
   if (u.searchParams.has("mailodd")) { const [k, v] = [u.searchParams.get("mailodd")!, u.searchParams.get("value") || ""]; if (v) Deno.env.set(k, v); else Deno.env.delete(k); }
   if (u.searchParams.get("nodest")) for (const c of DB.cases) if (c.data.fx) delete c.data.fx.dest; // stories from the time when they had none
   if (u.searchParams.get("nobooks")) for (const c of DB.cases) if (c.data.fx) delete c.data.fx.notes; // stories understood before the books were asked

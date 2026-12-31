@@ -1,10 +1,10 @@
 // In-memory stand-in for the parts of supabase-js the Binesh API uses.
 type Row = Record<string, any>;
-export const DB: Record<string, Row[]> = { cases: [], requests: [], pairs: [], usage: [], accounts: [], logins: [], codes: [], orders: [], settings: [] };
+export const DB: Record<string, Row[]> = { cases: [], requests: [], pairs: [], usage: [], accounts: [], logins: [], codes: [], orders: [], settings: [], links: [] };
 export const FILES = new Map<string, { bytes: Uint8Array; type: string }>(), PROOFS = new Map<string, { bytes: Uint8Array; type: string }>(); // the two buckets: recordings, receipts
 let clock = Date.now();
 const now = () => new Date(++clock).toISOString();
-const KEYS: Record<string, string> = { cases: "id", requests: "id", pairs: "code", usage: "k", accounts: "mail", logins: "device", codes: "", orders: "id", settings: "id" }; // codes: mail and device together
+const KEYS: Record<string, string> = { cases: "id", requests: "id", pairs: "code", usage: "k", accounts: "mail", logins: "device", codes: "", orders: "id", settings: "id", links: "link" }; // codes: mail and device together
 function defaults(t: string, r: Row): Row {
   if (t === "requests") return { id: crypto.randomUUID(), status: "new", therapist: "", context: "", risk: "none", problem: "", times: "", want: "", voices: [], case_id: null, hush: false, created_at: now(), ...r };
   if (t === "pairs") return { b_device: null, b_side: null, result: null, created_at: now(), ...r };
@@ -72,7 +72,7 @@ const storage = {
 };
 export const BREAK = { rpc: "", move: 0 }; // what a test wants to go wrong: a database function, or the n-th move of a recording from now
 export const VAULT: Record<string, string> = {}; // what is kept encrypted: the mailbox of 008_mailbox.sql
-// the functions of 003_mail.sql, 005_orders.sql, 006_transfer.sql, 008_mailbox.sql and 009_gate.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
+// the functions of 003_mail.sql, 005_orders.sql, 006_transfer.sql, 008_mailbox.sql, 009_gate.sql and 010_link.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
 const moved = (v: any, a: string, b: string) => (Array.isArray(v) ? v.map((p: string) => (p.startsWith(a + "/") ? b + p.slice(a.length) : p)) : v);
 const MAIL: Record<string, (a: any) => any> = {
   held_cases() { // 009_gate.sql
@@ -102,17 +102,31 @@ const MAIL: Record<string, (a: any) => any> = {
     for (const r of DB.requests) if (r.device === a) { r.device = b; r.voices = moved(r.voices, a, b); }
     for (const p of DB.pairs) { if (p.a_device === a) p.a_device = b; if (p.b_device === a) p.b_device = b; }
     for (const o of DB.orders) if (o.device === a) o.device = b;
+    for (const l of DB.links) if (l.owner === a) l.owner = b;
+  },
+  archive_state(a) {
+    const x = DB.accounts.find((x) => x.owner === a.p_owner);
+    return { named: !!x && !x.mail.startsWith("link:"), home: !!x?.home, phones: DB.logins.filter((l) => l.owner === a.p_owner).length, link: DB.links.some((l) => l.owner === a.p_owner) };
+  },
+  link_put(a) { DB.links.push({ link: a.p_link, owner: a.p_owner }); const mine = DB.links.filter((l) => l.owner === a.p_owner); if (mine.length > 10) DB.links = DB.links.filter((l) => !mine.slice(0, -10).includes(l)); },
+  link_join(a) {
+    if (!DB.accounts.some((x) => x.owner === a.p_owner)) DB.accounts.push({ mail: "link:" + a.p_owner, owner: a.p_owner, home: true });
+    MAIL.archive_join(a);
   },
   archive_join(a) {
     if (!DB.accounts.some((x) => x.owner === a.p_owner)) throw new Error("foreign key");
-    DB.logins = DB.logins.filter((x) => x.device !== a.p_device).concat([{ device: a.p_device, owner: a.p_owner }]);
+    const own = DB.accounts.find((x) => x.owner === a.p_device);
+    if (own) { for (const l of DB.logins) if (l.owner === a.p_device) l.owner = a.p_owner; DB.accounts = DB.accounts.filter((x) => x !== own); }
+    if (!own || own.home) DB.logins = DB.logins.filter((x) => x.device !== a.p_device).concat([{ device: a.p_device, owner: a.p_owner }]);
     MAIL.archive_move({ p_from: a.p_device, p_to: a.p_owner });
   },
   archive_part(a) {
+    DB.links = DB.links.filter((x) => x.owner !== a.p_owner);
     DB.accounts = DB.accounts.filter((x) => x.owner !== a.p_owner); DB.logins = DB.logins.filter((x) => x.owner !== a.p_owner);
     MAIL.archive_move({ p_from: a.p_owner, p_to: a.p_device });
   },
   archive_wipe(a) {
+    DB.links = DB.links.filter((x) => x.owner !== a.p_owner);
     DB.accounts = DB.accounts.filter((x) => x.owner !== a.p_owner); DB.logins = DB.logins.filter((x) => x.owner !== a.p_owner); DB.codes = DB.codes.filter((x) => x.device !== a.p_device);
     DB.cases = DB.cases.filter((x) => x.device !== a.p_owner); DB.requests = DB.requests.filter((x) => x.device !== a.p_owner); DB.pairs = DB.pairs.filter((x) => x.a_device !== a.p_owner);
     for (const p of DB.pairs) if (p.b_device === a.p_owner) p.b_side = null;
