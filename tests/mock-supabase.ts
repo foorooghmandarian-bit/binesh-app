@@ -72,9 +72,13 @@ const storage = {
 };
 export const BREAK = { rpc: "", move: 0 }; // what a test wants to go wrong: a database function, or the n-th move of a recording from now
 export const VAULT: Record<string, string> = {}; // what is kept encrypted: the mailbox of 008_mailbox.sql
-// the functions of 003_mail.sql, 005_orders.sql, 006_transfer.sql and 008_mailbox.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
+// the functions of 003_mail.sql, 005_orders.sql, 006_transfer.sql, 008_mailbox.sql and 009_gate.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
 const moved = (v: any, a: string, b: string) => (Array.isArray(v) ? v.map((p: string) => (p.startsWith(a + "/") ? b + p.slice(a.length) : p)) : v);
 const MAIL: Record<string, (a: any) => any> = {
+  held_cases() { // 009_gate.sql
+    const at = (c: any) => Math.min(...["analysis", "consult", "plan"].filter((p) => typeof c["hold_" + p] === "number" && c[p]).map((p) => c["hold_" + p]));
+    return DB.cases.filter((r) => Number.isFinite(at(r.data))).sort((a, b) => at(a.data) - at(b.data)).map((r) => structuredClone({ id: r.id, device: r.device, data: r.data }));
+  },
   mailbox_put(a) { VAULT.mailbox = a.p_box; },
   mailbox_get: () => VAULT.mailbox ?? null,
   mailbox_drop() { delete VAULT.mailbox; },

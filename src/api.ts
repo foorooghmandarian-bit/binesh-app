@@ -147,15 +147,29 @@ const withOf = (c: Any): string => (TIE[c?.with] ? c.with : "partner");
 const YOUNG = ["minor", "child_risk"];
 // Whom somebody could send a link to; "" = nobody. Not where there is danger, and neither by nor to somebody under 18. Stories from before that day only know a relationship
 const otherOf = (c: Any): string => c?.couple || c?.risk === "high" || unsafe(c?.fx) || arr(c?.fx?.flags).some((f: string) => YOUNG.includes(f)) ? "" : typeof c?.fx?.other === "string" ? c.fx.other : c?.area === "rel" ? "partner" : "";
+// ---- the owner reads an answer before it goes out, while he has switched that on (31 Dec 2026; see `gate` below and 009_gate.sql) ----
+// An answer that waits for him leaves a number in its story, since when; one key for each part, so that two of them never overwrite each other. In danger no lock holds: what
+// somebody needs then waits for nobody.
+const HOLD = (p: Part) => "hold_" + p;
+const shut = (c: Any, p: Part) => !!c?.[p] && typeof c[HOLD(p)] === "number" && !inDanger(c);
+const given = (c: Any, p: Part) => !!c?.[p] && !shut(c, p);
 // what the phone may see of a case: never the other one's words, the text of the voice notes,
 // the private formulation, or the job's key
 function strip(c: Any) {
-  const { partnerSide: _p, heard: _h, care: _c, thin: _t, fx, job, ...rest } = c;
+  const { partnerSide: _p, heard: _h, care: _c, thin: _t, read: _r, tell: _m, hold_told: _o, fx, job, ...rest } = c;
   rest.dest = c.risk === "high" || unsafe(fx) ? "" : fx?.dest || c.dest || ""; // stands in the place of a title; in danger there is nothing to call a destination
   rest.other = otherOf(c); // the page offers the link only when there is somebody to send it to
   if (unsafe(fx)) rest.quiet = true; // someone they fear may look at this phone: the page offers to erase, hides the title and the partner code
-  if (arr(c.voices).length && !str(c.heard, 10) && PARTS.some((p) => c[p])) rest.deaf = true; // written from the typed words alone: the page says so
+  if (arr(c.voices).length && !str(c.heard, 10) && PARTS.some((p) => given(c, p))) rest.deaf = true; // written from the typed words alone: the page says so
   if (job) { const { k: _k, ...j } = job; rest.job = { ...j, live: running(c) }; } // live = it really is being made just now; the clock of the phone may be wrong
+  const kept = PARTS.filter((p) => shut(c, p));
+  for (const p of PARTS) delete rest[HOLD(p)];
+  if (kept.length) { // written, but the owner has not read it yet: for the phone it is still being made. `held` = nothing is being written any more, it waits for him
+    const now = running(c);
+    for (const p of kept) rest[p] = null;
+    rest.job = { ...(rest.job || {}), parts: now ? uniq([...arr(job.parts), ...kept]) : kept, state: "run", step: now ? job.step : "read", live: true, ...(now ? {} : { held: true }) };
+    if (!PARTS.some((p) => rest[p])) rest.title = rest.dest = ""; // nothing of the answer is out, so its name is not either
+  }
   if (rest.analysis) rest.analysis = { ...rest.analysis, loop: tame(c.risk || fx?.risk, fx) ? arr(rest.analysis.loop).length ? rest.analysis.loop : c.couple ? [] : stops(fx?.cycle, 6) : [] }; // analyses from before 28 Dec 2026: the loop of their formulation
   if (rest.plan) rest.plan = { ...rest.plan, exercises: arr(rest.plan.exercises).map((x: Any) => LIB.tech[x?.tech] ? { ...x, title: LIB.tech[x.tech].fa } : x) }; // the names of today, in older plans too
   return rest;
@@ -767,6 +781,22 @@ async function settings(now = false): Promise<Any> {
   drawer = { at: Date.now(), v: data?.data || null };
   return drawer.v;
 }
+// Does the owner read every answer before it goes out? He switches it on himself on his page; off until then
+let guard: { at: number; on: boolean } | null = null;
+async function gate(now = false): Promise<boolean> {
+  if (!now && guard && Date.now() - guard.at < +env("SETTINGS_TTL", "20000")) return guard.on;
+  const { data, error } = await SB.from("settings").select("data").eq("id", "gate").maybeSingle();
+  if (error) throw error;
+  guard = { at: Date.now(), on: data?.data?.on === true };
+  return guard.on;
+}
+// People have to know that he reads what they say before they say it. The page tells them and says so with `read`; a story without it is never shown to him, and does not wait
+async function mayRead(c: Any, b: Body): Promise<boolean> { // true = this is new in the story
+  if (c.read) return false;
+  if (b.read === true) return c.read = true;
+  if (await gate() && !inDanger(c)) throw new Fail("read", 409);
+  return false;
+}
 // the prices and where the money goes, once people have to pay; null = everything is free
 async function till(now = false): Promise<Till | null> { const v = await settings(now); return v?.on ? v : null; }
 const onPage = (t: Till | null) => t && { ir: t.ir, world: t.world, eta: t.eta }; // every phone hears the prices; the card number and the link only somebody who is about to pay
@@ -842,16 +872,19 @@ const keySum = (key: string) => sha("azno-key:" + key);
 const maySend = (c: Any) => !!c && !unsafe(c.fx) && c.risk !== "high";
 const isMail = (s: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,24}$/i.test(s);
 // Once the site has a mailbox, whoever left an e-mail address gets the answer the moment it is there. Everybody else the owner writes to from his page
-async function sendAnswer(dev: string, c: Any) {
-  if (!maySend(c) || !await mailbox()) return;
+async function sendAnswer(dev: string, c: Any): Promise<string[]> { // to whom it went
+  const went: string[] = [];
+  if (!maySend(c) || !await mailbox()) return went;
   for (const o of await ordersOf(dev, c.id)) {
-    if (o.status !== "paid" || !isMail(o.contact) || !arr(o.parts).every((p) => c[p])) continue;
+    if (o.status !== "paid" || !isMail(o.contact) || !arr(o.parts).every((p) => given(c, p))) continue;
     const link = await linkOf(o);
     await sendMail(o.contact, "جوابت آماده‌ست", `سلام،\nجوابت آماده‌ست. از این لینک بازش کن:\n${link}\n\nاین لینک فقط برای خودته، و تا ۳۰ روز کار می‌کنه.\n\nاز نو | AZNO\n`,
       sheet(`<p style="margin:0">سلام،<br>جوابت آماده‌ست.</p><p style="margin:20px 0"><a href="${link}" style="display:inline-block;padding:12px 28px;border-radius:99px;background:#F5D95B;color:#244B63;font-weight:bold;text-decoration:none">بازش کن</a></p><p style="margin:0;font-size:14px">این لینک فقط برای خودته، و تا ۳۰ روز کار می‌کنه.</p>`));
+    went.push(o.contact.toLowerCase());
     const { error } = await SB.from("orders").update({ contact: "" }).eq("id", o.id);
     if (error) throw error;
   }
+  return went;
 }
 // and he hears of a new receipt: a message from the mailbox to itself, with an amount and nothing of a person
 async function tellOwner(o: Order) {
@@ -859,6 +892,23 @@ async function tellOwner(o: Order) {
   if (!box) return;
   await sendMail(box.user, "فیشِ تازه: " + sumFa(o), `یه فیشِ تازه اومده: ${sumFa(o)}، سفارشِ ${tagOf(o)}.\nاز اینجا ببینش: ${SITE}#admin\n\nاز نو | AZNO\n`,
     sheet(`<p style="margin:0">یه فیشِ تازه اومده: <b>${sumFa(o)}</b></p><p style="margin:4px 0 20px;font-size:14px">سفارشِ <span dir="ltr">${tagOf(o)}</span></p><p style="margin:0"><a href="${SITE}#admin" style="color:#244B63">از اینجا ببینش</a></p>`));
+}
+
+// an answer waits for him now; nothing of a person here either
+async function tellWaiting() {
+  const box = await mailbox();
+  if (!box) return;
+  await sendMail(box.user, "یه جواب منتظرِ تأییدته", `یه جوابِ تازه آماده‌ست، و منتظرِ اینه که بخونیش.\nاز اینجا بازش کن: ${SITE}#admin\n\nاز نو | AZNO\n`,
+    sheet(`<p style="margin:0">یه جوابِ تازه آماده‌ست، و منتظرِ اینه که بخونیش.</p><p style="margin:16px 0 0"><a href="${SITE}#admin" style="color:#244B63">از اینجا بازش کن</a></p>`));
+}
+// Whoever tied their story to an e-mail address while it was waiting for him hears that the answer is there. The address was kept in the story for this one message; now it goes
+async function tellReady(dev: string, c: Any, went: string[]) {
+  if (!c.tell) return;
+  try {
+    if (!went.includes(c.tell) && maySend(c) && await mailbox()) await sendMail(c.tell, "جوابت آماده‌ست", `سلام،\nجوابت آماده‌ست. از «مسیرِ من» بازش کن:\n${SITE}#path\n\nاز نو | AZNO\n`,
+      sheet(`<p style="margin:0">سلام،<br>جوابت آماده‌ست.</p><p style="margin:20px 0 0"><a href="${SITE}#path" style="display:inline-block;padding:12px 28px;border-radius:99px;background:#F5D95B;color:#244B63;font-weight:bold;text-decoration:none">«مسیرِ من» رو باز کن</a></p>`));
+  } catch (e) { console.error("ready", e instanceof Fail ? e.code : e); }
+  await patch(dev, c.id, { tell: null });
 }
 
 // ---------- e-mail: one short message, sent through the site's own mailbox ----------
@@ -974,10 +1024,11 @@ const codeHash = (print: string, code: string) => sha("binesh-code:" + print + "
 const randomId = async () => (await sha("binesh-archive:" + crypto.randomUUID() + crypto.randomUUID())).slice(0, 40);
 // what a phone needs to know: can codes be sent, is it in an archive that opens by e-mail, on how many phones that archive is open, and what things cost
 async function mailState(dev: string, raw: string) {
-  if (dev === raw) return { mail: !!await mailbox(), on: false, phones: 0, pay: onPage(await till()) };
+  const all = { mail: !!await mailbox(), pay: onPage(await till()), ...(await gate() ? { gate: true } : {}) };
+  if (dev === raw) return { ...all, on: false, phones: 0 };
   const { data, error } = await SB.from("logins").select("device").eq("owner", dev).limit(50);
   if (error) throw error;
-  return { mail: !!await mailbox(), on: true, phones: (data || []).length, pay: onPage(await till()) };
+  return { ...all, on: true, phones: (data || []).length };
 }
 async function filesOf(id: string): Promise<string[]> {
   const { data, error } = await SB.storage.from("voices").list(id, { limit: 1000 });
@@ -1062,9 +1113,11 @@ async function runA(dev: string, id: string, k: string, listened = false) {
 async function runB(dev: string, id: string, k: string) {
   let c = await getCase(dev, id);
   if (!c || c.job?.k !== k || c.job.state !== "run" || !c.fx) return;
-  const job = c.job, partner = await partnerOf(c), failed: Part[] = [];
+  const job = c.job, partner = await partnerOf(c), failed: Part[] = [], parts = arr(job.parts).filter(isPart), wait = c.read === true && await gate();
+  const lock = (f: (p: Part) => number | null) => Object.fromEntries(parts.map((p) => [HOLD(p), f(p)]));
+  if (wait || parts.some((p) => typeof c[HOLD(p)] === "number")) c = await patch(dev, id, lock(() => wait ? Date.now() : null)) || c;
   let code = "";
-  await Promise.all(arr(job.parts).filter(isPart).map(async (p: Part) => {
+  await Promise.all(parts.map(async (p: Part) => {
     try {
       const raw = await claude({ system: SYS_WRITE, user: userWrite(p, c, partner), max: 12000, effort: EFFORT_WRITE, ms: 118_000 });
       await patch(dev, id, { [p]: CLEAN[p](raw, c.fx) }, riskOf(raw));
@@ -1074,15 +1127,22 @@ async function runB(dev: string, id: string, k: string) {
     }
   }));
   const none = failed.length >= arr(job.parts).length;
-  c = await patch(dev, id, { job: { ...job, state: none ? "fail" : "done", failed, ...(none ? { code } : {}), t: Date.now() } });
-  if (c && !none && c.couple && c.pair?.role === "b") {
-    const { error } = await SB.from("pairs").update({
-      b_device: dev, b_side: sideOf(c),
-      result: { title: c.title, topic: c.topic, risk: c.risk, level: c.level, fx: c.fx, analysis: c.analysis || null, plan: c.plan || null, consult: c.consult || null, at: Date.now() },
+  if (wait) c = await getCase(dev, id) || c; // with the risk that the parts themselves have found
+  c = await patch(dev, id, { job: { ...job, state: none ? "fail" : "done", failed, ...(none ? { code } : {}), t: Date.now() }, ...(wait ? lock((p) => failed.includes(p) || inDanger(c) ? null : Date.now()) : {}) });
+  if (!c || none) return;
+  await goesOut(dev, c);
+  if (PARTS.some((p) => shut(c, p))) await tellWaiting().catch((e) => console.error("waiting", e instanceof Fail ? e.code : e));
+}
+// What happens with an answer once it is out: the first one of the two gets the joint result as well, and whoever left an address for it hears of it
+async function goesOut(dev: string, c: Any): Promise<string[]> {
+  if (c.couple && c.pair?.role === "b") {
+    const give = (p: Part) => given(c, p) ? c[p] : null, any = PARTS.some((p) => given(c, p));
+    const { error } = await SB.from("pairs").update({ // while it waits for the owner, the link is taken all the same: nobody else tells their side with it
+      b_device: dev, ...(any ? { b_side: sideOf(c), result: { title: c.title, topic: c.topic, risk: c.risk, level: c.level, fx: c.fx, analysis: give("analysis"), plan: give("plan"), consult: give("consult"), at: Date.now() } } : {}),
     }).eq("code", c.pair.code);
     if (error) console.error(error);
   }
-  if (c && !none) await sendAnswer(dev, c).catch((e) => console.error("answer", e instanceof Fail ? e.code : e));
+  return await sendAnswer(dev, c).catch((e) => { console.error("answer", e instanceof Fail ? e.code : e); return []; });
 }
 
 // ---------- actions ----------
@@ -1111,7 +1171,7 @@ async function caseFor(dev: string, b: Body, raw: string) {
   };
   if (code) {
     const pair = await getPair(code);
-    if (!pair || pair.result || pair.a_device === dev) throw new Fail("pair");
+    if (!pair || pair.result || pair.a_device === dev || (pair.b_device && pair.b_device !== dev)) throw new Fail("pair");
     c.couple = true; c.with = withOf(pair.a_side); c.area = "rel"; c.topic = pair.a_side?.topic || ""; c.pair = { code, role: "b" };
   }
   unsaved.add(c);
@@ -1220,7 +1280,11 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     const { data: owner, error: e2 } = await SB.rpc("archive_of", { p_mail: print, p_new: mint });
     if (e2 || !owner) throw e2 || new Error("archive_of");
     await carry(raw, String(owner), "archive_join", { p_device: raw, p_owner: owner });
-    return out({ ok: true, fresh: owner === mint });
+    const { data: mine, error: e3 } = await SB.from("cases").select("data").eq("device", String(owner)).order("created_at", { ascending: false }).limit(100);
+    if (e3) console.error(e3);
+    let told = false;
+    for (const { data: c } of mine || []) if (PARTS.some((p) => shut(c, p)) && maySend(c)) told = !!await patch(String(owner), c.id, { tell: mail }) || told;
+    return out({ ok: true, fresh: owner === mint, ...(told ? { told: true } : {}) });
   },
 
   // this phone leaves the archive, or all the others do; the archive itself stays
@@ -1237,6 +1301,8 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     if (dev === raw) return out({ ok: true });
     await idle(dev);
     await carry(dev, raw, "archive_part", { p_owner: dev, p_device: raw });
+    const { data: mine } = await SB.from("cases").select("data").eq("device", raw).limit(300);
+    for (const { data: c } of mine || []) if (c.tell) await patch(raw, c.id, { tell: null }); // nothing is written to it any more
     return out({ ok: true, from: dev, to: raw });
   },
 
@@ -1250,6 +1316,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     const todo = parts.filter((p) => !c[p]);
     if (!todo.length) return out({ case: strip(c) });
     if ((await owing(dev, c, todo)).length) throw new Fail("unpaid", 402);
+    await mayRead(c, b);
     if (inDanger(c) || !await till()) await countAI(dev, ip, todo.length); // what has been paid for is made on a full day too
     return out({ case: strip(await begin(dev, c, todo)) });
   },
@@ -1280,6 +1347,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     if (running(c)) return out({ case: strip(c) });
     const t = await till(true), owed = await owing(dev, c, parts.filter((p) => !c[p]));
     if (!owed.length || !t) return await actions.start(dev, b, ip, raw);
+    if (await mayRead(c, b) && !unsaved.has(c)) await patch(dev, c.id, { read: true }); // the work starts later, with his yes to the receipt
     if (c.thin) throw new Fail("thin", 422); // nobody pays, waits for hours and is then asked to say a little more
     const live = (await ordersOf(dev, c.id)).filter(open), here = live.filter((o) => o.status === "sent"), left = owed.filter((p) => !here.some((o) => o.parts.includes(p)));
     if (!left.length) return out({ bill: billOf(here[0]) }); // the receipt for it is here already
@@ -1317,10 +1385,10 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     const { data: o, error } = key.length === 16 ? await SB.from("orders").select("*").eq("open_sum", await keySum(key)).maybeSingle() : { data: null, error: null };
     if (error) throw error;
     const c = o?.device && o.case_id && Date.now() - Date.parse(o.open_at || "") < 30 * DAY ? await getCase(o.device, o.case_id) : null;
-    if (!c || !maySend(c) || !hasPart(c)) throw new Fail("link", 404);
+    if (!c || !maySend(c) || !PARTS.some((p) => given(c, p))) throw new Fail("link", 404);
     if (o.device === dev) return out({ case: strip(c) });
     const id = "k" + (await sha("azno-copy:" + c.id + ":" + dev)).slice(0, 22), had = await getCase(dev, id);
-    const n = { ...c, id, voices: [], pair: null, job: null, logs: had?.logs || {}, ...Object.fromEntries(PARTS.map((p) => [p, had?.[p] || c[p] || null])) };
+    const n = { ...c, id, voices: [], pair: null, job: null, logs: had?.logs || {}, tell: null, ...Object.fromEntries(PARTS.flatMap((p) => [[HOLD(p), null], [p, had?.[p] || (given(c, p) ? c[p] : null)]])) };
     await putCase(dev, n);
     return out({ case: strip(n) });
   },
@@ -1384,12 +1452,12 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
 
   async pairCreate(dev, b) {
     const c = await getCase(dev, str(b.caseId, 40));
-    if (!c || !hasPart(c) || !otherOf(c)) throw new Fail("case");
+    if (!c || !PARTS.some((p) => given(c, p)) || !otherOf(c)) throw new Fail("case");
     if (c.pair && c.pair.role === "a" && !c.pair.done) return out({ case: strip(c) });
     let code = "";
     for (let i = 0; i < 5 && !code; i++) {
       const k = genCode();
-      const { error } = await SB.from("pairs").insert({ code: k, a_device: dev, a_case: c.id, a_side: { ...sideOf(c), with: otherOf(c) } });
+      const { error } = await SB.from("pairs").insert({ code: k, a_device: dev, a_case: c.id, a_side: { ...sideOf(c), with: otherOf(c), ...(c.read ? { read: true } : {}) } });
       if (!error) code = k;
     }
     if (!code) throw new Fail("server", 500);
@@ -1402,7 +1470,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
     if ((await bump("join:" + dev)) > 30) throw new Fail("limit", 429);
     const p = await getPair(code);
     if (!p) throw new Fail("nocode", 404);
-    if (p.result) throw new Fail("used");
+    if (p.result || (p.b_device && p.b_device !== dev)) throw new Fail("used");
     if (p.a_device === dev) throw new Fail("self");
     return out({ code, topic: p.a_side?.topic || "" });
   },
@@ -1457,6 +1525,47 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
   },
 };
 
+// ---- the answers that wait for him ----
+async function heldBy(id: unknown): Promise<{ dev: string; c: Any }> {
+  const { data, error } = await SB.from("cases").select("device,data").eq("id", str(id, 40)).maybeSingle();
+  if (error) throw error;
+  if (!data) throw new Fail("late", 409); // they have erased everything meanwhile
+  return { dev: data.device, c: data.data };
+}
+// what he may change: the texts that stand in an answer, nothing else. The headings of an analysis are questions of the page itself
+const TEXTS: Record<Part, [RegExp, number][]> = {
+  analysis: [[/^summary$/, 1200], [/^seek$/, 800], [/^loop\.\d$/, 100], [/^sections\.\d\.body$/, 5000]],
+  consult: [[/^(question|step|counselor)$/, 800], [/^ask\.\d$/, 400], [/^options\.\d\.name$/, 80], [/^options\.\d\.(what|likely|gain|cost|fits)$/, 1000]],
+  plan: [[/^exercises\.\d\.freq$/, 80], [/^exercises\.\d\.(short|ifthen|caution)$/, 500], [/^exercises\.\d\.why$/, 2000], [/^exercises\.\d\.steps\.\d$/, 800]],
+};
+const WHOLE = /^((sections|options|exercises)\.\d|first)$/; // `first` = how well the first step works: when he writes another step, the number is not true any more
+// what he took out or left empty is gone; something has to be left
+function tidied(p: Part, v: Any) {
+  const n = structuredClone(v), full = (x: unknown) => !!str(x, 10), stays = (x: Any) => !x?.off;
+  const step = p === "analysis" ? arr(n.sections).at(-1) : { body: n.step }; // the number is about the first step; without the step it says nothing
+  if (n.first?.off || !stays(step) || !full(step?.body)) delete n.first;
+  if (p === "analysis") { n.sections = arr(n.sections).filter((x) => stays(x) && full(x.body)); n.loop = arr(n.loop).filter(full); if (n.loop.length < 3) n.loop = []; }
+  if (p === "consult") { n.options = arr(n.options).filter((x) => stays(x) && full(x.name)); n.ask = arr(n.ask).filter(full); }
+  if (p === "plan") n.exercises = arr(n.exercises).map((x) => ({ ...x, steps: arr(x.steps).filter(full) })).filter((x) => stays(x) && x.steps.length);
+  if (!(n.sections || n.exercises || n.options)?.length || (p === "consult" && n.options.length < 2)) throw new Fail("bare");
+  return n;
+}
+async function heldAnswers() {
+  const { data, error } = await SB.rpc("held_cases");
+  if (error) throw error;
+  const sound = async (voices: unknown) => (await Promise.all(arr(voices).slice(0, 12).map(async (v) => (await SB.storage.from("voices").createSignedUrl(v, 60 * 60)).data?.signedUrl || ""))).filter(Boolean);
+  return (await Promise.all(arr(data).map(async ({ data: c }: Any) => {
+    const parts = PARTS.filter((p) => shut(c, p));
+    if (!parts.length) return null;
+    const one = await partnerOf(c), notes = arr(c.fx?.notes).map((m: Any) => noteOf(m?.id)).filter(Boolean);
+    return {
+      id: c.id, parts, at: Math.min(...parts.map((p) => c[HOLD(p)])), busy: running(c), risk: c.risk || "none", flags: arr(c.fx?.flags), level: c.fx?.level || "", couple: !!c.couple,
+      story: c.story || "", heard: str(c.heard, MAX_HEARD), audio: await sound(c.voices),
+      one: one ? one.read ? { story: one.story || "", heard: str(one.heard, MAX_HEARD) } : { closed: true } : null, // the first one of the two told it before anybody said that he reads it
+      gist: c.fx?.gist || "", books: uniq(notes.map((n: Any) => n.title)), answer: Object.fromEntries(parts.map((p) => [p, c[p]])),
+    };
+  }))).filter(Boolean);
+}
 const admin: Record<string, (b: Body) => Promise<Response>> = {
   async adminList() {
     const { data, error } = await SB.from("requests").select("*").order("created_at", { ascending: false }).limit(200);
@@ -1502,10 +1611,44 @@ const admin: Record<string, (b: Body) => Promise<Response>> = {
     }));
     const orders = bills.map((o) => {
       const c = have.get(o.device + "/" + o.case_id);
-      return { ...row(o), at: o.paid_at || o.created_at, contact: o.contact, still: !!c && !maySend(c), state: !c ? "gone" : running(c) ? "run" : arr(o.parts).every((p) => c[p]) ? "done" : ["thin", "short", "unheard", "voice_off"].includes(c.job?.code) ? "thin" : "due" };
+      return { ...row(o), at: o.paid_at || o.created_at, contact: o.contact, still: !!c && !maySend(c), state: !c ? "gone" : running(c) ? "run" : arr(o.parts).every((p) => c[p]) ? arr(o.parts).every((p) => given(c, p)) ? "done" : "hold" : ["thin", "short", "unheard", "voice_off"].includes(c.job?.code) ? "thin" : "due" };
     });
     const v = await settings(true);
-    return out({ requests: list, checks, orders, pay: v, short: adminKey().length < 10, mail: await postOf() });
+    return out({ requests: list, checks, orders, pay: v, short: adminKey().length < 10, mail: await postOf(), gate: await gate(true), waits: await heldAnswers() });
+  },
+  // every answer goes past him first, or none does
+  async adminGate(b) {
+    const { error } = await SB.from("settings").upsert({ id: "gate", data: { on: b.on === true }, updated_at: new Date().toISOString() });
+    if (error) throw error;
+    return out({ gate: await gate(true) });
+  },
+  // one text of an answer that waits, as he has changed it; or a whole section, way or exercise that he takes out or puts back. Each change is saved at once
+  async adminEdit(b) {
+    const { dev, c } = await heldBy(b.id), p = b.part as Part, path = str(b.path, 40), keys = path.split(".");
+    if (!isPart(p) || !shut(c, p)) throw new Fail("late", 409);
+    const v = structuredClone(c[p]), last = keys.pop()!, at = keys.reduce((o: Any, k) => o && Object.hasOwn(o, k) ? o[k] : undefined, v);
+    if (typeof b.off === "boolean") {
+      if (!WHOLE.test(path) || typeof at?.[last] !== "object" || !at[last]) throw new Fail("form");
+      if (b.off) at[last].off = true; else delete at[last].off;
+    } else {
+      const max = TEXTS[p].find(([re]) => re.test(path))?.[1];
+      if (!max || typeof at?.[last] !== "string") throw new Fail("form");
+      const said = String(b.text ?? "").replace(/\r/g, "").trim();
+      if (said.length > max) throw new Fail("long");
+      at[last] = /\.(body|why)$/.test(path) ? said.split(/\n+/).map((x) => x.trim()).filter(Boolean).join("\n\n") : said.replace(/\s*\n\s*/g, " "); // his words stay his; only the lines are put in order
+    }
+    if (!await patch(dev, c.id, { [p]: v })) throw new Fail("late", 409);
+    return out({ text: typeof b.off === "boolean" ? null : at[last] });
+  },
+  // his yes: these parts go out, as they stand now
+  async adminLet(b) {
+    const { dev, c } = await heldBy(b.id), parts = uniq(arr(b.parts).map(String)).filter(isPart).filter((p) => shut(c, p));
+    if (!parts.length) throw new Fail("late", 409);
+    const now = await patch(dev, c.id, Object.fromEntries(parts.flatMap((p) => [[p, tidied(p, c[p])], [HOLD(p), null]])));
+    if (!now) throw new Fail("late", 409);
+    const went = await goesOut(dev, now);
+    if (!PARTS.some((p) => shut(now, p))) await tellReady(dev, now, went);
+    return out({ ok: true });
   },
   // His yes starts the work; his no goes back to them with a reason, and they may send another receipt. Once he has decided, the file goes; only its fingerprint stays, so that
   // the same picture is recognised when it comes a second time
@@ -1529,7 +1672,7 @@ const admin: Record<string, (b: Body) => Promise<Response>> = {
   // the link that goes out with an answer; and once he has sent it, the number or address goes
   async adminSend(b) {
     const o = await orderBy(b.id), c = o.device && o.case_id ? await getCase(o.device, o.case_id) : null;
-    if (o.status !== "paid" || !maySend(c) || !arr(o.parts).some((p) => c[p])) throw new Fail("order", 404);
+    if (o.status !== "paid" || !maySend(c) || !arr(o.parts).some((p) => given(c, p))) throw new Fail("order", 404);
     return out({ link: await linkOf(o) });
   },
   async adminSent(b) {

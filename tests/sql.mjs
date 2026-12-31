@@ -7,7 +7,7 @@ const M = new URL('../supabase/migrations/', import.meta.url);
 const db = new PGlite({ extensions: { pgcrypto } });
 let bad = 0; const ok = (c, l) => { console.log((c ? 'PASS ' : 'FAIL ') + l); if (!c) bad++; };
 // what Supabase brings along: its roles, pgcrypto, the list of its buckets and a stand-in for the Vault
-await db.exec(`create role anon; create role authenticated; create role service_role;
+await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
 create schema extensions; create extension pgcrypto schema extensions;
 create schema vault; create table vault.secrets (id serial, name text unique, secret text, description text);
 create view vault.decrypted_secrets as select id, name, secret as decrypted_secret from vault.secrets;
@@ -16,7 +16,7 @@ create function vault.update_secret(i int, s text) returns void language sql as 
 create schema storage; create table storage.buckets (id text primary key, name text, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;`);
-for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql', '004_want.sql', '004_want.sql', '005_orders.sql', '005_orders.sql', '006_transfer.sql', '006_transfer.sql', '007_watch.sql', '007_watch.sql', '008_mailbox.sql', '008_mailbox.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
+for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql', '004_want.sql', '004_want.sql', '005_orders.sql', '005_orders.sql', '006_transfer.sql', '006_transfer.sql', '007_watch.sql', '007_watch.sql', '008_mailbox.sql', '008_mailbox.sql', '009_gate.sql', '009_gate.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
 const q = async (s, p) => (await db.query(s, p)).rows, one = async (s, p) => Object.values((await q(s, p))[0])[0];
 ok(await one('select count(*)::int from vault.secrets') === 1, 'running it twice makes one key only');
 const a = await one('select mail_print($1)', ['x@example.com']);
@@ -87,5 +87,17 @@ ok(await kept() === null, 'mailbox: at first there is none'); await q('select ma
 ok(b1 === box1 && await kept() === box2 && await one("select count(*)::int from vault.secrets where name = 'mailbox'") === 1, 'mailbox: it is kept in the Vault, and a new one takes its place');
 await q('select mailbox_drop()'); ok(await kept() === null && await one('select count(*)::int from vault.secrets') === 1 && a === await one('select mail_print($1)', ['x@example.com']), 'mailbox: leaving it takes it away, and nothing else');
 for (const f of ['mailbox_put(text)', 'mailbox_get()', 'mailbox_drop()']) ok(!(await one(`select has_function_privilege('anon', 'public.${f}', 'execute')`)) && !(await one(`select has_function_privilege('authenticated', 'public.${f}', 'execute')`)) && await one(`select has_function_privilege('service_role', 'public.${f}', 'execute')`), 'only the server may call ' + f);
+// the answers that wait for the owner
+await q('delete from cases'); const story = (id, data) => q('insert into cases(id, device, data) values ($1,$2,$3)', [id, 'd-' + id, { id, risk: 'none', ...data }]), T0 = Date.now(), HOUR = 3600000, A = { summary: 'x' };
+await story('h1', { analysis: A, hold_analysis: T0 - 5 * HOUR, plan: A, hold_plan: T0 - 30 * HOUR }); await story('h2', { consult: A, hold_consult: T0 - 2 * HOUR, analysis: A, hold_analysis: null });
+await story('out', { analysis: A, hold_analysis: null }); await story('old', { analysis: A }); await story('fail', { analysis: null, hold_analysis: T0 }); await story('none', {});
+const held = async () => (await q('select id, device, data from held_cases()')).map(r => r.id + '/' + r.device + '/' + r.data.id).join(' ');
+ok(await held() === 'h1/d-h1/h1 h2/d-h2/h2', 'approval: the stories with an answer that waits, the oldest first; not one that is out, was never held or did not come about');
+let g = await one('select fresh_answers()'); ok(g.new === 2 && g.waiting === 2 && g.hours === 30 && typeof g.morning === 'boolean' && g.mail_broken === false && Object.keys(g).sort().join() === 'hours,mail_broken,morning,new,waiting', 'approval: how many are new, how many wait, and how long the oldest; nothing else');
+g = await one('select fresh_answers()'); ok(g.new === 0 && g.waiting === 2, 'approval: the second time nothing is new'); await q("select case_patch('h2','d-h2',$1)", [{ plan: A, hold_plan: T0 + 1000 }]); g = await one('select fresh_answers()'); ok(g.new === 1 && g.waiting === 2, 'approval: another part of the same story is news again');
+await q("select case_patch('h1','d-h1',$1)", [{ hold_analysis: null, hold_plan: null }]); await q("select case_patch('h2','d-h2',$1)", [{ hold_consult: null, hold_plan: null }]); g = await one('select fresh_answers()'); ok(await held() === '' && g.new === 0 && g.waiting === 0 && g.hours === 0, 'approval: what is out does not wait any more');
+await q("insert into settings(id, data) values ('post', '{\"bad\": 1798000000000}')"); const b2 = (await one('select fresh_answers()')).mail_broken; await q("update settings set data = '{}' where id = 'post'"); ok(b2 === true && (await one('select fresh_answers()')).mail_broken === false, 'and it says when the mailbox has stopped working');
+await q('set role service_role'); let wrote = ''; try { await story('s1', { analysis: A, hold_analysis: T0 }); await q("update cases set data = data || '{\"x\":1}' where id = 's1'"); wrote = await held(); } catch (x) { wrote = x.message; } await q('reset role'); ok(wrote === 's1/d-s1/s1', 'approval: the server can write such a story and find it' + (wrote.startsWith('s1/') ? '' : ': ' + wrote));
+for (const f of ['held_cases()', 'fresh_answers()', 'hold_first(jsonb)', 'hold_of(jsonb,text)']) ok(!(await one(`select has_function_privilege('anon', 'public.${f}', 'execute')`)) && !(await one(`select has_function_privilege('authenticated', 'public.${f}', 'execute')`)), 'nobody from outside may call ' + f);
 console.log(bad ? 'FAILED ' + bad : 'ALL PASS');
 Deno.exit(bad ? 1 : 0);

@@ -556,6 +556,83 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); two = [[l
 ok(len(two[0]) == 2 and two[0] == two[1], 'the words of danger are the same on the page and on the server')
 hook('?prices=off&newday=1'); ok(call('me', tok())['pay'] is None, 'he switches it off: it is free again'); hook('?prices=')
 
+# 12. the owner reads an answer before it goes out, while he has switched that on (31 Dec 2026)
+hook('?reset=1'); hook('?prices=&slow=300&risk=none&flags=&other=&maillogin=' + urllib.parse.quote('codes@azno.test abcd efgh ijkl mnop')); own = lambda a, **k: call(a, None, key='test-admin', **k)
+def held(t, cid, secs=25): # written, and waiting for him
+    end = time.time() + secs; c = None
+    while time.time() < end:
+        c = call('status', t, caseId=cid).get('case')
+        if c and (c.get('job') or {}).get('held'): return c
+        time.sleep(0.25)
+    return c
+def raw(cid): return next(x['data'] for x in hook()['DB']['cases'] if x['id'] == cid)
+def post(n, secs=6): # the messages since then; they go out a moment after the phone has got its answer
+    end = time.time() + secs
+    while len(hook()['MAILS']) <= n and time.time() < end: time.sleep(0.2)
+    return hook()['MAILS'][n:]
+T = tok(); ct = new_id(); body = {'id': ct, 'createdAt': 7, 'story': STORY}
+ok('gate' not in call('me', T) and own('adminList')['gate'] is False and own('adminList')['waits'] == [] and call('adminGate', None, key='nope', on=True)['error'] == 'admin', 'approval: off until he switches it on, and only he can')
+T0 = tok(); c0 = new_id(); call('start', T0, case={'id': c0, 'createdAt': 7, 'story': STORY}, parts=['analysis']); wait(T0, c0) # told before that, by somebody who knew nothing of it
+ok(own('adminGate', on=True) == {'gate': True} and call('me', T)['gate'] is True and own('adminList')['gate'] is True, 'approval: on, and every phone hears of it')
+r = call('start', T, case=body, parts=['analysis']); ok(r.get('error') == 'read' and r['http'] == 409 and not any(x['id'] == ct for x in hook()['DB']['cases']), 'approval: nothing is made, nor kept, before people have been told that he reads it')
+v = upload(T); body['voices'] = [v]; n = len(hook()['MAILS']); r = call('start', T, case=body, parts=['analysis', 'consult', 'plan'], read=True); c = held(T, ct); d = raw(ct)
+ok(c['job']['state'] == 'run' and c['job']['step'] == 'read' and c['job']['live'] and c['job']['held'] and sorted(c['job']['parts']) == ['analysis', 'consult', 'plan'] and all(d[p] for p in ('analysis', 'consult', 'plan')), 'approval: written, but for the phone it is still being made')
+said = json.dumps([r, c, call('cases', T)], ensure_ascii=False); ok(not any(x in said for x in ('دیر اومدن برات', 'soft_startup', 'hold_', '"read": true', 'حرف زدن بدونِ دعوا', 'دعواهایی')) and [x['id'] for x in call('cases', T)['cases']] == [ct] and call('cases', T)['cases'][0]['job']['held'], 'approval: nothing of the answer is on the phone, not even its name; the story is in the archive')
+m = post(n); ok([x['to'] for x in m] == ['<codes@azno.test>'] and 'منتظرِ تأیید' in m[0]['subject'] and '#admin' in m[0]['text'] and not re.search('دعوا|تحلیل|درمان', m[0]['text']), 'approval: his mailbox tells him, without a word of the story')
+W = own('adminList')['waits']; w = W[0]; ok(len(W) == 1 and w['id'] == ct and w['parts'] == ['analysis', 'plan', 'consult'] and w['story'] == STORY and HEARD in w['heard'] and len(w['audio']) == 1 and w['answer']['analysis']['summary'] == d['analysis']['summary'] and w['gist'] and 'Attached' in w['books'] and w['one'] is None and w['at'] > 1.6e12, 'approval: he sees the story, the voice, what it stands on, and the answer')
+# he changes what he wants
+E = lambda part, path, **k: own('adminEdit', id=ct, part=part, path=path, **k)
+ok(E('analysis', 'summary', text=' این رو خودم نوشتم ')['text'] == 'این رو خودم نوشتم' and E('analysis', 'sections.0.body', text='یک\nدو\n\n\nسه\r\n')['text'] == 'یک\n\nدو\n\nسه' and E('plan', 'exercises.1.steps.0', text='اول\nنفس بکش')['text'] == 'اول نفس بکش', 'approval: he changes a text; his words stay as he wrote them')
+bad = [E('analysis', 'sections.0.h', text='x'), E('analysis', 'at', text='1'), E('analysis', 'first.ev', text='x'), E('plan', 'exercises.0.tech', text='x'), E('plan', 'exercises.0.title', text='x'), E('consult', 'options.9.name', text='x'), E('analysis', '__proto__.x', text='x'), E('consult', 'question', off=True), E('nope', 'x', text='x')]
+ok([x.get('error') for x in bad] == ['form'] * 8 + ['late'] and E('consult', 'options.0.name', text='ن' * 81)['error'] == 'long' and own('adminEdit', id='nothere1', part='plan', path='x', text='x')['error'] == 'late', 'approval: only the texts of an answer can be changed, nothing else in it')
+E('analysis', 'sections.1', off=True); E('analysis', 'first', off=True); E('analysis', 'loop.1', text=''); E('plan', 'exercises.0', off=True); E('plan', 'exercises.0', off=False); E('plan', 'exercises.2', off=True); E('plan', 'exercises.1.steps.1', text=''); E('consult', 'ask.0', text='')
+ok('این رو خودم نوشتم' not in json.dumps(call('status', T, caseId=ct), ensure_ascii=False) and own('adminList')['waits'][0]['answer']['analysis']['sections'][1]['off'] is True, 'approval: what he changes is saved at once, and the phone still sees nothing')
+# one part goes out, then the rest
+r = own('adminLet', id=ct, parts=['analysis']); c = call('status', T, caseId=ct)['case']; a = c['analysis']
+ok(r == {'ok': True} and a['summary'] == 'این رو خودم نوشتم' and a['sections'][0]['body'] == 'یک\n\nدو\n\nسه' and len(a['sections']) == len(d['analysis']['sections']) - 1 and a['sections'][1]['h'] == d['analysis']['sections'][2]['h'] and 'first' not in a and len(a['loop']) == 3 and 'off' not in json.dumps(a), 'approval: his yes: it goes out as it stands now, without what he took out')
+ok(c['plan'] is None and c['consult'] is None and c['job']['held'] and sorted(c['job']['parts']) == ['consult', 'plan'] and c['dest'] == 'حرف زدن بدونِ دعوا' and own('adminList')['waits'][0]['parts'] == ['plan', 'consult'], 'approval: part by part; the others still wait')
+for i in range(1, len(d['consult']['options'])): E('consult', f'options.{i}', off=True)
+r = own('adminLet', id=ct, parts=['plan', 'consult']); ok(r.get('error') == 'bare' and call('status', T, caseId=ct)['case']['job']['held'], 'approval: one way alone is no choice: something has to be left'); E('consult', 'options.1', off=False)
+r = own('adminLet', id=ct, parts=['plan', 'consult']); c = call('status', T, caseId=ct)['case']; x = c['plan']['exercises']
+ok(r == {'ok': True} and c['job']['state'] == 'done' and 'held' not in c['job'] and not c['job']['live'] and [e['tech'] for e in x] == ['soft_startup', 'time_out', 'if_then'] and [e['id'] for e in x] == ['e0', 'e1', 'e3'] and x[1]['steps'][0] == 'اول نفس بکش' and len(x[1]['steps']) == len(d['plan']['exercises'][1]['steps']) - 1 and len(c['consult']['options']) == 2 and len(c['consult']['ask']) == len(d['consult']['ask']) - 1, 'approval: the rest is out, too')
+ok(own('adminLet', id=ct, parts=['plan'])['error'] == 'late' and E('plan', 'exercises.0.freq', text='x')['error'] == 'late' and own('adminList')['waits'] == [] and raw(ct)['hold_plan'] is None, 'approval: what is out is out; a second tap does nothing')
+ok(call('logAdd', T, caseId=ct, exId='e3', text='انجام شد')['case']['logs']['e3'] and call('pairCreate', T, caseId=ct)['case']['pair']['code'], 'approval: from then on everything works as always')
+U = tok(); cu = new_id(); call('start', U, case={'id': cu, 'createdAt': 7, 'story': STORY}, parts=['analysis', 'consult'], read=True); u = held(U, cu); k = len(raw(cu)['analysis']['sections']) - 1
+own('adminEdit', id=cu, part='analysis', path=f'sections.{k}.body', text=''); own('adminEdit', id=cu, part='consult', path='step', text=''); own('adminLet', id=cu, parts=['analysis', 'consult']); u = call('status', U, caseId=cu)['case']; ok('first' not in u['analysis'] and 'first' not in u['consult'] and len(u['analysis']['sections']) == k and u['consult']['step'] == '', 'approval: without the step the number about it goes, too')
+# danger waits for nobody
+for how, flag in (('risk', 'high'), ('flags', 'violence')):
+    hook(f'?{how}={flag}'); D = tok(); cd = new_id(); call('start', D, case={'id': cd, 'createdAt': 7, 'story': STORY}, parts=['analysis'], read=True); c = wait(D, cd); hook('?risk=none&flags=')
+    ok(c['analysis'] and c['job']['state'] == 'done' and own('adminList')['waits'] == [] and raw(cd)['hold_analysis'] is None, 'approval: in danger nothing waits: ' + flag)
+D = tok(); cd = new_id(); r = call('start', D, case={'id': cd, 'createdAt': 7, 'story': 'دیگه نمی‌خوام زنده باشم. همه‌چیز سخت شده.'}, parts=['analysis']); ok(not r.get('error') and wait(D, cd)['analysis'], 'approval: with clear words of danger not even the question comes first')
+# a story from before; and off again
+r = call('start', T0, case={'id': c0}, parts=['plan']); ok(r['error'] == 'read' and call('status', T0, caseId=c0)['case']['analysis'], 'approval: a story from before that keeps its answer, and is asked about before he reads it')
+call('start', T0, case={'id': c0}, parts=['plan'], read=True); c = held(T0, c0); ok(c['analysis'] and c['plan'] is None and c['job']['parts'] == ['plan'] and c['title'] and own('adminList')['waits'][0]['parts'] == ['plan'], 'approval: only the new part waits')
+ok(own('adminGate', on=False) == {'gate': False} and 'gate' not in call('me', T0) and call('status', T0, caseId=c0)['case']['job']['held'] and len(own('adminList')['waits']) == 1, 'approval: switched off, what waits still waits for him')
+F = tok(); cf = new_id(); call('start', F, case={'id': cf, 'createdAt': 7, 'story': STORY}, parts=['analysis'], read=True); ok(wait(F, cf)['analysis'], 'approval: and everything new goes out by itself')
+own('adminLet', id=c0, parts=['plan']); ok(call('status', T0, caseId=c0)['case']['plan'], 'approval: his yes still works then')
+# somebody who told it before the switch, and whose answer broke off, was never told that he reads it
+if mode == 'bg':
+    hook('?claude=fail'); G = tok(); cg = new_id(); call('start', G, case={'id': cg, 'createdAt': 7, 'story': STORY}, parts=['analysis']); wait(G, cg); hook('?claude=ok&gate=1&age=700000'); call('status', G, caseId=cg); c = wait(G, cg); ok(c['analysis'] and own('adminList')['waits'] == [], 'approval: an older story that is made once more goes out unread')
+    # the platform stops the run after the text was written and before it could be said
+    G = tok(); cg = new_id(); call('start', G, case={'id': cg, 'createdAt': 7, 'story': STORY}, parts=['analysis'], read=True); held(G, cg); hook('?cut=' + cg); hook('?age=400000'); c = call('status', G, caseId=cg)['case']; ok(c['job']['held'] and c['analysis'] is None and own('adminList')['waits'][0]['id'] == cg, 'approval: a run that was stopped in the middle: the answer waits all the same'); own('adminLet', id=cg, parts=['analysis'])
+hook('?gate=1')
+# by e-mail: whoever ties the story to an address while it waits hears when it is there, once, and the address goes
+P = tok(); cp = new_id(); call('start', P, case={'id': cp, 'createdAt': 7, 'story': STORY}, parts=['analysis'], read=True); held(P, cp); r = call('mailOpen', P, mail='mina@example.com', code=ask(P, 'mina@example.com')); st = hook()
+ok(r == {'ok': True, 'fresh': True, 'told': True} and raw(cp)['tell'] == 'mina@example.com' and json.dumps(st['DB']).count('mina@example.com') == 1 and 'mina@' not in json.dumps(call('cases', P)) and call('status', P, caseId=cp)['case']['job']['held'], 'approval: the address is kept with the story that waits, and nowhere else')
+n = len(st['MAILS']); own('adminLet', id=cp, parts=['analysis']); m = post(n); ok([x['to'] for x in m] == ['<mina@example.com>'] and m[0]['subject'] == 'جوابت آماده‌ست' and 'http://localhost:8080/#path' in m[0]['text'] and not re.search('روان|درمان|تحلیل', m[0]['text']) and 'mina@example.com' not in json.dumps(hook()['DB']) and call('status', P, caseId=cp)['case']['analysis'], 'approval: his yes: they hear of it, and the address is gone')
+hook('?codeage=60000'); P2 = tok(); cp = new_id(); call('start', P2, case={'id': cp, 'createdAt': 7, 'story': STORY}, parts=['analysis'], read=True); held(P2, cp); call('mailOpen', P2, mail='mina@example.com', code=ask(P2, 'mina@example.com')); a = raw(cp)['tell']; call('mailPart', P2); ok(a and raw(cp)['tell'] is None, 'approval: leaving the address takes it out of the story'); own('adminLet', id=cp, parts=['analysis'])
+# two people: the joint result waits too, and nobody else can use the link meanwhile
+A1, B1, X1 = tok(), tok(), tok(); ca = new_id(); call('start', A1, case={'id': ca, 'createdAt': 7, 'story': STORY}, parts=['analysis'], read=True); held(A1, ca); early = call('pairCreate', A1, caseId=ca).get('error'); own('adminLet', id=ca, parts=['analysis']); code = call('pairCreate', A1, caseId=ca)['case']['pair']['code']
+cb = new_id(); call('start', B1, case={'id': cb, 'createdAt': 8, 'story': STORY + ' من هم خسته بودم.'}, parts=['analysis'], pairCode=code, read=True); c = held(B1, cb); time.sleep(0.4); w = own('adminList')['waits'][0]
+ok(early == 'case' and c['job']['held'] and call('pairCheck', A1)['ready'] == [] and call('pairJoin', X1, code=code)['error'] == 'used' and call('start', X1, case={'id': new_id(), 'createdAt': 9, 'story': STORY}, parts=['analysis'], pairCode=code, read=True)['error'] == 'pair' and w['couple'] and w['one']['story'] == STORY, 'approval: a joint result waits for both, he sees both sides, and the link is taken')
+own('adminLet', id=cb, parts=['analysis']); r = call('pairImport', A1, caseId=ca); ok(call('status', B1, caseId=cb)['case']['analysis'] and r['case']['analysis'] and r['case']['couple'] and own('adminList')['waits'] == [], 'approval: his yes opens it for both')
+A2 = tok(); ca = new_id(); hook('?gate='); call('start', A2, case={'id': ca, 'createdAt': 7, 'story': STORY}, parts=['analysis']); wait(A2, ca); code = call('pairCreate', A2, caseId=ca)['case']['pair']['code']; hook('?gate=1'); cb = new_id(); call('start', B1, case={'id': cb, 'createdAt': 8, 'story': STORY}, parts=['analysis'], pairCode=code, read=True); held(B1, cb); w = own('adminList')['waits'][0]; ok(w['one'] == {'closed': True} and STORY not in json.dumps(w['one'], ensure_ascii=False), 'approval: what the first one told before the switch is not shown to him'); own('adminLet', id=cb, parts=['analysis'])
+# with payment
+hook('?prices=on'); K = tok(); ck = new_id(); kb = {'id': ck, 'createdAt': 7, 'story': STORY}; e1 = call('order', K, case=kb, parts=['analysis'], region='ir', seen=111000).get('error'); bl = call('order', K, case=kb, parts=['analysis'], region='ir', seen=111000, read=True)['bill']; receipt(K, bl['id'], PNG, contact='sara@example.org'); n = len(hook()['MAILS']); own('adminPay', id=bl['id'], ok=True); held(K, ck); o = own('adminList')['orders'][0]
+ok(e1 == 'read' and o['state'] == 'hold' and own('adminSend', id=bl['id'])['error'] == 'order' and not any('sara@' in x['to'] for x in hook()['MAILS']), 'approval: paid for, and still nothing goes out before his yes to the answer')
+own('adminLet', id=ck, parts=['analysis']); m = [x for x in post(n + 1) if 'sara@' in x['to']]; ok(len(m) == 1 and '#AZ-' in m[0]['text'] and own('adminList')['orders'][0]['state'] == 'done', 'approval: then the link goes to them by itself')
+hook('?prices=&gate='); hook('?reset=1&slow=500')
+
 # 10. model and parameter fallbacks (last: they change what this server instance remembers)
 time.sleep(4); hook('?model404=1'); F = tok(); cid8 = new_id()
 call('start', F, case={'id': cid8, 'story': STORY}, parts=['analysis']); c8 = wait(F, cid8)

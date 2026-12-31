@@ -88,7 +88,7 @@ with sync_playwright() as p:
     A.click('#bigMic'); A.wait_for_selector('#consent:not([hidden])')
     consent = A.inner_text('#consent')
     ok('۱۸ سال' in consent, 'consent names the 18+ rule')
-    ok('سرویس‌های هوش مصنوعی پردازش میشه' in consent and 'جای درمانگر رو نمی‌گیره' in consent and A.locator('#consent li').count() == 7 and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that AI processes what they say, without naming the services')
+    ok('سرویس‌های هوش مصنوعی پردازش میشه' in consent and 'جای درمانگر رو نمی‌گیره' in consent and A.locator('#consent li:visible').count() == 7 and A.is_hidden('#consentRead') and not re.search('ElevenLabs|Claude|اروپا', consent) and 'آقای فروغمند' in consent, 'consent says that AI processes what they say, without naming the services')
     A.click('#consentYes')
     A.wait_for_selector('#recBar:not([hidden]):not(.up)', timeout=8000); A.wait_for_timeout(2200)
     ok(A.evaluate("document.querySelector('#bigMic').getBoundingClientRect().bottom + 40 < document.querySelector('#recBar > div').getBoundingClientRect().top"), 'while someone speaks, the whole pupil is to be seen'); shot(A, 'M0-speaking'); A.click('#recDone')
@@ -560,6 +560,44 @@ with sync_playwright() as p:
     for c in (ctxX, ctxY, ctxZ, ctxT, ctxU, ctxH): c.close()
     hook('?slow=900')
 
+    # ---- Y: Mr. Foroughmand reads an answer before it goes out, while he has switched that on (31 Dec 2026)
+    def look(p): # what the page does by itself now and then, or when somebody comes back to it
+        p.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    KEEPS = 'JSON.stringify(localStorage)'; hook('?slow=700&newday=1&gate=&codeage=900001&maillogin=' + urllib.parse.quote('codes@azno.test abcd efgh ijkl mnop')); base = len(hook()['DB']['cases'])
+    ctxX, X = new_page(browser, 'X2'); X.goto(BASE + '#admin'); X.reload(); X.wait_for_selector('#adminForm:not([hidden])'); X.fill('#adminKey', 'test-admin'); X.click('#adminForm .btn'); X.wait_for_selector('#gateOn', timeout=10000)
+    ok(not X.is_checked('#gateOn') and 'خاموشه' in X.inner_text('#gateSet') and X.inner_text('#waitList') == '', 'approval, his page: off until he switches it on')
+    ctxV, V = new_page(browser, 'V2'); X.click('#gateSet .sw'); X.wait_for_selector('#toast:has-text("روشن شد")'); ok(X.is_checked('#gateOn') and 'الان جوابی منتظرِ تأییدت نیست' in X.inner_text('#waitList') and [x['data'] for x in hook()['DB']['settings'] if x['id'] == 'gate'] == [{'on': True}], 'approval, his page: one tap, and it is on')
+    tell(V); V.fill('#story', STORY_C); V.click('#s1next'); a = V.is_hidden('#consentRead'); V.click('#consentYes'); V.click('[data-pick="analysis"]'); V.click('#s2next'); V.wait_for_selector('#consent:not([hidden])'); V.wait_for_timeout(300)
+    ok(a and V.is_visible('#consentRead') and 'آقای فروغمند حرفات و جوابت رو می‌خونه' in V.inner_text('#consentRead') and len(hook()['DB']['cases']) == base, 'approval: a page that was open before learns it now: people read that he reads it before anything goes to him'); shot(V, 'M20c-sheet')
+    ok(V.evaluate("(() => { const b = document.querySelector('#consentNo').getBoundingClientRect(); return b.bottom <= innerHeight && b.top > 0; })()"), 'and the buttons of the sheet are in sight, however long it is')
+    V.click('#consentYes'); V.wait_for_selector('#busyTitle:has-text("جوابت پیشِ آقای فروغمنده")', timeout=30000); t = V.inner_text('#busy'); shot(V, 'M20d-with-him')
+    ok('آقای فروغمند جوابت رو می‌خونه' in t and 'تا یکی دو روز' in t and 'با ایمیل خبرت کنیم؟' in t and names(V.locator('#busySteps li.on')) == ['آقای فروغمند جوابت رو می‌خونه'], 'approval: written; the waiting page says where the answer is'); ok('دیر اومدن براتون' not in V.evaluate(KEEPS) and 'دیر اومدن براتون' in json.dumps(hook()['DB'], ensure_ascii=False), 'approval: and the phone does not have it')
+    V.reload(); V.wait_for_selector('#busyTitle:has-text("جوابت پیشِ آقای فروغمنده")', timeout=10000); V.click('#busyStop'); V.wait_for_selector('#v-home:not([hidden])'); ok('جوابت پیشِ آقای فروغمنده' in V.inner_text('#homeExtra') and V.input_value('#story') == '' and V.inner_text('#toTell') == 'روایتت رو بگو', 'approval: whoever leaves it finds it on the first page; the story is off the table')
+    asks(V, STORY_B, 'consult'); V.wait_for_selector('#busyTitle:has-text("جوابت پیشِ آقای فروغمنده")', timeout=30000); ok(V.is_hidden('#consent') and len(hook()['DB']['cases']) == base + 2, 'approval: another story can be told meanwhile, and nobody is asked twice'); V.click('#busyStop'); ok(V.locator('#homeExtra .lrow').count() == 2, 'both wait on the first page')
+    V.click('[data-tab=archive]'); ok(V.locator('#v-archive .ar').count() == 2 and 'داره آماده میشه' in V.inner_text('#v-archive') and names(V.locator('#v-archive .ar .lt >> nth=0'))[0].startswith('روایتِ تو'), 'approval: in the archive they have no name yet')
+    # he reads, changes and lets go
+    X.click('#adminReload'); X.wait_for_function("document.querySelectorAll('#waitList .rev').length === 2", timeout=10000); r = X.evaluate("['#waitList', '#reqList'].map(s => document.querySelector(s).getBoundingClientRect().top)"); X.click('#waitList [data-rev] >> nth=0'); X.wait_for_selector('#waitList .revb'); t = X.inner_text('#waitList .revb'); shot(X, 'M20e-review', True)
+    ok(r[0] < r[1] and STORY_C in t and 'برداشتِ کلی و کتاب‌ها' in t and X.input_value('#waitList [data-ed="analysis|summary"]').startswith('دیر اومدن براتون') and X.evaluate("[...document.querySelectorAll('#waitList textarea')].every(t => t.scrollHeight <= t.clientHeight + 4)"), 'approval, his page: the oldest first; the story, what it stands on, and the whole answer to read')
+    c1 = hook()['DB']['cases'][base]['id']; now = lambda: next(x['data'] for x in hook()['DB']['cases'] if x['id'] == c1)
+    X.fill('#waitList [data-ed="analysis|summary"]', 'این جمله رو خودم نوشتم.'); X.wait_for_timeout(1900); ok(now()['analysis']['summary'] == 'این جمله رو خودم نوشتم.', 'approval, his page: a change is saved by itself')
+    n = X.locator('#waitList .bit').count(); cut = X.inner_text('#waitList .bit:has([data-cut="analysis|sections.1"]) h4'); X.click('[data-cut="analysis|sections.1"]'); X.wait_for_selector('#waitList .bit.off'); X.click('[data-cut="analysis|first"]'); X.wait_for_function("document.querySelectorAll('#waitList .bit.off').length === 2"); X.click('[data-cut="analysis|first"]'); X.wait_for_function("document.querySelectorAll('#waitList .bit.off').length === 1")
+    X.fill('#waitList [data-ed="analysis|seek"]', ''); X.click('#waitList [data-let]'); X.wait_for_selector('#toast:has-text("یه بارِ دیگه بزن")', timeout=8000); ok(n >= 4 and now()['analysis']['sections'][1].get('off') and now()['analysis']['seek'] == '' and 'hold_analysis' in now() and now()['hold_analysis'], 'approval, his page: one tap is no yes yet, and what he wrote last is saved')
+    look(V); V.wait_for_timeout(700); ok('این جمله رو خودم' not in V.evaluate(KEEPS), 'approval: until then the phone sees nothing of it')
+    X.click('#waitList [data-let]'); X.wait_for_function("document.querySelectorAll('#waitList .rev').length === 1", timeout=10000); ok(now()['hold_analysis'] is None, 'approval, his page: his yes: it goes out, and off his list')
+    V.click('.brand'); V.wait_for_timeout(400); V.reload(); V.wait_for_selector('#homeExtra :text("جوابت آماده‌ست")', timeout=15000); ok('جوابت پیشِ آقای فروغمنده' in V.inner_text('#homeExtra'), 'approval: the first page says that one is there, and the other still with him'); V.click('#homeExtra .lrow:has-text("جوابت آماده‌ست")'); V.wait_for_selector('#v-analysis:not([hidden]) .sec'); t = V.inner_text('#v-analysis'); shot(V, 'M20f-answer', True)
+    ok('این جمله رو خودم نوشتم.' in t and cut not in t and 'کِی بهتره با درمانگر' not in t and '٪' in t, 'approval: they read what he let go, as he left it')
+    # a page that is still open on the waiting page goes on by itself; whoever left an address hears of it
+    ctxW, W = new_page(browser, 'W2'); W.wait_for_timeout(300); tell(W); W.fill('#story', STORY_C); W.click('#s1next'); ok(W.is_visible('#consentRead'), 'approval: from then on the sheet says it before anything is told'); W.click('#consentYes'); W.click('[data-pick="plan"]'); W.click('#s2next'); W.wait_for_selector('#busyTitle:has-text("جوابت پیشِ آقای فروغمنده")', timeout=30000)
+    W.click('#busyMail .btn'); t = W.inner_text('#v-mail'); ok('به همین ایمیل خبر میدیم' in t and 'خبرِ آماده شدنِ جوابت' in t, 'approval: the page with the address says what it is kept for'); W.fill('#mailIn', 'nora.test@example.com'); W.click('#mailGo'); W.wait_for_selector('#codeMail:not([hidden])', timeout=8000); W.locator('#codeNum').press_sequentially(code()); W.wait_for_selector('#busy:not([hidden])', timeout=10000); W.wait_for_selector('#toast:has-text("به همین ایمیل خبر میدیم")')
+    ok('جوابت پیشِ آقای فروغمنده' in W.inner_text('#busy') and W.is_hidden('#busyMail') and json.dumps(hook()['DB']).count('nora.test') == 1, 'approval: tied while it waits, and back on the waiting page'); n = len(hook()['MAILS'])
+    X.click('#adminReload'); X.wait_for_function("document.querySelectorAll('#waitList .rev').length === 2", timeout=10000); X.click('#waitList [data-rev] >> nth=1'); X.wait_for_selector('#waitList .revb'); X.click('#waitList [data-let]'); X.wait_for_selector('#toast:has-text("یه بارِ دیگه بزن")', timeout=8000); X.click('#waitList [data-let]'); X.wait_for_function("document.querySelectorAll('#waitList .rev').length === 1", timeout=10000)
+    look(W); W.wait_for_selector('#v-plan:not([hidden]) .xc', timeout=20000); ok(W.is_hidden('#busy'), 'approval: the open page goes on by itself'); m = hook()['MAILS'][n:]; link = re.search(r'http://localhost:8080/#path', m[0]['text']); ok([x['to'] for x in m] == ['<nora.test@example.com>'] and link and 'nora.test' not in json.dumps(hook()['DB']), 'approval: they get one message with a link, and their address is gone')
+    W.goto(link.group(0)); W.wait_for_selector('#v-archive:not([hidden]) .ar', timeout=10000); W.wait_for_timeout(500); W3 = ctxW.new_page(); W3.goto(link.group(0)); W3.wait_for_selector('#v-archive:not([hidden]) .ar', timeout=10000); a = W.url == W3.url == BASE; ctxS, S1 = new_page(browser, 'S2'); S1.close(); S2 = ctxS.new_page(); S2.goto(BASE + '#path'); S2.wait_for_selector('#v-mail:not([hidden])', timeout=10000); ok(a and S2.inner_text('#mailT') == 'مسیرت رو باز کن' and S2.url == BASE, 'the link leads to the archive where it is open, and anywhere else to the page where it is opened')
+    X.click('#gateSet .sw'); X.wait_for_selector('#toast:has-text("خاموش شد")'); ok(X.locator('#waitList .rev').count() == 1 and not X.is_checked('#gateOn'), 'approval, his page: off again; what waits stays there for him')
+    S2.click('.brand'); S2.wait_for_timeout(400); S2.reload(); S2.wait_for_load_state('networkidle'); tell(S2); S2.fill('#story', STORY_C); S2.click('#s1next'); a = S2.is_hidden('#consentRead'); S2.click('#consentYes'); S2.click('[data-pick="analysis"]'); S2.click('#s2next'); S2.wait_for_selector('#v-analysis:not([hidden]) .sec', timeout=30000); ok(a, 'approval: switched off, nothing of it is to be seen, and answers go out by themselves')
+    for c in (ctxX, ctxV, ctxW, ctxS): c.close()
+    hook('?gate=&slow=900')
+
     # ---- payment: a card number inside Iran, PayPal everywhere else; people send a receipt, and only the owner's yes starts the work (his wish, 28 Dec 2026)
     from PIL import Image, ImageDraw
     import io, tempfile
@@ -590,6 +628,7 @@ with sync_playwright() as p:
     def yes(a, tag): # a yes needs two taps, so that nobody says it by mistake
         b = a.locator('.fresh', has_text=tag).locator('[data-pay-yes]'); b.click(); b.click()
     ORDER = lambda i=-1: hook()['DB']['orders'][i]
+    SETS = lambda: next((x['data'] for x in hook()['DB']['settings'] if x['id'] == 'pay'), None) # what he has filled in
     TAG = lambda i=-1: ORDER(i)['id'].replace('-', '')[:8].upper()
     PRICES = lambda p: p.locator('#v-choose [data-cost]').all_inner_texts()
     KEPT = "k => Object.keys(localStorage).some(x => localStorage.getItem(x).includes(k))"
@@ -600,10 +639,10 @@ with sync_playwright() as p:
     def fill(**v):
         for k, x in v.items(): OW.fill('[data-set="' + k.replace('__', '.') + '"]', x)
     fill(card='۱۲۳۴ ۵۶۷۸ ۱۲۳۴ ۵۶۷۱', name='آزمایشِ آزمایشی', link='aznotest', eta='چند ساعت', ir__analysis='۱۱۱۰۰۰', ir__consult='222,000', ir__plan='۳۳۳٬۰۰۰', ir__all='۶۶۶۰۰۰', world__analysis='۱۱', world__consult='22', world__plan='۳۳٫۵')
-    OW.click('.sw'); OW.click('#setGo'); OW.wait_for_selector('.set .bad'); shot(OW, 'M19-admin-wrong', True)
-    ok(OW.evaluate("[...document.querySelectorAll('.set .bad')].map(e => e.dataset.set).join()") == 'card,link,ir.all' and not hook()['DB']['settings'] and 'ذخیره نشد' in OW.inner_text('#setMsg') and OW.input_value('[data-set="name"]') == 'آزمایشِ آزمایشی', 'a digit that is wrong, a link that is none, and «all three» that is not cheaper: red, and nothing is saved')
-    fill(card='1234 5678 1234 5670', link='paypal.me/aznotest', ir__all='۵۵۵۰۰۰'); OW.click('#setGo'); OW.wait_for_selector('#setMsg:has-text("هنوز روشن نمیشه")'); ok('هر سه با هم (یورو)' in OW.inner_text('#setMsg') and not hook()['DB']['settings'][0]['data']['on'] and not OW.is_checked('#setOn'), 'one price is missing: saved, but not switched on, and it says which one')
-    fill(world__all='۵۵'); OW.click('.sw'); OW.click('#setGo'); OW.wait_for_selector('#setMsg:has-text("پرداخت روشنه")'); d = hook()['DB']['settings'][0]['data']
+    OW.click('#setForm .sw'); OW.click('#setGo'); OW.wait_for_selector('.set .bad'); shot(OW, 'M19-admin-wrong', True)
+    ok(OW.evaluate("[...document.querySelectorAll('.set .bad')].map(e => e.dataset.set).join()") == 'card,link,ir.all' and not SETS() and 'ذخیره نشد' in OW.inner_text('#setMsg') and OW.input_value('[data-set="name"]') == 'آزمایشِ آزمایشی', 'a digit that is wrong, a link that is none, and «all three» that is not cheaper: red, and nothing is saved')
+    fill(card='1234 5678 1234 5670', link='paypal.me/aznotest', ir__all='۵۵۵۰۰۰'); OW.click('#setGo'); OW.wait_for_selector('#setMsg:has-text("هنوز روشن نمیشه")'); ok('هر سه با هم (یورو)' in OW.inner_text('#setMsg') and not SETS()['on'] and not OW.is_checked('#setOn'), 'one price is missing: saved, but not switched on, and it says which one')
+    fill(world__all='۵۵'); OW.click('#setForm .sw'); OW.click('#setGo'); OW.wait_for_selector('#setMsg:has-text("پرداخت روشنه")'); d = SETS()
     ok(d['on'] and d['card'] == '1234567812345670' and d['link'] == 'https://paypal.me/aznotest' and d['world'] == {'analysis': 1100, 'consult': 2200, 'plan': 3350, 'all': 5500} and OW.input_value('[data-set="card"]') == '۱۲۳۴ ۵۶۷۸ ۱۲۳۴ ۵۶۷۰' and 'روشنه' in OW.inner_text('#paySet .hint'), 'everything there: payment is on')
 
     # the prices
@@ -687,7 +726,7 @@ with sync_playwright() as p:
     # what is erased, and what stays; and off again
     K.click('.brand'); told(K, STORY_C, 'plan'); K.click('#s2next'); slip(K); send(K); o = ORDER()['id']; K.click('[data-tab=archive]'); K.click('#v-archive [data-wipe]'); t = K.inner_text('#wipeSheet'); ok('کِی و چقدر پرداخت شده' in t and 'هنوز داره چک میشه' in t, 'erasing says what stays, and that a payment is still being looked at'); K.click('#wipeYes'); K.wait_for_selector('#toast:has-text("پاک شد")', timeout=10000)
     d = [x for x in hook()['DB']['orders'] if x['id'] == o][0]; ok(not hook()['proofs'] and not d['device'] and not d['case_id'] and not d['contact'] and K.evaluate("['binesh-bills','binesh-receipts'].every(k => !JSON.parse(localStorage.getItem(k) || '[]').length)"), 'gone: the story, the receipt, and who it was'); fresh(OW, 1); ok('همه‌چیز رو پاک کرده' in OW.inner_text('.fresh') and OW.locator('.fresh [data-pay-yes]').count() == 0, 'his page says so'); OW.click('[data-pay-gone]'); OW.wait_for_selector('.fresh', state='detached')
-    OW.click('.sw'); OW.click('#setGo'); OW.wait_for_selector('#setMsg:has-text("پرداخت خاموشه")'); told(K, STORY_C, 'analysis'); K.reload(); K.wait_for_load_state('networkidle'); K.wait_for_timeout(400); ok(PRICES(K) == ['', '', ''], 'he switches it off: everything is free again')
+    OW.click('#setForm .sw'); OW.click('#setGo'); OW.wait_for_selector('#setMsg:has-text("پرداخت خاموشه")'); told(K, STORY_C, 'analysis'); K.reload(); K.wait_for_load_state('networkidle'); K.wait_for_timeout(400); ok(PRICES(K) == ['', '', ''], 'he switches it off: everything is free again')
     hook('?prices=')
     browser.close()
 

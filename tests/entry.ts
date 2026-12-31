@@ -118,12 +118,14 @@ Deno.serve({ port: 8001 }, (req) => {
   if (u.searchParams.get("codeage")) for (const c of DB.codes) c.expires -= +u.searchParams.get("codeage")!; // time goes by for the codes
   if (u.searchParams.get("age")) for (const c of DB.cases) if (c.data.job) c.data.job.t -= +u.searchParams.get("age")!;
   if (u.searchParams.has("prices")) { // on: everything is filled in on the owner's page and switched on, so that people have to pay. "off" = filled in, but not switched on
-    const on = u.searchParams.get("prices")!; DB.settings.length = 0;
+    const on = u.searchParams.get("prices")!; DB.settings = DB.settings.filter((x) => x.id !== "pay");
     if (on) DB.settings.push({ id: "pay", data: { on: on !== "off", card: "1234567812345670", name: "آزمایشِ آزمایشی", link: "https://paypal.me/aznotest", eta: "چند ساعت", ir: { analysis: on === "dear" ? 121_000 : 111_000, consult: 222_000, plan: 333_000, all: 555_000 }, world: { analysis: 1100, consult: 2200, plan: 3350, all: 5500 } } });
   }
   if (u.searchParams.get("openage")) for (const o of DB.orders) if (o.open_at) o.open_at = new Date(Date.parse(o.open_at) - +u.searchParams.get("openage")!).toISOString();
   if (u.searchParams.get("orderage")) for (const o of DB.orders) o.created_at = new Date(Date.parse(o.created_at) - +u.searchParams.get("orderage")!).toISOString();
   if (u.searchParams.get("dead")) for (const c of DB.cases) if (c.id === u.searchParams.get("dead")) { c.data.analysis = c.data.plan = c.data.consult = null; Object.assign(c.data.job, { state: "run", step: "write" }); } // the platform stopped the run in the middle
+  if (u.searchParams.has("gate")) { DB.settings = DB.settings.filter((x) => x.id !== "gate"); if (u.searchParams.get("gate")) DB.settings.push({ id: "gate", data: { on: true } }); } // the owner reads every answer first
+  if (u.searchParams.get("cut")) for (const c of DB.cases) if (c.id === u.searchParams.get("cut")) Object.assign(c.data.job, { state: "run", step: "write" }); // written, but the run was stopped before it could say so
   if (u.searchParams.get("nojob")) for (const c of DB.cases) if (c.id === u.searchParams.get("nojob")) c.data.job = null; // accepted, but it broke off before the work began
   if (u.searchParams.get("caseage")) for (const c of DB.cases) c.data.createdAt -= +u.searchParams.get("caseage")!;
   if (u.searchParams.get("fullday")) { DB.usage = DB.usage.filter((x) => x.k !== "ai:all"); DB.usage.push({ k: "ai:all", day: new Date().toISOString().slice(0, 10), n: 100_000 }); }

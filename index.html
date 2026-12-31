@@ -387,7 +387,11 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 .attach button{flex:none;background:none;border:0;padding:8px 0;color:var(--mute);font:500 13.5px/1 var(--f);text-decoration:underline;text-underline-offset:6px}
 .req{padding:24px 0;display:grid;gap:8px;border-top:1px solid var(--hair)}.req h3{font:600 19px/1.7 var(--fh);color:var(--ink)}.req .k{color:var(--mute);font-size:13.5px}
 .req .txt{white-space:pre-wrap;color:var(--soft);font-size:15px;line-height:2}.req audio{display:block;width:100%;height:44px;margin-top:6px}
-.adbar{display:flex;align-items:center;justify-content:space-between;gap:16px}#adminBox:not([hidden]){display:flex;flex-direction:column}.adbar{order:-2}#mailSet.now{order:-1}
+.adbar{display:flex;align-items:center;justify-content:space-between;gap:16px}#adminBox:not([hidden]){display:flex;flex-direction:column}.adbar{order:-3}#waitList{order:-2}#mailSet.now{order:-1}
+/* an answer that waits for his yes: it reads like a text, and every paragraph can be changed where it stands */
+.rev{border-top:1px solid var(--hair)}.rev>.lrow{border:0}.rev>.lrow svg{transition:transform .25s}.rev>[aria-expanded=true] svg{transform:rotate(-90deg)}.revb{padding:4px 0 34px}.revb h3{font:600 20px/1.7 var(--fh);color:var(--ink);margin:30px 0 6px}.revb h4{font:600 16.5px/1.8 var(--fh);color:var(--ink);margin:20px 0 2px}.revb .txt{white-space:pre-wrap;color:var(--soft);font-size:15px;line-height:2}.revb audio{display:block;width:100%;height:44px;margin-top:8px}
+.ed{display:block;margin-top:8px}.ed small{display:block;font:400 13px/1.8 var(--f);color:var(--mute)}.ed textarea{display:block;width:calc(100% + 24px);margin:0 -12px;padding:6px 12px;border:0;border-radius:14px;background:none;color:var(--text);font:400 15.5px/2 var(--f);resize:none;overflow:hidden;transition:background .2s}.ed textarea:focus{outline:0;background:rgba(111,158,170,.14)}.ed.bad textarea{background:rgba(165,67,58,.1)}
+.bit{border-inline-start:2px solid var(--hair2);padding-inline-start:16px;margin-top:16px}.bit>h4{margin-top:0}.bit.off>:not(.linkish){opacity:.32;pointer-events:none}.bit .linkish{font-size:13.5px;margin-top:4px}.revb>.btn{margin-top:30px}
 .tags{display:flex;flex-wrap:wrap;gap:6px 14px}.tag{font:500 13.5px/1.8 var(--f);color:var(--mute)}.tag.hot{background:#A5433A;color:#fff;border-radius:999px;padding:1px 12px}
 .heard summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
 #adminBox h2.cap{margin:54px 0 8px}#adminBox h2.cap:first-of-type{margin-top:26px}.fresh{display:grid;grid-template-columns:104px 1fr;gap:0 18px;padding:22px 0;border-top:1px solid var(--hair)}.fresh .see{grid-row:1/4;width:104px;height:140px;border-radius:16px;overflow:hidden;background:var(--fill);display:grid;place-items:center;color:var(--deep);font:500 14px/1.7 var(--f);text-align:center;text-decoration:none}.fresh .see img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
@@ -427,6 +431,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 .dlg h2{font:700 26px/1.7 var(--fh)}
 .dlg ul{margin:10px 0 0;padding:0;list-style:none;border-top:1px solid var(--hair)}.dlg li{padding:8px 0;border-bottom:1px solid var(--hair);color:var(--soft);font-size:14.5px;line-height:1.95}
 .dlg p{color:var(--soft);line-height:2;margin-top:10px}.acts2{display:grid;gap:10px;margin-top:20px}
+#consent .acts2{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:0 calc(-1 * var(--gut)) calc(-20px - env(safe-area-inset-bottom));padding:24px var(--gut) calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,245,240,0),var(--paper) 22px)}#consent .acts2[hidden]{display:none}#consent .acts2::before{content:"";position:absolute;inset:-46px 0 auto;height:46px;pointer-events:none;background:linear-gradient(180deg,rgba(247,245,240,0),var(--paper));opacity:0;transition:opacity .25s}#consent .more .acts2::before{opacity:1}
 
 /* ---------- short phones: the microphone and the first line to write on, or all four choices and the button, on one screen ---------- */
 @media (max-height:730px) and (max-width:759px){
@@ -594,7 +599,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div><label for="mailIn">ایمیلت</label><input class="field ltr" id="mailIn" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="name@example.com"></div>
       <div><div class="msg" id="mailMsg" role="status" style="margin:0 0 14px"></div>
       <button class="btn" type="submit" id="mailGo">کد رو بفرست</button></div>
-      <p class="hint">هر کی به این ایمیل دسترسی داشته باشه، مسیرت رو هم می‌تونه باز کنه؛ ایمیلی رو بزن که فقط دستِ خودته. فقط برای فرستادنِ همین کد، ازش استفاده می‌کنیم.</p>
+      <p class="hint" id="mailHint"></p>
     </form>
     <form class="form" id="codeMail" novalidate hidden>
       <div><label for="codeNum">کدِ شش‌رقمی</label><input class="field ltr code" id="codeNum" inputmode="numeric" autocomplete="one-time-code" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>
@@ -677,7 +682,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 </section>
 
 <section class="view" id="v-admin" hidden>
-  <div class="cover"><div class="in"><h1 class="atitle">درخواست‌ها</h1><p class="lead">فیش‌ها و فرم‌هایی که رسیده، این‌جاست.</p><i class="at" data-iris="whole"></i></div></div>
+  <div class="cover"><div class="in"><h1 class="atitle">درخواست‌ها</h1><p class="lead">جواب‌ها، فیش‌ها و فرم‌هایی که منتظرِ توئه، این‌جاست.</p><i class="at" data-iris="whole"></i></div></div>
   <div class="page"><div class="in">
     <form class="form" id="adminForm" hidden>
       <div><label for="adminKey">رمزِ ادمین</label><input class="field ltr" id="adminKey" type="password" autocomplete="current-password" spellcheck="false"></div>
@@ -686,9 +691,11 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
     </form>
     <div id="adminBox" hidden>
       <div class="adbar"><button class="linkish" type="button" id="adminReload">تازه کن</button><button class="linkish" type="button" id="adminOut">خروج</button></div>
+      <div id="waitList"></div>
       <div id="checkList"></div>
       <div id="reqList"></div>
       <div id="payList"></div>
+      <div id="gateSet"></div>
       <div id="mailSet"></div>
       <div id="paySet"></div>
     </div>
@@ -703,9 +710,10 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <li data-s="hear">به حرفات گوش میدم</li>
       <li data-s="think">ماجرا رو می‌فهمم</li>
       <li data-s="write">جوابت رو آماده می‌کنم</li>
+      <li data-s="read" hidden>آقای فروغمند جوابت رو می‌خونه</li>
     </ol>
     <p class="hint" id="busyHint">تا یکی دو روز طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.</p>
-    <div id="busyMail" hidden><p>می‌خوای جوابت رو از هر گوشی و مرورگری ببینی؟</p><button class="btn" type="button" data-go="mail">به ایمیلم وصلش کن</button></div>
+    <div id="busyMail" hidden><p></p><button class="btn" type="button" data-go="mail">به ایمیلم وصلش کن</button></div>
     <div class="wa" id="busyWa"></div>
     <button class="linkish" type="button" id="busyStop" style="margin-top:14px">منتظر نمی‌مونم</button>
   </div>
@@ -731,6 +739,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
   <ul>
     <li>صدا یا نوشته‌هات، بدون اسم، روی سرورِ «از نو» ذخیره میشه، تا چیزهایی که انتخاب می‌کنی، برات آماده بشه؛ و فقط از همین گوشی یا مرورگر بهشون دسترسی داری.</li>
     <li>برای تحلیل، احتمالات، و راه‌حل و تمرین، حرفات با سرویس‌های هوش مصنوعی پردازش میشه.</li>
+    <li id="consentRead" hidden>قبل از اینکه جوابت بهت برسه، آقای فروغمند حرفات و جوابت رو می‌خونه و تأیید می‌کنه.</li>
     <li id="consentMail" hidden>اگه خودت «مسیرِ من» رو به ایمیلت وصل کنی، با کدی که به همون ایمیل میاد، روی گوشی‌ها و مرورگرهای دیگه هم باز میشه.</li>
     <li>اگه درمانگر بخوای، آقای فروغمند حرف‌ها و صداهایی رو که می‌فرستی، می‌بینه تا درمانگرِ مناسبِ تو مشخص بشه.</li>
     <li>هر وقت خواستی، از پایینِ صفحه‌ی اول، همش رو پاک کن.</li>
@@ -883,8 +892,8 @@ const holds = c => hasAny(c) || !!(c && ((c.due || []).length || making(c) || bi
 const filled = () => cases.some(holds) || forms.length > 0;
 // AC: can codes be sent by e-mail here (`mail`), is this phone in an archive that opens by e-mail (`on`), on how many phones that archive is open, and
 // a hint of the address for its owner (kept on this phone only; the server does not know it)
-let AC = Object.assign({ mail: false, on: false, phones: 0, to: '' }, LS.get('binesh-mail', null));
-const admin = { key: LS.get('binesh-admin', ''), list: null, checks: [], orders: [], pay: null, short: false, loading: false, err: '', no: '', send: {} };
+let AC = Object.assign({ mail: false, on: false, phones: 0, to: '', gate: false }, LS.get('binesh-mail', null)); // gate = Mr. Foroughmand reads every answer before it goes out
+const admin = { key: LS.get('binesh-admin', ''), list: null, checks: [], orders: [], pay: null, short: false, loading: false, err: '', no: '', send: {}, gate: false, waits: [], rev: '' };
 const sortCases = a => a.sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
 const getCase = id => cases.find(c => c.id === id) || null;
 const saveCases = () => LS.set('binesh-cases', cases);
@@ -1258,20 +1267,28 @@ function errText(e) {
     code_old: 'این کد دیگه کار نمی‌کنه. یکی دیگه بگیر.',
     wait: 'یه جوابت داره آماده میشه. تموم که شد، دوباره بزن.',
     unpaid: 'این قسمت هنوز پرداخت نشده.',
+    read: 'یه بارِ دیگه بزن.',
+    long: 'این متن از جاش بلندتره؛ یکم کوتاهش کن.',
+    bare: 'چیزی از جواب نموند. دست‌کم یه بخش، یه تمرین، یا دو تا راه باید بمونه.',
     price: 'قیمت‌ها تازه عوض شده. یه بارِ دیگه نگاه کن، و بعد پرداخت رو بزن.',
     order: 'این پرداخت پیدا نشد.'
   })[c] || 'یه چیزی درست پیش نرفت. دوباره امتحان کن.';
 }
 
 // ---------- consent ----------
-const CONSENT_V = 1;
+const CONSENT_V = 1, READ_V = 2; // 2 = they have also read that Mr. Foroughmand reads what they say, which he does while he has switched that on (31 Dec 2026)
+const agreed = () => +LS.get('binesh-consent', 0) || 0, mayRead = () => agreed() >= READ_V;
 let afterConsent = null;
-const hasConsent = () => LS.get('binesh-consent', 0) === CONSENT_V;
-function needConsent(fn) {
-  if (hasConsent()) return true;
-  afterConsent = fn; $('#consentAsk').hidden = false; $('#consentInfo').hidden = true; $('#consent').hidden = false;
+const hasConsent = () => agreed() >= (AC.gate ? READ_V : CONSENT_V);
+const mustRead = fn => { AC.gate = true; setAC(AC); needConsent(fn); }; // it was switched on after this page was opened: the server says so before anything is made
+function needConsent(fn, basic) { // basic = a form for him: that he reads it is what it is for
+  if (basic ? agreed() : hasConsent()) return true;
+  afterConsent = fn; $('#consentAsk').hidden = false; $('#consentInfo').hidden = true; openConsent();
   return false;
 }
+// On a small phone the list is longer than the sheet: the buttons stay in sight, and as long as there is more to read the last line above them fades
+const moreConsent = () => { const d = $('#consent>div'); d.classList.toggle('more', d.scrollTop < d.scrollHeight - d.clientHeight - 6); };
+function openConsent() { $('#consent').hidden = false; $('#consent>div').scrollTop = 0; moreConsent(); }
 
 // ---------- voice: record and save ----------
 const MAXREC = 15 * 60; // seconds for one story, all its recordings together; it stands under the microphone
@@ -1485,8 +1502,8 @@ function paintRec() { // everything that says how far the telling is
 }
 
 // ---------- jobs: the server works in the background; the page asks how far it is ----------
-// S.pending = { id, parts, wait, voiced, draft, req, more, t0, miss }
-const STEPS = ['hear', 'think', 'write'];
+// S.pending = { id, parts, wait, voiced, draft, req, more, t0, miss, held, mail }; held = written, and waiting for Mr. Foroughmand
+const STEPS = ['hear', 'think', 'write', 'read'];
 let pollT = 0, barT = 0, busyStep = '';
 function paintBusy(c) {
   const p = S.pending; if (!p) return;
@@ -1495,17 +1512,19 @@ function paintBusy(c) {
   const at = STEPS.indexOf(step);
   for (const li of $$('#busySteps li')) {
     const i = STEPS.indexOf(li.dataset.s);
-    li.hidden = li.dataset.s === 'hear' && !p.voiced;
     li.className = i < at ? 'done' : i === at ? 'on' : '';
   }
   // «a day or two» is his wish (30 Dec 2026). «تا», because an answer is mostly there much sooner; and whoever may be in danger reads how long it really takes
-  const soon = p.soon = !!p.soon || [c, S.draft.cid === p.id ? S.draft : getCase(p.id)].some(x => x && inDanger(x)), late = Date.now() - (p.t0 || 0) > 3600000, hint = !soon && late ? 'دیگه چیزی نمونده؛ یکی دو دقیقه‌ی دیگه آماده‌ست.' : (soon ? 'معمولاً یکی دو دقیقه' : 'تا یکی دو روز') + ' طول می‌کشه. می‌تونی صفحه رو ببندی؛ ' + (AC.on && !soon ? 'با ایمیلت، از هر گوشی و مرورگری می‌بینیش.' : 'وقتی برگردی، همین‌جاست.'); // late = they are back, and it is being made once more
-  if ($('#busyHint').textContent !== hint) $('#busyHint').textContent = hint;
+  const soon = p.soon = !!p.soon || [c, S.draft.cid === p.id ? S.draft : getCase(p.id)].some(x => x && inDanger(x)), gate = !soon && (AC.gate || step === 'read'), late = !gate && Date.now() - (p.t0 || 0) > 3600000, hint = !soon && late ? 'دیگه چیزی نمونده؛ یکی دو دقیقه‌ی دیگه آماده‌ست.' : (soon ? 'معمولاً یکی دو دقیقه' : 'تا یکی دو روز') + ' طول می‌کشه. می‌تونی صفحه رو ببندی؛ ' + (AC.on && !soon ? 'با ایمیلت، از هر گوشی و مرورگری می‌بینیش.' : 'وقتی برگردی، همین‌جاست.'); // late = they are back, and it is being made once more
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; }; put($('#busyHint'), hint);
+  $('#busySteps [data-s=hear]').hidden = !p.voiced; $('#busySteps [data-s=read]').hidden = !gate;
+  if (step === 'read') put($('#busyTitle'), withHim);
+  put($('#busyMail p'), gate ? 'می‌خوای وقتی آماده شد، با ایمیل خبرت کنیم؟' : 'می‌خوای جوابت رو از هر گوشی و مرورگری ببینی؟');
   $('#busyMail').hidden = soon || !offer(); // whoever closes this page may come back in another browser: that is where the answer would be missing (31 Dec 2026)
   if (c && step === 'write') p.calm = !soon; // the story has been understood by now, so it is known whether there is any danger in it
   putWa('#busyWa', p.req && p.calm && formOf(p.id), true); // the form that went along with the other choices
   const ready = c ? PARTS.filter(x => p.parts.includes(x) && c[x]).length : 0;
-  const base = [4, 28, 52][at], span = [24, 24, 44][at], secs = [15 + (p.talk || 0) / 20, 25, 60][at];
+  const base = (gate ? [4, 24, 44, 82] : [4, 28, 52, 96])[at], span = (gate ? [20, 20, 36, 12] : [24, 24, 44, 1])[at], secs = [15 + (p.talk || 0) / 20, 25, 60, 20000][at];
   const f = 1 - Math.exp(-(Date.now() - (p.ts || Date.now())) / (secs * 500));
   $('#busy').style.setProperty('--up', (Math.min(97, base + span * Math.max(f, p.parts.length ? ready / p.parts.length : 0)) / 100).toFixed(3)); // the sun of the waiting page
 }
@@ -1529,8 +1548,21 @@ async function tick() {
     poll(Math.min(2500 + p.miss * 1000, 12000)); return;
   }
   p.miss = 0;
-  if (c.job && c.job.state === 'run') { if (p.wait) paintBusy(c); poll(Date.now() - p.t0 > 90000 ? 4000 : 2500); return; }
+  if (c.job && c.job.state === 'run' && !(p.held && c.job.held && p.parts.some(x => c[x]))) { // the last: part of what they wait for is out already
+    if (c.job.held) { heldNow(c); if (!S.pending) return; }
+    if (p.wait) paintBusy(c); poll(c.job.held ? 30000 : Date.now() - p.t0 > 90000 ? 4000 : 2500); return;
+  }
   finishJob(c, c.job && c.job.code);
+}
+// It is written, and Mr. Foroughmand will read it before it goes out: that takes hours, or a day. Nothing is held up by it here: the story is off the table, another one can be told, and the
+// answer is awaited like one that was paid for (S.await). Whoever is looking still sees the waiting page
+function heldNow(c) {
+  const p = S.pending; if (p.held) return; p.held = true;
+  if (p.draft && S.draft.cid === p.id) S.draft = blankDraft();
+  p.draft = false; upsert(c); S.await = S.await.filter(w => w.cid !== c.id).concat({ cid: c.id, parts: p.parts.slice() }); sig = {};
+  if (!p.more && p.wait) { S.hist = []; S.view = 'home'; }
+  if (!p.wait && !p.mail) { S.pending = null; clearTimeout(pollT); }
+  render(); if (p.wait) document.body.classList.add('wait'); saveState();
 }
 function finishJob(c, code) {
   const p = S.pending; if (!p) return;
@@ -1559,7 +1591,7 @@ function finishJob(c, code) {
 }
 // asks the server to start (or go on with) the parts of one case
 async function startJob(parts, body, pairCode, opt) {
-  return follow((await call('start', { parts, case: body, pairCode: pairCode || '' })).case, parts, Object.assign({ voiced: !!(body.voices && body.voices.length) }, opt));
+  return follow((await call('start', { parts, case: body, pairCode: pairCode || '', read: mayRead() })).case, parts, Object.assign({ voiced: !!(body.voices && body.voices.length) }, opt));
 }
 function follow(c, parts, opt) { // the server is at it: the waiting page, until it is there
   if (opt.draft) keepShape(c.id, draftShape());
@@ -1579,14 +1611,14 @@ async function submitPicks() {
   if (story.length < 20 && !vs.length) { msg.textContent = 'اول بگو مشکلت چیه؛ با صدا یا نوشتن.'; return; }
   if (therapy && (!f.name.trim() || !f.contact.trim())) { msg.textContent = 'برای کار با درمانگر، اسم و راهِ پیام دادن رو بنویس.'; (f.name.trim() ? $('#pContact') : $('#pName')).focus(); return; }
   if (!needConsent(submitPicks)) return;
-  if (S.pending) { msg.textContent = 'یه لحظه؛ قبلی هنوز داره آماده میشه.'; return; }
+  if (S.pending && !S.pending.held) { msg.textContent = 'یه لحظه؛ قبلی هنوز داره آماده میشه.'; return; }
   const now = draftCase(), pay = ai.length > 0 && toPay(d, ai).length > 0;
   if (pay) { S.bill = null; closeSlip(''); go('pay'); careFirst(now); return; } // the form for a therapist goes along with the order
   const btn = $('#s2next'); btn.disabled = true;
   let started = null, startErr = null, reqOk = false;
   if (ai.length) {
     try { started = await startJob(ai, now, d.pair && d.pair.code, { draft: true, paid: d.paid.length > 0 }); }
-    catch (e) { startErr = e; if (e && e.code === 'pair') d.pair = null; if (e && e.code === 'unpaid') { await askPrices(); if (toPay(d, ai).length) { btn.disabled = false; submitPicks(); return; } } }
+    catch (e) { startErr = e; if (e && e.code === 'read') { btn.disabled = false; mustRead(submitPicks); return; } if (e && e.code === 'pair') d.pair = null; if (e && e.code === 'unpaid') { await askPrices(); if (toPay(d, ai).length) { btn.disabled = false; submitPicks(); return; } } }
   }
   if (therapy) {
     try { await sendForm(started ? started.id : ''); reqOk = true; if (S.pending) S.pending.req = true; }
@@ -1615,13 +1647,14 @@ async function sendForm(cid) {
   S.form = Object.assign(blankForm(), { name: f.name, contact: f.contact });
 }
 async function buildMore(cid, part) {
-  if (S.pending) { if (S.pending.id === cid) { S.pending.wait = true; showBusy(); } else toast('یه لحظه؛ قبلی هنوز داره آماده میشه.'); return; }
+  if (S.pending && !S.pending.held) { if (S.pending.id === cid) { S.pending.wait = true; showBusy(); } else toast('یه لحظه؛ قبلی هنوز داره آماده میشه.'); return; }
   const c = getCase(cid), shop = () => { S.bill = { cid, part }; closeSlip(''); go('pay'); }, b = c && billFor(c, part);
   if (b) { openSlip(b); return; }
   if (c && needsWords(c)) { retell(c); return; }
   if (c && toPay(c, [part]).length) { shop(); return; }
+  if (!needConsent(() => buildMore(cid, part))) return;
   try { await startJob([part], { id: cid }, '', { more: true, paid: !!c && (c.due || []).includes(part) }); }
-  catch (e) { if (e && e.code === 'unpaid') { await askPrices(); if (PAY) { shop(); return; } } const m = errText(e); if (m) toast(m); }
+  catch (e) { if (e && e.code === 'read') { mustRead(() => buildMore(cid, part)); return; } if (e && e.code === 'unpaid') { await askPrices(); if (PAY) { shop(); return; } } const m = errText(e); if (m) toast(m); }
 }
 function openPart(c, part) {
   if (part === 'therapy') { S.sent = false; sawTeam = false; S.form.caseId = c.id; fillSession(); go('session'); return; }
@@ -1673,8 +1706,9 @@ async function checkout() {
   if (!b.more && S.draft.thin) { S.hist = []; S.view = 'tell'; render(); scrollTo(0, 0); return; }
   const r = region(), say = m => { paying = false; if (S.view === 'pay') { renderPay(); $('#payMsg').textContent = m; } else toast(m); };
   paying = true; renderPay();
-  let j; try { j = await call('order', { region: r, parts: b.parts, seen: cost(b.parts, r), case: b.body, pairCode: b.code }); }
+  let j; try { j = await call('order', { region: r, parts: b.parts, seen: cost(b.parts, r), case: b.body, pairCode: b.code, read: mayRead() }); }
   catch (e) {
+    if (e && e.code === 'read') { say(''); mustRead(checkout); return; }
     if (e && e.code === 'price') await askPrices();
     if (e && e.code === 'pair') S.draft.pair = null;
     if (e && e.code === 'thin' && !b.more) { paying = false; S.draft.thin = true; render(); scrollTo(0, 0); saveState(); return; }
@@ -1821,12 +1855,12 @@ function renderPay() {
   }
   $('#payBody').innerHTML = h;
 }
-const hasCome = w => { const c = getCase(w.cid); return !!c && !making(c) && w.parts.some(p => c[p]); }; // an answer they are waiting for is there
+const hasCome = w => { const c = getCase(w.cid); return !!c && (!making(c) || !!c.job.held) && w.parts.some(p => c[p]); }; // an answer they are waiting for is there
 const billName = b => slipOf(b) + 'ت ' + ({ sent: 'داره چک میشه', back: 'تأیید نشد' }[b.state] || 'رو هنوز نفرستادی');
 // what waits for them, as rows on top of the first page and of the archive
 function billRows(all) {
   const ready = S.await.filter(hasCome).map(w => lrow('data-case="' + esc(w.cid) + '" data-to="' + firstView(getCase(w.cid), w.parts) + '"', 'جوابت آماده‌ست', 'بزن تا ببینیش', mark(w.cid)));
-  const run = cases.filter(c => making(c) && !(S.pending && S.pending.id === c.id)).map(c => lrow('data-making="' + esc(c.id) + '"', 'جوابت داره آماده میشه', 'بزن تا ببینی کجاست', mark(c.id)));
+  const run = cases.filter(c => making(c) && !(S.pending && S.pending.id === c.id)).map(c => lrow('data-making="' + esc(c.id) + '"', c.job.held ? withHim : 'جوابت داره آماده میشه', 'بزن تا ببینی کجاست', mark(c.id)));
   const few = cases.filter(needsWords).map(c => lrow('data-open="' + c.due[0] + '" data-case="' + esc(c.id) + '"', 'یه‌کم بیشتر بگو', 'پرداختت سرِ جاشه؛ بزن تا ادامه بدی', mark(c.id)));
   return ready.concat(run, few, bills.filter(b => b.state === 'back' || all || mineNow(b)).map(b => lrow('data-bill="' + esc(b.id) + '"', billName(b), { sent: 'تأیید که شد، جوابت میاد', back: 'بزن تا ببینی چرا، و یکی دیگه بفرستی' }[b.state] || money(b.amount, b.region) + '؛ بزن تا ادامه بدی', mark(b.cid)))).join('');
 }
@@ -1934,7 +1968,7 @@ async function submitSession(e) {
   const f = S.form, msg = $('#sessMsg'), vs = f.voices.filter(v => v.path).map(v => v.path);
   if (!f.name.trim() || !f.contact.trim()) { msg.textContent = 'اسم و راهِ پیام دادن رو بنویس.'; return; }
   if (f.problem.trim().length < 10 && !vs.length && !f.caseId) { msg.textContent = 'یه‌کم از مشکلت بگو، با صدا یا نوشتن، تا درمانگرِ مناسب انتخاب بشه.'; return; }
-  if (!needConsent(submitSession)) return;
+  if (!needConsent(submitSession, true)) return;
   const btn = $('#sessGo'); btn.disabled = true; msg.textContent = 'دارم می‌فرستم…';
   try {
     const j = await call('request', { form: { type: 'درمان', name: f.name.trim(), contact: f.contact.trim(), problem: f.problem.trim(), times: f.times.trim(), voices: vs, caseId: f.caseId || '', risk: RISKY.test(f.problem) ? 'watch' : 'none', hush: hushed(f), want: wanted() } });
@@ -1964,7 +1998,7 @@ const LEVEL_FA = { self: 'خودیاری کافیه', guided: 'خودیاری + 
 async function adminLoad() {
   if (!admin.key) { sig.admin = ''; renderAdmin(); return; }
   admin.loading = true; admin.err = ''; renderAdmin();
-  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; admin.checks = j.checks || []; admin.orders = j.orders || []; admin.pay = j.pay || null; admin.short = !!j.short; admin.mail = j.mail || {}; }
+  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; admin.checks = j.checks || []; admin.orders = j.orders || []; admin.pay = j.pay || null; admin.short = !!j.short; admin.mail = j.mail || {}; admin.gate = !!j.gate; admin.waits = j.waits || []; }
   catch (e) {
     if (e && e.code === 'admin') { admin.key = ''; LS.del('binesh-admin'); admin.err = 'رمز درست نیست.'; }
     else admin.err = errText(e);
@@ -1995,8 +2029,8 @@ function forget(why) { // this phone starts again as a new one
 const masked = m => { const [a, b] = String(m).split('@'); return a.slice(0, a.length > 2 ? 2 : 1) + '…@' + b; };
 function setAC(j) {
   if ('pay' in j) setPay(j.pay);
-  const was = AC.on; AC = { mail: !!j.mail, on: !!j.on, phones: +j.phones || 0, to: j.on ? AC.to : '' };
-  LS.set('binesh-mail', AC); $('#consentMail').hidden = !AC.mail;
+  const was = AC.on; AC = { mail: !!j.mail, on: !!j.on, phones: +j.phones || 0, to: j.on ? AC.to : '', gate: 'pay' in j || 'gate' in j ? !!j.gate : AC.gate };
+  LS.set('binesh-mail', AC); $('#consentMail').hidden = !AC.mail; $('#consentRead').hidden = !AC.gate;
   return was && !AC.on; // put out by another phone, or erased there
 }
 // everything this person has, as the server knows it; an answer that was overtaken by a later question is dropped
@@ -2008,7 +2042,7 @@ async function sync() {
   cases = sortCases((Array.isArray(j.cases) ? j.cases : []).filter(holds)); saveCases();
   if (Array.isArray(j.receipts)) { receipts = j.receipts; LS.set('binesh-receipts', receipts); }
   if (Array.isArray(j.forms)) { forms = j.forms; LS.set('binesh-forms', forms); for (const f of forms) markRequested(f.caseId); }
-  if (!hasConsent() && (forms.length || cases.some(c => holds(c) && !/^k[0-9a-f]{22}$/.test(c.id)))) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it, except an answer that came by a link (its id begins with k): somebody else may have opened that one
+  if (!agreed() && (forms.length || cases.some(c => holds(c) && !/^k[0-9a-f]{22}$/.test(c.id)))) LS.set('binesh-consent', CONSENT_V); // given where this archive began; nothing gets into one without it, except an answer that came by a link (its id begins with k): somebody else may have opened that one
   if (gone) { toast('مسیرت دیگه روی این گوشی باز نیست؛ با ایمیلت، دوباره بازش کن.'); if (!['home', 'tell', 'choose', 'session', 'team', 'contact', 'admin'].includes(S.view)) { S.hist = []; S.view = 'archive'; } }
   if (AC.on && before && AC.phones > before) toast('مسیرت روی یه گوشی یا مرورگرِ دیگه هم باز شده. اگه خودت نبودی، از پایینِ «مسیرِ من» بیرونش کن.');
   const came = S.await.filter(w => !had.includes(w) && hasCome(w)); S.await = S.await.filter(w => getCase(w.cid) || bills.some(b => b.cid === w.cid));
@@ -2017,6 +2051,7 @@ async function sync() {
   if (named < 2 && cases.some(c => !c.dest && !c.quiet && c.risk !== 'high')) { named++; setTimeout(() => sync().catch(() => {}), 9000); } // older stories have no name for their way yet; the server is just finding one
 }
 let mailBusy = false, mailT = 0;
+const tells = () => AC.gate && (!!S.pending || cases.some(making)); // an answer of theirs waits for him, or will: then the address is also there to tell them when it is out
 const waitLeft = () => S.mail ? Math.ceil((S.mail.at + 60000 - Date.now()) / 1000) : 0;
 function paintAgain() { const n = waitLeft(), b = $('#codeAgain'); b.disabled = n > 0 || mailBusy; b.textContent = n > 0 ? fa(n) + ' ثانیه‌ی دیگه می‌تونی دوباره بفرستی' : 'دوباره بفرست'; if (n <= 0 || S.view !== 'mail') { clearInterval(mailT); mailT = 0; } }
 function renderMail() {
@@ -2026,7 +2061,8 @@ function renderMail() {
   $('#mailForm').hidden = !!m; $('#codeMail').hidden = !m;
   $('#mailT').textContent = m ? 'کد رو بزن' : wait ? 'جوابت رو همه‌جا ببین' : own ? 'مسیرت رو همه‌جا داشته باش' : 'مسیرت رو باز کن';
   $('#mailLead').innerHTML = m ? 'یه کدِ شش‌رقمی به <bdi class="ltr">' + esc(m.to) + '</bdi> فرستادیم؛ تا ۱۵ دقیقه کار می‌کنه.'
-    : wait ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. بعدش، با همین ایمیل، جوابت رو از هر گوشی و مرورگری می‌بینی.' : own ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. از این به بعد، مسیرت با همین ایمیل، روی هر گوشی و مرورگری باز میشه.' : 'همون ایمیلی رو بزن که مسیرت رو بهش وصل کردی؛ یه کدِ شش‌رقمی برات میاد.';
+    : tells() ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. وقتی جوابت آماده شد، به همین ایمیل خبر میدیم، و از هر گوشی و مرورگری می‌بینیش.' : wait ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. بعدش، با همین ایمیل، جوابت رو از هر گوشی و مرورگری می‌بینی.' : own ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. از این به بعد، مسیرت با همین ایمیل، روی هر گوشی و مرورگری باز میشه.' : 'همون ایمیلی رو بزن که مسیرت رو بهش وصل کردی؛ یه کدِ شش‌رقمی برات میاد.';
+  $('#mailHint').textContent = 'هر کی به این ایمیل دسترسی داشته باشه، مسیرت رو هم می‌تونه باز کنه؛ ایمیلی رو بزن که فقط دستِ خودته. فقط برای ' + (tells() ? 'همین کد، و خبرِ آماده شدنِ جوابت،' : 'فرستادنِ همین کد،') + ' ازش استفاده می‌کنیم.';
   $('#codeJoin').hidden = !own; // so that nobody puts what someone else told on this phone into their own archive without knowing
   $('#mailGo').disabled = $('#codeGo').disabled = mailBusy;
   if (m) { paintAgain(); if (!mailT && waitLeft() > 0) mailT = setInterval(paintAgain, 1000); }
@@ -2057,11 +2093,11 @@ async function mailOpen() {
     else { mailBusy = false; renderMail(); msg.textContent = errText(e); if (e && ['code_bad', 'code_old'].includes(e.code)) { inp.value = ''; inp.focus(); } return; }
   }
   mailBusy = false; msg.textContent = ''; inp.value = ''; $('#mailIn').value = ''; S.mail = null; setAC({ mail: true, on: true }); AC.to = masked(to); LS.set('binesh-mail', AC); saveState(true); // the address itself does not stay here
-  await sync().catch(() => {}); checkPairs();
-  const here = S.view === 'mail'; if (here) { S.hist = []; S.view = S.pending && S.pending.mail ? 'home' : 'archive'; } sig = {};
-  if (here && S.pending && S.pending.mail) { waitOn(); toast('وصل شد. جوابت رو با همین ایمیل، از هر گوشی و مرورگری می‌بینی.'); return; } // they came from the waiting page
+  const here = S.view === 'mail'; await sync().catch(() => {}); checkPairs(); // here = they have not gone to another page meanwhile
+  if (here) { S.hist = []; S.view = S.pending && S.pending.mail ? 'home' : 'archive'; } sig = {};
+  if (here && S.pending && S.pending.mail) { waitOn(); toast(j.told ? 'وصل شد. جوابت که آماده شد، به همین ایمیل خبر میدیم.' : 'وصل شد. جوابت رو با همین ایمیل، از هر گوشی و مرورگری می‌بینی.'); return; } // they came from the waiting page
   render(); if (here) scrollTo(0, 0);
-  toast(j.fresh === false ? 'مسیرت باز شد.' : own ? 'مسیرت به ایمیلت وصل شد.' : 'به این ایمیل هنوز چیزی وصل نبود. از این به بعد، هرچی بگی، بهش وصله.');
+  toast(j.told ? 'مسیرت به ایمیلت وصل شد. جوابت که آماده شد، به همین ایمیل خبر میدیم.' : j.fresh === false ? 'مسیرت باز شد.' : own ? 'مسیرت به ایمیلت وصل شد.' : 'به این ایمیل هنوز چیزی وصل نبود. از این به بعد، هرچی بگی، بهش وصله.');
 }
 const ASK = {
   leave: ['از این گوشی خارج بشی؟', 'مسیرت از این گوشی برداشته میشه، ولی پاک نمیشه؛ هر وقت خواستی، با همون ایمیل دوباره بازش کن.', 'خارج شو', () => mailLeave()],
@@ -2122,7 +2158,7 @@ const plain = s => String(s || '').replace(/[\u200e\u200f\u061c\u202a-\u202e\u20
 function tidy(t) { const v = t.value; if (plain(v) !== v) { const [a, b] = [t.selectionStart, t.selectionEnd].map(n => plain(v.slice(0, n)).length); t.value = plain(v); if (document.activeElement === t) t.setSelectionRange(a, b); } flow(t); grow(t); }
 const grow = t => { // as tall as its words; on «روایتِ من» never so tall that the page leaves the screen: from there on the words move inside
   if (!t || !t.offsetParent) return; const own = t.id === 'story'; if (own && phone.matches && document.body.classList.contains('wrote')) { t.style.height = ''; return; } // there the frame has its own height
-  const page = document.documentElement, at = t.scrollTop; t.style.height = 'auto'; const h = Math.max(own ? 58 : 120, t.scrollHeight + 2); t.style.height = h + 'px';
+  const page = document.documentElement, at = t.scrollTop; t.style.height = 'auto'; const h = Math.max(own ? 58 : t.dataset.ed ? 0 : 120, t.scrollHeight + 2); t.style.height = h + 'px';
   if (own && h > 132 && page.scrollHeight > page.clientHeight) { t.style.height = Math.max(132, h - page.scrollHeight + page.clientHeight) + 'px'; t.scrollTop = at; }
 };
 function render() {
@@ -2166,7 +2202,8 @@ const lost = (t, h) => spread({ title: t, body: (h || '') + '<button class="btn"
 function readyRows() {
   return [...pairReady].filter(id => getCase(id)).map(id => lrow('data-import="' + esc(id) + '"', 'نتیجه‌ی دونفره‌تون آماده‌ست', fetching === id ? 'داره باز میشه…' : 'طرفِ مقابلت هم ماجرا رو از نگاهِ خودش گفت', mark(id))).join('');
 }
-const waitRow = () => S.pending ? lrow('data-resume="1"', 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(S.pending.id)) : '';
+const withHim = 'جوابت پیشِ آقای فروغمنده';
+const waitRow = () => S.pending ? lrow('data-resume="1"', S.pending.held ? withHim : 'نتیجه‌ت داره آماده میشه', 'بزن تا ببینی کجاست', mark(S.pending.id)) : '';
 function renderHome() {
   const p = S.pending, d = S.draft, s = JSON.stringify([[...pairReady], cases.length, p && p.id, bills, S.await, cases.filter(making).length]);
   if (sig.home !== s) {
@@ -2548,9 +2585,9 @@ function renderAdmin() {
   $('#adminForm').hidden = !!admin.key; $('#adminBox').hidden = !admin.key;
   $('#adminMsg').textContent = admin.key ? '' : admin.err;
   if (!admin.key) return;
-  const s = JSON.stringify([admin.list, admin.checks, admin.orders, admin.loading, admin.err, admin.no, admin.send]);
+  const s = JSON.stringify([admin.list, admin.checks, admin.orders, admin.loading, admin.err, admin.no, admin.send, admin.gate, (admin.waits || []).map(w => [w.id, w.parts, w.at]), admin.rev]); // not the texts: he may be writing in one of them
   if (sig.admin === s) return; sig.admin = s;
-  const L = admin.list; paintChecks(); paintOrders(); paintBox(); paintSet();
+  const L = admin.list; paintWaits(); paintChecks(); paintOrders(); paintGate(); paintBox(); paintSet();
   $('#reqList').innerHTML = admin.loading && !L ? '<p class="mute" style="margin-top:26px">دارم میارمشون…</p>' : admin.err ? '<p class="mute" style="margin-top:26px">' + esc(admin.err) + '</p>' : '<h2 class="cap">فرم‌ها</h2>' + (!L || !L.length ? '<p class="mute">هنوز فرمی نیومده.</p>'
     : L.map(r => {
       const tags = (r.risk === 'high' ? ['<span class="tag hot">فوری</span>'] : r.risk === 'watch' ? ['<span class="tag">نیاز به توجه</span>'] : [])
@@ -2562,6 +2599,70 @@ function renderAdmin() {
         + (r.heard ? '<details class="heard"><summary>متنِ خودکارِ صدا</summary><div class="txt">' + esc(r.heard) + '</div></details>' : '')
         + (r.status === 'matched' ? '<div class="k">درمانگرِ انتخاب‌شده: ' + esc(r.therapist || '') + '</div>' : '<div class="prow"><input dir="auto" class="field" id="m-' + esc(r.id) + '" placeholder="درمانگرِ انتخاب‌شده" aria-label="درمانگرِ انتخاب‌شده" value="' + esc(r.want || '') + '"><button class="btn sm" type="button" data-match="' + esc(r.id) + '">ثبت</button></div>') + '</div>';
     }).join(''));
+}
+// ---- the answers that wait for his yes (31 Dec 2026): he reads the story and the answer, changes what he wants where it stands, and lets it go ----
+// Every text is a field that looks like a text. A change is saved a moment after he stops writing; what he leaves empty is not in the answer.
+const REV = {
+  analysis: a => ed('', 'summary', a.summary) + (a.sections || []).map((x, i) => bit('sections.' + i, x, '<h4>' + esc(x.h) + '</h4>' + ed('', 'sections.' + i + '.body', x.body))).join('')
+    + ((a.loop || []).length > 2 ? '<h4>چرخه‌ای که تکرار میشه</h4>' + a.loop.map((t, i) => ed('', 'loop.' + i, t)).join('') : '') + revFirst(a) + (a.seek ? '<h4>کِی بهتره با درمانگر حرف بزنه؟</h4>' + ed('', 'seek', a.seek) : ''),
+  consult: k => ed('سؤالِ اصلی', 'question', k.question) + (k.options || []).map((x, i) => bit('options.' + i, x, '<h4>راهِ ' + fa(i + 1) + '</h4>' + [['name', 'اسمش'], ['what', 'چیه'], ['likely', 'احتمالاً چی پیش میاد'], ['gain', 'چی به دست میاره'], ['cost', 'چی می‌پردازه'], ['fits', 'کِی به دردش می‌خوره']].map(([f, t]) => typeof x[f] === 'string' ? ed(t, 'options.' + i + '.' + f, x[f]) : '').join(''))).join('')
+    + ((k.ask || []).length ? '<h4>قبل از تصمیم، از خودش بپرسه</h4>' + k.ask.map((t, i) => ed('', 'ask.' + i, t)).join('') : '') + (k.step ? '<h4>یه قدمِ کوچیک برای این هفته</h4>' + ed('', 'step', k.step) : '') + revFirst(k) + (k.counselor ? '<h4>درباره‌ی کار با درمانگر</h4>' + ed('', 'counselor', k.counselor) : ''),
+  plan: k => (k.exercises || []).map((x, i) => bit('exercises.' + i, x, '<h4>' + esc(x.title) + '</h4>' + ed('در یه جمله', 'exercises.' + i + '.short', x.short) + ed('هر چند وقت', 'exercises.' + i + '.freq', x.freq) + ed('چرا به دردش می‌خوره', 'exercises.' + i + '.why', x.why)
+    + (x.steps || []).map((t, n) => ed('قدمِ ' + fa(n + 1), 'exercises.' + i + '.steps.' + n, t)).join('') + (x.ifthen ? ed('قرارش با خودش', 'exercises.' + i + '.ifthen', x.ifthen) : '') + (x.caution ? ed('حواسش باشه', 'exercises.' + i + '.caution', x.caution) : ''))).join('')
+};
+let revPart = '';
+const ed = (name, path, t) => typeof t === 'string' ? '<label class="ed">' + (name ? '<small>' + name + '</small>' : '') + '<textarea rows="1" spellcheck="false" data-ed="' + revPart + '|' + path + '"' + (name ? '' : ' aria-label="متنِ جواب"') + '>' + esc(t) + '</textarea></label>' : '';
+const bit = (path, x, html) => '<div class="bit' + (x.off ? ' off' : '') + '">' + html + '<button class="linkish" type="button" data-cut="' + revPart + '|' + path + '">' + (x.off ? 'برش گردون' : 'بردارش') + '</button></div>';
+const revFirst = a => { const h = howWell(a.first); return h ? bit('first', a.first, h.replace(/^<div class="sec"><h2>/, '<h4>').replace('</h2>', '</h4>').replace(/<\/div>$/, '') + '<p class="hint" style="margin-top:6px">این عدد مالِ همین قدمه؛ اگه قدم رو عوض کردی، برش دار.</p>') : ''; };
+const ago = t => { const h = Math.floor((Date.now() - t) / 3600000); return h < 1 ? 'تازه رسیده' : h < 24 ? fa(h) + ' ساعته منتظره' : fa(Math.floor(h / 24)) + ' روزه منتظره'; };
+function paintWaits() {
+  const L = admin.waits || []; if (!admin.list) return;
+  if (admin.rev && !L.some(w => w.id === admin.rev)) admin.rev = '';
+  $('#waitList').innerHTML = L.length || admin.gate ? '<h2 class="cap">جواب‌های منتظرِ تأیید</h2>' + (L.length ? L.map(revCard).join('') : '<p class="mute">الان جوابی منتظرِ تأییدت نیست.</p>') : '';
+  $$('#waitList textarea').forEach(grow);
+}
+const telling = (x, name) => '<h3>' + name + '</h3>' + (x.story ? '<div class="txt">' + esc(x.story) + '</div>' : '') + (x.audio || []).map(u => '<audio controls preload="none" src="' + esc(u) + '"></audio>').join('') + (x.heard ? '<details class="heard"' + (x.story ? '' : ' open') + '><summary>متنِ خودکارِ صدا</summary><div class="txt">' + esc(x.heard) + '</div></details>' : '');
+function revCard(w) {
+  const on = admin.rev === w.id, tags = (w.risk === 'watch' ? ['نیاز به توجه'] : []).concat(w.level ? [LEVEL_FA[w.level] || w.level] : [], (w.flags || []).map(f => FLAG_FA[f] || f), w.couple ? ['دونفره'] : []);
+  return '<div class="rev">' + lrow('data-rev="' + esc(w.id) + '" aria-expanded="' + on + '"', esc(namesOf(w.parts)), esc(dayTime(w.at)) + '؛ ' + ago(w.at), '') + (!on ? '' : '<div class="revb">' + (tags.length ? '<div class="tags">' + tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>' : '')
+    + telling(w, w.couple ? 'حرفای نفرِ دوم' : 'حرفاش') + (w.one ? w.one.closed ? '<h3>حرفای نفرِ اول</h3><p class="hint">این‌ها رو وقتی گفته که هنوز نمی‌دونست می‌خونیشون؛ برای همین، اینجا نیست.</p>' : telling(w.one, 'حرفای نفرِ اول') : '')
+    + (w.gist || (w.books || []).length ? '<details class="heard"><summary>برداشتِ کلی و کتاب‌ها (فقط برای خودت)</summary><div class="txt">' + esc(w.gist) + '</div>' + ((w.books || []).length ? '<p class="hint" dir="auto">' + esc(w.books.join('، ')) + '</p>' : '') + '</details>' : '')
+    + '<p class="hint" style="margin-top:26px">هر متنی رو بزنی، می‌تونی عوضش کنی؛ خودش ذخیره میشه. اگه خالیش کنی، توی جواب نمیاد.</p>'
+    + SHOWN.filter(p => w.parts.includes(p)).map(p => { revPart = p; return '<h3>' + PART_NAME[p] + '</h3>' + REV[p](w.answer[p] || {}); }).join('') + '<button class="btn" type="button" data-let="' + esc(w.id) + '">تأیید و فرستادن</button></div>') + '</div>';
+}
+let saved = Promise.resolve(); const edT = new WeakMap(); // one after the other: two changes of the same answer must not cross
+const wOf = () => (admin.waits || []).find(w => w.id === admin.rev);
+function saveEd(el, now) {
+  clearTimeout(edT.get(el)); if (!now) { edT.set(el, setTimeout(() => saveEd(el, true), 1200)); return; }
+  const w = wOf(), [part, path] = el.dataset.ed.split('|'), text = el.value, keys = path.split('.'), last = keys.pop(), at = w && keys.reduce((o, k) => o && o[k], w.answer[part]); if (!at || at[last] === text) return;
+  saved = saved.then(async () => {
+    try { const j = await call('adminEdit', { key: admin.key, id: w.id, part, path, text }); at[last] = j.text; el.parentNode.classList.remove('bad'); if (document.activeElement !== el && el.value !== j.text) { el.value = j.text; grow(el); } }
+    catch (e) { el.parentNode.classList.add('bad'); toast(e && e.code === 'late' ? 'این جواب دیگه منتظرِ تو نیست.' : 'ذخیره نشد. ' + errText(e)); if (e && e.code === 'late') adminLoad(); }
+  });
+}
+async function cutBit(t) {
+  const w = wOf(), [part, path] = t.dataset.cut.split('|'), x = w && path.split('.').reduce((o, k) => o && o[k], w.answer[part]); if (!x) return;
+  t.disabled = true; await saved; const j = await adminDo('adminEdit', { id: w.id, part, path, off: !x.off }, '', t); t.disabled = false; if (!j) return;
+  x.off = !x.off; const b = t.closest('.bit'); b.classList.toggle('off', x.off); t.textContent = x.off ? 'برش گردون' : 'بردارش';
+}
+async function letGo(t) {
+  const w = wOf(); if (!w) return;
+  for (const el of $$('#waitList [data-ed]')) saveEd(el, true); // what he has just written, too
+  t.disabled = true; await saved; t.disabled = false; if ($('#waitList .ed.bad')) { toast('یه تغییر ذخیره نشده؛ قرمزه. یه بارِ دیگه نگاهش کن.'); return; }
+  if (!sure('let', 'همین‌طوری که هست، برای کاربر باز میشه. اگه مطمئنی، یه بارِ دیگه بزن.')) return;
+  if (await adminDo('adminLet', { id: w.id, parts: w.parts }, 'فرستاده شد.', t)) $('#waitList').scrollIntoView();
+}
+// ---- the switch: every answer goes past him first, or none does. It works at once
+function paintGate() {
+  if (!admin.list) return;
+  $('#gateSet').innerHTML = '<h2 class="cap">تأییدِ جواب‌ها</h2><p class="hint">' + (admin.gate ? 'روشنه: هر جواب اول میاد بالای همین صفحه. می‌خونیش، اگه خواستی عوضش می‌کنی، و با تأییدت برای کاربر باز میشه.' : 'خاموشه: جواب‌ها بدونِ اینکه کسی بخوندشون، برای کاربر باز میشن. روشنش کنی، هر جواب اول میاد اینجا، و با تأییدت باز میشه.')
+    + ' کاربر، قبل از گفتن، می‌خونه که حرفاش رو می‌بینی. جایی که نشونه‌ی خطر باشه، جواب منتظرِ تأیید نمی‌مونه.</p><label class="sw" style="margin-top:16px">بدونِ تأییدِ من، جوابی نره<input type="checkbox" id="gateOn"' + (admin.gate ? ' checked' : '') + '></label>';
+}
+async function setGate(el) {
+  const on = el.checked; el.disabled = true; let j = null;
+  try { j = await call('adminGate', { key: admin.key, on }); } catch (e) { toast(errText(e)); }
+  admin.gate = j ? !!j.gate : !on; sig.admin = ''; renderAdmin();
+  if (j) toast(j.gate ? 'روشن شد. از الان، هر جواب اول میاد اینجا.' : 'خاموش شد. از الان، جواب‌های تازه خودشون باز میشن.');
 }
 // ---- the mailbox that sends the codes (31 Dec 2026): he types its address and its app password here, and the server tries both at once. The password is never shown again
 const BOX_FA = { mail: 'این آدرس درست به نظر نمیاد.', pass: 'رمزِ برنامه ۱۶ تا حرفِ انگلیسیه. رمزِ خودِ جیمیل اینجا کار نمی‌کنه.', login: 'گوگل این رمز رو قبول نکرد. آدرس رو نگاه کن، یا یه رمزِ برنامه‌ی تازه بساز.', line: 'پیامِ امتحانی نرفت. چند دقیقه‌ی دیگه، دوباره امتحان کن.' };
@@ -2597,7 +2698,7 @@ async function adminDo(what, body, said, t) { // one tap of his, then everything
   try { const j = await call(what, Object.assign({ key: admin.key }, body)); if (said) { toast(said); admin.no = ''; await adminLoad(); } return j; }
   catch (e) { if (t) t.disabled = false; toast(e && e.code === 'late' ? 'این یکی قبلاً مشخص شده.' : errText(e)); if (e && e.code === 'late') adminLoad(); return null; }
 }
-const PAID_FA = { done: 'جوابش آماده‌ست', run: 'جوابش داره آماده میشه', due: 'جوابش هنوز آماده نشده', thin: 'باید یه‌کم بیشتر بگه', gone: 'حرفاش رو پاک کرده' };
+const PAID_FA = { done: 'جوابش آماده‌ست', hold: 'جوابش منتظرِ تأییدته', run: 'جوابش داره آماده میشه', due: 'جوابش هنوز آماده نشده', thin: 'باید یه‌کم بیشتر بگه', gone: 'حرفاش رو پاک کرده' };
 // What he sends them: their number or address stands as they typed it. A number from Iran gets its country in front; from elsewhere only one that has it already
 function sendVia(o, link) {
   const c = o.contact.trim(), text = 'سلام، جوابت توی «از نو» آماده‌ست. از این لینک بازش کن:\n' + link + '\nاین لینک فقط برای خودته، و تا ۳۰ روز کار می‌کنه.', n = latin(c).replace(/[^\d+]/g, '').replace(/^00/, '+');
@@ -2644,6 +2745,8 @@ function toast(t) { if (!t) return; const el = $('#toast'); el.textContent = t; 
 
 // ---------- events ----------
 document.addEventListener('change', e => {
+  if (e.target.id === 'gateOn') { setGate(e.target); return; }
+  if (e.target.dataset && e.target.dataset.ed) { saveEd(e.target, true); return; }
   if (e.target.id === 'proofIn') { const f = e.target.files && e.target.files[0], again = !!slip && slip.state === 'sent'; e.target.value = ''; pickProof(f).then(() => { if (again && shot) sendProof(); }); return; } // the one in place of a wrong picture goes at once
   if (!e.target.matches('[data-land]')) return;
   S.land = e.target.value; saveState(); for (const el of $$('[data-lines]')) el.outerHTML = helpList(el.dataset.lines);
@@ -2700,12 +2803,15 @@ document.addEventListener('click', e => {
   if (ds.payAgain) { adminDo('adminAgain', { id: ds.payAgain }, 'داره دوباره آماده میشه.', t); return; }
   if (ds.paySend) { adminDo('adminSend', { id: ds.paySend }, '', t).then(j => { if (j) { admin.send[ds.paySend] = j.link; renderAdmin(); } }); return; }
   if (ds.paySent) { delete admin.send[ds.paySent]; adminDo('adminSent', { id: ds.paySent }, 'ثبت شد.', t); return; }
+  if (ds.rev) { admin.rev = admin.rev === ds.rev ? '' : ds.rev; saved.then(() => { paintWaits(); const b = $('#waitList [data-rev="' + ds.rev + '"]'); if (b && admin.rev) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); return; }
+  if (ds.cut) { cutBit(t); return; }
+  if (ds.let) { letGo(t); return; }
   if (t.id === 'boxNew') { admin.box = true; paintBox(); return; }
   if (t.id === 'boxOff') { if (sure('box', 'بدونش کسی نمی‌تونه با ایمیل وارد بشه. اگه مطمئنی، یه بارِ دیگه بزن.')) adminDo('adminMail', { off: true }, 'جدا شد.', t); return; }
-  if (t.id === 'adminOut') { admin.key = ''; admin.list = admin.pay = null; admin.checks = []; admin.orders = []; admin.send = {}; admin.no = ''; admin.mail = null; admin.box = false; LS.del('binesh-admin'); sig.admin = sig.set = sig.box = ''; $('#paySet').innerHTML = $('#mailSet').innerHTML = ''; renderAdmin(); return; }
-  if (t.id === 'busyStop') { if (S.pending) { S.pending.wait = false; hideBusy(); sig = {}; if (S.pending.draft) { S.hist = []; S.view = 'home'; } render(); toast('باشه؛ آماده که شد، همین‌جا خبرت می‌کنم.'); saveState(); } else hideBusy(); return; }
-  if (ds.privacy) { $('#consentAsk').hidden = !!hasConsent(); $('#consentInfo').hidden = !hasConsent(); $('#consent').hidden = false; return; }
-  if (t.id === 'consentYes') { LS.set('binesh-consent', CONSENT_V); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
+  if (t.id === 'adminOut') { admin.key = ''; admin.list = admin.pay = null; admin.checks = []; admin.orders = []; admin.send = {}; admin.no = ''; admin.mail = null; admin.box = false; admin.waits = []; admin.rev = ''; LS.del('binesh-admin'); sig.admin = sig.set = sig.box = ''; $('#paySet').innerHTML = $('#mailSet').innerHTML = $('#gateSet').innerHTML = $('#waitList').innerHTML = ''; renderAdmin(); return; }
+  if (t.id === 'busyStop') { if (S.pending) { const p = S.pending; p.wait = false; hideBusy(); sig = {}; if (p.held) { S.pending = null; clearTimeout(pollT); } if (p.draft) { S.hist = []; S.view = 'home'; } render(); toast('باشه؛ آماده که شد، همین‌جا خبرت می‌کنم.'); saveState(); } else hideBusy(); return; }
+  if (ds.privacy) { $('#consentAsk').hidden = !!hasConsent(); $('#consentInfo').hidden = !hasConsent(); openConsent(); return; }
+  if (t.id === 'consentYes') { LS.set('binesh-consent', AC.gate ? READ_V : Math.max(CONSENT_V, agreed())); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
   if (t.id === 'consentNo') { $('#consent').hidden = true; afterConsent = null; toast('باشه. بدونِ این، نمی‌تونم حرفات رو نگه دارم.'); return; }
   if (t.id === 'consentOk') { $('#consent').hidden = true; return; }
   if (ds.wipe) { const stays = (receipts.length || bills.some(b => b.state === 'sent') ? ' فقط این می‌مونه که کِی و چقدر پرداخت شده؛ بدونِ هیچ نشونی از تو و حرفات.' : '') + (bills.some(b => b.state === 'sent') ? ' یکی از پرداخت‌هات هنوز داره چک میشه؛ اگه الان همه‌چیز رو پاک کنی، جوابش به دستت نمی‌رسه.' : ''); $('#wipeP').textContent = AC.on ? 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هات، از سرور و از همه‌ی گوشی‌هایی که مسیرت روشون بازه، پاک میشه و دیگه برنمی‌گرده.' + stays : 'ماجراها، تحلیل‌ها، تمرین‌ها، صداها و فرم‌هایی که از این گوشی فرستادی، از سرور پاک میشه و دیگه برنمی‌گرده.' + stays; $('#wipeYes').disabled = false; $('#wipeSheet').hidden = false; return; }
@@ -2720,6 +2826,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.dataset.ed) { grow(t); saveEd(t); return; }
   if (t.tagName === 'TEXTAREA') { if (e.isComposing) { flow(t); grow(t); } else tidy(t); }
   if (t.id === 'story') { S.draft.story = t.value; if (document.activeElement === t) inSight(); $('#s1Msg').textContent = ''; if (S.draft.pair && S.draft.pair.had && !begun()) renderTell(); paintRec(); IR.shape(draftShape()); }
   else if (t.id === 'logIn') S.logDraft = t.value;
@@ -2765,29 +2872,31 @@ story.addEventListener('focus', () => { // in a text that is there already the t
 story.addEventListener('blur', () => { coming = 0; leaving = Date.now() + 350; setTimeout(() => { paintRec(); fit(); }, 360); fit(); });
 story.addEventListener('scroll', edges, { passive: true });
 for (const [o, ev] of [[vv, 'resize'], [window, 'resize']]) if (o) o.addEventListener(ev, () => { if (S.view === 'tell') { fit(); grow(story); edges(); } else screenful(); });
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; if (S.view === 'admin') $$('#waitList textarea').forEach(grow); } }); // a turned phone: the lines break elsewhere
 screenful();
 let pushed = 0; if (vv) vv.addEventListener('scroll', () => { clearTimeout(pushed); if (document.body.classList.contains('typing')) pushed = setTimeout(fit, 140); }); // a browser that pushed the page up after all
 for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0], ['pointerup', 0], ['pointercancel', 0]]) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.mic')) IR.near(on); }, { passive: true });
+$('#consent>div').addEventListener('scroll', moreConsent, { passive: true });
 $('#sessForm').addEventListener('submit', submitSession);
 $('#mailForm').addEventListener('submit', e => { e.preventDefault(); mailSend($('#mailIn').value); });
 $('#codeMail').addEventListener('submit', e => { e.preventDefault(); mailOpen(); });
 document.addEventListener('submit', e => { const f = { setForm: saveSet, boxForm: saveBox }[e.target.id]; if (f) { e.preventDefault(); f(); } });
 $('#adminForm').addEventListener('submit', e => { e.preventDefault(); const k = $('#adminKey').value.trim(); if (!k) return; admin.key = k; LS.set('binesh-admin', k); $('#adminKey').value = ''; adminLoad(); });
 window.addEventListener('popstate', () => {
-  if (/^#(BN|AZ)/i.test(location.hash)) return; // a link that was opened while the site was open in this tab: hashchange takes it
+  if (/^#(BN|AZ|path)/i.test(location.hash)) return; // a link that was opened while the site was open in this tab: hashchange takes it
   if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; }
   if (navDepth > 0) navDepth--;
   $('#consent').hidden = true; $('#wipeSheet').hidden = true; $('#askSheet').hidden = true; back();
 });
-window.addEventListener('hashchange', () => { if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; } const l = linkIn(), k = keyIn(); if (l !== null) openLink(l); else if (k !== null) openKey(k); });
+window.addEventListener('hashchange', () => { if (location.hash === '#path') { if (S.pending) { S.pending.wait = false; hideBusy(); } toPath(); sig = {}; render(); scrollTo(0, 0); sync().catch(() => {}); return; } if (location.hash === '#admin') { if (S.view !== 'admin') go('admin', true); return; } const l = linkIn(), k = keyIn(); if (l !== null) openLink(l); else if (k !== null) openKey(k); });
 window.addEventListener('beforeunload', e => { if (cur || ups || raws.size) { e.preventDefault(); e.returnValue = ''; } }); // a recording that is not on the server yet
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (cur) stayAwake(true); checkPairs(); if (S.pending) poll(0); else checkBills(); if (AC.on && !S.pending && !cur && !ups && Date.now() - synced > 60000) sync().catch(() => {}); }); // another phone may have added something
 
 // Is his yes there? Asked when they come back to the page, and now and then while they look at it
 function checkBills() {
-  if (!API || document.hidden || S.pending || sending || cur || ups) return;
+  if (!API || document.hidden || (S.pending && !S.pending.held) || sending || cur || ups) return;
   if (S.view === 'pay' && S.order) { if (slip && slip.state === 'sent') loadSlip(); }
-  else if (bills.some(b => b.state === 'sent') || cases.some(making)) sync().catch(() => {});
+  else if (bills.some(b => b.state === 'sent') || cases.some(c => making(c) && (!c.job.held || Date.now() - synced > 240000))) sync().catch(() => {});
 }
 
 // ---------- start ----------
@@ -2810,7 +2919,13 @@ function restore() {
   S.await = (Array.isArray(S.await) ? S.await : []).filter(w => w && w.cid && Array.isArray(w.parts));
   if (!['home', 'tell', 'choose', 'pay', 'archive', 'story', 'form', 'mail', 'plan', 'analysis', 'consult', 'exercise', 'session', 'team', 'contact'].includes(S.view) || (S.view === 'choose' && !storyReady())) S.view = S.view === 'choose' ? 'tell' : 'home';
   if (location.hash === '#admin') { S.hist = S.view === 'admin' ? [] : [S.view]; S.view = 'admin'; }
+  if (location.hash === '#path') toPath();
   if (S.view === 'session') fillSession();
+}
+// …/#path stands in the message that says «جوابت آماده‌ست»: where their archive is open it leads there, in any other browser to the page where it is opened
+function toPath() {
+  try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+  S.hist = []; S.view = AC.on || LS.get('binesh-cases', []).length ? 'archive' : 'mail';
 }
 async function boot() {
   const link = linkIn(), key = keyIn(); restore();
@@ -2819,9 +2934,9 @@ async function boot() {
   if (S.pending) { if (S.pending.wait) showBusy(); poll(0); }
   if (S.order) loadSlip();
   try { const w = sessionStorage.getItem('binesh-wiped'); if (w) { sessionStorage.removeItem('binesh-wiped'); toast(w === 'out' ? 'از این گوشی خارج شدی. مسیرت سرِ جاشه.' : 'همه‌ی اطلاعاتت پاک شد.'); } } catch (e) {}
-  $('#consentMail').hidden = !AC.mail;
+  $('#consentMail').hidden = !AC.mail; $('#consentRead').hidden = !AC.gate;
   if (!API) return;
-  if (!hasConsent() && !AC.on) { try { const n = ++asked, j = await call('me'); if (n === asked) { setAC(j); if (S.view === 'archive') render(); } } catch (e) {} return; }
+  if (!agreed() && !AC.on) { try { const n = ++asked, j = await call('me'); if (n === asked) { setAC(j); if (S.view === 'archive') render(); } } catch (e) {} return; }
   try { await sync(); } catch (e) {}
   checkPairs();
   setInterval(checkPairs, 60000); setInterval(checkBills, 40000);
