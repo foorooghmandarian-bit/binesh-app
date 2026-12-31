@@ -12,10 +12,11 @@ create schema extensions; create extension pgcrypto schema extensions;
 create schema vault; create table vault.secrets (id serial, name text unique, secret text, description text);
 create view vault.decrypted_secrets as select id, name, secret as decrypted_secret from vault.secrets;
 create function vault.create_secret(s text, n text, d text) returns int language sql as $$ insert into vault.secrets(name, secret, description) values (n, s, d) returning id $$;
+create function vault.update_secret(i int, s text) returns void language sql as $$ update vault.secrets set secret = s where id = i $$;
 create schema storage; create table storage.buckets (id text primary key, name text, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;`);
-for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql', '004_want.sql', '004_want.sql', '005_orders.sql', '005_orders.sql', '006_transfer.sql', '006_transfer.sql', '007_watch.sql', '007_watch.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
+for (const f of ['001_init.sql', '002_jobs.sql', '003_mail.sql', '003_mail.sql', '004_want.sql', '004_want.sql', '005_orders.sql', '005_orders.sql', '006_transfer.sql', '006_transfer.sql', '007_watch.sql', '007_watch.sql', '008_mailbox.sql', '008_mailbox.sql']) { await db.exec(fs.readFileSync(new URL(f, M), 'utf8')); console.log('applied', f); }
 const q = async (s, p) => (await db.query(s, p)).rows, one = async (s, p) => Object.values((await q(s, p))[0])[0];
 ok(await one('select count(*)::int from vault.secrets') === 1, 'running it twice makes one key only');
 const a = await one('select mail_print($1)', ['x@example.com']);
@@ -80,5 +81,11 @@ w = await news(); ok(w.new.length === 0 && w.waiting === 2, 'the second time not
 await q("update orders set status = 'back' where id = $1", [oid(7)]); w = await news(); await q("update orders set status = 'sent', proof_at = now() + interval '1 second' where id = $1", [oid(7)]); const v = await news();
 ok(w.new.length === 0 && w.waiting === 1 && v.new.length === 1 && v.new[0].sum === '۳۳٫۵۰ یورو', 'another receipt in the place of a refused one is news again'); await q("update orders set amount = 5500, known_at = null where id = $1", [oid(7)]); ok((await news()).new[0].sum === '۵۵ یورو', 'whole euros without cents');
 ok(!(await one("select has_function_privilege('anon', 'public.fresh_receipts()', 'execute')")) && !(await one("select has_function_privilege('authenticated', 'public.fresh_receipts()', 'execute')")), 'nobody from outside may ask');
+// the mailbox that sends the codes
+const box1 = '{"user":"codes@azno.test","pass":"abcd"}', box2 = '{"user":"other@azno.test","pass":"efgh"}', kept = () => one('select mailbox_get()');
+ok(await kept() === null, 'mailbox: at first there is none'); await q('select mailbox_put($1)', [box1]); const b1 = await kept(); await q('select mailbox_put($1)', [box2]);
+ok(b1 === box1 && await kept() === box2 && await one("select count(*)::int from vault.secrets where name = 'mailbox'") === 1, 'mailbox: it is kept in the Vault, and a new one takes its place');
+await q('select mailbox_drop()'); ok(await kept() === null && await one('select count(*)::int from vault.secrets') === 1 && a === await one('select mail_print($1)', ['x@example.com']), 'mailbox: leaving it takes it away, and nothing else');
+for (const f of ['mailbox_put(text)', 'mailbox_get()', 'mailbox_drop()']) ok(!(await one(`select has_function_privilege('anon', 'public.${f}', 'execute')`)) && !(await one(`select has_function_privilege('authenticated', 'public.${f}', 'execute')`)) && await one(`select has_function_privilege('service_role', 'public.${f}', 'execute')`), 'only the server may call ' + f);
 console.log(bad ? 'FAILED ' + bad : 'ALL PASS');
 Deno.exit(bad ? 1 : 0);

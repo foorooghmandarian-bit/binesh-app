@@ -1,6 +1,6 @@
 // Test entry: fakes Claude, ElevenLabs and a mail server (:8465), exposes test hooks on :8001, then runs the real Binesh API on :8000.
 // BG=1 gives the function a fake EdgeRuntime.waitUntil so the background-job path is exercised.
-import { BREAK, DB, FILES, PROOFS } from "./mock-supabase.ts";
+import { BREAK, DB, FILES, PROOFS, VAULT } from "./mock-supabase.ts";
 export const FLAGS: Record<string, string> = { stt: "ok", thin: "", model404: "", effort400: "", claude: "ok", risk: "none", flags: "", slow: "600", mail: "ok", talk: "", books: "ok", picks: "", stands: "", says: "", care: "", scant: "", other: "" };
 export const LOG: { prompts: { kind: string; system: string; user: string; model: string; effort: string; version: string }[]; stt: { model: string; lang: string; size: number; type: string }[] } = { prompts: [], stt: [] };
 if (Deno.env.get("BG") === "1") (globalThis as any).EdgeRuntime = { waitUntil(_p: Promise<unknown>) {} };
@@ -127,8 +127,8 @@ Deno.serve({ port: 8001 }, (req) => {
   if (u.searchParams.get("nojob")) for (const c of DB.cases) if (c.id === u.searchParams.get("nojob")) c.data.job = null; // accepted, but it broke off before the work began
   if (u.searchParams.get("caseage")) for (const c of DB.cases) c.data.createdAt -= +u.searchParams.get("caseage")!;
   if (u.searchParams.get("fullday")) { DB.usage = DB.usage.filter((x) => x.k !== "ai:all"); DB.usage.push({ k: "ai:all", day: new Date().toISOString().slice(0, 10), n: 100_000 }); }
-  if (u.searchParams.get("reset")) { for (const k of Object.keys(DB)) DB[k].length = 0; FILES.clear(); PROOFS.clear(); LOG.prompts.length = 0; LOG.stt.length = 0; MAILS.length = 0; }
-  return new Response(JSON.stringify({ DB, files: [...FILES.keys()], proofs: Object.fromEntries([...PROOFS].map(([k, f]) => [k, [f.type, f.bytes.length]])), LOG, FLAGS, MAILS }), { headers: { "content-type": "application/json" } });
+  if (u.searchParams.get("reset")) { for (const k of Object.keys(DB)) DB[k].length = 0; FILES.clear(); PROOFS.clear(); LOG.prompts.length = 0; LOG.stt.length = 0; MAILS.length = 0; delete VAULT.mailbox; }
+  return new Response(JSON.stringify({ DB, files: [...FILES.keys()], proofs: Object.fromEntries([...PROOFS].map(([k, f]) => [k, [f.type, f.bytes.length]])), LOG, FLAGS, MAILS, VAULT }), { headers: { "content-type": "application/json" } });
 });
 Deno.env.set("SETTINGS_TTL", "0"); // what the owner changes is there at once
 await import(new URL("../supabase/functions/api/index.ts", import.meta.url).href);

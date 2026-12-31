@@ -108,7 +108,7 @@ body[data-iris=whole] #irisFade{--over:1;--cut:102%}body[data-iris=full] #irisFa
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2)}
 .btn.sm{background:var(--deep);color:var(--paper);width:auto;min-height:48px;padding:8px 24px;font-size:14.5px}
 .field{display:block;width:100%;min-height:54px;border:0;border-bottom:1px solid var(--hair2);border-radius:0;background:none;color:var(--ink);padding:12px 0;font:400 16.5px/2 var(--f);transition:border-color .2s}
-textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.field::placeholder{color:var(--faint);opacity:1}#fProblem{min-height:164px}
+.veil{-webkit-text-security:disc}textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.field::placeholder{color:var(--faint);opacity:1}#fProblem{min-height:164px}
 .field:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1px 0 0 var(--ink)}
 .field.ltr{font-family:var(--fe)}.field:not(.ltr):placeholder-shown{direction:rtl;text-align:right}
 .form{display:grid;gap:30px}.form label{display:block;font:400 14px/1.8 var(--f);color:var(--mute);margin-bottom:2px}
@@ -219,7 +219,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 @media (max-width:999px){body:is([data-view=choose],[data-view=mail],[data-view=pay]) .tabs{display:none}body[data-view=pay]:has(#payBody .trail) .tabs{display:flex}body.rec .tabs{visibility:hidden}}
 .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;transition:box-shadow .3s var(--ease),background .3s var(--ease)}
 .ck::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--lemon);transform:scale(0);transition:transform .35s var(--ease)}
-#pickForm{margin-top:34px}#pickWho{font-size:17px;text-wrap:pretty}.wa .btn{margin-top:18px}.wa p{text-wrap:pretty}#doneWa:not(:empty)+p{margin-top:16px;font-size:15px;color:var(--mute)}.kv+.wa{margin-top:16px}#busyWa p{max-width:23em;margin:22px auto 0;font-size:15.5px;line-height:2}#busyWa .btn{width:fit-content;min-height:50px;margin:12px auto 0}
+#pickForm{margin-top:34px}#pickWho{font-size:17px;text-wrap:pretty}.wa .btn{margin-top:18px}.wa p{text-wrap:pretty}#doneWa:not(:empty)+p{margin-top:16px;font-size:15px;color:var(--mute)}.kv+.wa{margin-top:16px}:is(#busyMail,#busyWa) p{max-width:23em;margin:22px auto 0;font-size:15.5px;line-height:2}:is(#busyMail,#busyWa) .btn{width:fit-content;min-height:50px;margin:12px auto 0}
 
 /* ---------- a page: title on the tinted field, text on paper ---------- */
 .cover{position:relative}
@@ -387,7 +387,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .attach button{flex:none;background:none;border:0;padding:8px 0;color:var(--mute);font:500 13.5px/1 var(--f);text-decoration:underline;text-underline-offset:6px}
 .req{padding:24px 0;display:grid;gap:8px;border-top:1px solid var(--hair)}.req h3{font:600 19px/1.7 var(--fh);color:var(--ink)}.req .k{color:var(--mute);font-size:13.5px}
 .req .txt{white-space:pre-wrap;color:var(--soft);font-size:15px;line-height:2}.req audio{display:block;width:100%;height:44px;margin-top:6px}
-.adbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.adbar{display:flex;align-items:center;justify-content:space-between;gap:16px}#adminBox:not([hidden]){display:flex;flex-direction:column}.adbar{order:-2}#mailSet.now{order:-1}
 .tags{display:flex;flex-wrap:wrap;gap:6px 14px}.tag{font:500 13.5px/1.8 var(--f);color:var(--mute)}.tag.hot{background:#A5433A;color:#fff;border-radius:999px;padding:1px 12px}
 .heard summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
 #adminBox h2.cap{margin:54px 0 8px}#adminBox h2.cap:first-of-type{margin-top:26px}.fresh{display:grid;grid-template-columns:104px 1fr;gap:0 18px;padding:22px 0;border-top:1px solid var(--hair)}.fresh .see{grid-row:1/4;width:104px;height:140px;border-radius:16px;overflow:hidden;background:var(--fill);display:grid;place-items:center;color:var(--deep);font:500 14px/1.7 var(--f);text-align:center;text-decoration:none}.fresh .see img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
@@ -408,7 +408,7 @@ textarea.field{min-height:120px;resize:none;overflow:hidden;text-align:start}.fi
 .rbtn{height:46px;border-radius:999px;border:0;padding:0 20px;margin-inline-end:4px;font:500 14.5px/1 var(--f);background:var(--lemon);color:var(--deep);flex:none}
 .rbtn.x{width:40px;padding:0;background:none;color:rgba(247,245,240,.86);display:grid;place-items:center}.rbtn.x svg{width:17px;height:17px}.recbar.up .rbtn{display:none}
 
-.busy{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:calc(40px + env(safe-area-inset-top)) var(--gut) calc(40px + env(safe-area-inset-bottom));text-align:center}
+.busy{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:calc(76px + env(safe-area-inset-top)) var(--gut) calc(40px + env(safe-area-inset-bottom));text-align:center}
 body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
 .dawn{position:relative;width:min(88vw,350px);margin:0 auto 34px}.dawn .folk{position:static;display:block;width:100%}
 /* behind her the sun comes up while the answer is being made: --up goes from 0 to 1 */
@@ -689,6 +689,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <div id="checkList"></div>
       <div id="reqList"></div>
       <div id="payList"></div>
+      <div id="mailSet"></div>
       <div id="paySet"></div>
     </div>
   </div></div>
@@ -704,6 +705,7 @@ body.wait .view,body.wait .tabs,body.wait .top .by,body.wait .back{display:none}
       <li data-s="write">جوابت رو آماده می‌کنم</li>
     </ol>
     <p class="hint" id="busyHint">تا یکی دو روز طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.</p>
+    <div id="busyMail" hidden><p>می‌خوای جوابت رو از هر گوشی و مرورگری ببینی؟</p><button class="btn" type="button" data-go="mail">به ایمیلم وصلش کن</button></div>
     <div class="wa" id="busyWa"></div>
     <button class="linkish" type="button" id="busyStop" style="margin-top:14px">منتظر نمی‌مونم</button>
   </div>
@@ -1497,8 +1499,9 @@ function paintBusy(c) {
     li.className = i < at ? 'done' : i === at ? 'on' : '';
   }
   // «a day or two» is his wish (30 Dec 2026). «تا», because an answer is mostly there much sooner; and whoever may be in danger reads how long it really takes
-  const soon = [c, S.draft.cid === p.id ? S.draft : getCase(p.id)].some(x => x && inDanger(x)), late = Date.now() - (p.t0 || 0) > 3600000, hint = !soon && late ? 'دیگه چیزی نمونده؛ یکی دو دقیقه‌ی دیگه آماده‌ست.' : (soon ? 'معمولاً یکی دو دقیقه' : 'تا یکی دو روز') + ' طول می‌کشه. می‌تونی صفحه رو ببندی؛ وقتی برگردی، همین‌جاست.'; // late = they are back, and it is being made once more
+  const soon = p.soon = !!p.soon || [c, S.draft.cid === p.id ? S.draft : getCase(p.id)].some(x => x && inDanger(x)), late = Date.now() - (p.t0 || 0) > 3600000, hint = !soon && late ? 'دیگه چیزی نمونده؛ یکی دو دقیقه‌ی دیگه آماده‌ست.' : (soon ? 'معمولاً یکی دو دقیقه' : 'تا یکی دو روز') + ' طول می‌کشه. می‌تونی صفحه رو ببندی؛ ' + (AC.on && !soon ? 'با ایمیلت، از هر گوشی و مرورگری می‌بینیش.' : 'وقتی برگردی، همین‌جاست.'); // late = they are back, and it is being made once more
   if ($('#busyHint').textContent !== hint) $('#busyHint').textContent = hint;
+  $('#busyMail').hidden = soon || !offer(); // whoever closes this page may come back in another browser: that is where the answer would be missing (31 Dec 2026)
   if (c && step === 'write') p.calm = !soon; // the story has been understood by now, so it is known whether there is any danger in it
   putWa('#busyWa', p.req && p.calm && formOf(p.id), true); // the form that went along with the other choices
   const ready = c ? PARTS.filter(x => p.parts.includes(x) && c[x]).length : 0;
@@ -1961,7 +1964,7 @@ const LEVEL_FA = { self: 'خودیاری کافیه', guided: 'خودیاری + 
 async function adminLoad() {
   if (!admin.key) { sig.admin = ''; renderAdmin(); return; }
   admin.loading = true; admin.err = ''; renderAdmin();
-  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; admin.checks = j.checks || []; admin.orders = j.orders || []; admin.pay = j.pay || null; admin.short = !!j.short; }
+  try { const j = await call('adminList', { key: admin.key }); admin.list = j.requests || []; admin.checks = j.checks || []; admin.orders = j.orders || []; admin.pay = j.pay || null; admin.short = !!j.short; admin.mail = j.mail || {}; }
   catch (e) {
     if (e && e.code === 'admin') { admin.key = ''; LS.del('binesh-admin'); admin.err = 'رمز درست نیست.'; }
     else admin.err = errText(e);
@@ -2019,11 +2022,11 @@ function paintAgain() { const n = waitLeft(), b = $('#codeAgain'); b.disabled = 
 function renderMail() {
   if (AC.on) { S.view = 'archive'; render(); return; }
   if (S.mail && Date.now() - S.mail.at > 15 * 60000) S.mail = null;
-  const m = S.mail, own = filled();
+  const m = S.mail, wait = !!S.pending, own = filled() || wait;
   $('#mailForm').hidden = !!m; $('#codeMail').hidden = !m;
-  $('#mailT').textContent = m ? 'کد رو بزن' : own ? 'مسیرت رو همه‌جا داشته باش' : 'مسیرت رو باز کن';
+  $('#mailT').textContent = m ? 'کد رو بزن' : wait ? 'جوابت رو همه‌جا ببین' : own ? 'مسیرت رو همه‌جا داشته باش' : 'مسیرت رو باز کن';
   $('#mailLead').innerHTML = m ? 'یه کدِ شش‌رقمی به <bdi class="ltr">' + esc(m.to) + '</bdi> فرستادیم؛ تا ۱۵ دقیقه کار می‌کنه.'
-    : own ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. از این به بعد، مسیرت با همین ایمیل، روی هر گوشی و مرورگری باز میشه.' : 'همون ایمیلی رو بزن که مسیرت رو بهش وصل کردی؛ یه کدِ شش‌رقمی برات میاد.';
+    : wait ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. بعدش، با همین ایمیل، جوابت رو از هر گوشی و مرورگری می‌بینی.' : own ? 'ایمیلت رو بزن؛ یه کدِ شش‌رقمی برات میاد. از این به بعد، مسیرت با همین ایمیل، روی هر گوشی و مرورگری باز میشه.' : 'همون ایمیلی رو بزن که مسیرت رو بهش وصل کردی؛ یه کدِ شش‌رقمی برات میاد.';
   $('#codeJoin').hidden = !own; // so that nobody puts what someone else told on this phone into their own archive without knowing
   $('#mailGo').disabled = $('#codeGo').disabled = mailBusy;
   if (m) { paintAgain(); if (!mailT && waitLeft() > 0) mailT = setInterval(paintAgain, 1000); }
@@ -2046,15 +2049,18 @@ async function mailOpen() {
   const inp = $('#codeNum'), msg = $('#codeNote'), code = inp.value, to = S.mail && S.mail.to; if (mailBusy || !to) return;
   if (code.length !== 6) { msg.textContent = 'کد شش تا عدده.'; inp.focus(); return; }
   if (!whenVoiceDone(mailOpen)) return;
-  const own = filled(); mailBusy = true; msg.textContent = 'دارم بازش می‌کنم…'; renderMail(); let j = null;
-  try { j = await call('mailOpen', { mail: to, code }); }
+  const own = filled() || !!S.pending; mailBusy = true; msg.textContent = 'دارم بازش می‌کنم…'; renderMail(); let j = null;
+  for (let i = 0; !j; i++) try { j = await call('mailOpen', { mail: to, code }); }
   catch (e) {
     if (e && e.code === 'on') j = { fresh: false };
+    else if (e && e.code === 'wait' && i < 45) { msg.textContent = 'کدت درسته؛ یه لحظه صبر کن تا وصل بشه…'; await new Promise(f => setTimeout(f, 4000)); } // a story cannot move while something is being written into it; that takes a minute or two, and the code is still good
     else { mailBusy = false; renderMail(); msg.textContent = errText(e); if (e && ['code_bad', 'code_old'].includes(e.code)) { inp.value = ''; inp.focus(); } return; }
   }
   mailBusy = false; msg.textContent = ''; inp.value = ''; $('#mailIn').value = ''; S.mail = null; setAC({ mail: true, on: true }); AC.to = masked(to); LS.set('binesh-mail', AC); saveState(true); // the address itself does not stay here
   await sync().catch(() => {}); checkPairs();
-  S.hist = []; S.view = 'archive'; sig = {}; render(); scrollTo(0, 0);
+  const here = S.view === 'mail'; if (here) { S.hist = []; S.view = S.pending && S.pending.mail ? 'home' : 'archive'; } sig = {};
+  if (here && S.pending && S.pending.mail) { waitOn(); toast('وصل شد. جوابت رو با همین ایمیل، از هر گوشی و مرورگری می‌بینی.'); return; } // they came from the waiting page
+  render(); if (here) scrollTo(0, 0);
   toast(j.fresh === false ? 'مسیرت باز شد.' : own ? 'مسیرت به ایمیلت وصل شد.' : 'به این ایمیل هنوز چیزی وصل نبود. از این به بعد، هرچی بگی، بهش وصله.');
 }
 const ASK = {
@@ -2093,7 +2099,9 @@ function go(view, replace) {
   S.view = view; render(); scrollTo(0, 0);
   if (view === 'admin') adminLoad();
 }
+const waitOn = () => { S.pending.mail = false; S.pending.wait = true; render(); showBusy(); poll(0); };
 function back() {
+  if (S.view === 'mail' && S.pending && S.pending.mail) { S.view = S.hist.pop() || 'home'; waitOn(); return; }
   if (S.view === 'pay' && S.order) { const shop = S.order.shop && !!basket(); closeSlip(''); if (!shop) { S.bill = null; S.view = S.hist.pop() || 'archive'; } render(); scrollTo(0, 0); return; } // from the card number back to the prices
   S.view = S.hist.pop() || ({ choose: 'tell', pay: S.bill ? 'archive' : 'choose' }[S.view] || 'home'); render(); scrollTo(0, 0);
 }
@@ -2314,7 +2322,7 @@ function arFoot(has) {
   const erase = '<button class="linkish" type="button" data-wipe="1">پاک کردنِ همش</button>';
   if (AC.on) return '<div style="margin-top:34px"><p class="hint">مسیرت به ' + (AC.to ? '<bdi class="ltr">' + esc(AC.to) + '</bdi>' : 'ایمیلت') + ' وصله، و روی هر گوشی و مرورگری، با همین ایمیل، باز میشه.' + (AC.phones > 1 ? ' الان روی ' + (AC.phones > 2 ? fa(AC.phones - 1) : 'یه') + ' گوشی یا مرورگرِ دیگه هم بازه. <button class="linkish tiny" type="button" data-others="1">از ' + (AC.phones > 2 ? 'اونا' : 'اون') + ' خارج شو</button>' : '') + '</p>'
     + '<div class="links"><button class="linkish" type="button" data-ask="leave">خروج از این گوشی</button><button class="linkish" type="button" data-ask="part">جدا کردن از این ایمیل</button>' + (has ? erase : '') + '</div></div>';
-  if (!has) return AC.mail ? '<p class="hint" style="margin-top:26px">قبلاً مسیرت رو به ایمیلت وصل کردی؟ <button class="linkish tiny" type="button" data-go="mail">بازش کن</button></p>' : '';
+  if (!has) return AC.mail ? '<p class="hint" style="margin-top:24px;font-size:15.5px">قبلاً مسیرت رو به ایمیلت وصل کردی؟ <button class="linkish tiny" type="button" data-go="mail">با ایمیلت بازش کن</button></p>' : '';
   if (!offer()) return '<p class="hint" style="margin-top:34px">مسیرت فقط از همین گوشی و همین مرورگر باز میشه. <button class="linkish tiny" type="button" data-wipe="1">پاک کردنِ همش</button></p>';
   return '<div class="box"><h2>مسیرت رو همه‌جا داشته باش</h2><p>الان فقط از همین گوشی و همین مرورگر باز میشه. به ایمیلت وصلش کن، تا جاهای دیگه هم با یه کد باز بشه.</p><button class="btn ghost" type="button" style="margin-top:16px" data-go="mail">به ایمیلم وصلش کن</button></div><div class="links" style="margin-top:22px">' + erase + '</div>';
 }
@@ -2542,7 +2550,7 @@ function renderAdmin() {
   if (!admin.key) return;
   const s = JSON.stringify([admin.list, admin.checks, admin.orders, admin.loading, admin.err, admin.no, admin.send]);
   if (sig.admin === s) return; sig.admin = s;
-  const L = admin.list; paintChecks(); paintOrders(); paintSet();
+  const L = admin.list; paintChecks(); paintOrders(); paintBox(); paintSet();
   $('#reqList').innerHTML = admin.loading && !L ? '<p class="mute" style="margin-top:26px">دارم میارمشون…</p>' : admin.err ? '<p class="mute" style="margin-top:26px">' + esc(admin.err) + '</p>' : '<h2 class="cap">فرم‌ها</h2>' + (!L || !L.length ? '<p class="mute">هنوز فرمی نیومده.</p>'
     : L.map(r => {
       const tags = (r.risk === 'high' ? ['<span class="tag hot">فوری</span>'] : r.risk === 'watch' ? ['<span class="tag">نیاز به توجه</span>'] : [])
@@ -2554,6 +2562,25 @@ function renderAdmin() {
         + (r.heard ? '<details class="heard"><summary>متنِ خودکارِ صدا</summary><div class="txt">' + esc(r.heard) + '</div></details>' : '')
         + (r.status === 'matched' ? '<div class="k">درمانگرِ انتخاب‌شده: ' + esc(r.therapist || '') + '</div>' : '<div class="prow"><input dir="auto" class="field" id="m-' + esc(r.id) + '" placeholder="درمانگرِ انتخاب‌شده" aria-label="درمانگرِ انتخاب‌شده" value="' + esc(r.want || '') + '"><button class="btn sm" type="button" data-match="' + esc(r.id) + '">ثبت</button></div>') + '</div>';
     }).join(''));
+}
+// ---- the mailbox that sends the codes (31 Dec 2026): he types its address and its app password here, and the server tries both at once. The password is never shown again
+const BOX_FA = { mail: 'این آدرس درست به نظر نمیاد.', pass: 'رمزِ برنامه ۱۶ تا حرفِ انگلیسیه. رمزِ خودِ جیمیل اینجا کار نمی‌کنه.', login: 'گوگل این رمز رو قبول نکرد. آدرس رو نگاه کن، یا یه رمزِ برنامه‌ی تازه بساز.', line: 'پیامِ امتحانی نرفت. چند دقیقه‌ی دیگه، دوباره امتحان کن.' };
+function paintBox() {
+  const m = admin.mail; if (!admin.list || !m) return;
+  const s = JSON.stringify([m, admin.box]); if (sig.box === s && $('#mailSet').firstElementChild) return; sig.box = s;
+  const at = '<bdi class="ltr">' + esc(m.user) + '</bdi>', form = !m.user || m.bad || admin.box; $('#mailSet').classList.toggle('now', !m.user || !!m.bad); // while it needs him, it stands on top
+  $('#mailSet').innerHTML = '<h2 class="cap">ورود با ایمیل</h2><p class="hint">' + (m.bad ? '<b class="ink">از ' + esc(dayTime(m.bad)) + '، ' + at + ' دیگه رمز رو قبول نمی‌کنه، و کسی نمی‌تونه با ایمیل وارد بشه.</b> یه رمزِ برنامه‌ی تازه بساز و اینجا بذار.'
+      : m.user ? 'روشنه؛ کدهای ورود از ' + at + ' فرستاده میشه.' : 'هنوز خاموشه. کدهای ورود باید از یه ایمیل فرستاده بشن؛ آدرسش رو با «رمزِ برنامه»‌ش بذار. همون لحظه امتحان میشه.') + '</p>'
+    + (form ? '<form class="set" id="boxForm" novalidate><div><label for="boxMail">ایمیل</label><input class="field ltr" id="boxMail" type="email" inputmode="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="' + esc(m.user || (INFO.help || {}).mail || '') + '"></div>'
+      + '<div><label for="boxPass">رمزِ برنامه (۱۶ حرف)</label><input class="field ltr veil" id="boxPass" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><p class="hint" style="margin-top:10px">از ' + out('https://myaccount.google.com/apppasswords', 'صفحه‌ی رمزهای برنامه‌ی گوگل', 'linkish tiny') + ' بسازش. اول باید تأییدِ دومرحله‌ایِ گوگل روشن باشه. (' + out('https://support.google.com/accounts/answer/185833', 'راهنمای گوگل', 'linkish tiny') + ')</p></div>'
+      + '<div class="msg" id="boxMsg" role="status"></div><button class="btn" type="submit" id="boxGo">وصلش کن</button></form>' : '<div class="links"><button class="linkish" type="button" id="boxNew">عوضش کن</button><button class="linkish" type="button" id="boxOff">جداش کن</button></div>');
+}
+async function saveBox() {
+  const b = $('#boxGo'), msg = $('#boxMsg'), body = { key: admin.key, mail: $('#boxMail').value, pass: $('#boxPass').value }; let j, why = '';
+  b.disabled = true; msg.textContent = 'دارم امتحانش می‌کنم…';
+  try { j = await call('adminMail', body); why = BOX_FA[j.wrong] || ''; } catch (e) { why = e && e.code === 'mail' ? BOX_FA.mail : errText(e); }
+  b.disabled = false; if (!j || !j.mail) { msg.textContent = why; return; }
+  admin.mail = j.mail; admin.box = false; setAC(Object.assign({}, AC, { mail: true })); paintBox(); toast('وصل شد. یه پیامِ امتحانی هم به خودش رفت.');
 }
 // ---- his page of payments: new receipts, what was paid, and the prices ----
 const NO_FA = ['مبلغی که واریز شده، با مبلغِ سفارشت یکی نیست.', 'این عکس خوانا نیست. یه عکسِ واضح‌تر بفرست.', 'هنوز همچین واریزی به حسابمون نرسیده.'];
@@ -2631,6 +2658,7 @@ document.addEventListener('click', e => {
   if (ds.unclip) { unclip(ds.unclip); return; }
   if (ds.retry) { const v = S.draft.voices.concat(S.form.voices).find(x => x.id === ds.retry); if (v) sendVoice(v); return; }
   if (ds.tab) { S.hist = []; S.view = ds.tab; render(); scrollTo(0, 0); return; }
+  if (ds.go === 'mail' && S.pending) { S.pending.mail = !$('#busy').hidden; if (S.pending.mail) { S.pending.wait = false; hideBusy(); } } // from the waiting page: back() and mailOpen() bring them there again
   if (ds.go) { if (ds.go === 'session') { S.sent = false; sawTeam = S.view === 'team'; fillSession(); } go(ds.go); return; }
   if (ds.rechoose) { go('team'); return; }
   if (ds.want) { S.form.want = S.form.want === ds.want ? '' : ds.want; paintTeam(); saveState(); return; }
@@ -2672,7 +2700,9 @@ document.addEventListener('click', e => {
   if (ds.payAgain) { adminDo('adminAgain', { id: ds.payAgain }, 'داره دوباره آماده میشه.', t); return; }
   if (ds.paySend) { adminDo('adminSend', { id: ds.paySend }, '', t).then(j => { if (j) { admin.send[ds.paySend] = j.link; renderAdmin(); } }); return; }
   if (ds.paySent) { delete admin.send[ds.paySent]; adminDo('adminSent', { id: ds.paySent }, 'ثبت شد.', t); return; }
-  if (t.id === 'adminOut') { admin.key = ''; admin.list = admin.pay = null; admin.checks = []; admin.orders = []; admin.send = {}; admin.no = ''; LS.del('binesh-admin'); sig.admin = sig.set = ''; $('#paySet').innerHTML = ''; renderAdmin(); return; }
+  if (t.id === 'boxNew') { admin.box = true; paintBox(); return; }
+  if (t.id === 'boxOff') { if (sure('box', 'بدونش کسی نمی‌تونه با ایمیل وارد بشه. اگه مطمئنی، یه بارِ دیگه بزن.')) adminDo('adminMail', { off: true }, 'جدا شد.', t); return; }
+  if (t.id === 'adminOut') { admin.key = ''; admin.list = admin.pay = null; admin.checks = []; admin.orders = []; admin.send = {}; admin.no = ''; admin.mail = null; admin.box = false; LS.del('binesh-admin'); sig.admin = sig.set = sig.box = ''; $('#paySet').innerHTML = $('#mailSet').innerHTML = ''; renderAdmin(); return; }
   if (t.id === 'busyStop') { if (S.pending) { S.pending.wait = false; hideBusy(); sig = {}; if (S.pending.draft) { S.hist = []; S.view = 'home'; } render(); toast('باشه؛ آماده که شد، همین‌جا خبرت می‌کنم.'); saveState(); } else hideBusy(); return; }
   if (ds.privacy) { $('#consentAsk').hidden = !!hasConsent(); $('#consentInfo').hidden = !hasConsent(); $('#consent').hidden = false; return; }
   if (t.id === 'consentYes') { LS.set('binesh-consent', CONSENT_V); $('#consent').hidden = true; const f = afterConsent; afterConsent = null; if (f) f(); return; }
@@ -2741,7 +2771,7 @@ for (const [ev, on] of [['pointerover', 1], ['pointerdown', 1], ['pointerout', 0
 $('#sessForm').addEventListener('submit', submitSession);
 $('#mailForm').addEventListener('submit', e => { e.preventDefault(); mailSend($('#mailIn').value); });
 $('#codeMail').addEventListener('submit', e => { e.preventDefault(); mailOpen(); });
-document.addEventListener('submit', e => { if (e.target.id === 'setForm') { e.preventDefault(); saveSet(); } });
+document.addEventListener('submit', e => { const f = { setForm: saveSet, boxForm: saveBox }[e.target.id]; if (f) { e.preventDefault(); f(); } });
 $('#adminForm').addEventListener('submit', e => { e.preventDefault(); const k = $('#adminKey').value.trim(); if (!k) return; admin.key = k; LS.set('binesh-admin', k); $('#adminKey').value = ''; adminLoad(); });
 window.addEventListener('popstate', () => {
   if (/^#(BN|AZ)/i.test(location.hash)) return; // a link that was opened while the site was open in this tab: hashchange takes it

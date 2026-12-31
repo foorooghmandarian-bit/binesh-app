@@ -6,7 +6,7 @@
 // Secrets: ANTHROPIC_API_KEY, ELEVENLABS_API_KEY, ADMIN_KEY (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and
 // SUPABASE_ANON_KEY come from Supabase). Optional: CLAUDE_MODEL, CLAUDE_QUICK, STT_MODEL, EFFORT_BOOKS, EFFORT_UNDERSTAND, EFFORT_WRITE,
 // DAILY_AI_PER_DEVICE, DAILY_AI_PER_IP, DAILY_AI_TOTAL, DAILY_VOICE_PER_DEVICE, DAILY_VOICE_PER_IP, DAILY_VOICE_TOTAL.
-// Opening an archive by e-mail: MAIL_LOGIN (see mailbox() below); until it is there the page does not offer it.
+// Opening an archive by e-mail: the mailbox is connected on the owner's page (see mailbox() below), or saved as MAIL_LOGIN; until then the page does not offer it.
 // Payment needs no secret: the owner fills in his card number, his PayPal link and the prices on his page (see «payment» below); until all of it is there everything is free.
 //
 // The model (see MODEL.md):
@@ -841,9 +841,9 @@ const keySum = (key: string) => sha("azno-key:" + key);
 // nothing goes out to a phone where somebody they fear might read it, nor where they need a person now and not a link
 const maySend = (c: Any) => !!c && !unsafe(c.fx) && c.risk !== "high";
 const isMail = (s: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,24}$/i.test(s);
-// Once the site has a mailbox (MAIL_LOGIN), whoever left an e-mail address gets the answer the moment it is there. Everybody else the owner writes to from his page
+// Once the site has a mailbox, whoever left an e-mail address gets the answer the moment it is there. Everybody else the owner writes to from his page
 async function sendAnswer(dev: string, c: Any) {
-  if (!mailbox() || !maySend(c)) return;
+  if (!maySend(c) || !await mailbox()) return;
   for (const o of await ordersOf(dev, c.id)) {
     if (o.status !== "paid" || !isMail(o.contact) || !arr(o.parts).every((p) => c[p])) continue;
     const link = await linkOf(o);
@@ -855,23 +855,33 @@ async function sendAnswer(dev: string, c: Any) {
 }
 // and he hears of a new receipt: a message from the mailbox to itself, with an amount and nothing of a person
 async function tellOwner(o: Order) {
-  const box = mailbox();
+  const box = await mailbox();
   if (!box) return;
   await sendMail(box.user, "فیشِ تازه: " + sumFa(o), `یه فیشِ تازه اومده: ${sumFa(o)}، سفارشِ ${tagOf(o)}.\nاز اینجا ببینش: ${SITE}#admin\n\nاز نو | AZNO\n`,
     sheet(`<p style="margin:0">یه فیشِ تازه اومده: <b>${sumFa(o)}</b></p><p style="margin:4px 0 20px;font-size:14px">سفارشِ <span dir="ltr">${tagOf(o)}</span></p><p style="margin:0"><a href="${SITE}#admin" style="color:#244B63">از اینجا ببینش</a></p>`));
 }
 
 // ---------- e-mail: one short message, sent through the site's own mailbox ----------
-// MAIL_LOGIN holds the address and its password in one line («name@gmail.com abcd efgh ijkl mnop»; for Gmail that is an app password).
-// Kept in two secrets, or under a name that is only nearly right, it is found as well. For another provider: MAIL_HOST, and MAIL_PORT
-// if it is not 465 (Supabase keeps 25 and 587 closed).
-function mailbox() {
+// The owner connects it on his page (31 Dec 2026): he types the address and its app password there, both are tried at once, and only what works is kept, in this project's
+// Vault (008_mailbox.sql). Where nothing is kept there, the secret MAIL_LOGIN is asked: address and password in one line («name@gmail.com abcd efgh ijkl mnop»). Saved as two
+// secrets, or under a name that is only nearly right, it is found as well. For another provider than Gmail: MAIL_HOST, and MAIL_PORT if it is not 465 (Supabase keeps 25 and 587 closed).
+type Box = { user: string; pass: string };
+const tight = (pass: string) => /^[a-z]{4}(\s*[a-z]{4}){3}$/i.test(pass) ? pass.replace(/\s/g, "") : pass; // an app password the way Google shows it, in four groups
+function boxInSecrets(): Box | null {
   let line = env("MAIL_LOGIN").trim();
   if (!line) try { line = Object.entries(Deno.env.toObject()).filter(([k, v]) => !k.startsWith("SUPABASE_") && /mail|smtp|app.?pass|@/i.test(k) && !/host|port|total|_ca$/i.test(k) && v.trim()).map(([k, v]) => (k.includes("@") ? k + " " : "") + v.trim()).join(" "); } catch { /* listing not allowed here */ }
-  const user = (line.match(/[^\s<>,;:"'()|]+@[a-z0-9.-]+\.[a-z]{2,}/i) || [""])[0];
-  let pass = user ? line.replace(user, " ").replace(/^[\s:;,|]+|[\s;,|]+$/g, "") : "";
-  if (/^[a-z]{4}(\s*[a-z]{4}){3}$/i.test(pass)) pass = pass.replace(/\s/g, ""); // an app password the way Google shows it, in four groups
+  const user = (line.match(/[^\s<>,;:"'()|]+@[a-z0-9.-]+\.[a-z]{2,}/i) || [""])[0], pass = user ? tight(line.replace(user, " ").replace(/^[\s:;,|]+|[\s;,|]+$/g, "")) : "";
   return user && pass ? { user, pass } : null;
+}
+let postbox: { at: number; v: Box | null } | null = null; // the Vault is asked once a minute at most
+async function mailbox(now = false): Promise<Box | null> {
+  if (!now && postbox && Date.now() - postbox.at < +env("SETTINGS_TTL", "60000")) return postbox.v;
+  const { data, error } = await SB.rpc("mailbox_get");
+  if (error) { console.error("mailbox", error); if (postbox) return postbox.v; }
+  let v: Box | null = null;
+  try { const x = JSON.parse(String(data || "null")); if (x?.user && x?.pass) v = { user: String(x.user), pass: String(x.pass) }; } catch { /* nothing usable is kept there */ }
+  postbox = { at: Date.now(), v: v || boxInSecrets() };
+  return postbox.v;
 }
 const b64 = (s: string) => { let r = ""; for (const x of new TextEncoder().encode(s)) r += String.fromCharCode(x); return btoa(r); };
 const folded = (s: string) => b64(s).replace(/.{76}/g, "$&\r\n");
@@ -882,8 +892,8 @@ const word = (s: string) => {
   return parts.map((p) => "=?UTF-8?B?" + b64(p) + "?=").join("\r\n ");
 };
 const sheet = (inner: string) => `<div dir="rtl" style="background:#F7F5F0;padding:36px 22px;font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:2;color:#293A46;text-align:right"><div style="max-width:400px;margin:0 auto">${inner}<p style="margin:26px 0 0;font-size:14px;color:#244B63">از نو | AZNO</p></div></div>`;
-async function sendMail(to: string, subject: string, text: string, html: string) {
-  const box = mailbox();
+async function sendMail(to: string, subject: string, text: string, html: string, trial: Box | null = null) {
+  const box = trial || await mailbox();
   if (!box) throw new Fail("mail_off", 503);
   const home = box.user.split("@")[1], edge = "azno-" + crypto.randomUUID();
   const part = (type: string, s: string) => ["--" + edge, `Content-Type: ${type}; charset=utf-8`, "Content-Transfer-Encoding: base64", "", folded(s)];
@@ -904,6 +914,7 @@ async function sendMail(to: string, subject: string, text: string, html: string)
         left = left.slice(m[0].length);
         if (m[1][0] === want) return;
         console.error("mail", step, m[0].trim().slice(0, 300));
+        if (step === "login" && m[1][0] === "5" && !trial) await boxWorks(false).catch((e) => console.error(e));
         throw new Fail(step === "login" ? "mail_off" : step === "to" && m[1][0] === "5" ? "mail" : "mail_failed", 502);
       }
       const n = await c.read(buf);
@@ -920,6 +931,7 @@ async function sendMail(to: string, subject: string, text: string, html: string)
     await talk("to", `RCPT TO:<${to}>`, "2");
     await talk("data", "DATA", "3");
     await talk("message", msg + "\r\n.", "2");
+    if (!trial) await boxWorks(true).catch((e) => console.error(e));
   } catch (e) {
     if (e instanceof Fail) throw e;
     console.error("mail", at, e);
@@ -943,14 +955,29 @@ async function printOf(mail: string): Promise<string> {
   if (error || !data) throw error || new Error("mail_print");
   return String(data);
 }
+// Does the password of the mailbox still work? When the owner changes the one of his Google account, all app passwords of it die, and then nobody can open an archive any more
+// without anybody noticing. So it is written down (only when it changes), and his page says so
+async function boxWorks(yes: boolean) {
+  const { data, error } = await SB.from("settings").select("data").eq("id", "post").maybeSingle();
+  if (error) throw error;
+  if (!data?.data?.bad === yes) return;
+  const { error: e2 } = await SB.from("settings").upsert({ id: "post", data: yes ? {} : { bad: Date.now() }, updated_at: new Date().toISOString() });
+  if (e2) throw e2;
+}
+// what his page hears of it: the address, and since when it has not worked; never the password
+async function postOf() {
+  const box = await mailbox(true), { data, error } = await SB.from("settings").select("data").eq("id", "post").maybeSingle();
+  if (error) throw error;
+  return { user: box?.user || "", bad: box ? +data?.data?.bad || 0 : 0 };
+}
 const codeHash = (print: string, code: string) => sha("binesh-code:" + print + ":" + code);
 const randomId = async () => (await sha("binesh-archive:" + crypto.randomUUID() + crypto.randomUUID())).slice(0, 40);
 // what a phone needs to know: can codes be sent, is it in an archive that opens by e-mail, on how many phones that archive is open, and what things cost
 async function mailState(dev: string, raw: string) {
-  if (dev === raw) return { mail: !!mailbox(), on: false, phones: 0, pay: onPage(await till()) };
+  if (dev === raw) return { mail: !!await mailbox(), on: false, phones: 0, pay: onPage(await till()) };
   const { data, error } = await SB.from("logins").select("device").eq("owner", dev).limit(50);
   if (error) throw error;
-  return { mail: !!mailbox(), on: true, phones: (data || []).length, pay: onPage(await till()) };
+  return { mail: !!await mailbox(), on: true, phones: (data || []).length, pay: onPage(await till()) };
 }
 async function filesOf(id: string): Promise<string[]> {
   const { data, error } = await SB.storage.from("voices").list(id, { limit: 1000 });
@@ -1162,7 +1189,7 @@ const actions: Record<string, (dev: string, b: Body, ip: string, raw: string) =>
   // sends a code; the answer is the same whether the address has an archive or not
   async mailCode(dev, b, ip, raw) {
     const mail = mailOf(b.mail);
-    if (!mailbox()) throw new Fail("mail_off", 503);
+    if (!await mailbox()) throw new Fail("mail_off", 503);
     if (dev !== raw) throw new Fail("on");
     const print = await printOf(mail);
     if ((await bump("mail:" + raw)) > 8 || (ip && (await bump("mail:" + ip)) > 40) || (await bump("mail:" + print.slice(0, 40))) > 10) throw new Fail("codes", 429);
@@ -1478,7 +1505,7 @@ const admin: Record<string, (b: Body) => Promise<Response>> = {
       return { ...row(o), at: o.paid_at || o.created_at, contact: o.contact, still: !!c && !maySend(c), state: !c ? "gone" : running(c) ? "run" : arr(o.parts).every((p) => c[p]) ? "done" : ["thin", "short", "unheard", "voice_off"].includes(c.job?.code) ? "thin" : "due" };
     });
     const v = await settings(true);
-    return out({ requests: list, checks, orders, pay: v, short: adminKey().length < 10, mail: !!mailbox() });
+    return out({ requests: list, checks, orders, pay: v, short: adminKey().length < 10, mail: await postOf() });
   },
   // His yes starts the work; his no goes back to them with a reason, and they may send another receipt. Once he has decided, the file goes; only its fingerprint stays, so that
   // the same picture is recognised when it comes a second time
@@ -1518,6 +1545,27 @@ const admin: Record<string, (b: Body) => Promise<Response>> = {
     if (error) throw error;
     drawer = { at: Date.now(), v };
     return out({ pay: v, open });
+  },
+  // The mailbox that sends the codes (31 Dec 2026). It is tried at once with a message to itself, and only one that works is kept
+  async adminMail(b) {
+    if (b.off === true) {
+      const { error } = await SB.rpc("mailbox_drop");
+      if (error) throw error;
+      return out({ mail: await postOf() });
+    }
+    const user = mailOf(b.mail), pass = tight(str(String(b.pass ?? "").replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, ""), 200));
+    if (!pass || (/@(gmail|googlemail)\.com$/.test(user) && !/^[a-z]{16}$/i.test(pass))) return out({ wrong: "pass" }); // Google would not take the password of the account itself, and it has no business here
+    try {
+      await sendMail(user, "این ایمیل به «از نو» وصل شد", "از این به بعد، کدهای ورود به سایت از همین ایمیل فرستاده میشه.\n\nاز نو | AZNO\n",
+        sheet(`<p style="margin:0">از این به بعد، کدهای ورود به سایت از همین ایمیل فرستاده میشه.</p>`), { user, pass });
+    } catch (e) {
+      if (!(e instanceof Fail)) throw e;
+      return out({ wrong: e.code === "mail_off" ? "login" : "line" });
+    }
+    const { error } = await SB.rpc("mailbox_put", { p_box: JSON.stringify({ user, pass }) });
+    if (error) throw error;
+    await boxWorks(true);
+    return out({ mail: await postOf() });
   },
   async adminMatch(b) {
     const therapist = str(b.therapist, 80);

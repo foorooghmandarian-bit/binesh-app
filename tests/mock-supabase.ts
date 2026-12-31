@@ -71,9 +71,13 @@ const storage = {
   },
 };
 export const BREAK = { rpc: "", move: 0 }; // what a test wants to go wrong: a database function, or the n-th move of a recording from now
-// the functions of 003_mail.sql, 005_orders.sql and 006_transfer.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
+export const VAULT: Record<string, string> = {}; // what is kept encrypted: the mailbox of 008_mailbox.sql
+// the functions of 003_mail.sql, 005_orders.sql, 006_transfer.sql and 008_mailbox.sql, in short; the real ones are tested on a real Postgres (tests/sql.mjs)
 const moved = (v: any, a: string, b: string) => (Array.isArray(v) ? v.map((p: string) => (p.startsWith(a + "/") ? b + p.slice(a.length) : p)) : v);
 const MAIL: Record<string, (a: any) => any> = {
+  mailbox_put(a) { VAULT.mailbox = a.p_box; },
+  mailbox_get: () => VAULT.mailbox ?? null,
+  mailbox_drop() { delete VAULT.mailbox; },
   mail_print: (a) => "print:" + btoa(a.p_mail),
   code_put(a) {
     DB.codes = DB.codes.filter((c) => c.expires > Date.now());
